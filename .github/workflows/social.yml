@@ -80,8 +80,9 @@ jobs:
           git config user.name "keiba-ai-bot"
           git config user.email "keiba-ai-bot@users.noreply.github.com"
           git add social
-          git commit -m "social $(TZ=Asia/Tokyo date +%m%d-%H%M)" || exit 0
-          for i in 1 2 3; do git pull --rebase -X theirs && git push && break; sleep 5; done
+          if git diff --cached --quiet; then echo "変更なし"; exit 0; fi
+          git commit -m "social $(TZ=Asia/Tokyo date +%m%d-%H%M)"
+          bash scripts/push_retry.sh -X theirs
       - name: 新しい画像があればサイトを再公開（次の回で投稿する）
         if: steps.s.outputs.prepared != '0'
         env:

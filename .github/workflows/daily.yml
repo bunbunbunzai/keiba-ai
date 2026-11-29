@@ -96,18 +96,25 @@ jobs:
           git config user.email "keiba-ai-bot@users.noreply.github.com"
           cd scraper
           IL=--interleave-results
+          # 必須の取得が1つでも失敗したら、最後まで続けたうえで失敗で終える（完了印を付けず、予備の回で取り直す）。
+          # 以前は `a && b; c` の形で、a が失敗しても c の成否だけで成功扱いになっていた（点検 P2）
+          rc=0
+          need() { "$@" || { echo "::warning::失敗: $*"; rc=1; }; }
+          opt()  { "$@" || echo "::warning::失敗（続行）: $*"; }
           case "$PHASE-$SRC" in
-            eve-jra)      python jra_cards.py --date "$D" ;;
-            morn-jra)     python jra_cards.py --date "$D" --past 0 ;;
-            morn-rakuten) python rakuten.py --date "$D" --kinds card --after-now && python parse_rakuten.py --date "$D" ;;
-            noon-jra)     python jra_cards.py --date "$D" --past 0 && python results.py --date "$D" --source jra; python bias.py --date "$D" --source "$SRC" ;;
-            mid-jra)      python jra_cards.py --date "$D" --past 0 && python results.py --date "$D" --source jra; python bias.py --date "$D" --source "$SRC" ;;
-            eve-rakuten)  python rakuten.py --date "$D" --kinds card $IL && python parse_rakuten.py --date "$D" ;;
-            noon-rakuten) python rakuten.py --date "$D" --kinds card --after-now $IL && python parse_rakuten.py --date "$D" ;;
-            mid-rakuten)  python results.py --date "$D" --source rakuten --finished-only; python bias.py --date "$D" --source "$SRC"; python rakuten.py --date "$D" --kinds card --after-now $IL && python parse_rakuten.py --date "$D" ;;
-            night-jra)    python results.py --date "$D" --source jra; python bias.py --date "$D" --source jra; python final_odds.py --date "$D" --source jra || echo "final_odds failed" ;;
-            night-*)      python results.py --date "$D" --source "$SRC"; python bias.py --date "$D" --source "$SRC" ;;
+            eve-jra)      need python jra_cards.py --date "$D" ;;
+            morn-jra)     need python jra_cards.py --date "$D" --past 0 ;;
+            morn-rakuten) need python rakuten.py --date "$D" --kinds card --after-now; need python parse_rakuten.py --date "$D" ;;
+            noon-jra|mid-jra)
+                          need python jra_cards.py --date "$D" --past 0; need python results.py --date "$D" --source jra; opt python bias.py --date "$D" --source "$SRC" ;;
+            eve-rakuten)  need python rakuten.py --date "$D" --kinds card $IL; need python parse_rakuten.py --date "$D" ;;
+            noon-rakuten) need python rakuten.py --date "$D" --kinds card --after-now $IL; need python parse_rakuten.py --date "$D" ;;
+            mid-rakuten)  need python results.py --date "$D" --source rakuten --finished-only; opt python bias.py --date "$D" --source "$SRC"; need python rakuten.py --date "$D" --kinds card --after-now $IL; need python parse_rakuten.py --date "$D" ;;
+            night-jra)    need python results.py --date "$D" --source jra; opt python bias.py --date "$D" --source jra; opt python final_odds.py --date "$D" --source jra ;;
+            night-*)      need python results.py --date "$D" --source "$SRC"; opt python bias.py --date "$D" --source "$SRC" ;;
+            *)            echo "::error::未知のフェーズ: $PHASE-$SRC"; rc=1 ;;
           esac
+          exit $rc
         continue-on-error: true
       - name: 保存
         if: steps.chk.outputs.skip == '0'
@@ -123,8 +130,9 @@ jobs:
           git config user.name "keiba-ai-bot"
           git config user.email "keiba-ai-bot@users.noreply.github.com"
           git add data
-          git commit -m "$PHASE $SRC $D" || exit 0
-          for i in 1 2 3; do if git pull --rebase -X theirs && git push; then break; fi; git rebase --abort 2>/dev/null || true; sleep 5; done
+          if git diff --cached --quiet; then echo "変更なし"; exit 0; fi
+          git commit -m "$PHASE $SRC $D"
+          bash scripts/push_retry.sh -X theirs
       - name: 取得の失敗を表示
         if: steps.get.outcome == 'failure'
         run: |
@@ -150,8 +158,9 @@ jobs:
           git config user.email "keiba-ai-bot@users.noreply.github.com"
           (cd scraper && python prune_old.py) || true   # 古い作業用データ（取得したままのHTML・投稿済み画像）を消す
           git add -A data results_ledger.csv social
-          git commit -m "score ${{ needs.plan.outputs.date }}" || exit 0
-          for i in 1 2 3; do if git pull --rebase -X theirs && git push; then break; fi; git rebase --abort 2>/dev/null || true; sleep 5; done
+          if git diff --cached --quiet; then echo "変更なし"; exit 0; fi
+          git commit -m "score ${{ needs.plan.outputs.date }}"
+          bash scripts/push_retry.sh -X theirs
 
   ai:
     # AIによる自動生成：回顧（確定レース）と重賞の全頭診断記事。鍵が無ければ何もしない
@@ -183,8 +192,9 @@ jobs:
           git config user.name "keiba-ai-bot"
           git config user.email "keiba-ai-bot@users.noreply.github.com"
           git add -A data/reviews data/ai_usage.jsonl columns
-          git commit -m "ai ${{ needs.plan.outputs.phase }} ${{ needs.plan.outputs.date }}" || exit 0
-          for i in 1 2 3; do if git pull --rebase -X theirs && git push; then break; fi; git rebase --abort 2>/dev/null || true; sleep 5; done
+          if git diff --cached --quiet; then echo "変更なし"; exit 0; fi
+          git commit -m "ai ${{ needs.plan.outputs.phase }} ${{ needs.plan.outputs.date }}"
+          bash scripts/push_retry.sh -X theirs
 
   live:
     # 朝・昼・午後の取得が終わったら、レースごとの即時集計（live.yml）を起動する

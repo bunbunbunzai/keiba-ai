@@ -52,7 +52,7 @@ jobs:
           for d in data/waku data/raw; do [ -e "$d" ] && git add "$d"; done
           if git diff --cached --quiet; then echo "変更なし"; exit 0; fi
           git commit -q -m "waku: 重賞の出走馬・枠順を更新"
-          for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && break; sleep 7; done
+          bash scripts/push_retry.sh -n 5 -s 7
           gh workflow run pages.yml --ref main
         env:
           GH_TOKEN: ${{ github.token }}

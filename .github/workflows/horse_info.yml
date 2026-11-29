@@ -86,7 +86,7 @@ jobs:
           for d in data/horse_info data/horse_info_scan.json columns; do [ -e "$d" ] && git add "$d"; done
           if git diff --cached --quiet; then echo "変更なし"; exit 0; fi
           git commit -q -m "horse_info: JRAの馬ページの情報とデータ記事を更新"
-          for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && break; sleep 7; done
+          bash scripts/push_retry.sh -n 5 -s 7
           gh workflow run pages.yml --ref main || true
         env:
           GH_TOKEN: ${{ github.token }}

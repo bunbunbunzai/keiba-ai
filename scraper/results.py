@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import json
+from pathlib import Path
 import re
 
 from bs4 import BeautifulSoup
@@ -28,13 +29,24 @@ def has_payouts(f) -> bool:
     return not d.get("error") and any(not k.startswith("_") for k in (d.get("payouts") or {}))
 
 
+BANEI = "03"          # 楽天のレースIDの9〜10桁目が 03 なら帯広（ばんえい）。4コーナーがないので4角位置は出ない
+POS4_TRIES = 3        # 平地でも4角位置が出ないレースがあるので、この回数取ったら着順と払戻だけで完了とする
+
+
 def has_full_result(f) -> bool:
     """払戻に加えて着順（と4角位置）まで取れているか。楽天は確定直後だと払戻だけ出て
-    全着順が「ページに反映されるまでしばらくお待ちください」のことがあるので、その場合は取り直す。"""
+    全着順が「ページに反映されるまでしばらくお待ちください」のことがあるので、その場合は取り直す。
+    4角位置は馬場分析用の補足なので、ばんえいでは求めず、平地でも POS4_TRIES 回取ったら求めない。"""
     if not has_payouts(f):
         return False
-    rows = json.loads(f.read_text(encoding="utf-8")).get("rows") or []
-    return bool(rows) and any(r.get("pos4") is not None for r in rows)
+    d = json.loads(f.read_text(encoding="utf-8"))
+    rows = d.get("rows") or []
+    if not rows:
+        return False
+    if any(r.get("pos4") is not None for r in rows):
+        return True
+    rid = d.get("race_id") or Path(f).stem
+    return rid[8:10] == BANEI or d.get("tries", 0) >= POS4_TRIES
 
 
 def _jra_progress(rows: list) -> tuple[int, int]:
@@ -237,6 +249,12 @@ def fetch_one(sess, target: str, rid: str, prev: dict | None = None) -> dict:
         out["rows"] = parse_rakuten_performance(ph)
     except Exception as e:  # noqa: BLE001
         out["error"] = str(e)
+    # 取り直しで通信に失敗したり、前より少ししか読めなかったりしたら、前に取れた払戻・着順を残す
+    for k in ("payouts", "rows"):
+        if prev.get(k) and not out.get(k):
+            out[k] = prev[k]
+    if out.get("error") and (out.get("payouts") or out.get("rows")):
+        out["last_error"] = out.pop("error")
     save_json(f"results/{target}/{rid}.json", out)
     return out
 

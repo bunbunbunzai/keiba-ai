@@ -164,18 +164,26 @@ def parse_card(html: str, race_id: str) -> dict:
     return race
 
 
-def run(date: str) -> int:
+def run(date: str) -> tuple[int, list[str]]:
+    """(書いた出馬表の数, 馬が0頭だったレースID)。0頭のときは前の出馬表を残す（上書きで消さない）。"""
     src = DATA_DIR / "raw" / date / "rakuten_card"
-    n = 0
+    n, empty = 0, []
     for f in sorted(Path(src).glob("*.html")):
         rid = f.stem
         race = parse_card(f.read_text(encoding="utf-8"), rid)
+        if not race.get("horses"):
+            empty.append(rid)
+            continue
         save_json(f"races/{date}/{rid}.json", race)
         n += 1
-    return n
+    return n, empty
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--date", required=True)
-    print("parsed", run(ap.parse_args().date))
+    n, empty = run(ap.parse_args().date)
+    print("parsed", n, "empty:", empty)
+    if empty:
+        print(f"::error::馬が0頭の出馬表が{len(empty)}件（前の出馬表を残した）:", " ".join(empty[:10]))
+        raise SystemExit(1)

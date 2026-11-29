@@ -61,4 +61,4 @@ jobs:
           git add data/jockeys.json 2>/dev/null || true
           git diff --cached --quiet && exit 0
           git commit -m "過去のレース結果を追加（${{ inputs.src || 'scheduled' }}）"
-          for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep 20; done
+          bash scripts/push_retry.sh -n 5 -s 20

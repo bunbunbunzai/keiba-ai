@@ -69,6 +69,6 @@ jobs:
           for d in data/course_notes data/horse_notes data/venue_notes data/glossary data/race_guides data/monthly_notes data/course_layout data/ai_usage.jsonl columns; do [ -e "$d" ] && git add "$d"; done
           git diff --cached --quiet && exit 0
           git commit -m "AIのコース解説・馬の寸評を更新"
-          for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep 20; done
+          bash scripts/push_retry.sh -n 5 -s 20
           curl -s -X POST -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" -H "Accept: application/vnd.github+json" \
             https://api.github.com/repos/${{ github.repository }}/actions/workflows/pages.yml/dispatches -d '{"ref":"main"}' || true

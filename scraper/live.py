@@ -9,6 +9,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import subprocess
@@ -50,6 +51,22 @@ def confirmed(date: str) -> int:
     return n
 
 
+def state(date: str) -> tuple[int, str]:
+    """(払戻のあるレース数, 着順・払戻の内容のハッシュ)。速報→全着順のような、件数の変わらない訂正も拾う。"""
+    d = DATA_DIR / "results" / date
+    h = hashlib.sha256()
+    for f in sorted(d.glob("*.json")):
+        if f.name == "score.json":
+            continue
+        try:
+            r = json.loads(f.read_text(encoding="utf-8"))
+        except Exception:  # noqa: BLE001
+            continue
+        h.update(f.name.encode())
+        h.update(json.dumps([r.get("rows"), r.get("payouts")], ensure_ascii=False, sort_keys=True).encode())
+    return confirmed(date), h.hexdigest()
+
+
 def deploy() -> None:
     """GitHub Actions 内からの push では pages が起動しないため、明示的に起動する。"""
     if not os.environ.get("GH_TOKEN"):
@@ -59,32 +76,50 @@ def deploy() -> None:
     print("pages dispatch:", "ok" if r.returncode == 0 else r.stderr.strip()[:200])
 
 
-def push(date: str, n: int) -> None:
+PUSH_FAILED = False   # 最後の保存に失敗したままなら、終了時に失敗で終える
+
+
+def push(date: str, n: int) -> bool:
+    """保存（push）できたら True。commit する変更がなければ True（保存すべきものはない）。"""
+    global PUSH_FAILED
     sh("git", "add", "-A", "data", "results_ledger.csv", "predictions")
-    if sh("git", "diff", "--cached", "--quiet").returncode == 0:
-        return
-    sh("git", "commit", "-m", f"live {date} {now():%H:%M} 確定{n}R")
-    for _ in range(4):
-        if sh("git", "pull", "--rebase", "-X", "theirs").returncode == 0 and sh("git", "push").returncode == 0:
-            print("pushed", n)
-            deploy()
-            return
-        sh("git", "rebase", "--abort")
-        time.sleep(10)
-    print("push failed")
+    if sh("git", "diff", "--cached", "--quiet").returncode != 0:
+        r = sh("git", "commit", "-m", f"live {date} {now():%H:%M} 確定{n}R")
+        if r.returncode != 0:
+            print("commit failed:", (r.stderr or r.stdout).strip()[-200:])
+            PUSH_FAILED = True
+            return False
+    elif sh("git", "status", "-sb").stdout.find("ahead") < 0:
+        PUSH_FAILED = False
+        return True
+    r = sh("bash", "scripts/push_retry.sh", "-n", "4", "-s", "10", "-X", "theirs")
+    if r.returncode == 0:
+        print("pushed", n)
+        PUSH_FAILED = False
+        deploy()
+        return True
+    print("push failed:", (r.stdout + r.stderr).strip()[-200:])
+    PUSH_FAILED = True
+    return False
 
 
-def flush(date: str, before: int) -> int:
-    after = confirmed(date)
-    print(f"{now():%H:%M} 確定 {before}→{after}")
-    if after != before:
-        sh("python", "scraper/score.py", "--date", date)
-        for src in ("jra", "rakuten"):
-            sh("python", "scraper/bias.py", "--date", date, "--source", src)
-        if os.environ.get("ANTHROPIC_API_KEY"):
-            r = sh("python", "scraper/review_gen.py", "--date", date)
-            print((r.stdout or "").strip()[-80:], (r.stderr or "").strip()[-200:])
-        push(date, after)
+def flush(date: str, before: tuple[int, str]) -> tuple[int, str]:
+    """結果の内容が変わっていれば採点・保存する。採点か保存に失敗したら基準を進めず、次の周回でやり直す。"""
+    after = state(date)
+    print(f"{now():%H:%M} 確定 {before[0]}→{after[0]}{'（内容の訂正あり）' if after[0] == before[0] and after != before else ''}")
+    if after == before:
+        return before
+    r = sh("python", "scraper/score.py", "--date", date)
+    if r.returncode != 0:
+        print("score failed:", (r.stderr or "").strip()[-300:])
+        return before
+    for src in ("jra", "rakuten"):
+        sh("python", "scraper/bias.py", "--date", date, "--source", src)
+    if os.environ.get("ANTHROPIC_API_KEY"):
+        r = sh("python", "scraper/review_gen.py", "--date", date)
+        print((r.stdout or "").strip()[-80:], (r.stderr or "").strip()[-200:])
+    if not push(date, after[0]):
+        return before
     return after
 
 
@@ -94,7 +129,7 @@ class Interleaver:
 
     def __init__(self, every: int = 300):
         self.date = now().strftime("%Y%m%d")
-        self.base = confirmed(self.date)
+        self.base = state(self.date)
         self.last = time.monotonic()
         self.every = every
 
@@ -199,7 +234,7 @@ def refresh_bets(date: str) -> bool:
 def cycle(date: str) -> None:
     import results
 
-    before = confirmed(date)
+    before = state(date)
     try:
         results.jra(date)
     except Exception as e:  # noqa: BLE001
@@ -224,7 +259,7 @@ def cycle(date: str) -> None:
         print("ippen error:", e)
     after = flush(date, before)
     if touched and after == before:  # 結果が増えていなくても、買い目を変えたら push する
-        push(date, after)
+        push(date, after[0])
 
 
 def main() -> None:
@@ -247,6 +282,9 @@ def main() -> None:
         elif rest > 0:
             break
     cycle(a.date)
+    if PUSH_FAILED:
+        print("::error::ライブ集計の最後の保存（push）に失敗した")
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":

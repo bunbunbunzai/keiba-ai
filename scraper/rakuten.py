@@ -96,6 +96,13 @@ def discover(target: str, kinds: list[str], limit_races: int | None = None, afte
     return log
 
 
+def failed_pages(log: dict) -> list[str]:
+    """取得ログのうち失敗したもの（ページの取得エラーと、レースIDが0件の開催場）。"""
+    bad = [f"venue {v['venue_rid']}: レースIDが0件" for v in log.get("venues", []) if not v.get("races")]
+    bad += [f"{p['kind']} {p['rid']}: {p['error']}" for p in log.get("pages", []) if p.get("error")]
+    return bad
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--date", default=Date.today().strftime("%Y%m%d"))
@@ -112,3 +119,7 @@ if __name__ == "__main__":
     if side:
         side.done()
     print(f"rakuten {a.date}: venues {len(lg['venues'])}, pages {len(lg['pages'])}")
+    bad = failed_pages(lg)
+    if bad:
+        print(f"::error::地方の取得に失敗したページが{len(bad)}件:", "; ".join(bad[:10]))
+        raise SystemExit(1)

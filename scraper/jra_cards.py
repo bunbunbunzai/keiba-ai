@@ -230,9 +230,25 @@ def cached_result(sess: PoliteSession, url: str) -> str | None:
     return html
 
 
+LAST = {"pages": 0, "empty": []}   # 直前の run の開催ページ数と、馬が0頭だったレース（取得の検査用）
+
+
+def verdict(expected: int, pages: int, written: int, empty: int) -> str | None:
+    """取得の結果が異常ならその理由、正常なら None。
+    expected: 取得前からある中央の出馬表の数（前日夜の取得分）。0 なら開催なしの日もあり得る。"""
+    if empty:
+        return f"馬が0頭の出馬表が{empty}件（取得元のページ構成の変化か、一時的な異常）"
+    if pages and not written:
+        return f"開催ページが{pages}件あるのに出馬表を1件も書けなかった"
+    if expected and not written:
+        return f"前日までに{expected}件の出馬表があるのに、今回の取得で開催が見つからなかった"
+    return None
+
+
 def run(target: str, past: int = 5, max_horses: int = 10_000) -> int:
     sess = PoliteSession(min_interval=3.0, encoding="shift_jis")
     pages = find_all_race_pages(sess, target)
+    LAST.update(pages=len(pages), empty=[])
     n_horse = 0
     written = 0
     for path, cname in pages:
@@ -241,6 +257,9 @@ def run(target: str, past: int = 5, max_horses: int = 10_000) -> int:
         for race in parse_all_races(html):
             rid = f"jra_{target}_{race.get('venue', 'X')}_{race['race_no']:02d}"
             prev_f = DATA_DIR / "races" / target / f"{rid}.json"
+            if not race.get("horses"):  # 馬が0頭なら前の出馬表を残し、異常として数える
+                LAST["empty"].append(rid)
+                continue
             if past == 0:  # 当日昼：出馬表（オッズ・馬体重）だけ更新し、近走は前日分を引き継ぐ
                 prev = {}
                 if prev_f.exists():
@@ -290,4 +309,10 @@ if __name__ == "__main__":
     ap.add_argument("--past", type=int, default=5)
     ap.add_argument("--max-horses", type=int, default=10_000)
     a = ap.parse_args()
-    print("JRA races written:", run(a.date, a.past, a.max_horses))
+    expected = len(list((DATA_DIR / "races" / a.date).glob("jra_*.json")))
+    written = run(a.date, a.past, a.max_horses)
+    print("JRA races written:", written, "pages:", LAST["pages"], "empty:", LAST["empty"])
+    why = verdict(expected, LAST["pages"], written, len(LAST["empty"]))
+    if why:
+        print("::error::中央の出馬表の取得が不完全:", why)
+        raise SystemExit(1)
