@@ -99,6 +99,8 @@ EXTRA_CSS = """
 details.more{margin:6px 0 4px}details.more>summary{cursor:pointer;color:var(--acc);padding:8px 0;font-size:14px}
 .colnav{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.colnav a{display:inline-block;border:1px solid var(--line);background:var(--panel);color:var(--fg);padding:6px 10px;font-size:13px;border-radius:2px;text-decoration:none}
 details.colgrp>summary{cursor:pointer;font-weight:700;padding:10px 0;font-size:17px}details.colgrp{border-top:2px solid var(--rule);margin-top:14px}
+.races li.soon a{cursor:default;color:var(--mut)}.races li.soon a:hover{background:none}.races li.soon .rname{color:var(--fg)}
+.vlinks a{display:inline-block;padding:5px 0;margin-right:14px}
 """
 
 
@@ -1609,7 +1611,10 @@ def day_list(date: str, preds: list[dict], mid: str = "") -> str:
         glist = ("<section class='card'><h2>{}の重賞</h2><ul class='races rlist'>".format("今日" if today else "この日")
                  + "".join(race_item(date, p) for p in sorted(gl, key=lambda q: q["_race"].get("post_time") or "")) + "</ul></section>")
     cap = not today and len(preds) > LIST_CAP + 6
+    # 今日の一覧から、各競馬場のページ（その場の全レースと、まだのレースの公開の目安）へ
+    vlinks = "".join(f"<a href='{venue_path(v)}'>{esc(VENUE_NAME.get(v, v))}</a>" for v in venues if v in VENUE_SLUG) if today else ""
     return (stale + tmr + date_tabs(date) + h + gensen_day(date, preds) + scoreboard(date, preds) + mid + glist + picks_html(date, preds, today, hid) + filters(venues)
+            + (f"<p class='meta vlinks'>競馬場ごとの予想：{vlinks}</p>" if vlinks else "")
             + (f"<p class='jump'><a href='#next' class='to-next'>次の発走へ ↓</a><button class='toggle-gone'>発走済みを表示</button></p>" if today else "")
             + f"<ul class='races rlist{' rcap' if cap else ''}'>" + "".join(race_item(date, p) for p in preds) + "</ul>"
             + (f"<p class='jump rmore'><button type='button' class='rcap-all'>残りの{len(preds) - LIST_CAP}レースも表示</button></p>" if cap else ""))
@@ -1839,18 +1844,60 @@ def venue_guide_html(slug: str) -> str:
             + f"<p class='meta'>過去の公式レース結果の集計と、公開情報をもとにAIが{esc(g['updated'])}にまとめたガイド。正式な情報は主催者の発表を確認してほしい。</p></section>")
 
 
+JRA_VENUE_SLUGS = ("sapporo", "hakodate", "fukushima", "niigata", "tokyo", "nakayama", "chukyo", "kyoto", "hanshin", "kokura")
+
+
+def upcoming_cards(today: str) -> dict[str, dict[str, list[dict]]]:
+    """今日以降の出馬表（data/races/<日付>/）を、競馬場ごと・開催日ごとに集める：{競馬場: {日付: [出馬表]}}。
+    予想がまだ無いレースも入る（競馬場ページの「次の開催日」は出馬表から決める）。"""
+    out: dict[str, dict[str, list[dict]]] = defaultdict(lambda: defaultdict(list))
+    for dd in sorted((ROOT / "data" / "races").glob("2*")):
+        if not dd.is_dir() or not re.fullmatch(r"\d{8}", dd.name) or dd.name < today:
+            continue
+        for f in sorted(dd.glob("*.json")):
+            c = load_json(f) or {}
+            slug = VENUE_SLUG.get(c.get("venue") or "")
+            if slug and c.get("race_id"):
+                out[slug][dd.name].append(c)
+    return out
+
+
+def race_early(date: str, card: dict) -> bool:
+    """前日の夜に予想を出すレースか（重賞）。13時より前に発走するレースは sitekit.publish_note が発走時刻で見る。"""
+    return bool(extra.grade_of(card, card.get("race_name") or ""))
+
+
+def soon_item(date: str, card: dict) -> str:
+    """予想がまだ無いレースの行（リンクなし）：発走時刻・条件と、予想を公開する目安。"""
+    p = {"race_id": card.get("race_id"), "_race": card}
+    pt = card.get("post_time") or ""
+    note = sitekit.publish_note(date, pt, race_early(date, card), NOW_KEY)
+    return (f"<li class='soon' data-venue='{esc(venue_of(p))}' data-post='{date}{pt.replace(':', '')}'><a><span class='rb'>{race_no(p)}R</span>"
+            f"<span class='rinfo'><span class='rname'>{esc(VENUE_NAME.get(venue_of(p), venue_of(p)))} {esc(race_short(p))}{grade_badge(p)}</span>"
+            f"<span class='rsub'>{esc(pt)}{'発走' if pt else ''} {esc(race_cond(p))}</span></span>"
+            f"<span class='hon'></span><span class='res wait'>{esc(note)}</span></a></li>")
+
+
 def venue_pages(by_date: dict, led: list[dict], venue_of_race: dict) -> dict[str, str]:
-    """/venue/<slug>/：場ごとの成績・当日バイアスの履歴・最近の予想。{path: lastmod} を返す。"""
+    """/venue/<slug>/：次の開催日の全レース（予想と、まだのレースの公開の目安）・場ごとの成績・当日バイアスの履歴・最近の予想。
+    {path: lastmod} を返す。"""
     groups = defaultdict(list)  # slug -> [(date, p)]
     for d, ps in by_date.items():
         for p in ps:
             v = venue_of(p)
             if v in VENUE_SLUG:
                 groups[VENUE_SLUG[v]].append((d, p))
+    up = upcoming_cards(TODAY)
+    today_iso = f"{TODAY[:4]}-{TODAY[4:6]}-{TODAY[6:8]}"
     out = {}
-    for slug, items in groups.items():
+    listed: list[tuple] = []  # 一覧（/venue/）用：(slug, 名前, 予想したレース数, 次の開催日 or "", その日のレース数)
+    for slug in list(dict.fromkeys(list(groups) + sorted(up))):
+        items = groups.get(slug, [])
+        meet = sitekit.next_meeting(up.get(slug) or {}, NOW_KEY)
+        if not items and not meet:
+            continue
         items.sort(key=lambda x: (x[0], x[1]["_race"].get("post_time") or ""), reverse=True)
-        v = venue_of(items[0][1])
+        v = venue_of(items[0][1]) if items else (meet[1][0].get("venue") or "")
         name = VENUE_NAME.get(v, v)
         rows = [r for r in led if VENUE_SLUG.get(venue_of_race.get(r["race_id"], "")) == slug]
         t = totals(rows)
@@ -1866,36 +1913,63 @@ def venue_pages(by_date: dict, led: list[dict], venue_of_race: dict) -> dict[str
         bias_html = ("<section class='card'><h2>当日バイアスの履歴</h2><div class='scroll'><table><thead><tr><th>日付</th><th>コース</th><th>傾向</th><th>強さ</th>"
                      "<th>連対馬の先行率</th><th>参照R</th></tr></thead><tbody>" + "".join(brows) + "</tbody></table></div>"
                      "<p class='meta'>その日のレースで1・2着に来た馬の、4コーナーでの位置と馬番から見極めている（その日の最終的な判定）。</p></section>") if brows else ""
+        path = f"/venue/{slug}/"
+        record = (f"成績は{t['n']}レース・回収率{t['roi']}、◎の勝率{t['win']}・3着内率{t['top3']}（買い目を1点100円ずつ買った計算、外れも含む）。" if t["n"]
+                  else "成績はレースの結果が出たあとに表示される。")
+        # 次の開催日（出馬表から決める。予想がまだのレースも並べ、公開の目安を書く）
+        meet_html, faq, nd = "", [], ""
+        if meet:
+            nd, cards = meet
+            by_id = {p["race_id"]: p for p in by_date.get(nd, []) if VENUE_SLUG.get(venue_of(p)) == slug}
+            ids = {c["race_id"] for c in cards}
+            lis = "".join(race_item(nd, by_id[c["race_id"]]) if c["race_id"] in by_id else soon_item(nd, c) for c in cards)
+            lis += "".join(race_item(nd, p) for i, p in by_id.items() if i not in ids)  # 出馬表を読めなかったレース（予想だけある）
+            n_all = len(cards) + sum(1 for i in by_id if i not in ids)
+            title, h1 = sitekit.venue_heads(name, nd, n_all, SITE_NAME, banei=slug == "obihiro")
+            mlead = sitekit.meeting_lead(name, nd, cards, len(by_id))
+            lead = mlead + ("これまでの" + record if t["n"] else "")
+            desc = f"{name}競馬のAI予想。{mlead}全レースの◎・自信度・買い目と、結果・回収率を無料で公開している。"
+            faq = sitekit.venue_faq(name, nd, cards, t, slug in JRA_VENUE_SLUGS)
+            meet_html = (f"<section class='card' id='meeting'><h2>{esc(sitekit.md_wd(nd))}の{esc(name)}競馬 全{n_all}レース</h2>"
+                         f"<ul class='races rlist'>{lis}</ul>"
+                         "<p class='meta'>予想を公開したレースには、◎と自信度を出している（レースを押すと、全頭の評価と買い目を見られる）。"
+                         "まだのレースには、公開の目安を書いた。発走時刻は変わることがある。"
+                         + (f"<a href='{day_path(nd)}'>{esc(sitekit.md_wd(nd))}の全競馬場の予想を見る</a>" if nd in by_date else "") + "</p></section>")
+            INDEXNOW_SUFFIX[path] = sitekit.meeting_mark(nd, n_all, len(by_id))
+        else:
+            title, h1 = f"{name}競馬のAI予想・回収率と当日バイアス | {SITE_NAME}", f"{name}競馬場ガイドとAI予想の成績"
+            lead = f"{name}競馬のAI予想は、{fmt_date(dates[-1])}から{len(items)}レースを公開している。" + record
+            desc = f"{name}競馬の全レースAI予想。{lead[:80]}"
+        rdates = [d for d in dates if d != nd][:3]  # 次の開催日の分は上に出しているので、ここでは出さない
         recent = []
-        for d in dates[:3]:
+        for d in rdates:
             lis = "".join(race_item(d, p) for dd, p in sorted(items, key=lambda x: x[1]["_race"].get("post_time") or "") if dd == d)
             recent.append(f"<h3><a href='{day_path(d)}'>{fmt_date(d)}</a></h3><ul class='races'>{lis}</ul>")
         days_html = "".join(f"<li><a href='{day_path(d)}'><span>{fmt_date(d)}</span><span>{sum(1 for dd, _ in items if dd == d)}レース</span></a></li>"
-                            for d in dates[3:30])
-        path = f"/venue/{slug}/"
-        lead = (f"{name}競馬のAI予想は、{fmt_date(dates[-1])}から{len(items)}レースを公開している。" +
-                (f"成績は{t['n']}レース・回収率{t['roi']}、◎の勝率{t['win']}・3着内率{t['top3']}（買い目を1点100円ずつ買った計算、外れも含む）。" if t["n"] else "成績はレースの結果が出たあとに表示される。"))
+                            for d in [x for x in dates if x != nd and x not in rdates][:27])
         body = (f"<p class='crumb'><a href='/'>トップ</a> › <a href='/venue/'>競馬場</a> › {esc(name)}</p>"
-                f"<h1>{esc(name)}競馬場ガイドとAI予想の成績</h1>{banner(venue_pic(v), name + '競馬場')}<p class='answer'>{esc(lead)}</p>"
-                f"<div class='kpis'><div><b>{t['n']}</b><span>予想したレース</span></div><div><b>{t['roi']}</b><span>回収率</span></div>"
-                f"<div><b>{t['hit']}</b><span>的中率</span></div><div><b>{t['top3']}</b><span>◎の3着内率</span></div></div>"
-                + (aff_rakuten('venue') if slug not in ("sapporo", "hakodate", "fukushima", "niigata", "tokyo", "nakayama", "chukyo", "kyoto", "hanshin", "kokura") else "")
+                f"<h1>{esc(h1)}</h1>{banner(venue_pic(v), name + '競馬場')}<p class='answer'>{esc(lead)}</p>" + meet_html +
+                (f"<div class='kpis'><div><b>{t['n']}</b><span>予想したレース</span></div><div><b>{t['roi']}</b><span>回収率</span></div>"
+                 f"<div><b>{t['hit']}</b><span>的中率</span></div><div><b>{t['top3']}</b><span>◎の3着内率</span></div></div>" if items else "")  # まだ1レースも予想していない場には出さない
+                + (aff_rakuten('venue') if slug not in JRA_VENUE_SLUGS else "")
                 + (furusato_line('venue') if slug == 'ooi' and any('大井競馬場' in it['title'] for it in furusato_items('visit')) else "")
+                + sitekit.faq_html(faq, f"{name}競馬のよくある質問")
                 + venue_guide_html(slug)
-                + f"<section class='card'><h2>最近の予想</h2>{''.join(recent)}</section>{bias_html}"
+                + (f"<section class='card'><h2>最近の予想</h2>{''.join(recent)}</section>" if recent else "") + bias_html
                 + (f"<section class='card'><h2>過去の開催日</h2><ul class='days'>{days_html}</ul></section>" if days_html else ""))
         ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": SITE_NAME, "item": BASE_URL + "/"},
             {"@type": "ListItem", "position": 2, "name": "競馬場", "item": BASE_URL + "/venue/"},
             {"@type": "ListItem", "position": 3, "name": name, "item": BASE_URL + path}]}
-        write(path, page(f"{name}競馬のAI予想・回収率と当日バイアス | {SITE_NAME}", body, path,
-                         desc=f"{name}競馬の全レースAI予想。{lead[:80]}", head_extra=jsonld(ld)))
-        out[path] = f"{dates[0][:4]}-{dates[0][4:6]}-{dates[0][6:8]}"
+        write(path, page(title, body, path, desc=desc, head_extra=jsonld(ld) + (jsonld(sitekit.faq_ld(faq)) if faq else "")))
+        # 次の開催日を出しているページは、作った日を更新日にする（日付とレースの一覧が入れ替わる）
+        out[path] = today_iso if meet else f"{dates[0][:4]}-{dates[0][4:6]}-{dates[0][6:8]}"
+        listed.append((slug, name, len(items), nd, n_all if meet else 0))
     # 一覧
     # 予想がまだ無い場（開催時期外など）も、ガイドがあればページを作る
     guide_only = []
     for f in sorted((ROOT / "data" / "venue_notes").glob("*.json")):
-        if f.stem in groups:
+        if f"/venue/{f.stem}/" in out:
             continue
         g = load_json(f) or {}
         name, path = g.get("name", f.stem), f"/venue/{f.stem}/"
@@ -1905,14 +1979,18 @@ def venue_pages(by_date: dict, led: list[dict], venue_of_race: dict) -> dict[str
         write(path, page(f"{name}競馬場ガイド｜コースの特徴と傾向｜{SITE_NAME}", body, path, desc=g.get("lead", "")[:120]))
         out[path] = f"{g.get('updated', '')}"
         guide_only.append((f.stem, name))
-    lis = "".join(f"<li><a href='/venue/{slug}/'><span>{esc(VENUE_NAME.get(venue_of(items[0][1]), venue_of(items[0][1])))}</span>"
-                  f"<span>{len(items)}レース</span></a></li>" for slug, items in sorted(groups.items(), key=lambda kv: -len(kv[1])))
+    # 次の開催日がある場を上に（日付の近い順）。その下は、予想したレースの多い順
+    listed.sort(key=lambda x: (0, x[3], -x[2]) if x[3] else (1, "", -x[2]))
+    lis = "".join(f"<li><a href='/venue/{slug}/'><span>{esc(name)}</span>"
+                  + (f"<span>{esc(sitekit.md_wd(nd))}・{n_meet}レース</span>" if nd else f"<span>{n}レース</span>") + "</a></li>"
+                  for slug, name, n, nd, n_meet in listed)
     lis += "".join(f"<li><a href='/venue/{slug}/'><span>{esc(name)}</span><span>競馬場ガイド</span></a></li>" for slug, name in guide_only)
     write("/venue/", page(f"競馬場別のAI予想と成績 | {SITE_NAME}",
                           f"<p class='crumb'><a href='/'>トップ</a> › 競馬場</p><h1>競馬場別のAI予想と成績</h1>{banner('venue')}"
-                          f"<p class='answer'>中央・地方の各競馬場ごとに、AI予想・回収率・当日バイアスの履歴をまとめている。</p><ul class='days'>{lis}</ul>",
-                          "/venue/", desc="競馬場ごとのAI予想・回収率・トラックバイアスの履歴。"))
-    out["/venue/"] = max(out.values()) if out else None
+                          f"<p class='answer'>中央・地方の各競馬場ごとに、次の開催日の全レースのAI予想と、回収率・当日バイアスの履歴をまとめている。"
+                          f"日付のある競馬場は、その日の開催の予想を見られる。</p><ul class='days'>{lis}</ul>",
+                          "/venue/", desc="競馬場ごとの、次の開催日の全レースのAI予想と、回収率・トラックバイアスの履歴。"))
+    out["/venue/"] = max((x for x in out.values() if x), default=None)
     return out
 
 

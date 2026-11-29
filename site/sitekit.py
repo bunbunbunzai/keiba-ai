@@ -100,3 +100,129 @@ def favorite_baseline(rows: Iterable[dict]) -> dict:
     return {k: {"n": a["n"], "fuku": round(a["fuku"] / a["n"], 1), "tan": round(a["tan"] / a["n"], 1),
                 "site": round(a["ret"] / a["stake"] * 100, 1) if a["stake"] else 0.0, "same": a["same"]}
             for k, a in acc.items()}
+
+
+# ---------------- 競馬場ページ：次の開催日（テストは tests/test_venue_today.py） ----------------
+_WD = "月火水木金土日"
+NIGHT_BEFORE = "前日の21時ごろ"      # 前日夜の回（13時より前に発走するレースと、重賞・WIN5の対象レース）
+NOON_OF_DAY = "当日の12時30分ごろ"   # 当日昼の回（それ以外のレース）
+
+
+def md_wd(date: str) -> str:
+    """20261130 → 11月30日（月）"""
+    x = datetime.strptime(date, "%Y%m%d")
+    return f"{x.month}月{x.day}日（{_WD[x.weekday()]}）"
+
+
+def _hhmm(post_time) -> str:
+    """発走時刻（9:05・13:50）→ 0905・1350。読めなければ空。"""
+    s = str(post_time or "").strip()
+    h, sep, m = s.partition(":")
+    if not sep or not (h.isdigit() and m.isdigit() and len(h) in (1, 2) and len(m) == 2):
+        return ""
+    return h.zfill(2) + m
+
+
+def post_key(date: str, post_time) -> str:
+    """開催日と発走時刻 → YYYYMMDDHHMM（発走前かどうかを文字の大小で比べる）。時刻が読めなければ空。"""
+    t = _hhmm(post_time)
+    return date + t if t else ""
+
+
+def _by_post(cards: list[dict]) -> list[dict]:
+    return sorted(cards, key=lambda c: (_hhmm(c.get("post_time")) or "9999", int(c.get("race_no") or 0)))
+
+
+def next_meeting(cards_by_date: dict[str, list[dict]], now_key: str) -> tuple[str, list[dict]] | None:
+    """その競馬場の「次の開催日」と、その日の出馬表（発走の早い順）。
+    now_key（YYYYMMDDHHMM）より後に発走するレースがある、いちばん近い日。無ければ今日（now_key の日）の開催。それも無ければ None。
+    予想があるかどうかは見ない（出馬表だけで決める）。発走時刻が読めないレースは、開催日が明日以降なら「これから」に数える。"""
+    today = now_key[:8]
+    for d in sorted(cards_by_date):
+        cards = cards_by_date[d] or []
+        if d < today or not cards:
+            continue
+        for c in cards:
+            k = post_key(d, c.get("post_time"))
+            if (k > now_key) if k else d > today:
+                return d, _by_post(cards)
+    cards = cards_by_date.get(today) or []
+    return (today, _by_post(cards)) if cards else None
+
+
+def publish_note(date: str, post_time, early: bool, now_key: str) -> str:
+    """予想がまだ無いレースに出す文。13時より前に発走するレースと early（重賞・WIN5の対象）は前日の夜、ほかは当日の昼。
+    その目安の時刻を過ぎていたら「準備中」とだけ書く（過ぎた時刻を「公開」と書かない）。"""
+    t = _hhmm(post_time)
+    if early or (t and t < "1300"):
+        planned = (datetime.strptime(date, "%Y%m%d") - timedelta(days=1)).strftime("%Y%m%d") + "2100"
+        when = NIGHT_BEFORE
+    else:
+        planned, when = date + "1230", NOON_OF_DAY
+    return "予想は準備中" if now_key >= planned else f"予想は{when}公開"
+
+
+def venue_heads(name: str, date: str, n: int, site: str, banei: bool = False) -> tuple[str, str]:
+    """次の開催日がある競馬場ページの (題名, 見出し)。ばんえいは「ばんえい競馬」と「帯広」の両方で探されるので、両方を入れる。"""
+    x = datetime.strptime(date, "%Y%m%d")
+    label = "ばんえい競馬（帯広）" if banei else f"{name}競馬"
+    sep = "" if banei else " "
+    return (f"{label}{sep}予想｜{md_wd(date)}全{n}レースのAI予想【今日・次回開催】｜{site}",
+            f"{label}のAI予想（{x.month}月{x.day}日・全{n}レース）")
+
+
+def _first_last(cards: list[dict]) -> tuple[str, str]:
+    ts = sorted(t for t in (_hhmm(c.get("post_time")) for c in cards) if t)
+    fmt = lambda t: f"{t[:2]}:{t[2:]}"
+    return (fmt(ts[0]), fmt(ts[-1])) if ts else ("", "")
+
+
+def meeting_lead(name: str, date: str, cards: list[dict], n_pred: int) -> str:
+    """次の開催日の冒頭の文。出馬表にあることだけを書く（日付で書き、「今日」「明日」は使わない）。"""
+    first, last = _first_last(cards)
+    out = f"{md_wd(date)}の{name}競馬は全{len(cards)}レース。"
+    if first:
+        out += f"第1レースは{first}、最終レースは{last}の発走。"
+    return out + (f"AI予想は{n_pred}レースを公開している。" if n_pred else "AI予想はまだ公開していない。")
+
+
+def venue_faq(name: str, date: str, cards: list[dict], t: dict, jra: bool) -> list[tuple[str, str]]:
+    """競馬場ページの「よくある質問」：(質問, 答え) の並び。答えは出馬表・成績の集計と、確かめ済みの案内（site/hubfaq.py と同じ文）だけ。"""
+    out: list[tuple[str, str]] = []
+    first, last = _first_last(cards)
+    if first:
+        out.append((f"{name}競馬は{md_wd(date)}、何時から？",
+                    f"第1レースの発走は{first}、最終レースは{last}。全{len(cards)}レース。発走時刻は変わることがある。"))
+    early = "13時より前に発走するレースと、重賞・WIN5の対象レース" if jra else "13時より前に発走するレースと重賞"
+    out.append((f"{name}競馬のAI予想はいつ出る？",
+                f"{early}は、{NIGHT_BEFORE}に公開する。それ以外のレースは、{NOON_OF_DAY}に公開する（どちらも目安）。"
+                "公開したあとも、当日のオッズや馬場の傾向で見直すことがある。全レースの印と買い目を無料で見られる。"))
+    if t.get("n"):
+        out.append((f"{name}競馬のAI予想の成績は？",
+                    f"これまで{t['n']}レースを予想して、回収率は{t['roi']}、◎が3着以内に来た割合は{t['top3']}。"
+                    "外れたレースも含めた数字で、買い目を1点100円ずつ買った計算。"))
+    out.append((f"{name}競馬の馬券はどこで買える？",
+                "JRAのネット投票「即PAT」で買える。JRAが指定する銀行の口座かPayPayがあれば、申し込んだその日から使える。締め切りは発走時刻の1分前。" if jra else
+                "地方競馬の馬券は、楽天競馬やSPAT4などのネット投票で買える。会員登録と入金が済んでいれば、当日でも発走の直前まで買える。"))
+    return out
+
+
+def faq_html(items: list[tuple[str, str]], heading: str = "よくある質問") -> str:
+    """(質問, 答え) の並び → ページに出す節。無ければ空。"""
+    if not items:
+        return ""
+    import html as _html  # noqa: PLC0415
+    return (f"<section class='card' id='faq'><h2>{_html.escape(heading)}</h2>"
+            + "".join(f"<h3>{_html.escape(q)}</h3><p>{_html.escape(a)}</p>" for q, a in items) + "</section>")
+
+
+def faq_ld(items: list[tuple[str, str]]) -> dict:
+    """検索エンジン向けの質問と答え（schema.org の FAQPage）。ページに見えている内容と同じものだけ。"""
+    return {"@context": "https://schema.org", "@type": "FAQPage",
+            "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in items]}
+
+
+def meeting_mark(date: str, n: int, n_pred: int) -> str:
+    """検索エンジンへの更新の知らせ（IndexNow）用の印。開催日が替わったとき・最初の予想が出たとき・全レースがそろったときだけ変わる
+    （予想が1レース増えるたびに知らせない。1開催日につき多くて3回）。"""
+    return f"|{date}" + ("" if n_pred <= 0 else "b" if n_pred >= n else "a")
