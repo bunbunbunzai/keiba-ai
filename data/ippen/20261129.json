@@ -1,6 +1,6 @@
 {
  "date": "20261129",
- "updated": "2026-11-29 15:38",
+ "updated": "2026-11-29 15:47",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -2529,8 +2529,8 @@
     "field": 11,
     "popularity": 3
    },
-   "odds": 11.3,
-   "popularity": 6
+   "odds": 13.3,
+   "popularity": 7
   },
   {
    "race_id": "202611292218150306",
@@ -2550,8 +2550,8 @@
     "field": 11,
     "popularity": 6
    },
-   "odds": 8.5,
-   "popularity": 3
+   "odds": 8.3,
+   "popularity": 5
   },
   {
    "race_id": "202611293129110204",
@@ -2572,7 +2572,7 @@
     "field": 9,
     "popularity": null
    },
-   "odds": 4.7,
+   "odds": 4.0,
    "popularity": 3
   },
   {
@@ -2593,7 +2593,7 @@
     "field": 11,
     "popularity": 6
    },
-   "odds": 5.0,
+   "odds": 5.4,
    "popularity": 4
   },
   {
@@ -2721,6 +2721,20 @@
    "venue": "帯広ば",
    "race_no": 7,
    "post_time": "17:10",
+   "number": 2,
+   "name": "ヤマカツサクラ",
+   "types": [
+    "aitop"
+   ],
+   "odds": 5.6,
+   "popularity": 2
+  },
+  {
+   "race_id": "202611290304170507",
+   "results_key": "202611290304170507",
+   "venue": "帯広ば",
+   "race_no": 7,
+   "post_time": "17:10",
    "number": 9,
    "name": "ハゴロモトレジャー",
    "types": [
@@ -2733,8 +2747,29 @@
     "field": 10,
     "popularity": 7
    },
-   "odds": null,
-   "popularity": null
+   "odds": 43.9,
+   "popularity": 5
+  },
+  {
+   "race_id": "202611290304170507",
+   "results_key": "202611290304170507",
+   "venue": "帯広ば",
+   "race_no": 7,
+   "post_time": "17:10",
+   "number": 10,
+   "name": "シンゲキノハルキ",
+   "types": [
+    "letdown"
+   ],
+   "gap_days": 15,
+   "last": {
+    "date": "2026-11-14",
+    "finish": 6,
+    "field": 10,
+    "popularity": 2
+   },
+   "odds": 71.4,
+   "popularity": 9
   },
   {
    "race_id": "202611292218150307",
