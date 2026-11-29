@@ -51,7 +51,11 @@ export class LeagueDO {
     try {
       const flags = lg.flags(env);
       const uid = async () => lg.auth(token);
-      if (op==="sync.monthly") { await this.vs.settle(); return Response.json({ok:true}); }
+      if (op === "sync.monthly") {
+        await lg.maintainRegistrationLimits();
+        await this.vs.settle();
+        return Response.json({ ok: true });
+      }
       if (WRITE_OPS.has(op)) {
         const who=admin ? "admin" : token ? await uid().catch(() => "visitor") : "visitor";
         this.allowUpdate("user:"+who);

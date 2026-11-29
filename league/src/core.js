@@ -35,6 +35,10 @@ export function jstNowStr(ms) {
   return d.toISOString().slice(0, 16);
 }
 
+function nextJstMidnight(seconds) {
+  return (Math.floor((seconds + 9 * 3600) / 86400) + 1) * 86400 - 9 * 3600;
+}
+
 export const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS users (id TEXT PRIMARY KEY, token_hash TEXT NOT NULL UNIQUE, created_at TEXT NOT NULL)`,
   `CREATE TABLE IF NOT EXISTS device_sessions (token_hash TEXT PRIMARY KEY, user_id TEXT NOT NULL)`,
@@ -49,7 +53,9 @@ export const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS scores (user_id TEXT NOT NULL, round_id TEXT NOT NULL, ym TEXT NOT NULL, race_id TEXT NOT NULL, number INTEGER NOT NULL, finish TEXT, base INTEGER NOT NULL, bonus_pct INTEGER NOT NULL, points INTEGER NOT NULL, note TEXT, PRIMARY KEY (user_id, round_id))`,
   `CREATE TABLE IF NOT EXISTS month_results (ym TEXT NOT NULL, user_id TEXT NOT NULL, rank INTEGER NOT NULL, total INTEGER NOT NULL, best TEXT NOT NULL, title TEXT, prize_yen INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (ym, user_id))`,
   `CREATE TABLE IF NOT EXISTS settings (k TEXT PRIMARY KEY, v TEXT NOT NULL)`,
+  `CREATE TABLE IF NOT EXISTS reg_keys (exp INTEGER PRIMARY KEY, secret TEXT NOT NULL)`,
   `CREATE TABLE IF NOT EXISTS reg_limits (k TEXT PRIMARY KEY, n INTEGER NOT NULL, exp INTEGER NOT NULL)`,
+  `CREATE INDEX IF NOT EXISTS reg_limits_exp ON reg_limits(exp)`,
 ];
 
 async function sha256(s) {
@@ -87,13 +93,47 @@ export class League {
   }
 
   // ---------------- 利用者 ----------------
-  async register(ipKey = "") {
-    ipKey ||= "missing";  // 接続元を取得できない登録は同じ枠を使う
+  // 日本時間の翌0時で鍵と登録回数をともに失効させる。
+  clearRegistrationLimits(now) {
+    this.run("DELETE FROM reg_limits WHERE exp <= ?", now);
+    this.run("DELETE FROM reg_keys WHERE exp <= ?", now);
+  }
+  async registrationKey(source, exp) {
+    let row = this.one("SELECT secret FROM reg_keys WHERE exp = ?", exp);
+    if (!row) {
+      // 同じDOで、鍵の用意と読み出しの間に別の要求を挟まない。
+      this.run("INSERT INTO reg_keys (exp, secret) VALUES (?, ?)", exp, randomId(32));
+      row = this.one("SELECT secret FROM reg_keys WHERE exp = ?", exp);
+    }
+    const enc = new TextEncoder();
+    const key = await crypto.subtle.importKey("raw", enc.encode(row.secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+    const tag = new Uint8Array(await crypto.subtle.sign("HMAC", key, enc.encode(source)));
+    return "h1:" + Array.from(tag, b => b.toString(16).padStart(2, "0")).join("");
+  }
+  migrateRegistrationLimit(source, key, now, exp) {
+    // 旧版の当日有効な回数だけ引き継ぐ。中断後に同じ行を読み直しても二重には足さない。
+    this.run(`INSERT INTO reg_limits (k, n, exp)
+      SELECT ?, n, min(exp, ?) FROM reg_limits WHERE k = ? AND exp > ?
+      ON CONFLICT(k) DO UPDATE SET n = max(n, excluded.n), exp = max(exp, excluded.exp)`, key, exp, source, now);
+    this.run("DELETE FROM reg_limits WHERE k = ?", source);
+  }
+  async maintainRegistrationLimits() {
     const now = Math.floor(this.now() / 1000);
-    this.run("DELETE FROM reg_limits WHERE exp < ?", now);
-    const r = this.one("SELECT n FROM reg_limits WHERE k = ?", ipKey);
-    if (r && r.n >= 5) throw new LeagueError(429, "登録が多すぎます。時間をおいてからどうぞ。");
-    this.run("INSERT INTO reg_limits (k, n, exp) VALUES (?, 1, ?) ON CONFLICT(k) DO UPDATE SET n = n + 1", ipKey, now + 86400);
+    this.clearRegistrationLimits(now);
+    const exp = nextJstMidnight(now);
+    const legacy = this.all("SELECT k FROM reg_limits WHERE k GLOB 'ip:*' OR k = 'missing' LIMIT 100");
+    for (const { k } of legacy) this.migrateRegistrationLimit(k, await this.registrationKey(k, exp), now, exp);
+  }
+  async register(ipKey = "") {
+    const source = ipKey || "missing";
+    const now = Math.floor(this.now() / 1000);
+    const exp = nextJstMidnight(now);
+    this.clearRegistrationLimits(now);
+    const key = await this.registrationKey(source, exp);
+    this.migrateRegistrationLimit(source, key, now, exp);
+    const r = this.one("SELECT n FROM reg_limits WHERE k = ?", key);
+    if (r && r.n >= 5) throw new LeagueError(429, "登録が続いています。時間をおいてからどうぞ。");
+    this.run("INSERT INTO reg_limits (k, n, exp) VALUES (?, 1, ?) ON CONFLICT(k) DO UPDATE SET n = n + 1, exp = excluded.exp", key, exp);
     const id = "u_" + randomId(9);
     const token = randomId(24);
     this.run("INSERT INTO users (id, token_hash, created_at) VALUES (?, ?, ?)", id, await sha256(token), this.nowStr());
