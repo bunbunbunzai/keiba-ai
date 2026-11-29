@@ -23,7 +23,7 @@ function cors(env, req) {
 export class LeagueDO {
   constructor(state, env) {
     this.env = env;
-    this.lg = new League(state.storage.sql);
+    this.lg = new League(state.storage.sql, () => Date.now(), fn => state.storage.transactionSync(fn));
     // 「AI vs あなた」月間ランキング：レースと結果は、サイトが公開している /vsgame/<日付>.json だけを使う
     const origin = (env.VS_DATA_ORIGIN || env.SITE_ORIGIN || "").replace(/\/$/, "");
     this.vs = new Versus(state.storage.sql, () => Date.now(), async (date) => {
@@ -63,6 +63,9 @@ export class LeagueDO {
         }
         // AI vs あなた（月間ランキング）
         case "vs.me": { const u = await uid(); out = { name: (this.vs.player(u) || {}).name || null, min_picks: this.vsMin() }; break; }
+        case "vs.transfer.issue": out = await lg.issueTransfer(token); break;
+        case "vs.transfer.accept": out = await lg.acceptTransfer(args.code); break;
+        case "vs.devices.revoke": out = await lg.revokeOthers(token); break;
         case "vs.name": out = this.vs.saveName(await uid(), args.name); break;
         case "vs.pick": out = await this.vs.pick(await uid(), args.path, args.number); break;
         case "vs.mypick": out = this.vs.myPick(await uid(), args.path); break;
@@ -117,6 +120,8 @@ const ROUTES = {
   "POST /api/admin/scratch": "admin.scratch", "POST /api/admin/result": "admin.result", "POST /api/admin/finalize": "admin.finalize",
   "POST /api/admin/reopen": "admin.reopen", "POST /api/admin/approve": "admin.approve", "POST /api/admin/month_prize": "admin.month_prize",
   "POST /api/admin/settings": "admin.settings", "GET /api/admin/vs/players": "admin.vs_players", "POST /api/admin/vs/remove": "admin.vs_remove",
+  "POST /api/vs/transfer/issue": "vs.transfer.issue", "POST /api/vs/transfer/accept": "vs.transfer.accept",
+  "POST /api/vs/devices/revoke-others": "vs.devices.revoke",
   "GET /api/vs/me": "vs.me", "POST /api/vs/name": "vs.name", "POST /api/vs/pick": "vs.pick", "GET /api/vs/pick": "vs.mypick",
   "GET /api/vs/history": "vs.history", "GET /api/vs/ranking": "vs.ranking",
 };

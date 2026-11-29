@@ -55,6 +55,18 @@ const user = async (m, p, b, t) => { const h = { "content-type": "application/js
   console.log(JSON.stringify(rows));
   if (!me || me[2] !== "1280.0%" || me[3] !== "1／1" || me[4] !== "1勝0敗") throw new Error("自分の行が想定と違う");
   if (!ot || ot[2] !== "0.0%" || ot[4] !== "0勝0敗1分") throw new Error("相手の行が想定と違う");
+  // 別端末の初回表示から、発行したコードを使って自分の成績へ戻れる。
+  await pg.locator("#vs-app summary").click();
+  await pg.getByRole("button", { name: "10分間有効なコードを発行" }).click();
+  const issued = await pg.locator("#vs-app output:not(:empty)").textContent();
+  const previous = await pg.evaluate(() => localStorage.getItem("vs_token"));
+  await pg.evaluate(() => { localStorage.removeItem("vs_token"); localStorage.removeItem("vs_name"); });
+  await pg.reload();
+  await pg.getByLabel("受け取った引き継ぎコード").fill(issued);
+  await pg.getByRole("button", { name: "この端末で引き継ぐ" }).click();
+  await pg.waitForSelector("#vs-app .vs-rank tbody tr.me");
+  const next = await pg.evaluate(() => localStorage.getItem("vs_token"));
+  if (!next || next === issued || next === previous) throw new Error("引き継ぎ先の端末にセッションが発行されていません");
   console.log("page errors:", errors.length ? errors : "none");
   await b.close(); srv.close();
   if (errors.length) process.exit(1);

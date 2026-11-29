@@ -37,6 +37,9 @@ export function jstNowStr(ms) {
 
 export const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS users (id TEXT PRIMARY KEY, token_hash TEXT NOT NULL UNIQUE, created_at TEXT NOT NULL)`,
+  `CREATE TABLE IF NOT EXISTS device_sessions (token_hash TEXT PRIMARY KEY, user_id TEXT NOT NULL)`,
+  `CREATE INDEX IF NOT EXISTS device_sessions_user ON device_sessions(user_id)`,
+  `CREATE TABLE IF NOT EXISTS handovers (user_id TEXT PRIMARY KEY, code_hash TEXT NOT NULL UNIQUE, exp INTEGER NOT NULL)`,
   `CREATE TABLE IF NOT EXISTS horses (user_id TEXT PRIMARY KEY, name TEXT NOT NULL, name_key TEXT NOT NULL UNIQUE, silks TEXT NOT NULL, created_at TEXT NOT NULL)`,
   `CREATE TABLE IF NOT EXISTS months (ym TEXT PRIMARY KEY, prize_enabled INTEGER NOT NULL DEFAULT 0, status TEXT NOT NULL DEFAULT 'open', finalized_at TEXT, approved INTEGER NOT NULL DEFAULT 0, approved_at TEXT)`,
   `CREATE TABLE IF NOT EXISTS rounds (id TEXT PRIMARY KEY, ym TEXT NOT NULL, idx INTEGER NOT NULL, title TEXT, deadline TEXT, UNIQUE(ym, idx))`,
@@ -61,7 +64,8 @@ function randomId(bytes = 24) {
 
 export class League {
   /** sql: { exec(query, ...binds) → { toArray() } }、now: () => epoch ms */
-  constructor(sql, now = () => Date.now()) {
+  constructor(sql, now = () => Date.now(), atomic = fn => fn()) {
+    this.atomic = atomic;
     this.sql = sql;
     this.now = now;
     for (const q of SCHEMA) this.sql.exec(q);
@@ -95,9 +99,50 @@ export class League {
     this.run("INSERT INTO users (id, token_hash, created_at) VALUES (?, ?, ?)", id, await sha256(token), this.nowStr());
     return { user_id: id, token };
   }
+  session(hash) {
+    // 旧端末は users に保持している既存のハッシュで引き続き認証する。
+    return this.one("SELECT id,1 AS original FROM users WHERE token_hash=? UNION ALL SELECT user_id AS id,0 AS original FROM device_sessions WHERE token_hash=?", hash, hash);
+  }
+  async issueTransfer(token) {
+    const code = "move_" + randomId(24);
+    const [hash, codeHash] = await Promise.all([sha256(token), sha256(code)]);
+    return this.atomic(() => {
+      const owner = this.session(hash);
+      if (!owner) throw new LeagueError(401, "この端末では操作できません。");
+      const exp = this.now()+600000;
+      this.run("DELETE FROM handovers WHERE exp<=?", this.now());
+      this.run("INSERT INTO handovers VALUES(?,?,?) ON CONFLICT(user_id) DO UPDATE SET code_hash=excluded.code_hash,exp=excluded.exp", owner.id, codeHash, exp);
+      return { code, expires_at: exp };
+    });
+  }
+  async acceptTransfer(code) {
+    if (typeof code !== "string" || !/^move_[A-Za-z0-9_-]{32}$/.test(code)) bad("引き継ぎコードを確認してください。");
+    const token = randomId(24);
+    const [hash, codeHash] = await Promise.all([sha256(token), sha256(code)]);
+    return this.atomic(() => {
+      const row = this.one("SELECT user_id FROM handovers WHERE code_hash=? AND exp>?", codeHash, this.now());
+      if (!row) bad("コードは使用済みか、有効期限を過ぎています。");
+      this.run("INSERT INTO device_sessions VALUES(?,?)",hash,row.user_id);
+      this.run("DELETE FROM handovers WHERE code_hash=?",codeHash);
+      return { token, user_id: row.user_id };
+    });
+  }
+  async revokeOthers(token) {
+    const hash = await sha256(token);
+    return this.atomic(() => {
+      const owner = this.session(hash);
+      if (!owner) throw new LeagueError(401, "この端末では操作できません。");
+      // 旧版の保存コードは複数端末で同一の場合がある。先にこの端末専用の認証値を保存してもらう。
+      if (owner.original) throw new LeagueError(409, "端末の引き継ぎを完了してから、もう一度お試しください。");
+      this.run("UPDATE users SET token_hash=? WHERE id=?", "disabled:"+owner.id, owner.id);
+      this.run("DELETE FROM device_sessions WHERE user_id=? AND token_hash<>?",owner.id,hash);
+      this.run("DELETE FROM handovers WHERE user_id=?",owner.id);
+      return { ok: true };
+    });
+  }
   async auth(token) {
     if (!token) throw new LeagueError(401, "厩舎の登録が必要です。");
-    const u = this.one("SELECT id FROM users WHERE token_hash = ?", await sha256(token));
+    const u = this.session(await sha256(token));
     if (!u) throw new LeagueError(401, "登録情報が見つかりません。もう一度、厩舎を作ってください。");
     return u.id;
   }

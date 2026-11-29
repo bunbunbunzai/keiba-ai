@@ -123,6 +123,11 @@ var COLORS=["#146b45","#c0122d","#1d4ed8","#f2c200","#ffffff","#17201b","#e8792b
 var PATTERNS={solid:"無地",stripes:"縦じま",hoops:"横じま",sash:"たすき",stars:"星",halves:"左右2色"};
 var STAT={speed:"スピード",stamina:"スタミナ",power:"パワー"},APT={turf_short:"芝短距離",turf_long:"芝中長距離",dirt:"ダート"},APTSTAT={turf_short:"speed",turf_long:"stamina",dirt:"power"};
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v);}catch(e){return null;}}
+function saveSession(token){
+ if(!token)throw Error('端末の登録情報を受け取れませんでした。');
+ ls('lg_token',token);
+ if(ls('lg_token')!==token)throw Error('このブラウザで登録情報を保存できません。元の端末からもう一度お試しください。');
+}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function api(method,path,body,admin){var h={'content-type':'application/json'};var t=admin?ss('lg_admin'):ls('lg_token');if(t)h.authorization='Bearer '+t;var pv=ls('lg_pv');if(pv)h['x-league-preview']=pv;
  return fetch(API+path,{method:method,headers:h,body:body?JSON.stringify(body):undefined}).then(function(r){return r.json().then(function(j){if(!j.ok){var e=new Error(j.error||'エラー');e.status=r.status;e.preview=j.preview_required;throw e;}return j.data;});});}
@@ -158,7 +163,7 @@ function horseForm(h,onSave){var s=h?JSON.parse(JSON.stringify(h.silks)):{body:C
  w.addEventListener('click',function(e){var b=e.target.closest('.lg-swatches button');if(!b)return;var k=b.parentNode.dataset.k;s[k]=b.dataset.c;b.parentNode.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b);});w.querySelector('#pvw').innerHTML=silk(s,80);});
  w.querySelector('#hp').onchange=function(){s.pattern=this.value;w.querySelector('#pvw').innerHTML=silk(s,80);};
  w.querySelector('#hs').onclick=function(){var btn=this;btn.disabled=true;var go=function(){return api('POST','/api/horse',{name:w.querySelector('#hn').value,silks:s});};
-  (ls('lg_token')?go():api('POST','/api/register').then(function(r){ls('lg_token',r.token);return go();})).then(function(){onSave();}).catch(function(e){btn.disabled=false;if(e.preview)return gate();msg(w.querySelector('#hm'),e.message,true);});};
+  (ls('lg_token')?go():api('POST','/api/register').then(function(r){saveSession(r.token);return go();})).then(function(){onSave();}).catch(function(e){btn.disabled=false;if(e.preview)return gate();msg(w.querySelector('#hm'),e.message,true);});};
  return w;}
 function stable(){api('GET','/api/me').then(function(me){if(!me.horse){app.innerHTML='';app.appendChild(intro());app.appendChild(horseForm(null,stable));return;}
  var h=me.horse,lv=me.levels||{speed:0,stamina:0,power:0};
@@ -168,12 +173,31 @@ function stable(){api('GET','/api/me').then(function(me){if(!me.horse){app.inner
  var c=me.career||{rounds:[],months:[]};
  html+='<div class="lg-card"><h2>戦績</h2>'+(c.rounds.length?'<ul class="lg-career">'+c.rounds.map(function(r){return '<li><span><b>'+esc(r.title)+'</b>　'+esc(r.race_label)+'<br><small>'+r.number+'番を指名・'+esc(r.finish?r.finish+(/^\d+$/.test(r.finish)?'着':''):(r.note||'-'))+'</small></span><span class="tt">'+r.points.toLocaleString()+'<small>pt</small>'+(r.bonus_pct?'<br><small>+'+r.bonus_pct+'%</small>':'')+'</span></li>';}).join('')+'</ul>':'<p>まだ出走していません。</p>')+
   (c.months.length?'<h3>過去の月</h3><ul>'+c.months.map(function(m){return '<li>'+esc(m.ym)+'：'+m.rank+'位（'+m.total.toLocaleString()+'ポイント）'+(m.title?' <span class="lg-trophy">🏆 '+esc(m.title)+'</span>':'')+'</li>';}).join('')+'</ul>':'')+'</div>';
- html+='<details class="lg-card"><summary>ほかの端末で遊ぶ（引き継ぎコード）</summary><p>このコードを、ほかの端末の厩舎ページで入れると同じ厩舎を使えます。人に教えないでください。</p><input type="text" readonly value="'+esc(ls('lg_token'))+'" style="width:100%" onclick="this.select()"></details>';
- app.innerHTML=html;var f=horseForm(h,stable);var d=document.createElement('details');d.className='lg-card';d.innerHTML='<summary>馬名・勝負服を変える</summary>';d.appendChild(f);f.className='';app.appendChild(d);
+ app.innerHTML=html;app.appendChild(deviceForm(true));var f=horseForm(h,stable);var d=document.createElement('details');d.className='lg-card';d.innerHTML='<summary>馬名・勝負服を変える</summary>';d.appendChild(f);f.className='';app.appendChild(d);
 }).catch(function(e){if(e.status===401){ls('lg_token',null);app.innerHTML='';app.appendChild(intro());app.appendChild(horseForm(null,stable));return;}fail(e);});}
-function intro(){var d=document.createElement('div');d.innerHTML='<div class="lg-card"><p>実際のレースに出る馬を1頭指名して、あなたの仮想馬を走らせるゲームです。指名した馬の着順が、そのままあなたの馬の着順になります。毎週の調教と出走で、月間ランキングの上位を目指しましょう。<a href="/league/rules/">あそびかた・規約</a></p></div>'+
- '<details class="lg-card"><summary>引き継ぎコードを持っている</summary><div class="pick"><input type="text" id="rc" placeholder="引き継ぎコード"> <button class="lg-btn" id="rcb">使う</button></div></details>';
- setTimeout(function(){var b=document.getElementById('rcb');if(b)b.onclick=function(){ls('lg_token',document.getElementById('rc').value.trim());stable();};});return d;}
+function intro(){var d=document.createElement('div');d.innerHTML='<div class="lg-card"><p>実際のレースに出る馬を1頭指名して、あなたの仮想馬を走らせるゲームです。指名した馬の着順が、そのままあなたの馬の着順になります。毎週の調教と出走で、月間ランキングの上位を目指しましょう。<a href="/league/rules/">あそびかた・規約</a></p></div>';
+ d.appendChild(deviceForm(!!ls('lg_token')));return d;}
+function deviceForm(member){
+ var box=document.createElement('details');box.className='lg-card';
+ box.innerHTML='<summary>ほかの端末で遊ぶ（引き継ぎコード）</summary>'+
+  (member?'<p>もう一方の端末の厩舎ページに入力してください。コードは10分間、1回だけ使えます。</p><button type="button" id="issue">コードを発行</button> <output id="code" aria-label="引き継ぎコード"></output><p><button type="button" id="revoke">ほかの端末をすべて失効させる</button></p>':'')+
+  '<label>元の端末で発行したコード <input id="rc" autocomplete="off"></label> <button type="button" id="rcb">この端末で引き継ぐ</button><p id="device-msg" role="status"></p>';
+ var status=box.querySelector('#device-msg');
+ async function activate(code){var session=await api('POST','/api/vs/transfer/accept',{code:code});saveSession(session.token);}
+ var field=box.querySelector('#rc'),accept=box.querySelector('#rcb');
+ accept.onclick=async function(){if(!field.value.trim()||(member&&!confirm('この端末で使う厩舎を切り替えますか？')))return;
+  accept.disabled=true;try{await activate(field.value.trim());stable();}catch(e){status.textContent=e.message;}finally{accept.disabled=false;}};
+ if(member){
+  var issue=box.querySelector('#issue'),revoke=box.querySelector('#revoke'),out=box.querySelector('#code');
+  issue.onclick=async function(){issue.disabled=true;try{var r=await api('POST','/api/vs/transfer/issue',{});out.textContent=r.code;status.textContent='コードを発行しました。';}
+   catch(e){status.textContent=e.message;}finally{issue.disabled=false;}};
+  revoke.onclick=async function(){if(!confirm('この端末を残し、ほかの端末と発行済みコードを失効させますか？'))return;
+   issue.disabled=revoke.disabled=accept.disabled=true;
+   try{var r=await api('POST','/api/vs/transfer/issue',{});out.textContent='';await activate(r.code);
+    await api('POST','/api/vs/devices/revoke-others',{});status.textContent='ほかの端末を失効させました。';}
+   catch(e){status.textContent=e.message;}finally{issue.disabled=revoke.disabled=accept.disabled=false;}};
+ }
+ return box;}
 
 // ---------- 今週の出走 ----------
 function race(){var q=new URLSearchParams(location.search);api('GET','/api/round'+(q.get('round')?'?round_id='+encodeURIComponent(q.get('round')):'')).then(function(v){

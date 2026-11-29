@@ -95,8 +95,27 @@ function nameForm(cur){
  return el('div',{},[el('div',{cls:'vs-form'},[inp,b]),m]);}
 function kpis(s){var k=el('div',{cls:'vs-kpis'});
  [[pct(s.roi),'回収率'],[s.hits+'／'+s.n,'的中／レース'],[s.win+'勝'+s.lose+'敗'+(s.draw?s.draw+'分':''),'AIとの対戦'],[s.rank?s.rank+'位':'—','今月の順位']].forEach(function(x){k.appendChild(el('div',{},[el('b',{text:x[0]}),el('span',{text:x[1]})]));});return k;}
+function deviceForm(member){
+ var box=el('div',{}),msg=el('p',{cls:'vs-msg'}),inp=el('input',{type:'text',autocomplete:'off','aria-label':'受け取った引き継ぎコード',placeholder:'引き継ぎコードを貼る'}),accept=el('button',{type:'button',text:'この端末で引き継ぐ'});
+ function activate(code){return api('POST','/api/vs/transfer/accept',{code:code}).then(function(j){
+   if(!j.ok)throw Error(j.error);ls('vs_token',j.data.token);ls('vs_name',null);
+   if(ls('vs_token')!==j.data.token)throw Error('このブラウザーで登録情報を保存できません。元の端末で新しいコードを発行してください。');
+ });}
+ accept.onclick=function(){if(!inp.value.trim())return;accept.disabled=true;activate(inp.value.trim()).then(load).catch(function(e){msg.textContent=e.message;}).finally(function(){accept.disabled=false;});};
+ if(member){
+   var issue=el('button',{type:'button',text:'10分間有効なコードを発行'}),code=el('output',{'aria-label':'引き継ぎコード'}),revoke=el('button',{type:'button',text:'ほかの端末をすべて失効させる'});
+   issue.onclick=function(){api('POST','/api/vs/transfer/issue',{}).then(function(j){if(j.ok){code.textContent=j.data.code;msg.textContent='コードは1回だけ使えます。';}else msg.textContent=j.error;});};
+   revoke.onclick=async function(){if(!confirm('この端末を残し、ほかの端末と発行済みコードを失効させますか？'))return;
+     revoke.disabled=true;try{var i=await api('POST','/api/vs/transfer/issue',{});if(!i.ok)throw Error(i.error);
+       await activate(i.data.code);var r=await api('POST','/api/vs/devices/revoke-others',{});if(!r.ok)throw Error(r.error);
+       code.textContent='';msg.textContent='この端末以外の登録情報を失効させました。';
+     }catch(e){msg.textContent=e.message;}finally{revoke.disabled=false;}};
+   box.appendChild(el('p',{},[issue,code]));box.appendChild(revoke);
+ }
+ box.appendChild(el('div',{cls:'vs-form'},[inp,accept]));box.appendChild(msg);return box;
+}
 function meCard(d){var me=d.me,c=el('section',{cls:'card'},[el('h2',{text:'あなたの成績（'+ym.replace('-','年')+'月）'})]);
- if(!me||!me.name){c.appendChild(el('p',{text:'名前を決めると参加できます。決めたあとは、各レースページの「AI vs あなた」で◎を選ぶだけです。'}));c.appendChild(nameForm(''));return c;}
+ if(!me||!me.name){c.appendChild(el('p',{text:'名前を決めると参加できます。決めたあとは、各レースページの「AI vs あなた」で◎を選ぶだけです。'}));c.appendChild(nameForm(''));c.appendChild(deviceForm(false));return c;}
  ls('vs_name',me.name);
  c.appendChild(el('p',{cls:'meta',text:me.name+' さん'}));
  if(me.stats){c.appendChild(kpis(me.stats));
@@ -104,11 +123,7 @@ function meCard(d){var me=d.me,c=el('section',{cls:'card'},[el('h2',{text:'あ�
  else c.appendChild(el('p',{text:me.pending?'結果待ちが'+me.pending+'レースあります。確定すると、ここに成績が出ます。':'今月はまだ◎を選んでいません。'}));
  c.appendChild(el('p',{},[el('a',{cls:'vs-btn',href:'/',text:'今日のレースで◎を選ぶ'})]));
  var det=el('details',{},[el('summary',{text:'名前を変える・ほかの端末に引き継ぐ'})]);det.appendChild(nameForm(me.name));
- var code=el('input',{type:'text',readonly:'',value:ls('vs_token')||'','aria-label':'引き継ぎコード'}),inp=el('input',{type:'text',placeholder:'引き継ぎコードを貼る','aria-label':'引き継ぎコードを貼る',autocomplete:'off'}),b=el('button',{type:'button',text:'この端末で続ける'}),m=el('p',{cls:'vs-msg'});
- b.onclick=function(){var t=inp.value.trim();if(!t)return;var old=ls('vs_token');ls('vs_token',t);api('GET','/api/vs/me').then(function(j){if(!j.ok||!j.data.name){ls('vs_token',old);m.textContent='引き継ぎコードが正しくありません。';return;}ls('vs_name',j.data.name);load();});};
- det.appendChild(el('p',{cls:'meta',text:'引き継ぎコード（人に見せないでください。これを知っている人は、あなたとして◎を選べます）'}));det.appendChild(el('div',{cls:'vs-form'},[code]));
- det.appendChild(el('p',{cls:'meta',text:'ほかの端末で使っているコードを、この端末に入れる'}));det.appendChild(el('div',{cls:'vs-form'},[inp,b]));det.appendChild(m);c.appendChild(det);
- return c;}
+ det.appendChild(deviceForm(true));c.appendChild(det);return c;}
 function rankCard(d,ai){var c=el('section',{cls:'card'},[el('h2',{text:ym.replace('-','年')+'月のランキング'})]);
  if(d.months&&d.months.length>1){var nav=el('nav',{cls:'vs-months','aria-label':'月を選ぶ'});d.months.forEach(function(m){var a=el('a',{href:'/vs/?ym='+m,text:m.replace('-','年')+'月'});if(m===ym)a.setAttribute('aria-current','page');nav.appendChild(a);});c.appendChild(nav);}
  c.appendChild(el('p',{cls:'meta',text:'◎の単勝を100円ずつ買ったときの回収率の順（月'+d.min_picks+'レース以上）。参加名義数は'+d.players+'。このうちAIに勝ち越しているのは'+d.beat_ai+'名義です。'}));
@@ -173,7 +188,7 @@ GUIDE_FAQ = [
     ("AIの◎と同じ馬を選んでもいいですか", "かまいません。その場合、AIとの対戦は引き分けになります。回収率にはそのまま数えます。"),
     ("選んだ馬が出走取消になったらどうなりますか", "そのレースは買わなかった扱いで、成績に数えません。出走後の中止・失格は単勝100円の外れです。"),
     ("結果はいつ反映されますか", "結果と払戻がそろったレースから、定期集計でランキングに反映されます。"),
-    ("スマホとパソコンの両方で使えますか", "使えます。ランキングのページの「名前を変える・ほかの端末に引き継ぐ」にある引き継ぎコードを、もう一方の端末に入れてください。"),
+    ("スマホとパソコンの両方で使えますか", "使えます。ランキングのページの「名前を変える・ほかの端末に引き継ぐ」で10分間有効なコードを発行し、もう一方の端末に1回だけ入力してください。"),
     ("名前はあとで変えられますか", "変えられます。ランキングのページの「名前を変える・ほかの端末に引き継ぐ」から変更できます。ほかの人が使っている名前は使えません。"),
     ("AIの成績は載りますか", "ランキングの表のいちばん下に、参考として「AIの◎の単勝を同じ月の全レースで買った場合」の回収率を出しています。順位は付きません。"),
 ]
