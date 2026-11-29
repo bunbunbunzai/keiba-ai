@@ -1,0 +1,274 @@
+{
+ "slug": "champions-cup",
+ "date": "20261206",
+ "name": "チャンピオンズカップ",
+ "grade": "G1",
+ "venue": "中京",
+ "course": "ダ1800m",
+ "kind": "nominations",
+ "n": 19,
+ "asof": "2026-11-29",
+ "generated": "2026-11-29 14:28",
+ "hash": "034c5e9ee6571bc7",
+ "model": "claude-opus-5-5",
+ "summary": "帝王賞と日本テレビ盃を連勝し、近5走すべて2着以内のミッキーファイトが能力で一歩リードする。G1級で安定して走るウィルソンテソーロ、昨年の勝ち馬ダブルハートボンド、3歳王者のシルバーレシオが続く。武蔵野S組は勢いがあるものの、1800mへの距離延長が共通の課題である。",
+ "marks": {
+  "◎": "ミッキーファイト",
+  "〇": "ウィルソンテソーロ",
+  "▲": "ダブルハートボンド",
+  "△": [
+   "シルバーレシオ",
+   "ロードクロンヌ",
+   "ルヴァレドクール"
+  ]
+ },
+ "horses": [
+  {
+   "name": "ヴァルツァーシャル",
+   "axes": {
+    "ability": 3,
+    "human": 3,
+    "aptitude": 4,
+    "pace": 3,
+    "condition": 3
+   },
+   "score": 28,
+   "win_pct": null,
+   "comment": "シリウスS1着、平安S2着と中距離で好走している。前走みやこSも9番人気で4着と健闘した。"
+  },
+  {
+   "name": "ウィルソンテソーロ",
+   "axes": {
+    "ability": 5,
+    "human": 3,
+    "aptitude": 2,
+    "pace": 3,
+    "condition": 3
+   },
+   "score": 34,
+   "win_pct": 14,
+   "comment": "かしわ記念1着、フェブラリーS2着とG1級で崩れない。ただ近走は1600m以下が中心で、1800mは材料上は未知数である。"
+  },
+  {
+   "name": "カズタンジャー",
+   "axes": {
+    "ability": 2,
+    "human": 3,
+    "aptitude": 3,
+    "pace": 3,
+    "condition": 3
+   },
+   "score": 23,
+   "win_pct": null,
+   "comment": "近5走は4〜12着で、BSN賞4着が最高である。相手が強くなる今回は大きな上積みが必要である。"
+  },
+  {
+   "name": "シルバーレシオ",
+   "axes": {
+    "ability": 4,
+    "human": 3,
+    "aptitude": 4,
+    "pace": 3,
+    "condition": 3
+   },
+   "score": 32,
+   "win_pct": 12,
+   "comment": "3歳でジャパンダートクラシックを勝ち、東京ダービー2着。年上の強豪との力比べが焦点である。"
+  },
+  {
+   "name": "ダノンフィーゴ",
+   "axes": {
+    "ability": 3,
+    "human": 3,
+    "aptitude": 2,
+    "pace": 3,
+    "condition": 3
+   },
+   "score": 26,
+   "win_pct": null,
+   "comment": "前走武蔵野Sを9番人気で2着。かきつばた記念1着など短めの距離が中心で、1800mは未知数である。"
+  },
+  {
+   "name": "ダブルハートボンド",
+   "axes": {
+    "ability": 4,
+    "human": 3,
+    "aptitude": 5,
+    "pace": 3,
+    "condition": 3
+   },
+   "score": 33,
+   "win_pct": 14,
+   "comment": "昨年のこのレースの勝ち馬で、中京ダ1800mへの適性は示している。前走4着からの巻き返しがカギである。"
+  },
+  {
+   "name": "テンカジョウ",
+   "axes": {
+    "ability": 3,
+    "human": 3,
+    "aptitude": 3,
+    "pace": 3,
+    "condition": 3
+   },
+   "score": 27,
+   "win_pct": null,
+   "comment": "牝馬同士の重賞で上位が多く、レディスプレリュードは3着。牡馬相手のG1では一段上の力が問われる。"
+  },
+  {
+   "name": "ドンインザムード",
+   "axes": {
+    "ability": 3,
+    "human": 3,
+    "aptitude": 2,
+    "pace": 3,
+    "condition": 3
+   },
+   "score": 26,
+   "win_pct": null,
+   "comment": "1400〜1600mで勝ち星を重ねたが、前走武蔵野Sは1番人気で15着。距離延長も含め課題は多い。"
+  },
+  {
+   "name": "パイロマンサー",
+   "axes": {
+    "ability": 3,
+    "human": 3,
+    "aptitude": 4,
+    "pace": 3,
+    "condition": 3
+   },
+   "score": 28,
+   "win_pct": null,
+   "comment": "全日本2歳優駿の勝ち馬で、レパードS2着。前走ジャパンダートクラシック5着からの前進が求められる。"
+  },
+  {
+   "name": "バトルクライ",
+   "axes": {
+    "ability": 2,
+    "human": 3,
+    "aptitude": 2,
+    "pace": 3,
+    "condition": 3
+   },
+   "score": 22,
+   "win_pct": null,
+   "comment": "根岸S2着はあるが、その後は5〜9着。近走は1400〜1600mが中心で、距離も課題である。"
+  },
+  {
+   "name": "ハピ",
+   "axes": {
+    "ability": 2,
+    "human": 3,
+    "aptitude": 4,
+    "pace": 3,
+    "condition": 3
+   },
+   "score": 24,
+   "win_pct": null,
+   "comment": "近走は3〜4着が多く、安定はしている。中京ダ1800mの名古屋城Sは4着で、G1ではもう一押しが足りない。"
+  },
+  {
+   "name": "ヘニーガイスト",
+   "axes": {
+    "ability": 3,
+    "human": 3,
+    "aptitude": 2,
+    "pace": 3,
+    "condition": 3
+   },
+   "score": 26,
+   "win_pct": null,
+   "comment": "前走武蔵野Sは2番人気で4着。条件戦では勝ち続けたが、1800mとG1の相手が試金石となる。"
+  },
+  {
+   "name": "ペリエール",
+   "axes": {
+    "ability": 2,
+    "human": 3,
+    "aptitude": 2,
+    "pace": 3,
+    "condition": 3
+   },
+   "score": 22,
+   "win_pct": null,
+   "comment": "エルムS2着はあるが、昨年のこのレースは15番人気で10着。G1では苦戦が続いている。"
+  },
+  {
+   "name": "ミッキーファイト",
+   "axes": {
+    "ability": 5,
+    "human": 3,
+    "aptitude": 4,
+    "pace": 3,
+    "condition": 3
+   },
+   "score": 36,
+   "win_pct": 24,
+   "comment": "帝王賞と日本テレビ盃を連勝し、近5走すべて2着以内。1800〜2000mで実績を重ね、能力は最上位である。"
+  },
+  {
+   "name": "ムルソー",
+   "axes": {
+    "ability": 3,
+    "human": 3,
+    "aptitude": 4,
+    "pace": 3,
+    "condition": 3
+   },
+   "score": 28,
+   "win_pct": null,
+   "comment": "アンタレスS1着、マーキュリーC2着と中距離で堅実である。前走みやこSは4番人気で5着で、G1では一段上の力が要る。"
+  },
+  {
+   "name": "ラムジェット",
+   "axes": {
+    "ability": 2,
+    "human": 3,
+    "aptitude": 4,
+    "pace": 3,
+    "condition": 3
+   },
+   "score": 24,
+   "win_pct": null,
+   "comment": "昨年のこのレースで7番人気3着と好走した。ただ近4走は5〜12着と振るわず、復調が条件である。"
+  },
+  {
+   "name": "リビアングラス",
+   "axes": {
+    "ability": 1,
+    "human": 3,
+    "aptitude": 2,
+    "pace": 3,
+    "condition": 3
+   },
+   "score": 18,
+   "win_pct": null,
+   "comment": "近走は芝で大敗が続き、ダートに戻った前走シトリンSも7着。G1では厳しい立場である。"
+  },
+  {
+   "name": "ルヴァレドクール",
+   "axes": {
+    "ability": 4,
+    "human": 3,
+    "aptitude": 2,
+    "pace": 3,
+    "condition": 3
+   },
+   "score": 30,
+   "win_pct": 6,
+   "comment": "前走武蔵野Sを5番人気で勝ち、勢いがある。ただ近5走はすべて東京ダ1600mで、距離延長が課題である。"
+  },
+  {
+   "name": "ロードクロンヌ",
+   "axes": {
+    "ability": 4,
+    "human": 3,
+    "aptitude": 4,
+    "pace": 3,
+    "condition": 3
+   },
+   "score": 32,
+   "win_pct": 10,
+   "comment": "前走みやこSを2番人気で勝利した。平安Sも勝ち1800〜1900mは得意だが、G1では帝王賞6着など一歩足りない。"
+  }
+ ]
+}
