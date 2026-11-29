@@ -166,6 +166,8 @@ def faq_items(info) -> list[dict]:
         ai += f"全頭の評価点と印、買い目を無料で公開する。{keep}"
         if info.get("graded_page") and slug:
             ai += f"公開すると[{name}のページ](/graded/{slug}/)にも載る。"
+        if info.get("pre_eval") and slug:  # 枠順が出る前の、登録馬の段階の評価（確定版とは別。成績には数えない）
+            ai += f"枠順が出る前のAIの事前評価（暫定の印と短評）は、[{name}のページ](/graded/{slug}/#pre-eval)で先に公開している。"
     else:  # 地方のレースは、ふだんの全レースと同じく前日の夜（特集まとめの冒頭の箱と同じ日どり）
         prev = datetime.strptime(info["date"], "%Y%m%d") - timedelta(days=1)
         ai = f"レースの前日の{prev.month}月{prev.day}日（{WD[prev.weekday()]}）の夜に公開する予定。全頭の評価点と印、買い目を無料で公開する。{keep}"

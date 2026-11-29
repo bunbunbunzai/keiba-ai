@@ -44,6 +44,7 @@ GRADED_YEAR: dict[str, list] = {}   # 馬名 → 今年のJRA重賞の出走（d
 NOMS: dict[str, dict] = {}          # 重賞の slug → 特別レース登録馬（data/nominations。JRA発表。プレレーティングより前から出る）
 NOM_BY_HORSE: dict[str, dict] = {}  # 馬名 → {date, slug, name}（これからの重賞に特別登録している）
 WAKU: dict[str, dict] = {}          # 重賞の slug → 出走馬・枠順（JRA発表。data/races の出馬表か data/waku。これから行われるレースだけ）
+PRE_EVAL: dict[str, dict] = {}      # 重賞の slug → G1の事前評価（data/pre_eval。scraper/pre_eval.py が登録馬の段階で作る。いちばん新しい開催日の分）
 AUTO_COL: dict[str, str] = {}       # レースID → そのレースの全頭診断の記事（columns の auto: true）
 _K: dict = {}                       # graded_cols.keyed（JRA重賞の全年の結果。特集まとめの結果の箱に使う）
 AUTO_HUBS: set[str] = set()          # FEATURE_RACE のうち、G1以外の重賞の特集まとめ（自動。column.register_auto_hubs が足す）の series
@@ -122,6 +123,7 @@ def prepare(B, by_date: dict, today: str) -> None:
     _load_entries(B, by_date)
     _load_nominations(B)
     _load_waku(B)
+    _load_pre_eval(B)
 
 
 def _load_nominations(B) -> None:
@@ -376,6 +378,94 @@ def _pre(slug: str) -> dict | None:
         return {"phase": "entries", "date": d, "head": f"{e['name']}{y}の出走予定馬（{n}頭）", "desc": desc,
                 "since": (e.get("fetched") or e.get("published") or "")[:10]}
     return None
+
+
+# ---------- G1の事前評価（登録馬の段階のAIの評価。scraper/pre_eval.py が作る） ----------
+def _load_pre_eval(B) -> None:
+    PRE_EVAL.clear()
+    for f in sorted((B.ROOT / "data" / "pre_eval").glob("*.json")):
+        d = B.load_json(f) or {}
+        if d.get("slug") and d.get("date") and d.get("horses") and (d["slug"] not in PRE_EVAL or PRE_EVAL[d["slug"]]["date"] < d["date"]):
+            PRE_EVAL[d["slug"]] = d
+
+
+def _pre_eval_mode(slug: str) -> tuple[dict, str] | None:
+    """(事前評価, 出し方)。出し方は "table"（確定版の予想がまだ）か "line"（予想が出た・レースが終わった）。無ければ None。"""
+    import sitekit  # noqa: PLC0415
+    pe = PRE_EVAL.get(slug)
+    if not pe:
+        return None
+    return pe, sitekit.pre_eval_mode(pe["date"], TODAY, any(dd == pe["date"] for dd, *_ in PREDS.get(slug) or []))
+
+
+def pre_eval_live(slug: str, d: str = "") -> dict | None:
+    """表で出している事前評価の見出し用の材料：{date, n, kind, top（暫定の上位3頭）, asof}。出していなければ None。"""
+    import sitekit  # noqa: PLC0415
+    x = _pre_eval_mode(slug)
+    if not x or x[1] != "table" or (d and x[0]["date"] != d):
+        return None
+    pe = x[0]
+    rows = sitekit.pre_eval_rows(pe)
+    mk = pe.get("marks") or {}
+    top = [mk[k] for k in ("◎", "〇", "▲") if mk.get(k)] or [r["name"] for r in rows[:3]]
+    return {"date": pe["date"], "n": pe.get("n") or len(rows), "kind": "出走予定馬" if pe.get("kind") == "entries" else "登録馬",
+            "top": top[:3], "asof": pe.get("asof") or ""}
+
+
+def pre_eval_head(slug: str) -> dict | None:
+    """重賞ページの題名を「AI予想｜…の事前評価」にするときの材料（pre_eval_live と同じ形）。
+    出走馬・枠順が確定したあとは None（「枠順確定」「出走馬確定」の題名を優先する）。"""
+    import sitekit  # noqa: PLC0415
+    x = pre_eval_live(slug)
+    return x if x and sitekit.pre_eval_owns_title("table", (_pre(slug) or {}).get("phase")) else None
+
+
+def pre_eval_date(slug: str) -> str:
+    """事前評価を作った日（YYYY-MM-DD）。重賞ページの更新日に使う。無ければ空。"""
+    return (PRE_EVAL.get(slug) or {}).get("asof") or ""
+
+
+def pre_eval_section(slug: str) -> str:
+    """重賞ページに出す「AIの事前評価」。確定版の予想が出る前は表、出たあとは「事前評価では◎〇〇だった」の1行。"""
+    import sitekit  # noqa: PLC0415
+    x = _pre_eval_mode(slug)
+    if not x or _B is None:
+        return ""
+    B, esc = _B, _B.esc
+    pe, mode = x
+    d, name, y = pe["date"], pe.get("name") or "", pe["date"][:4]
+    asof = pe.get("asof") or ""
+    as_md = f"{int(asof[5:7])}月{int(asof[8:10])}日" if re.fullmatch(r"\d{4}-\d{2}-\d{2}", asof) else ""
+    rows = sitekit.pre_eval_rows(pe)
+    hon = (pe.get("marks") or {}).get("◎") or (rows[0]["name"] if rows else "")
+    if mode == "line":  # 確定版の予想が出たあと（レースのあとも）：何を◎にしていたかだけ残す
+        if not hon:
+            return ""
+        p = next((p for dd, p, *_ in PREDS.get(slug) or [] if dd == d), None)
+        h2 = (p or {}).get("marks", {}).get("◎")
+        fin = (f"確定版のAI予想は<a href='{B.race_path(d, p)}'>◎{esc(h2)} {esc(B.horse_name(p, h2))}</a>。" if p and h2 is not None else "")
+        return (f"<p class='meta' id='pre-eval'>{esc(name)}{y}：{esc(as_md)}時点のAIの事前評価（枠順・騎手・オッズが出る前。成績には数えない）では"
+                f"◎{esc(hon)}だった。{fin}</p>")
+    kind = "出走予定馬" if pe.get("kind") == "entries" else "登録馬"
+    w = WAKU.get(slug) if (WAKU.get(slug) or {}).get("date") == d else None
+    runners = {_nf(h["name"]) for h in w["horses"]} if w else None  # 出走馬が確定したあとは、出走しない馬に印を付ける
+    trs = ""
+    for r in rows:
+        gone = runners is not None and _nf(r["name"]) not in runners
+        wp = f"{r['win_pct']}%" if r["win_pct"] is not None else "-"
+        trs += (f"<tr{' class=\'out\'' if gone else ''}><td class='nw mk'>{esc(r['mark'])}</td>"
+                f"<td class='nm'>{B.link_horse(r['name'])}{'<small>（出走せず）</small>' if gone else ''}</td>"
+                f"<td class='nw'>{esc(r['score'])}</td><td class='nw'>{esc(wp)}</td><td>{esc(r['comment'])}</td></tr>")
+    return (f"<section class='card' id='pre-eval'><h2>{esc(name)}{y} AIの事前評価（{esc(as_md)}時点・{kind}{len(rows)}頭）</h2>"
+            + (f"<p>{esc(pe['summary'])}</p>" if pe.get("summary") else "")
+            + "<div class='scroll'><table class='ent pre'><thead><tr><th>暫定の印</th><th>馬名</th><th>評価点</th><th>想定勝率</th><th>短評</th></tr></thead>"
+            f"<tbody>{trs}</tbody></table></div>"
+            f"<p class='meta'>枠順・騎手・オッズが出る前の評価で、成績には数えない。出走しない馬が含まれることがある"
+            + ("（出走馬の確定後は「出走せず」と表示）" if runners is not None else "") +
+            f"。確定版のAI予想（印と買い目）は{esc(publish_when(d))}。"
+            "評価点は、能力（×4）・騎手や厩舎などの人的要素（×2）・条件適性（×1）・展開利（×1）・状態（×1）の45点満点"
+            "（<a href='/about/'>予想の方法</a>）。まだ決まっていない騎手・枠順にかかわる軸は、平均の3点にしている。"
+            f"評価に使ったのは、JRAが発表した{kind}と、各馬の成績（JRAの競走馬情報の通算成績・直近5走と、このレースの過去の結果）だけ。</p></section>")
 
 
 def _load_waku(B) -> None:
@@ -674,7 +764,7 @@ def hub_info(slug: str, year: str, meta: dict | None = None, post_hint: str = ""
     return {"slug": slug, "name": f["name"], "year": str(year), "date": d, "venue": f["venue"], "course": f["course"], "grade": f["grade"],
             "jra": f["jra"], "post": post or post_hint, "post_fixed": bool(post), "phase": phase,
             "pred_path": _B.race_path(d, pred) if pred else "", "publish": publish_when(d) if f["jra"] else "",
-            "today": TODAY, "graded_page": _has_graded(slug)}
+            "today": TODAY, "graded_page": _has_graded(slug), "pre_eval": bool(_has_graded(slug) and pre_eval_live(slug, d))}
 
 
 def hub_top(slug: str, year: str, anchors: dict | None = None, post_hint: str = "", meta: dict | None = None) -> str:
@@ -789,6 +879,10 @@ def hub_top(slug: str, year: str, anchors: dict | None = None, post_hint: str = 
             btns += _a("#entries", f"{live}の一覧を見る", "JRAの発表。このページの下にあります", W, "entries", main=True)
         elif trend:
             btns += tr_btn(True)
+        pe = pre_eval_live(slug, d) if _has_graded(slug) else None
+        if pe:  # 枠順が出る前のAIの事前評価（重賞ページにある）
+            btns += _a(f"/graded/{slug}/#pre-eval", "AIの事前評価を見る",
+                       f"暫定の上位は{'、'.join(pe['top'])}。{pe['kind']}{pe['n']}頭を採点（枠順が出る前）", W, "preeval")
         btns += (f"<div class='nbtn wait'><b>AI予想は{esc(pub)}</b><small>枠順が決まってから公開します。公開後はここから見られます</small>"
                  f"{remind(slug, d, name, W)}</div>")
         if live and trend:
@@ -1111,6 +1205,7 @@ def build_page(by_date: dict) -> dict[str, str]:
         body += f"<section class='card'><h2>今週末の重賞（中央）</h2><ul class='wk'>{''.join(_race_card(r) for r in races)}</ul></section>"
     else:
         body += "<section class='card'><h2>今週末の重賞（中央）</h2><p>この期間に中央の重賞はありません。</p></section>"
+    body += B.win5_notice("weekend", soon_only=False)  # 次のWIN5の対象5レースのAI予想へ
     if nar:
         body += f"<section class='card'><h2>今週の地方の重賞（AI予想を公開済み）</h2><ul class='wk'>{''.join(_race_card(r) for r in nar)}</ul></section>"
     if _vs_ok():
@@ -1184,6 +1279,7 @@ CSS = """
 .wk-g.gG1,.wk-g.gJG1{background:var(--acc);color:var(--bg);border-color:var(--acc)}
 .wk-st{margin:6px 0}.wk-st.on{font-weight:700}.wk-l{font-size:13px;margin:4px 0 0;line-height:1.9}
 .bm{border-left:4px solid var(--acc)}
+.ent.pre td.mk{font-weight:700;text-align:center}.ent.pre tr.out td{color:var(--mut)}.ent.pre td:last-child{min-width:14em}
 .ent td,.ent th{vertical-align:top}.ent td.nm{white-space:nowrap}.ent small{color:var(--mut);font-size:12px}.bm details{margin:6px 0}.bm summary{cursor:pointer;color:var(--acc)}
 /* 枠順・結果の表：1列目が枠・着順なので、馬名用の1列目の幅と固定をやめる */
 .scroll table.ent.nfix td:first-child,.scroll table.ent.nfix th:first-child{min-width:0;position:static;box-shadow:none}

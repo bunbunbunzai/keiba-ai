@@ -20,6 +20,22 @@ _sys.path.insert(0, str(DATA_DIR.parent / "site"))
 from extra import grade_of  # noqa: E402
 
 ROOT = DATA_DIR.parent
+WIN5_FILE = DATA_DIR / "win5.json"  # WIN5の対象レース（scraper/jra_win5.py が JRA の発表から作る）
+_WIN5: dict = {}
+
+
+def win5_tag(date: str, venue, race_no) -> str:
+    """一覧に付ける印：WIN5の対象レースなら「【WIN5:3】」（3レース目）。対象でなければ空。
+    対象レースは、重賞と同じく前日の夜に予想する（PREDICT.md「前日夜の回」）。"""
+    if "days" not in _WIN5:
+        try:
+            _WIN5["days"] = json.loads(WIN5_FILE.read_text(encoding="utf-8")).get("days") or {}
+        except Exception:  # noqa: BLE001
+            _WIN5["days"] = {}
+    for i, leg in enumerate((_WIN5["days"].get(date) or {}).get("legs") or [], 1):
+        if leg.get("venue") == venue and str(leg.get("race_no")) == str(race_no):
+            return f"【WIN5:{i}】"
+    return ""
 
 
 def races(date: str) -> list[dict]:
@@ -151,5 +167,5 @@ if __name__ == "__main__":
             # 楽天は発売開始直後に「0.0（-人気）」を出すことがある。0.0 はオッズ未確定として数えない
             odds = sum(1 for h in r.get("horses", []) if h.get("odds"))
             g = grade_of(r)
-            print(f"{r.get('post_time')} {r['race_id']} {r.get('venue')}{r.get('race_no')}R " + (f"【重賞:{g}】" if g else "") +
+            print(f"{r.get('post_time')} {r['race_id']} {r.get('venue')}{r.get('race_no')}R " + (f"【重賞:{g}】" if g else "") + win5_tag(a.date, r.get("venue"), r.get("race_no")) +
                   f"{r.get('surface') or ''}{r.get('distance') or ''} {r.get('field')}頭 オッズ{odds}/{r.get('field')}")
