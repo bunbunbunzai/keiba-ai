@@ -226,3 +226,27 @@ def meeting_mark(date: str, n: int, n_pred: int) -> str:
     """検索エンジンへの更新の知らせ（IndexNow）用の印。開催日が替わったとき・最初の予想が出たとき・全レースがそろったときだけ変わる
     （予想が1レース増えるたびに知らせない。1開催日につき多くて3回）。"""
     return f"|{date}" + ("" if n_pred <= 0 else "b" if n_pred >= n else "a")
+
+
+# ---------------- G1の事前評価の見せ方（テストは tests/test_pre_eval.py） ----------------
+def pre_eval_mode(pe_date: str, today: str, has_pred: bool) -> str:
+    """事前評価の出し方。"table"：これから行われるレースで、確定版の予想がまだ（表で出す）。
+    "line"：確定版の予想が出た、またはレースの日を過ぎた（「事前評価では◎〇〇だった」の1行だけ残す）。"""
+    return "table" if pe_date >= today and not has_pred else "line"
+
+
+def pre_eval_owns_title(mode: str, phase: str | None) -> bool:
+    """重賞ページの題名を「AI予想｜…の事前評価」にするか。表を出していて、出走馬・枠順の確定（runners・waku）より前だけ
+    （確定したあとは「枠順確定」「出走馬確定」の題名を優先する）。"""
+    return mode == "table" and phase not in ("runners", "waku")
+
+
+def pre_eval_rows(pe: dict) -> list[dict]:
+    """事前評価の表の行：評価点の高い順（同点は想定勝率の高い順、名前順）。{mark, name, score, win_pct, comment}"""
+    mark = {}
+    for k, v in (pe.get("marks") or {}).items():
+        for nm in (v if isinstance(v, list) else [v]):
+            mark.setdefault(nm, k)
+    rows = [{"mark": mark.get(h["name"], ""), "name": h["name"], "score": h.get("score"), "win_pct": h.get("win_pct"), "comment": h.get("comment") or ""}
+            for h in pe.get("horses") or []]
+    return sorted(rows, key=lambda r: (-(r["score"] or 0), -(r["win_pct"] or 0), r["name"]))

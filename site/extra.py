@@ -328,6 +328,12 @@ def _graded_phase(B, slug: str, name: str, g: str, et, has_gdata: bool) -> dict 
         return {"phase": "pred", "date": d,
                 "title": f"【AI予想】{name}{y} 全頭診断と買い目・{span}の傾向", "h1": f"{name}{y} AI予想と傾向（{g}）",
                 "desc": f"{name}{y}（{weekly.day_jp(d)}・{where}）のAI予想は◎{hon}{B.horse_name(p, hon)}。全頭の評価点・印・買い目と、{span}の傾向をまとめている。"}
+    pe = weekly.pre_eval_head(slug)
+    if pe and pe["date"] == d:  # 枠順が出る前の「AIの事前評価」を出している（出走馬・枠順の確定後は、下の題名に譲る）
+        return {"phase": "pre", "date": d,
+                "title": f"{name}{y} AI予想｜{pe['kind']}{pe['n']}頭の事前評価と{span}の傾向", "h1": f"{name}{y} AI予想・事前評価と傾向（{g}）",
+                "desc": f"{name}{y}（{weekly.day_jp(d)}・{where}）のAIの事前評価。暫定の上位は{'、'.join(pe['top'])}。"
+                        f"{pe['kind']}{pe['n']}頭を枠順が出る前に採点した。確定版のAI予想は{weekly.publish_when(d)}。"}
     if et:  # 出走予定馬（JRA発表）が出ていて、予想はまだ
         return {"phase": "pre", "date": d, "title": f"{et[0]}とAI予想・{span}の傾向", "h1": f"{et[0]}とAI予想（{g}）", "desc": et[1]}
     md = f"{int(d[4:6])}月{int(d[6:8])}日"
@@ -384,7 +390,7 @@ def build_pages(B, by_date: dict, today: str) -> dict[str, str]:
         h1 = ph["h1"] if ph else (et[0] + "とAI予想（" + g + "）" if et else name + " AI予想と傾向（" + g + "）")
         body = (f"<p class='crumb'><a href='/'>トップ</a> › <a href='/graded/'>重賞</a> › {esc(name)}</p>"
                 f"<h1>{esc(h1)}</h1>{B.banner(_pic_banner(B, p0, d0), name)}<p class='answer'>{esc(lead)}</p>"
-                + _next(slug) + weekly.live_section(slug) + feature_notice(esc, name, feats) + gdata_notice(esc, slug) + race_guide_html(B, slug) +
+                + _next(slug) + weekly.pre_eval_section(slug) + weekly.live_section(slug) + feature_notice(esc, name, feats) + gdata_notice(esc, slug) + race_guide_html(B, slug) +
                 f"<section class='card'><h2>年ごとのAI予想と結果</h2><ul class='days'>{''.join(lis)}</ul></section>"
                 f"<p class='meta'>毎年このページに追加される。最新の予想はレース当日の昼（重賞は前日夜にも）公開。</p>"
                 + B.aff_line("nar" if str(g).startswith("Jpn") or not str(g).startswith(("G", "J")) else "jra")
@@ -395,7 +401,7 @@ def build_pages(B, by_date: dict, today: str) -> dict[str, str]:
             {"@type": "ListItem", "position": 3, "name": name, "item": B.BASE_URL + path}]}
         title = (ph["title"] if ph else f"{et[0]}とAI予想・過去の結果" if et else f"{name}の傾向・過去の結果とAI予想の記録")
         write(path, page(f"{title}｜{B.SITE_NAME}", body, path, desc=(ph["desc"] if ph else et[1] if et else lead)[:120], head_extra=jsonld(ld)))
-        lastmod[path] = max(iso(items[0][0]), weekly.entries_date(slug), _phase_day(ph))
+        lastmod[path] = max(iso(items[0][0]), weekly.entries_date(slug), weekly.pre_eval_date(slug), _phase_day(ph))
         rows_all.append((latest[0], latest[1], name, g, slug))
     # 予想がまだ無い重賞も、ガイドがあればページを作る（レース前から検索の受け皿にする）
     guide_only = []
@@ -410,7 +416,7 @@ def build_pages(B, by_date: dict, today: str) -> dict[str, str]:
         h1 = ph["h1"] if ph else (et[0] + "と傾向（" + g + "）" if et else name + "の傾向とレースガイド（" + g + "）")
         body = (f"<p class='crumb'><a href='/'>トップ</a> › <a href='/graded/'>重賞</a> › {esc(name)}</p>"
                 f"<h1>{esc(h1)}</h1><p class='answer'>{esc(gd.get('lead', ''))}</p>"
-                + _next(slug) + weekly.live_section(slug) + feature_notice(esc, name, feats) + gdata_notice(esc, slug) + race_guide_html(B, slug, show_lead=not gd.get("lead"))
+                + _next(slug) + weekly.pre_eval_section(slug) + weekly.live_section(slug) + feature_notice(esc, name, feats) + gdata_notice(esc, slug) + race_guide_html(B, slug, show_lead=not gd.get("lead"))
                 + "<p class='meta'>このレースのAI予想（全頭の評価点・印・買い目）は、レースの前日夜または当日昼にこのページに追加される。</p>")
         body += B.aff_line("nar" if str(g).startswith("Jpn") or not str(g).startswith(("G", "J")) else "jra")
         body += B.share_links(B.BASE_URL + path, f"{name}の傾向とレースガイド（{g}）", f"競馬全頭ログ,{name.replace('(', '').replace(')', '')}")
@@ -420,7 +426,7 @@ def build_pages(B, by_date: dict, today: str) -> dict[str, str]:
             {"@type": "ListItem", "position": 3, "name": name, "item": B.BASE_URL + path}]}
         title = ph["title"] if ph else (f"{et[0]}と傾向・過去の結果" if et else f"{name}の傾向・過去の結果とレースガイド")
         write(path, page(f"{title}｜{B.SITE_NAME}", body, path, desc=(ph["desc"] if ph else et[1] if et else gd.get("lead", ""))[:120], head_extra=jsonld(ld)))
-        lastmod[path] = max(gd.get("updated") or "", weekly.entries_date(slug), _phase_day(ph)) or None
+        lastmod[path] = max(gd.get("updated") or "", weekly.entries_date(slug), weekly.pre_eval_date(slug), _phase_day(ph)) or None
         guide_only.append((slug, name, g, venue))
     rows_all.sort(key=lambda x: (x[0], x[1]["_race"].get("post_time") or ""), reverse=True)
     upcoming = [r for r in rows_all if r[0] >= today]

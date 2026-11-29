@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       script:
-        description: "jra_cards / rakuten / parse_rakuten / jra"
+        description: "jra_cards / rakuten / parse_rakuten / jra / pre_eval（G1の事前評価）/ jra_win5（WIN5の対象レース）など"
         required: true
       args:
         description: "引数（例：--date 20261025 --max-horses 40）"
@@ -33,7 +33,7 @@ jobs:
           SCRIPT: ${{ inputs.script }}
           ARGS: ${{ inputs.args }}
         run: |
-          case "$SCRIPT" in jra_cards|rakuten|parse_rakuten|jra|results|score|results_and_score|review_gen|article_gen|combo_odds|bets) ;; *) echo "unknown script"; exit 1;; esac
+          case "$SCRIPT" in jra_cards|rakuten|parse_rakuten|jra|results|score|results_and_score|review_gen|article_gen|combo_odds|bets|pre_eval|jra_win5) ;; *) echo "unknown script"; exit 1;; esac
           cd scraper
           if [ "$SCRIPT" = results_and_score ]; then python results.py $ARGS; python score.py $(echo $ARGS | grep -o -- "--date [0-9]*"); else python -u "$SCRIPT.py" $ARGS; fi
         continue-on-error: true
