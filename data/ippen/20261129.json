@@ -1,6 +1,6 @@
 {
  "date": "20261129",
- "updated": "2026-11-29 12:34",
+ "updated": "2026-11-29 12:57",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -694,8 +694,8 @@
     "field": 9,
     "popularity": 9
    },
-   "odds": 12.5,
-   "popularity": 7
+   "odds": 13.1,
+   "popularity": 6
   },
   {
    "race_id": "202611291106080104",
@@ -715,7 +715,7 @@
     "field": 11,
     "popularity": null
    },
-   "odds": 8.9,
+   "odds": 11.1,
    "popularity": 5
   },
   {
@@ -856,8 +856,8 @@
     "field": 10,
     "popularity": 7
    },
-   "odds": 3.6,
-   "popularity": 2
+   "odds": 7.6,
+   "popularity": 4
   },
   {
    "race_id": "202611290304170501",
@@ -877,8 +877,8 @@
     "field": 10,
     "popularity": 8
    },
-   "odds": 3.2,
-   "popularity": 1
+   "odds": 6.5,
+   "popularity": 3
   },
   {
    "race_id": "202611290304170501",
@@ -898,8 +898,8 @@
     "field": 10,
     "popularity": 4
    },
-   "odds": 46.0,
-   "popularity": 8
+   "odds": 28.6,
+   "popularity": 9
   },
   {
    "race_id": "202611290304170501",
@@ -919,7 +919,7 @@
     "field": 10,
     "popularity": 7
    },
-   "odds": 46.0,
+   "odds": 22.8,
    "popularity": 8
   },
   {
@@ -940,8 +940,8 @@
     "field": 10,
     "popularity": 3
    },
-   "odds": 46.0,
-   "popularity": 8
+   "odds": 45.7,
+   "popularity": 10
   },
   {
    "race_id": "jra_20261129_東京_09",
@@ -1087,8 +1087,8 @@
     "field": 10,
     "popularity": 7
    },
-   "odds": null,
-   "popularity": null
+   "odds": 20.9,
+   "popularity": 5
   },
   {
    "race_id": "202611290304170502",
@@ -1108,8 +1108,8 @@
     "field": 10,
     "popularity": 9
    },
-   "odds": null,
-   "popularity": null
+   "odds": 23.6,
+   "popularity": 7
   },
   {
    "race_id": "202611290304170502",
@@ -1120,7 +1120,8 @@
    "number": 6,
    "name": "ライデンファンタジ",
    "types": [
-    "rebound"
+    "rebound",
+    "aitop"
    ],
    "gap_days": 23,
    "last": {
@@ -1129,8 +1130,29 @@
     "field": 10,
     "popularity": 5
    },
-   "odds": null,
-   "popularity": null
+   "odds": 37.7,
+   "popularity": 8
+  },
+  {
+   "race_id": "202611290304170502",
+   "results_key": "202611290304170502",
+   "venue": "帯広ば",
+   "race_no": 2,
+   "post_time": "14:20",
+   "number": 9,
+   "name": "ミスターボブオ",
+   "types": [
+    "letdown"
+   ],
+   "gap_days": 21,
+   "last": {
+    "date": "2026-11-08",
+    "finish": 6,
+    "field": 10,
+    "popularity": 3
+   },
+   "odds": 20.9,
+   "popularity": 5
   },
   {
    "race_id": "jra_20261129_東京_10",
