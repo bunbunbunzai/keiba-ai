@@ -1,0 +1,178 @@
+{
+ "rows": [
+  {
+   "finish": "1",
+   "number": 5,
+   "name": "ヤコブセン",
+   "time": "3:24.5",
+   "margin": "",
+   "corners": "",
+   "last3f": null,
+   "popularity": 4
+  },
+  {
+   "finish": "2",
+   "number": 4,
+   "name": "アレナリア",
+   "time": "3:25.0",
+   "margin": "３",
+   "corners": "",
+   "last3f": null,
+   "popularity": 5
+  },
+  {
+   "finish": "3",
+   "number": 6,
+   "name": "ノーブルスカイ",
+   "time": "3:25.3",
+   "margin": "１ 3/4",
+   "corners": "",
+   "last3f": null,
+   "popularity": 1
+  },
+  {
+   "finish": "4",
+   "number": 2,
+   "name": "サトノドルチェ",
+   "time": "3:25.5",
+   "margin": "１ 1/4",
+   "corners": "",
+   "last3f": null,
+   "popularity": 2
+  },
+  {
+   "finish": "5",
+   "number": 7,
+   "name": "マイネルニコラス",
+   "time": "3:27.2",
+   "margin": "１０",
+   "corners": "",
+   "last3f": null,
+   "popularity": 6
+  },
+  {
+   "finish": "6",
+   "number": 3,
+   "name": "コスモマルーン",
+   "time": "3:27.6",
+   "margin": "２ 1/2",
+   "corners": "",
+   "last3f": null,
+   "popularity": 8
+  },
+  {
+   "finish": "7",
+   "number": 9,
+   "name": "ダブルジャッジ",
+   "time": "3:30.0",
+   "margin": "大差",
+   "corners": "",
+   "last3f": null,
+   "popularity": 7
+  },
+  {
+   "finish": "8",
+   "number": 8,
+   "name": "ビップジーニー",
+   "time": "3:30.1",
+   "margin": "１／２",
+   "corners": "",
+   "last3f": null,
+   "popularity": 3
+  },
+  {
+   "finish": "9",
+   "number": 1,
+   "name": "スノーリン",
+   "time": "3:37.7",
+   "margin": "大差",
+   "corners": "",
+   "last3f": null,
+   "popularity": 9
+  }
+ ],
+ "payouts": {
+  "単勝": [
+   {
+    "combo": "5",
+    "yen": 720,
+    "pop": 4
+   }
+  ],
+  "複勝": [
+   {
+    "combo": "5",
+    "yen": 170,
+    "pop": 4
+   },
+   {
+    "combo": "4",
+    "yen": 220,
+    "pop": 5
+   },
+   {
+    "combo": "6",
+    "yen": 110,
+    "pop": 1
+   }
+  ],
+  "枠連": [
+   {
+    "combo": "4-5",
+    "yen": 4610,
+    "pop": 15
+   }
+  ],
+  "ワイド": [
+   {
+    "combo": "4-5",
+    "yen": 870,
+    "pop": 12
+   },
+   {
+    "combo": "5-6",
+    "yen": 240,
+    "pop": 2
+   },
+   {
+    "combo": "4-6",
+    "yen": 360,
+    "pop": 4
+   }
+  ],
+  "馬連": [
+   {
+    "combo": "4-5",
+    "yen": 3190,
+    "pop": 12
+   }
+  ],
+  "馬単": [
+   {
+    "combo": "5-4",
+    "yen": 7350,
+    "pop": 24
+   }
+  ],
+  "3連複": [
+   {
+    "combo": "4-5-6",
+    "yen": 1380,
+    "pop": 4
+   }
+  ],
+  "3連単": [
+   {
+    "combo": "5-4-6",
+    "yen": 16630,
+    "pop": 59
+   }
+  ]
+ },
+ "source": "jra",
+ "date": "20261129",
+ "venue_code": "08",
+ "race_no": 5,
+ "url": "/JRADB/accessS.html?CNAME=pw01sde0108202605080520261129/A4",
+ "title": "レース結果 JRA"
+}
