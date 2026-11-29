@@ -123,12 +123,14 @@ export class Limits {
     const { checks } = body;
     for (const c of checks) {
       const row = this.sql.exec("SELECT n FROM c WHERE k = ?", c.k).toArray()[0];
-      if (row && row.n >= c.limit) return new Response(JSON.stringify({ ok: false, k: c.k }), { headers: JSON_HEADERS });
+      if ((row?.n ?? 0) >= c.limit) return Response.json({ ok: false, k: c.k, used: row?.n ?? 0 });
     }
     for (const c of checks) {
       this.sql.exec("INSERT INTO c (k, n, exp) VALUES (?, 1, ?) ON CONFLICT(k) DO UPDATE SET n = n + 1", c.k, now + c.ttl);
     }
-    return new Response(JSON.stringify({ ok: true }), { headers: JSON_HEADERS });
+    const counter = checks.find(c => c.k.startsWith("ip:"));
+    const used = counter ? this.sql.exec("SELECT n FROM c WHERE k=?", counter.k).toArray()[0].n : undefined;
+    return Response.json({ ok: true, used });
   }
 }
 
@@ -262,13 +264,13 @@ class AskError extends Error {
     this.publicStatus = publicStatus;
   }
 }
-function failed(env, req, err) {
+function failed(env, req, err, quota) {
   const receipt = crypto.randomUUID().slice(0, 8);
   const kind = err instanceof AskError ? err.kind : "internal";
   const status = err instanceof AskError ? err.status : 502;
   console.log(JSON.stringify({ status, kind, receipt }));
   const publicStatus = err instanceof AskError ? err.publicStatus : 502;
-  return reply(env, req, publicStatus, { error: "いまは答えられません。少し待ってからもう一度どうぞ。（受付番号 " + receipt + "）", receipt });
+  return reply(env, req, publicStatus, { error: "いまは答えられません。少し待ってからもう一度どうぞ。（受付番号 " + receipt + "）", receipt, ...(quota ? { quota } : {}) });
 }
 
 export default {
@@ -323,15 +325,17 @@ async function handle(req, env) {
     // 発走5分前を過ぎたら受け付けない（締め切り時刻はサイト側の data.post で決まる）（後出し防止と費用の節約）
     if (data.post && nowKey >= String(data.post) && !data.done) return reply(env, req, 410, { error: "発走5分前を過ぎたので、このレースの質問は受け付けていません。結果が出たら、ページの結果欄で全頭くんの振り返りが読めます。" });
     // 回数制限
+    const dailyLimit = positive(env.LIMIT_IP_DAY, 30);
     const chk = await lim.fetch("https://limits/", { method: "POST", body: JSON.stringify({ checks: [
       { k: `site:${day}`, limit: parseInt(env.LIMIT_SITE_DAY || "600", 10), ttl: 86400 },
-      { k: `ip:${ip}:${day}`, limit: parseInt(env.LIMIT_IP_DAY || "30", 10), ttl: 86400 },
+      { k: `ip:${ip}:${day}`, limit: dailyLimit, ttl: 86400 },
       { k: `ipm:${ip}:${minute}`, limit: parseInt(env.LIMIT_IP_MIN || "5", 10), ttl: 120 },
     ] }) });
     const cj = await chk.json();
+    const quota = { day: now.toISOString().slice(0, 10), used: cj.used, limit: dailyLimit };
     if (!cj.ok) {
-      const msg = cj.k.startsWith("site:") ? "今日は質問が多く、受付を終了しました。また明日どうぞ。" : cj.k.startsWith("ipm:") ? "続けての質問が多いようです。1分ほど待ってからどうぞ。" : "今日の質問は30回までです。また明日どうぞ。";
-      return reply(env, req, 429, { error: msg });
+      const msg = cj.k.startsWith("site:") ? "今日は質問が多く、受付を終了しました。また明日どうぞ。" : cj.k.startsWith("ipm:") ? "続けての質問が多いようです。1分ほど待ってからどうぞ。" : "今日の質問は" + dailyLimit + "回までです。また明日どうぞ。";
+      return reply(env, req, 429, { error: msg, ...(cj.k.startsWith("ip:") ? { quota } : {}) });
     }
     try {
       const conversation = async fields => (await lim.fetch("https://limits/", {
@@ -355,14 +359,14 @@ async function handle(req, env) {
         ans = await askClaude(env, data.context, q, held === 1, turns, budget);
       } catch (error) {
         if (!(error instanceof BudgetError)) throw error;
-        return reply(env, req, 429, { error: "質問の受付枠に達しました。時間をおいてもう一度お試しください。" });
+        return reply(env, req, 429, { error: "質問の受付枠に達しました。時間をおいてもう一度お試しください。", quota });
       } finally {
         if (budget.searchUsed !== null) await search({ used: budget.searchUsed });
       }
       if (!ans.text) throw new AskError("empty_answer", 502);
       const next = await conversation({ id: body.conversation, turn: { q, a: ans.text.slice(0, 600) } });
-      return reply(env, req, 200, { ...next, answer: ans.text, sources: ans.sources });
+      return reply(env, req, 200, { ...next, quota, answer: ans.text, sources: ans.sources });
     } catch (e) {
-      return failed(env, req, e);
+      return failed(env, req, e, quota);
     }
 }
