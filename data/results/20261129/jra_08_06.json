@@ -1,0 +1,138 @@
+{
+ "rows": [
+  {
+   "finish": "1",
+   "number": 8,
+   "name": "ロードマイラヴァー",
+   "time": "2:03.1",
+   "margin": "",
+   "corners": "",
+   "last3f": null,
+   "popularity": 2
+  },
+  {
+   "finish": "2",
+   "number": 4,
+   "name": "ドゥーンオール",
+   "time": "",
+   "margin": "ハナ",
+   "corners": "",
+   "last3f": null,
+   "popularity": 7
+  },
+  {
+   "finish": "3",
+   "number": 2,
+   "name": "ミッキーリチャード",
+   "time": "",
+   "margin": "クビ",
+   "corners": "",
+   "last3f": null,
+   "popularity": 4
+  },
+  {
+   "finish": "4",
+   "number": 1,
+   "name": "ゼヴィウス",
+   "time": "",
+   "margin": "アタマ",
+   "corners": "",
+   "last3f": null,
+   "popularity": 1
+  },
+  {
+   "finish": "5",
+   "number": 10,
+   "name": "リリークラウド",
+   "time": "",
+   "margin": "１",
+   "corners": "",
+   "last3f": null,
+   "popularity": 3
+  }
+ ],
+ "payouts": {
+  "単勝": [
+   {
+    "combo": "8",
+    "yen": 510,
+    "pop": 2
+   }
+  ],
+  "複勝": [
+   {
+    "combo": "8",
+    "yen": 230,
+    "pop": 2
+   },
+   {
+    "combo": "4",
+    "yen": 970,
+    "pop": 6
+   },
+   {
+    "combo": "2",
+    "yen": 460,
+    "pop": 4
+   }
+  ],
+  "枠連": [
+   {
+    "combo": "3-5",
+    "yen": 2210,
+    "pop": 8
+   }
+  ],
+  "ワイド": [
+   {
+    "combo": "4-8",
+    "yen": 1280,
+    "pop": 13
+   },
+   {
+    "combo": "2-8",
+    "yen": 630,
+    "pop": 6
+   },
+   {
+    "combo": "2-4",
+    "yen": 2190,
+    "pop": 20
+   }
+  ],
+  "馬連": [
+   {
+    "combo": "4-8",
+    "yen": 5190,
+    "pop": 14
+   }
+  ],
+  "馬単": [
+   {
+    "combo": "8-4",
+    "yen": 9100,
+    "pop": 24
+   }
+  ],
+  "3連複": [
+   {
+    "combo": "2-4-8",
+    "yen": 11020,
+    "pop": 32
+   }
+  ],
+  "3連単": [
+   {
+    "combo": "8-4-2",
+    "yen": 58890,
+    "pop": 145
+   }
+  ]
+ },
+ "source": "jra",
+ "date": "20261129",
+ "venue_code": "08",
+ "race_no": 6,
+ "url": "/JRADB/accessS.html?CNAME=pw01sde0108202605080620261129/59",
+ "title": "レース結果 JRA"
+}
