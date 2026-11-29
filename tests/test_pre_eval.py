@@ -204,6 +204,11 @@ def test_system_prompt_keeps_claims_inside_the_five_runs_given():
     assert "「材料」" in P.SYSTEM and "使わない" in P.SYSTEM
 
 
+def test_system_prompt_forbids_grades_for_past_races():
+    """過去のレースの格付け（G1・Jpn1など）は渡していない。帝王賞を「G1の帝王賞」と書かせない（今回のレースの格だけは渡している）。"""
+    assert "格付け" in P.SYSTEM and "渡していない" in P.SYSTEM
+
+
 # ---- 実行（保存・作り直し） ----
 class Ask:
     def __init__(self, reply):
