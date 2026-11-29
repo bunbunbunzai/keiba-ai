@@ -1,6 +1,6 @@
 {
  "date": "20261129",
- "updated": "2026-11-29 14:27",
+ "updated": "2026-11-29 14:32",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -2050,6 +2050,20 @@
    "venue": "帯広ば",
    "race_no": 5,
    "post_time": "16:00",
+   "number": 3,
+   "name": "タカラジーザス",
+   "types": [
+    "aitop"
+   ],
+   "odds": 7.6,
+   "popularity": 4
+  },
+  {
+   "race_id": "202611290304170505",
+   "results_key": "202611290304170505",
+   "venue": "帯広ば",
+   "race_no": 5,
+   "post_time": "16:00",
    "number": 4,
    "name": "ホクセイタケコ",
    "types": [
@@ -2062,8 +2076,8 @@
     "field": 9,
     "popularity": 7
    },
-   "odds": null,
-   "popularity": null
+   "odds": 50.0,
+   "popularity": 9
   },
   {
    "race_id": "202611290304170505",
@@ -2083,8 +2097,8 @@
     "field": 10,
     "popularity": 8
    },
-   "odds": null,
-   "popularity": null
+   "odds": 33.3,
+   "popularity": 7
   },
   {
    "race_id": "202611292218150305",
