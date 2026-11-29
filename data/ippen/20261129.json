@@ -1,6 +1,6 @@
 {
  "date": "20261129",
- "updated": "2026-11-29 13:46",
+ "updated": "2026-11-29 13:51",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -1408,7 +1408,7 @@
     "field": 9,
     "popularity": 8
    },
-   "odds": 14.8,
+   "odds": 14.3,
    "popularity": 7
   },
   {
@@ -1429,8 +1429,8 @@
     "field": 10,
     "popularity": 7
    },
-   "odds": 59.2,
-   "popularity": 10
+   "odds": 42.9,
+   "popularity": 9
   },
   {
    "race_id": "202611290304170503",
@@ -1471,7 +1471,7 @@
     "field": 10,
     "popularity": 5
    },
-   "odds": 13.1,
+   "odds": 12.8,
    "popularity": 6
   },
   {
@@ -1492,8 +1492,8 @@
     "field": 9,
     "popularity": 5
    },
-   "odds": 9.8,
-   "popularity": 3
+   "odds": 9.2,
+   "popularity": 2
   },
   {
    "race_id": "jra_20261129_東京_11",
@@ -1755,6 +1755,27 @@
    },
    "odds": 7.8,
    "popularity": 5
+  },
+  {
+   "race_id": "202611293230140501",
+   "results_key": "202611293230140501",
+   "venue": "佐賀",
+   "race_no": 1,
+   "post_time": "15:15",
+   "number": 9,
+   "name": "セイウンコハルタ",
+   "types": [
+    "letdown"
+   ],
+   "gap_days": 14,
+   "last": {
+    "date": "2026-11-15",
+    "finish": 6,
+    "field": 8,
+    "popularity": 3
+   },
+   "odds": 11.4,
+   "popularity": 7
   },
   {
    "race_id": "202611290304170504",
