@@ -1,0 +1,138 @@
+{
+ "rows": [
+  {
+   "finish": "1",
+   "number": 8,
+   "name": "コナパームス",
+   "time": "1:25.6",
+   "margin": "",
+   "corners": "",
+   "last3f": null,
+   "popularity": 1
+  },
+  {
+   "finish": "2",
+   "number": 3,
+   "name": "ナムラアラバイ",
+   "time": "",
+   "margin": "ハナ",
+   "corners": "",
+   "last3f": null,
+   "popularity": 2
+  },
+  {
+   "finish": "3",
+   "number": 7,
+   "name": "ドッグズノーズ",
+   "time": "",
+   "margin": "１",
+   "corners": "",
+   "last3f": null,
+   "popularity": 8
+  },
+  {
+   "finish": "4",
+   "number": 1,
+   "name": "カヤドーシュバルツ",
+   "time": "",
+   "margin": "３",
+   "corners": "",
+   "last3f": null,
+   "popularity": 10
+  },
+  {
+   "finish": "5",
+   "number": 6,
+   "name": "トラストユウゼン",
+   "time": "",
+   "margin": "１ 3/4",
+   "corners": "",
+   "last3f": null,
+   "popularity": 9
+  }
+ ],
+ "payouts": {
+  "単勝": [
+   {
+    "combo": "8",
+    "yen": 160,
+    "pop": 1
+   }
+  ],
+  "複勝": [
+   {
+    "combo": "8",
+    "yen": 110,
+    "pop": 1
+   },
+   {
+    "combo": "3",
+    "yen": 160,
+    "pop": 2
+   },
+   {
+    "combo": "7",
+    "yen": 600,
+    "pop": 8
+   }
+  ],
+  "枠連": [
+   {
+    "combo": "3-6",
+    "yen": 460,
+    "pop": 2
+   }
+  ],
+  "ワイド": [
+   {
+    "combo": "3-8",
+    "yen": 210,
+    "pop": 1
+   },
+   {
+    "combo": "7-8",
+    "yen": 890,
+    "pop": 12
+   },
+   {
+    "combo": "3-7",
+    "yen": 2030,
+    "pop": 20
+   }
+  ],
+  "馬連": [
+   {
+    "combo": "3-8",
+    "yen": 450,
+    "pop": 1
+   }
+  ],
+  "馬単": [
+   {
+    "combo": "8-3",
+    "yen": 620,
+    "pop": 1
+   }
+  ],
+  "3連複": [
+   {
+    "combo": "3-7-8",
+    "yen": 3810,
+    "pop": 15
+   }
+  ],
+  "3連単": [
+   {
+    "combo": "8-3-7",
+    "yen": 8820,
+    "pop": 31
+   }
+  ]
+ },
+ "source": "jra",
+ "date": "20261129",
+ "venue_code": "05",
+ "race_no": 3,
+ "url": "/JRADB/accessS.html?CNAME=pw01sde0105202605080320261129/5C",
+ "title": "レース結果 JRA"
+}
