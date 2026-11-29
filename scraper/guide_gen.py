@@ -31,6 +31,10 @@ TOPICS = [
     ("yosan-kimekata", "馬券の予算の決め方：無理なく楽しむためのルールと相談窓口"),
 ]
 
+# 記事の挿絵（site/assets/<名前>.jpg）。無いテーマは挿絵なし
+HERO = {"keibajo-kansen": "col-kansen", "paddock-mikata": "col-paddock", "jra-baken-kaikata": "col-net-touhyou",
+        "chiho-baken-kaikata": "col-chihou-today"}
+
 SYSTEM = (
     "あなたは競馬の入門書の編集者。指定されたテーマで、競馬を始めたばかりの人向けのガイド記事を書く。"
     "制度・手順・年齢制限・購入方法・サービス名などの事実は web_search で主催者（JRA・地方競馬の主催者）や公式サービスの情報を調べ、確かめられたことだけを書く。"
@@ -89,7 +93,7 @@ def main() -> None:
         body += [f"※ 公開情報をもとにAIがまとめた記事（{today}時点）。制度や手順は変わることがあるので、正式な情報は主催者の公式サイトで確認してほしい。馬券の購入は20歳から。"]
         one = lambda s: clean(s).replace("\n", " ")
         fm = ["---", f"title: {one(title)}", f"description: {one(j.get('description', ''))}", f"lead: {one(j['lead'])}",
-              f"date: {today}", "draft: false", f"order: {i + 1}", "series: guide", "---", ""]
+              f"date: {today}", "draft: false", f"order: {i + 1}", "series: guide"] + ([f"hero: {HERO[slug]}"] if slug in HERO else []) + ["---", ""]
         f.write_text("\n".join(fm + body) + "\n", encoding="utf-8")
         made += 1
         print("ok", slug, "searches", res["searches"], "sources", len(srcs), flush=True)

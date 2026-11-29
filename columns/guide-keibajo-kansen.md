@@ -6,6 +6,7 @@ date: 2026-11-06
 draft: false
 order: 7
 series: guide
+hero: col-kansen
 ---
 
 ## 出かける前に開催日と入場方法を確認する

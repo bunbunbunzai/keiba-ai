@@ -6,6 +6,7 @@ date: 2026-11-06
 draft: false
 order: 6
 series: guide
+hero: col-paddock
 ---
 
 ## パドックとは何か

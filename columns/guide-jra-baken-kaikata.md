@@ -6,6 +6,7 @@ date: 2026-11-06
 draft: false
 order: 2
 series: guide
+hero: col-net-touhyou
 ---
 
 ## 最初に知っておきたいこと：馬券は20歳から

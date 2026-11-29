@@ -127,7 +127,7 @@ SRC = """## 出典
 
 def write(slug, title, desc, lead, order, body):
     fm = (f"---\ntitle: {title}\ndescription: {desc}\nlead: {lead}\ndate: {PUBLISHED}\n" + (f"updated: {TODAY}\n" if TODAY > PUBLISHED else "")
-          + f"draft: false\norder: {order}\nseries: arima2026\nhero: g-turf-winter\n---\n")
+          + f"draft: false\norder: {order}\nseries: arima2026\nhero: col-arima-vote\n---\n")
     links = "\n".join(l for l in LINKS.splitlines() if f"/column/{slug}/" not in l)
     (ROOT / "columns" / f"{slug}.md").write_text(fm + body.rstrip() + "\n\n" + links + "\n\n" + SRC, encoding="utf-8")
     print(slug, len(body))

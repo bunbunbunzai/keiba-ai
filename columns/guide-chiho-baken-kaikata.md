@@ -6,6 +6,7 @@ date: 2026-11-06
 draft: false
 order: 3
 series: guide
+hero: col-chihou-today
 ---
 
 ## 地方競馬はネットでも馬券を買える

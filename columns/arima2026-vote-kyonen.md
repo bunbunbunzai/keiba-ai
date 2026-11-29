@@ -6,7 +6,7 @@ date: 2026-11-19
 draft: false
 order: 5
 series: arima2026
-hero: g-turf-winter
+hero: col-arima-vote
 ---
 ## 昨年の上位20頭と、今年のJRA重賞の成績
 

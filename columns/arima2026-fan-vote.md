@@ -7,7 +7,7 @@ updated: 2026-11-26
 draft: false
 order: 2
 series: arima2026
-hero: g-turf-winter
+hero: col-arima-vote
 ---
 ## 2026年の日程
 

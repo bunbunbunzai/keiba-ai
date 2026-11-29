@@ -6,7 +6,7 @@ date: 2026-11-19
 draft: false
 order: 6
 series: arima2026
-hero: g-turf-winter
+hero: col-arima-vote
 ---
 ## 中山の重賞で成績の良い馬
 

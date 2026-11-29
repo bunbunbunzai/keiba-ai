@@ -6,7 +6,7 @@ date: 2026-11-19
 draft: false
 order: 4
 series: arima2026
-hero: g-turf-winter
+hero: col-arima-vote
 ---
 ## この記事で紹介する馬
 
