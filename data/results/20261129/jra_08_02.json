@@ -1,0 +1,188 @@
+{
+ "rows": [
+  {
+   "finish": "1",
+   "number": 9,
+   "name": "ガランテリア",
+   "time": "1:47.6",
+   "margin": "",
+   "corners": "1-1",
+   "last3f": 34.8,
+   "popularity": 4
+  },
+  {
+   "finish": "2",
+   "number": 8,
+   "name": "アルフレッド",
+   "time": "1:48.0",
+   "margin": "２ 1/2",
+   "corners": "2-2",
+   "last3f": 35.1,
+   "popularity": 5
+  },
+  {
+   "finish": "3",
+   "number": 4,
+   "name": "エイシンジュゲム",
+   "time": "1:48.0",
+   "margin": "クビ",
+   "corners": "4-3",
+   "last3f": 34.7,
+   "popularity": 1
+  },
+  {
+   "finish": "4",
+   "number": 1,
+   "name": "エスヴェドラ",
+   "time": "1:48.2",
+   "margin": "１",
+   "corners": "6-7",
+   "last3f": 34.2,
+   "popularity": 6
+  },
+  {
+   "finish": "5",
+   "number": 5,
+   "name": "ナムラサフラン",
+   "time": "1:48.5",
+   "margin": "２",
+   "corners": "8-8",
+   "last3f": 34.3,
+   "popularity": 8
+  },
+  {
+   "finish": "6",
+   "number": 2,
+   "name": "サウンドファイト",
+   "time": "1:48.6",
+   "margin": "３／４",
+   "corners": "5-5",
+   "last3f": 34.9,
+   "popularity": 2
+  },
+  {
+   "finish": "7",
+   "number": 3,
+   "name": "マイフレダ",
+   "time": "1:48.7",
+   "margin": "３／４",
+   "corners": "6-6",
+   "last3f": 34.9,
+   "popularity": 10
+  },
+  {
+   "finish": "8",
+   "number": 10,
+   "name": "オミゴト",
+   "time": "1:49.3",
+   "margin": "３ 1/2",
+   "corners": "3-4",
+   "last3f": 36.1,
+   "popularity": 7
+  },
+  {
+   "finish": "9",
+   "number": 6,
+   "name": "ケーリュケイオン",
+   "time": "1:49.5",
+   "margin": "１ 1/2",
+   "corners": "9-9",
+   "last3f": 35.2,
+   "popularity": 3
+  },
+  {
+   "finish": "10",
+   "number": 7,
+   "name": "アルファマロン",
+   "time": "1:50.1",
+   "margin": "３ 1/2",
+   "corners": "9-10",
+   "last3f": 35.6,
+   "popularity": 9
+  }
+ ],
+ "payouts": {
+  "単勝": [
+   {
+    "combo": "9",
+    "yen": 670,
+    "pop": 4
+   }
+  ],
+  "複勝": [
+   {
+    "combo": "9",
+    "yen": 210,
+    "pop": 3
+   },
+   {
+    "combo": "8",
+    "yen": 420,
+    "pop": 5
+   },
+   {
+    "combo": "4",
+    "yen": 110,
+    "pop": 1
+   }
+  ],
+  "枠連": [
+   {
+    "combo": "7-8",
+    "yen": 4980,
+    "pop": 11
+   }
+  ],
+  "ワイド": [
+   {
+    "combo": "8-9",
+    "yen": 1600,
+    "pop": 17
+   },
+   {
+    "combo": "4-9",
+    "yen": 300,
+    "pop": 2
+   },
+   {
+    "combo": "4-8",
+    "yen": 670,
+    "pop": 7
+   }
+  ],
+  "馬連": [
+   {
+    "combo": "8-9",
+    "yen": 7740,
+    "pop": 16
+   }
+  ],
+  "馬単": [
+   {
+    "combo": "9-8",
+    "yen": 13400,
+    "pop": 26
+   }
+  ],
+  "3連複": [
+   {
+    "combo": "4-8-9",
+    "yen": 4680,
+    "pop": 13
+   }
+  ],
+  "3連単": [
+   {
+    "combo": "9-8-4",
+    "yen": 54330,
+    "pop": 113
+   }
+  ]
+ },
+ "source": "jra",
+ "date": "20261129",
+ "venue_code": "08",
+ "race_no": 2,
+ "url": "/JRADB/accessS.html?CNAME=pw01sde0108202605080220261129/85",
+ "title": "レース結果 JRA"
+}
