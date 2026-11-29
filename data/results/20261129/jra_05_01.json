@@ -1,0 +1,138 @@
+{
+ "rows": [
+  {
+   "finish": "1",
+   "number": 8,
+   "name": "ダノンアイコニック",
+   "time": "1:38.0",
+   "margin": "",
+   "corners": "",
+   "last3f": null,
+   "popularity": 1
+  },
+  {
+   "finish": "2",
+   "number": 5,
+   "name": "シュートザワークス",
+   "time": "",
+   "margin": "３ 1/2",
+   "corners": "",
+   "last3f": null,
+   "popularity": 2
+  },
+  {
+   "finish": "3",
+   "number": 13,
+   "name": "アイデアルカット",
+   "time": "",
+   "margin": "クビ",
+   "corners": "",
+   "last3f": null,
+   "popularity": 7
+  },
+  {
+   "finish": "4",
+   "number": 15,
+   "name": "コペルニクス",
+   "time": "",
+   "margin": "ハナ",
+   "corners": "",
+   "last3f": null,
+   "popularity": 4
+  },
+  {
+   "finish": "5",
+   "number": 6,
+   "name": "アイアンマン",
+   "time": "",
+   "margin": "３ 1/2",
+   "corners": "",
+   "last3f": null,
+   "popularity": 14
+  }
+ ],
+ "payouts": {
+  "単勝": [
+   {
+    "combo": "8",
+    "yen": 140,
+    "pop": 1
+   }
+  ],
+  "複勝": [
+   {
+    "combo": "8",
+    "yen": 110,
+    "pop": 1
+   },
+   {
+    "combo": "5",
+    "yen": 130,
+    "pop": 2
+   },
+   {
+    "combo": "13",
+    "yen": 320,
+    "pop": 7
+   }
+  ],
+  "枠連": [
+   {
+    "combo": "3-4",
+    "yen": 280,
+    "pop": 1
+   }
+  ],
+  "ワイド": [
+   {
+    "combo": "5-8",
+    "yen": 150,
+    "pop": 1
+   },
+   {
+    "combo": "8-13",
+    "yen": 620,
+    "pop": 8
+   },
+   {
+    "combo": "5-13",
+    "yen": 1420,
+    "pop": 17
+   }
+  ],
+  "馬連": [
+   {
+    "combo": "5-8",
+    "yen": 260,
+    "pop": 1
+   }
+  ],
+  "馬単": [
+   {
+    "combo": "8-5",
+    "yen": 380,
+    "pop": 1
+   }
+  ],
+  "3連複": [
+   {
+    "combo": "5-8-13",
+    "yen": 2300,
+    "pop": 7
+   }
+  ],
+  "3連単": [
+   {
+    "combo": "8-5-13",
+    "yen": 4990,
+    "pop": 13
+   }
+  ]
+ },
+ "source": "jra",
+ "date": "20261129",
+ "venue_code": "05",
+ "race_no": 1,
+ "url": "/JRADB/accessS.html?CNAME=pw01sde0105202605080120261129/F2",
+ "title": "レース結果 JRA"
+}
