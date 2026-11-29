@@ -1,0 +1,218 @@
+{
+ "rows": [
+  {
+   "finish": "1",
+   "number": 11,
+   "name": "ラヴェニュー",
+   "time": "1:58.4",
+   "margin": "",
+   "corners": "",
+   "last3f": null,
+   "popularity": 2
+  },
+  {
+   "finish": "2",
+   "number": 1,
+   "name": "アナザーフェイス",
+   "time": "1:58.5",
+   "margin": "３／４",
+   "corners": "",
+   "last3f": null,
+   "popularity": 3
+  },
+  {
+   "finish": "3",
+   "number": 10,
+   "name": "コンフォルツァ",
+   "time": "1:58.8",
+   "margin": "１ 3/4",
+   "corners": "",
+   "last3f": null,
+   "popularity": 4
+  },
+  {
+   "finish": "4",
+   "number": 3,
+   "name": "アローメタル",
+   "time": "1:59.4",
+   "margin": "３ 1/2",
+   "corners": "",
+   "last3f": null,
+   "popularity": 1
+  },
+  {
+   "finish": "5",
+   "number": 6,
+   "name": "ウインドラート",
+   "time": "1:59.5",
+   "margin": "１／２",
+   "corners": "",
+   "last3f": null,
+   "popularity": 11
+  },
+  {
+   "finish": "6",
+   "number": 7,
+   "name": "ブラックハヤテ",
+   "time": "1:59.5",
+   "margin": "アタマ",
+   "corners": "",
+   "last3f": null,
+   "popularity": 8
+  },
+  {
+   "finish": "7",
+   "number": 4,
+   "name": "コスモアチーブ",
+   "time": "1:59.6",
+   "margin": "アタマ",
+   "corners": "",
+   "last3f": null,
+   "popularity": 6
+  },
+  {
+   "finish": "8",
+   "number": 9,
+   "name": "サラコスティ",
+   "time": "1:59.9",
+   "margin": "２",
+   "corners": "",
+   "last3f": null,
+   "popularity": 5
+  },
+  {
+   "finish": "9",
+   "number": 5,
+   "name": "マテンロウギフト",
+   "time": "1:59.9",
+   "margin": "ハナ",
+   "corners": "",
+   "last3f": null,
+   "popularity": 9
+  },
+  {
+   "finish": "10",
+   "number": 8,
+   "name": "ストレートブラック",
+   "time": "1:59.9",
+   "margin": "クビ",
+   "corners": "",
+   "last3f": null,
+   "popularity": 10
+  },
+  {
+   "finish": "11",
+   "number": 13,
+   "name": "ビッグデイメイク",
+   "time": "2:00.1",
+   "margin": "１",
+   "corners": "",
+   "last3f": null,
+   "popularity": 13
+  },
+  {
+   "finish": "12",
+   "number": 2,
+   "name": "カフェアローロ",
+   "time": "2:00.1",
+   "margin": "ハナ",
+   "corners": "",
+   "last3f": null,
+   "popularity": 12
+  },
+  {
+   "finish": "13",
+   "number": 12,
+   "name": "アッカン",
+   "time": "2:00.2",
+   "margin": "１／２",
+   "corners": "",
+   "last3f": null,
+   "popularity": 7
+  }
+ ],
+ "payouts": {
+  "単勝": [
+   {
+    "combo": "11",
+    "yen": 340,
+    "pop": 2
+   }
+  ],
+  "複勝": [
+   {
+    "combo": "11",
+    "yen": 150,
+    "pop": 2
+   },
+   {
+    "combo": "1",
+    "yen": 200,
+    "pop": 5
+   },
+   {
+    "combo": "10",
+    "yen": 190,
+    "pop": 3
+   }
+  ],
+  "枠連": [
+   {
+    "combo": "1-7",
+    "yen": 620,
+    "pop": 2
+   }
+  ],
+  "ワイド": [
+   {
+    "combo": "1-11",
+    "yen": 360,
+    "pop": 2
+   },
+   {
+    "combo": "10-11",
+    "yen": 500,
+    "pop": 6
+   },
+   {
+    "combo": "1-10",
+    "yen": 710,
+    "pop": 9
+   }
+  ],
+  "馬連": [
+   {
+    "combo": "1-11",
+    "yen": 570,
+    "pop": 2
+   }
+  ],
+  "馬単": [
+   {
+    "combo": "11-1",
+    "yen": 1290,
+    "pop": 4
+   }
+  ],
+  "3連複": [
+   {
+    "combo": "1-10-11",
+    "yen": 2320,
+    "pop": 6
+   }
+  ],
+  "3連単": [
+   {
+    "combo": "11-1-10",
+    "yen": 7520,
+    "pop": 17
+   }
+  ]
+ },
+ "source": "jra",
+ "date": "20261129",
+ "venue_code": "05",
+ "race_no": 8,
+ "url": "/JRADB/accessS.html?CNAME=pw01sde0105202605080820261129/E5",
+ "title": "レース結果 JRA"
+}
