@@ -40,20 +40,38 @@ RACES = [
     dict(series="hjf2026", guide="hanshin-jf2026-guide", slug="hanshin-juvenile-fillies", name="阪神ジュベナイルフィリーズ", no=78, grade="G1", date="20261213",
          place="阪神競馬場 芝1600m（外回り・右回り）", place_s="阪神芝1600m", cond="2歳牝馬・馬齢（55kg）。最大18頭",
          about="2歳の牝馬だけが走るG1で、その年の2歳女王を決めるレース", kind="2yo", fillies=True, hero="g-turf-winter",
-         jra="https://www.jra.go.jp/keiba/g1/hjf.html"),
+         jra="https://www.jra.go.jp/keiba/g1/hjf.html",
+         # JRAの公式発表の日程（2026-11-29確認）。無い年は曜日の目安で書く
+         schedule=['- 特別登録の締め切り：中央馬・地方馬は第1回が11月30日（月）、第2回が12月10日（木）。外国馬は12月10日（木）', '- 出走馬の発表：12月10日（木）14時すぎ（馬番・枠番はまだ）', '- 枠順の発表：12月11日（金）9時すぎ', '- このサイトのAI予想：枠順の確定後、12月11日（金）の昼〜レースの前日の夜に公開']),
     dict(series="afs2026", guide="asahi-hai-fs2026-guide", slug="asahi-hai-fs", name="朝日杯フューチュリティステークス", no=78, grade="G1", date="20261220",
          place="阪神競馬場 芝1600m（外回り・右回り）", place_s="阪神芝1600m", cond="2歳の牡馬・牝馬・馬齢（牡馬56kg、牝馬55kg）。せん馬は出られない。最大18頭",
          about="2歳馬がマイルで争うG1で、2歳王者を決めるレース", kind="2yo", hero="g-turf-winter",
-         jra="https://www.jra.go.jp/keiba/g1/afs.html"),
+         jra="https://www.jra.go.jp/keiba/g1/afs.html",
+         # JRAの公式発表の日程（2026-11-29確認）。無い年は曜日の目安で書く
+         schedule=['- 特別登録の締め切り：中央馬・地方馬は第1回が12月6日（日）、第2回が12月17日（木）。外国馬は12月17日（木）', '- 出走馬の発表：12月17日（木）14時すぎ（馬番・枠番はまだ）', '- 枠順の発表：12月18日（金）9時すぎ', '- このサイトのAI予想：枠順の確定後、12月18日（金）の昼〜レースの前日の夜に公開']),
     dict(series="hopeful2026", guide="hopeful2026-guide", slug="hopeful-stakes", name="ホープフルステークス", no=43, grade="G1", date="20261226",
          place="中山競馬場 芝2000m（内回り・右回り）", place_s="中山芝2000m", cond="2歳の牡馬・牝馬・馬齢。せん馬は出られない。最大18頭",
          about="翌春の皐月賞と同じ舞台で行われる、2歳の中距離のG1", kind="2yo", long=True, hero="g-turf-winter",
-         jra="https://www.jra.go.jp/keiba/g1/hopeful/data.html"),
+         jra="https://www.jra.go.jp/keiba/g1/hopeful/data.html",
+         # JRAの公式発表の日程（2026-11-29確認）。無い年は曜日の目安で書く
+         schedule=['- 特別登録の締め切り：中央馬・地方馬は第1回が12月13日（日）、第2回が12月24日（木）。外国馬は12月24日（木）', '- 出走馬・枠順の発表：12月24日（木）14時すぎ（馬番・枠番付き）', '- このサイトのAI予想：枠順の確定後、12月25日（金）の昼〜レースの前日の夜に公開']),
     dict(series="daishogai2026", guide="nakayama-daishogai2026-guide", slug="nakayama-daishogai", name="中山大障害", no=149, grade="J・G1", date="20261226",
          place="中山競馬場 障害芝4100m（大障害コース）", place_s="中山障害4100m", cond="障害3歳以上オープン・定量（3歳61kg、4歳以上63kg、牝馬は2kg減）",
          about="春の中山グランドジャンプと並ぶ、障害レースの最高峰", kind="jump", hero="g-jump",
          jra="https://www.jra.go.jp/keiba/g1/daishogai.html"),
 ]
+
+
+# JRAの公式発表で確かめた補足（2026-11-29、記事の事実確認で確認）。自動の文より優先する
+GRADE_NOTE = {  # (重賞のslug, 年) → 格付けの欄に出す文
+    ("negishi-stakes", 2027): "2027年の格付けは公式発表前。G2昇格を申請中で、1月に審査予定",
+    ("ocean-stakes", 2027): "2027年の格付けは公式発表前。G2昇格を申請中で、1月に審査予定",
+}
+NOTICE = {  # 特集まとめのslug → 引用の冒頭（その年の競馬番組の発表で確かめた範囲）
+    "nakayama-kimpai2027-guide": "日付・場所・出走条件・負担重量は、JRAが発表した2027年の競馬番組による。",
+    "stayers-stakes2026-guide": "日付・出走条件・最大頭数は、JRAが発表した2026年の競馬番組による。場所・負担重量の説明は2025年までの内容。",
+    "hanshin-cup2026-guide": "日付・場所・出走条件・負担重量は、JRAが発表した2026年の競馬番組による。",
+}
 
 
 def dt(d: str) -> datetime:
@@ -128,13 +146,33 @@ def exists(slug: str) -> bool:
     return (COLS / f"{slug}.md").exists()
 
 
-def build(cfg: dict, all_: dict, K: dict) -> tuple[str, str, str, str]:
-    name, d, slug = cfg["name"], cfg["date"], cfg["slug"]
-    x = dt(d)
-    nom = (x - timedelta(days=(x.weekday() - 6) % 7 or 7)).strftime("%Y%m%d")  # その週の前の日曜（特別登録の締め切り）
+def schedule_lines(cfg: dict) -> tuple[list[str], str]:
+    """日程の行と、引用文に添える「（◯日ごろから）」。cfg に schedule（JRAの公式発表）があればそれを使う。"""
+    if cfg.get("schedule"):
+        return list(cfg["schedule"]), ""
+    x = dt(cfg["date"])
+    nom = (x - timedelta(days=(x.weekday() - 6) % 7 or 7)).strftime("%Y%m%d")  # その週の前の日曜（特別登録の締め切りの目安）
     # JRA：出走馬（馬番なし）はその週の木曜の16時すぎ、G1の枠順は金曜の9時すぎ（https://www.jra.go.jp/faq/pop02/2_2.html）
     thu = (x - timedelta(days=(x.weekday() - 3) % 7)).strftime("%Y%m%d")
     waku = (x - timedelta(days=(x.weekday() - 4) % 7)).strftime("%Y%m%d")
+    return ([f"- 特別登録の締め切り：{jp(nom)}（登録した馬はJRAが発表する）",
+             f"- 出走馬の確定：{jp(thu)}の夕方（馬番・枠番はまだ）", f"- 枠順の確定：{jp(waku)}の朝",
+             f"- このサイトのAI予想：枠順の確定後、{jp(waku)}の昼〜レースの前日の夜に公開"], f"（{jp(nom, False)}ごろから）")
+
+
+def fillies_sentence(rows: list, races: int) -> str:
+    """表の2歳重賞で3着以内に入った牝馬を、馬ごとに着順をまとめて書く（rows は [(レース名, 馬名, 着順)]）。"""
+    by: dict = {}
+    for race, name, fin in rows:
+        by.setdefault(name, []).append(f"{race}{fin}着")
+    names = list(by)
+    head = "、".join(f"{n}（{'、'.join(by[n])}）" for n in names[:12])
+    return f"表の{races}レースで3着以内に入った牝馬は{head}" + (f"など{len(names)}頭。" if len(names) > 12 else f"の{len(names)}頭。")
+
+
+def build(cfg: dict, all_: dict, K: dict) -> tuple[str, str, str, str]:
+    name, d, slug = cfg["name"], cfg["date"], cfg["slug"]
+    sched, hint = schedule_lines(cfg)
     P = past10(K, slug)
     s = stats(P)
     this = (K.get(slug) or {}).get(YEAR)
@@ -145,11 +183,9 @@ def build(cfg: dict, all_: dict, K: dict) -> tuple[str, str, str, str]:
     # ---- 本文 ----
     body = "## レースの基本情報\n\n"
     body += (f"- レース：第{cfg['no']}回{name}（{cfg['grade']}）\n- 日時：{YEAR}年{jp(d)}\n- 場所：{cfg['place']}\n- 条件：{cfg['cond']}\n"
-             f"- 特別登録の締め切り：{jp(nom)}（登録した馬はJRAが発表する）\n"
-             f"- 出走馬の確定：{jp(thu)}の夕方（馬番・枠番はまだ）\n- 枠順の確定：{jp(waku)}の朝\n"
-             f"- このサイトのAI予想：枠順の確定後、{jp(waku)}の昼〜レースの前日の夜に公開\n\n")
+             + "\n".join(sched) + "\n\n")
     if not done:
-        body += (f"> 登録馬・出走馬・枠順は、JRAの発表（{jp(nom, False)}ごろから）のあと、このページと[{name}のページ](/graded/{slug}/)に自動で載る。"
+        body += (f"> 登録馬・出走馬・枠順は、JRAの発表{hint}のあと、このページと[{name}のページ](/graded/{slug}/)に自動で載る。"
                  "レースが終わると、このページの冒頭に結果と払戻が自動で載る。\n\n")
     # レースが終わったら、結果（上位5頭・払戻・AIの◎の着順）はサイトを作るとき（site/weekly.py の result_box）に記事の冒頭へ自動で入る
     # 前哨戦
@@ -166,10 +202,9 @@ def build(cfg: dict, all_: dict, K: dict) -> tuple[str, str, str, str]:
             body += f"| {jp(r['date'], False)} | {ab(r)}（{r.get('grade', '')}） | {cell(0)} | {cell(1)} | {cell(2)} |\n"
         body += "\n"
         if cfg["kind"] == "2yo" and cfg.get("fillies"):
-            fw = [(r, t) for r in pr for t in top3(r) if t.get("sex") == "牝"]
+            fw = [(ab(r), t["name"], G.fin(t)) for r in pr for t in top3(r) if t.get("sex") == "牝"]
             if fw:
-                body += ("2歳重賞で3着以内に入った牝馬は" + "、".join(f"{t['name']}（{ab(r)}{G.fin(t)}着）" for r, t in fw[:10])
-                         + (f"など{len(fw)}頭。" if len(fw) > 10 else "。") + "\n\n")
+                body += fillies_sentence(fw, len(pr)) + "\n\n"
         if cfg["kind"] == "jump":
             wn = [top3(r)[0]["name"] for r in pr]
             body += (f"{YEAR}年の障害重賞は{len(pr)}レースで、勝ち馬は{len(set(wn))}頭" + ("（すべて違う馬）" if len(set(wn)) == len(wn) else "") + "。"
@@ -389,9 +424,9 @@ def build_next(cfg: dict, all_: dict, K: dict, today: str) -> tuple | None:
     else:
         body += "- 出走馬・枠順：JRAの発表のあと、このページに載る\n- このサイトのAI予想：枠順の確定後、レースの前日の夜までに公開\n\n"
     if not done:
-        body += (f"> 日付は、JRAが発表した{year}年の重賞の一覧による。"
+        body += ("> " + (NOTICE.get(gslug) or (f"日付は、JRAが発表した{year}年の重賞の一覧による。"
                  + (f"場所・出られる馬・負担重量は{year - 1}年までの内容で、" if has_g else "")
-                 + f"{year}年の正式な条件はJRAの発表で確かめてほしい。"
+                 + f"{year}年の正式な条件はJRAの発表で確かめてほしい。"))
                  + "登録馬・出走馬・枠順は、JRAの発表のあと、このページ" + (f"と[{name}のページ](/graded/{slug}/)" if has_g else "") + "に自動で載る。\n\n")
     # ---- 去年の結果 ----
     lt = top3(last) if G.runners(last) else []
@@ -416,10 +451,11 @@ def build_next(cfg: dict, all_: dict, K: dict, today: str) -> tuple | None:
             nm = f"[{ab(c)}](/graded/{ps}/)" if (DATA_DIR / "race_guides" / f"{ps}.json").exists() else ab(c)
             when = (f"{c['date'][:4]}年" if c["date"][:4] != str(year) else "") + jp(c["date"], False)
             t = top3(c) if G.runners(c) else []
+            gr = GRADE_NOTE.get((ps, int(c["date"][:4]))) or c.get("grade", "")
             if len(t) >= 3:
-                body += f"| {when} | {nm}（{c.get('grade', '')}） | {who(t[0])} | {who(t[1])} | {who(t[2])} |\n"
+                body += f"| {when} | {nm}（{gr}） | {who(t[0])} | {who(t[1])} | {who(t[2])} |\n"
             else:
-                body += f"| {when} | {nm}（{c.get('grade', '')}） | これから | - | - |\n"
+                body += f"| {when} | {nm}（{gr}） | これから | - | - |\n"
         body += "\n"
         if facts.get("主な前哨戦"):
             body += f"レースガイドでは、主な前哨戦を次のように説明している：{facts['主な前哨戦'].rstrip('。')}。\n\n"

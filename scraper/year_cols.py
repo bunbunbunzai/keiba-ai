@@ -57,6 +57,14 @@ def yen(v) -> str:
     return f"{v:,}円" if v else "―"
 
 
+def pay_txt(r: dict, kind: str) -> str:
+    """表の配当。同着で払戻が複数あるときは「4→11→14：84,350円／4→14→11：65,720円」のように全部書く。"""
+    v = [x for x in (r.get("pay") or {}).get(kind) or [] if x and x[1]]
+    if len(v) <= 1:
+        return yen(v[0][1] if v else None)
+    return "／".join(f"{str(c).replace('-', '→')}：{y:,}円" for c, y, *_ in v)
+
+
 def man(v: int) -> str:
     if v >= 10000:
         a, b = divmod(v, 10000)
@@ -133,7 +141,7 @@ def g1(year: int, rs: list[dict], sched: list[dict]) -> tuple:
     tbl = "| 日付 | レース | 勝ち馬（人気） | 2着 | 3着 | 勝ち馬の騎手 | 単勝 | 3連単 |\n|---|---|---|---|---|---|---|---|\n"
     for r in g:
         tbl += (f"| {md(r['date'])} | {name(r)} | {who(at(r, 1))} | {who(at(r, 2))} | {who(at(r, 3))} | "
-                f"{'・'.join(x['jockey'] for x in at(r, 1))} | {yen(pay(r, '単勝'))} | {yen(pay(r, '3連単'))} |\n")
+                f"{'・'.join(x['jockey'] for x in at(r, 1))} | {pay_txt(r, '単勝')} | {pay_txt(r, '3連単')} |\n")
     jg = [r for r in rs if r.get("grade") == "J・G1"]
     jt = ""
     if jg:
