@@ -508,15 +508,25 @@
       var views = document.createElement('div');
       views.className = 'rsim-views'; views.setAttribute('role', 'group'); views.setAttribute('aria-label', '見え方');
       views.innerHTML = '<button type="button" data-v="2d" aria-pressed="true">2D</button><button type="button" data-v="tv" aria-pressed="false">3D 中継</button>' +
-        '<button type="button" data-v="chase" aria-pressed="false">3D 並走</button><button type="button" data-v="top" aria-pressed="false">3D 上から</button>';
+        '<button type="button" data-v="chase" aria-pressed="false">3D 追走</button><button type="button" data-v="top" aria-pressed="false">3D 俯瞰</button>' +
+        '<button type="button" data-v="goal" aria-pressed="false">3D ゴール前</button>';
       card.querySelector('.rsim-ctl').appendChild(views);
-      var loading = null;
+      var loading = null, requestedView = '2d';
       var use = function (v) {
         var r = v === '2d' ? R2 : R3;
         if (!r) return;
         if (r !== R) {
+          var from = R.geom();
           R.show(false); R = r; R.show(true); R.resize();
           if (st && st.t === 0 && !raf) st = null; // 走る前ならゲートの並びを作り直す
+          else if (st && from) {
+            // Cache distances and lanes belong to the old canvas coordinate system.
+            var to = R.geom(), ratio = (to.lanes - 1) / Math.max(1, from.lanes - 1);
+            P.rf = formEnd(P, to);
+            st.far.fill(-1e9);
+            st.lane = st.lane.map(function (lane) { return lane * ratio; });
+            st.tgt = st.lane.map(function (lane) { return Math.round(Math.max(0, Math.min(to.lanes - 1, lane))); });
+          }
         }
         if (v !== '2d' && R3.setView) R3.setView(v);
         views.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.v === v ? 'true' : 'false'); });
@@ -543,9 +553,9 @@
       views.addEventListener('click', function (e) {
         var b = e.target.closest && e.target.closest('button');
         if (!b) return;
-        var v = b.dataset.v;
+        var v = requestedView = b.dataset.v;
         if (v === '2d' || R3) { use(v); return; }
-        load().then(function (ok) { if (ok) use(v); });
+        load().then(function (ok) { if (ok && requestedView === v) use(v); });
       });
     }
   }
