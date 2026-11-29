@@ -18,8 +18,8 @@ LEAGUE_PUBLIC = "0"
 PRIZES_ALLOWED = "0"
 # 「AI vs あなた」月間ランキングだけを一般公開する（2026-11-19〜）。"0" に戻すとプレビュー用のコードが必要になる
 VS_PUBLIC = "1"
-# 公式順位に必要な月間レース数。自分の成績は1戦から表示する
-VS_MIN_PICKS = "5"
+# 公式順位に必要な月間レース数。いったん下限なし（1）（2026-11-19の運営判断）。絞るときは 5 など。自分の成績は常に1戦から表示する
+VS_MIN_PICKS = "1"
 # 秘密の値（wrangler secret で登録。ここには書かない）：ADMIN_TOKEN、PREVIEW_CODE
 
 [triggers]

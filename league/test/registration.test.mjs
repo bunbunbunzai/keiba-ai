@@ -6,12 +6,12 @@ import { League, jstMs } from "../src/core.js";
 import { LeagueDO } from "../src/index.js";
 import { MIN_PICKS } from "../src/versus.js";
 
-test("正式順位の既定は月5戦。自分の成績は1戦から確認できる", () => {
+test("配備設定は下限なし（月1戦から公式順位）。コード上の既定は月5戦。自分の成績は1戦から確認できる", () => {
   assert.equal(MIN_PICKS, 5);
   assert.equal(LeagueDO.prototype.vsMin.call({ env: {} }), 5);
   assert.equal(LeagueDO.prototype.vsMin.call({ env: { VS_MIN_PICKS: "12" } }), 12);
   const config = readFileSync(new URL("../wrangler.toml", import.meta.url), "utf8");
-  assert.match(config, /^VS_MIN_PICKS = "5"$/m);
+  assert.match(config, /^VS_MIN_PICKS = "1"$/m);  // 運営判断（2026-11-19）で下限なし
   const page = readFileSync(new URL("../../site/versus.py", import.meta.url), "utf8");
   assert.match(page, /参加名義数/);
   const guide = readFileSync(new URL("../../worker/src/index.js", import.meta.url), "utf8");
