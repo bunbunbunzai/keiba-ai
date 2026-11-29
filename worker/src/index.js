@@ -195,7 +195,7 @@ async function askClaude(env, context, q, allowSearch, history, budget) {
       headers: { "x-api-key": env.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01", "content-type": "application/json" },
       body: JSON.stringify(body),
     });
-    if (!r.ok) throw new Error(`api ${r.status} ${(await r.text()).slice(0, 200)}`);
+    if (!r.ok) throw new AskError("upstream", r.status);
     j = await r.json();
     if (body.tools) {
       const count = j.usage?.server_tool_use?.web_search_requests;
@@ -218,8 +218,7 @@ async function askClaude(env, context, q, allowSearch, history, budget) {
     }
   }
   const text = texts.map((c) => c.text).join("").trim();
-  if (!text) console.log("empty answer", j.stop_reason, JSON.stringify(j.usage), content.map((c) => c.type).join(","));
-  return { text, sources, stop: j.stop_reason, types: content.map((c) => c.type).join(",") };
+  return { text, sources };
 }
 
 function buildMessages(context, q, history) {
@@ -255,14 +254,35 @@ async function readQuestion(req) {
   } finally { reader.releaseLock(); }
 }
 
+class AskError extends Error {
+  constructor(kind, status, publicStatus = 502) {
+    super(kind);
+    this.kind = kind;
+    this.status = status;
+    this.publicStatus = publicStatus;
+  }
+}
+function failed(env, req, err) {
+  const receipt = crypto.randomUUID().slice(0, 8);
+  const kind = err instanceof AskError ? err.kind : "internal";
+  const status = err instanceof AskError ? err.status : 502;
+  console.log(JSON.stringify({ status, kind, receipt }));
+  const publicStatus = err instanceof AskError ? err.publicStatus : 502;
+  return reply(env, req, publicStatus, { error: "いまは答えられません。少し待ってからもう一度どうぞ。（受付番号 " + receipt + "）", receipt });
+}
+
 export default {
   async fetch(req, env) {
+    try { return await handle(req, env); } catch (err) { return failed(env, req, err); }
+  },
+};
+async function handle(req, env) {
     if (req.headers.has("Origin") && !cors(env, req)["access-control-allow-origin"])
       return reply(env, req, 403, { error: "レースのページから質問してください。" });
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors(env, req) });
     const url = new URL(req.url);
     if (req.method !== "POST" || url.pathname !== "/ask") return reply(env, req, 404, { error: "not found" });
-    if (!env.ANTHROPIC_API_KEY) return reply(env, req, 503, { error: "この機能は準備中です。" });
+    if (!env.ANTHROPIC_API_KEY) throw new AskError("configuration", 503, 503);
     let body;
     if ((req.headers.get("content-type") || "").split(";")[0].trim().toLowerCase() !== "application/json")
       return reply(env, req, 415, { error: "質問を読み取れませんでした。" });
@@ -297,7 +317,8 @@ export default {
       res = await fetch(dataUrl, { cf: { cacheTtl: 300 } });
       if (res.ok) await cache.put(dataUrl, new Response(await res.clone().text(), { headers: { "content-type": "application/json", "cache-control": "max-age=300" } }));
     }
-    if (!res.ok) return reply(env, req, 404, { error: "このレースは、まだ予想が出ていないか、終わったレースのため質問できません。" });
+    if (res.status === 404 || res.status === 410) return reply(env, req, 404, { error: "このレースは、まだ予想が出ていないか、終わったレースのため質問できません。" });
+    if (!res.ok) throw new AskError("race_data", res.status);
     const data = await res.json();
     // 発走5分前を過ぎたら受け付けない（締め切り時刻はサイト側の data.post で決まる）（後出し防止と費用の節約）
     if (data.post && nowKey >= String(data.post) && !data.done) return reply(env, req, 410, { error: "発走5分前を過ぎたので、このレースの質問は受け付けていません。結果が出たら、ページの結果欄で全頭くんの振り返りが読めます。" });
@@ -338,12 +359,10 @@ export default {
       } finally {
         if (budget.searchUsed !== null) await search({ used: budget.searchUsed });
       }
-      const next = ans.text ? await conversation({ id: body.conversation, turn: { q, a: ans.text.slice(0, 600) } }) : {};
-      return reply(env, req, 200, { ...next, answer: ans.text || "うまく答えられませんでした。聞き方を変えて、もう一度どうぞ。", sources: ans.sources,
-        ...(ans.text ? {} : { debug: `${ans.stop}|${ans.types}` }) });
+      if (!ans.text) throw new AskError("empty_answer", 502);
+      const next = await conversation({ id: body.conversation, turn: { q, a: ans.text.slice(0, 600) } });
+      return reply(env, req, 200, { ...next, answer: ans.text, sources: ans.sources });
     } catch (e) {
-      console.log("ask failed", String(e));
-      return reply(env, req, 502, { error: "いまは答えられません。少し待ってから、もう一度どうぞ。" });
+      return failed(env, req, e);
     }
-  },
-};
+}
