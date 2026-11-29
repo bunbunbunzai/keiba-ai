@@ -2,7 +2,205 @@
  "source": "rakuten",
  "date": "20261129",
  "race_id": "202611291106080112",
- "tries": 1,
- "payouts": {},
- "rows": []
+ "tries": 2,
+ "payouts": {
+  "単勝": [
+   {
+    "combo": "9",
+    "yen": 440
+   }
+  ],
+  "馬単": [
+   {
+    "combo": "9-3",
+    "yen": 7610
+   }
+  ],
+  "複勝": [
+   {
+    "combo": "9",
+    "yen": 200
+   },
+   {
+    "combo": "3",
+    "yen": 430
+   },
+   {
+    "combo": "2",
+    "yen": 780
+   }
+  ],
+  "ワイド": [
+   {
+    "combo": "3-9",
+    "yen": 990
+   },
+   {
+    "combo": "2-9",
+    "yen": 1110
+   },
+   {
+    "combo": "2-3",
+    "yen": 4640
+   }
+  ],
+  "枠連": [
+   {
+    "combo": "3-7",
+    "yen": 3490
+   }
+  ],
+  "3連複": [
+   {
+    "combo": "2-3-9",
+    "yen": 20650
+   }
+  ],
+  "3連単": [
+   {
+    "combo": "9-3-2",
+    "yen": 72040
+   }
+  ],
+  "馬連": [
+   {
+    "combo": "3-9",
+    "yen": 3900
+   }
+  ]
+ },
+ "rows": [
+  {
+   "finish": "1",
+   "frame": 7,
+   "number": 9,
+   "name": "グローラヴェンコ",
+   "time": "1:28.7",
+   "margin": "",
+   "pos4": 3,
+   "last3f": 38.6,
+   "popularity": 2
+  },
+  {
+   "finish": "2",
+   "frame": 3,
+   "number": 3,
+   "name": "ネバーエバー",
+   "time": "1:28.8",
+   "margin": "３／４",
+   "pos4": 7,
+   "last3f": 37.5,
+   "popularity": 6
+  },
+  {
+   "finish": "3",
+   "frame": 2,
+   "number": 2,
+   "name": "ヘクトプリンセス",
+   "time": "1:29.0",
+   "margin": "１",
+   "pos4": 8,
+   "last3f": 37.7,
+   "popularity": 8
+  },
+  {
+   "finish": "4",
+   "frame": 8,
+   "number": 12,
+   "name": "アンラコル",
+   "time": "1:29.3",
+   "margin": "１ ３／４",
+   "pos4": 6,
+   "last3f": 38.5,
+   "popularity": 10
+  },
+  {
+   "finish": "5",
+   "frame": 5,
+   "number": 5,
+   "name": "サンカリプソ",
+   "time": "1:29.3",
+   "margin": "クビ",
+   "pos4": 1,
+   "last3f": 39.5,
+   "popularity": 3
+  },
+  {
+   "finish": "6",
+   "frame": 4,
+   "number": 4,
+   "name": "アルシャンティ",
+   "time": "1:29.3",
+   "margin": "アタマ",
+   "pos4": 1,
+   "last3f": 39.5,
+   "popularity": 1
+  },
+  {
+   "finish": "7",
+   "frame": 6,
+   "number": 8,
+   "name": "マルーントリック",
+   "time": "1:29.4",
+   "margin": "クビ",
+   "pos4": 4,
+   "last3f": 39.5,
+   "popularity": 9
+  },
+  {
+   "finish": "8",
+   "frame": 8,
+   "number": 11,
+   "name": "サンエイウイング",
+   "time": "1:29.4",
+   "margin": "ハナ",
+   "pos4": 5,
+   "last3f": 38.9,
+   "popularity": 5
+  },
+  {
+   "finish": "9",
+   "frame": 7,
+   "number": 10,
+   "name": "ロングウッド",
+   "time": "1:29.5",
+   "margin": "クビ",
+   "pos4": 12,
+   "last3f": 37.8,
+   "popularity": 11
+  },
+  {
+   "finish": "10",
+   "frame": 6,
+   "number": 7,
+   "name": "プレシャスアセット",
+   "time": "1:29.8",
+   "margin": "１ ３／４",
+   "pos4": 10,
+   "last3f": 38.7,
+   "popularity": 12
+  },
+  {
+   "finish": "11",
+   "frame": 5,
+   "number": 6,
+   "name": "レーザースペックル",
+   "time": "1:30.0",
+   "margin": "１ １／２",
+   "pos4": 9,
+   "last3f": 39.3,
+   "popularity": 7
+  },
+  {
+   "finish": "12",
+   "frame": 1,
+   "number": 1,
+   "name": "ソルデベラーノ",
+   "time": "1:30.3",
+   "margin": "１ １／２",
+   "pos4": 11,
+   "last3f": 39.3,
+   "popularity": 4
+  }
+ ]
 }

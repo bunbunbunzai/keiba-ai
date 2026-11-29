@@ -2,7 +2,172 @@
  "source": "rakuten",
  "date": "20261129",
  "race_id": "202611293129110207",
- "tries": 1,
- "payouts": {},
- "rows": []
+ "tries": 2,
+ "payouts": {
+  "単勝": [
+   {
+    "combo": "1",
+    "yen": 130
+   }
+  ],
+  "馬単": [
+   {
+    "combo": "1-9",
+    "yen": 370
+   }
+  ],
+  "複勝": [
+   {
+    "combo": "1",
+    "yen": 100
+   },
+   {
+    "combo": "9",
+    "yen": 140
+   },
+   {
+    "combo": "8",
+    "yen": 180
+   }
+  ],
+  "ワイド": [
+   {
+    "combo": "1-9",
+    "yen": 170
+   },
+   {
+    "combo": "1-8",
+    "yen": 190
+   },
+   {
+    "combo": "8-9",
+    "yen": 570
+   }
+  ],
+  "枠連": [
+   {
+    "combo": "1-8",
+    "yen": 230
+   }
+  ],
+  "3連複": [
+   {
+    "combo": "1-8-9",
+    "yen": 650
+   }
+  ],
+  "3連単": [
+   {
+    "combo": "1-9-8",
+    "yen": 1670
+   }
+  ],
+  "馬連": [
+   {
+    "combo": "1-9",
+    "yen": 320
+   }
+  ]
+ },
+ "rows": [
+  {
+   "finish": "1",
+   "frame": 1,
+   "number": 1,
+   "name": "ロイヤルタイム",
+   "time": "1:46.8",
+   "margin": "",
+   "pos4": 3,
+   "last3f": 40.4,
+   "popularity": 1
+  },
+  {
+   "finish": "2",
+   "frame": 8,
+   "number": 9,
+   "name": "ケーニッヒブルート",
+   "time": "1:48.0",
+   "margin": "６",
+   "pos4": 2,
+   "last3f": 42.1,
+   "popularity": 2
+  },
+  {
+   "finish": "3",
+   "frame": 8,
+   "number": 8,
+   "name": "ダルムシュタット",
+   "time": "1:48.0",
+   "margin": "アタマ",
+   "pos4": 7,
+   "last3f": 41.5,
+   "popularity": 5
+  },
+  {
+   "finish": "4",
+   "frame": 3,
+   "number": 3,
+   "name": "ヒデノブルースカイ",
+   "time": "1:48.0",
+   "margin": "アタマ",
+   "pos4": 1,
+   "last3f": 43.7,
+   "popularity": 3
+  },
+  {
+   "finish": "5",
+   "frame": 7,
+   "number": 7,
+   "name": "ノアアジレ",
+   "time": "1:48.0",
+   "margin": "アタマ",
+   "pos4": 8,
+   "last3f": 40.5,
+   "popularity": 7
+  },
+  {
+   "finish": "6",
+   "frame": 5,
+   "number": 5,
+   "name": "ドンカルロ",
+   "time": "1:48.6",
+   "margin": "３",
+   "pos4": 5,
+   "last3f": 42.0,
+   "popularity": 4
+  },
+  {
+   "finish": "7",
+   "frame": 2,
+   "number": 2,
+   "name": "アルメールヴェント",
+   "time": "1:48.8",
+   "margin": "３／４",
+   "pos4": 5,
+   "last3f": 42.1,
+   "popularity": 6
+  },
+  {
+   "finish": "8",
+   "frame": 4,
+   "number": 4,
+   "name": "アウゲンブリック",
+   "time": "1:48.9",
+   "margin": "３／４",
+   "pos4": 4,
+   "last3f": 42.5,
+   "popularity": 8
+  },
+  {
+   "finish": "9",
+   "frame": 6,
+   "number": 6,
+   "name": "ブラウナイル",
+   "time": "1:49.3",
+   "margin": "２",
+   "pos4": 8,
+   "last3f": 42.5,
+   "popularity": 9
+  }
+ ]
 }
