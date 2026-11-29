@@ -1,14 +1,14 @@
 {
  "date": "20261129",
- "updated": "2026-11-29 13:36",
+ "updated": "2026-11-29 13:46",
  "races_total": 80,
- "races_scored": 20,
- "stake": 1600,
- "return": 1460,
- "roi": 91.2,
- "hit_races": 13,
- "honmei_win": 7,
- "honmei_top3": 12,
+ "races_scored": 21,
+ "stake": 1700,
+ "return": 1610,
+ "roi": 94.7,
+ "hit_races": 14,
+ "honmei_win": 8,
+ "honmei_top3": 15,
  "races": [
   {
    "race_id": "202611290304170501",
@@ -260,11 +260,11 @@
    "race_id": "202611291106080104",
    "confidence": "C",
    "honmei": 1,
-   "honmei_finish": null,
+   "honmei_finish": "3",
    "top3": [
-    null,
-    null,
-    null
+    9,
+    4,
+    1
    ],
    "stake": 100,
    "return": 110,
@@ -406,11 +406,11 @@
    "race_id": "202611292218150301",
    "confidence": "C",
    "honmei": 2,
-   "honmei_finish": null,
+   "honmei_finish": "1",
    "top3": [
-    null,
-    null,
-    null
+    2,
+    8,
+    3
    ],
    "stake": 100,
    "return": 100,
@@ -1038,7 +1038,21 @@
   },
   {
    "race_id": "jra_20261129_京都_08",
-   "status": "結果未取得"
+   "confidence": "C",
+   "honmei": 12,
+   "honmei_finish": "3",
+   "top3": [
+    9,
+    13,
+    12
+   ],
+   "stake": 100,
+   "return": 150,
+   "roi": 150.0,
+   "hits": [
+    "複勝 12 150円"
+   ],
+   "voided": false
   },
   {
    "race_id": "jra_20261129_京都_09",

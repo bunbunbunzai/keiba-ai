@@ -1,0 +1,218 @@
+{
+ "rows": [
+  {
+   "finish": "1",
+   "number": 9,
+   "name": "サトノアグード",
+   "time": "2:12.6",
+   "margin": "",
+   "corners": "10-11-10-9",
+   "last3f": null,
+   "popularity": 1
+  },
+  {
+   "finish": "2",
+   "number": 13,
+   "name": "ニホンピロロジャー",
+   "time": "2:12.8",
+   "margin": "１",
+   "corners": "9-9-7-6",
+   "last3f": null,
+   "popularity": 5
+  },
+  {
+   "finish": "3",
+   "number": 12,
+   "name": "フウセン",
+   "time": "2:12.9",
+   "margin": "１",
+   "corners": "6-7-7-6",
+   "last3f": null,
+   "popularity": 3
+  },
+  {
+   "finish": "4",
+   "number": 7,
+   "name": "ブレナヴォン",
+   "time": "2:13.4",
+   "margin": "３",
+   "corners": "10-10-13-12",
+   "last3f": null,
+   "popularity": 2
+  },
+  {
+   "finish": "5",
+   "number": 1,
+   "name": "プレスバーン",
+   "time": "2:13.5",
+   "margin": "クビ",
+   "corners": "4-4-5-4",
+   "last3f": null,
+   "popularity": 4
+  },
+  {
+   "finish": "6",
+   "number": 5,
+   "name": "ビップヴォルフ",
+   "time": "2:13.5",
+   "margin": "ハナ",
+   "corners": "8-8-5-2",
+   "last3f": null,
+   "popularity": 8
+  },
+  {
+   "finish": "7",
+   "number": 2,
+   "name": "シホノペルフェット",
+   "time": "2:13.8",
+   "margin": "２",
+   "corners": "6-6-7-9",
+   "last3f": null,
+   "popularity": 11
+  },
+  {
+   "finish": "8",
+   "number": 10,
+   "name": "ランツフート",
+   "time": "2:14.1",
+   "margin": "１ 1/2",
+   "corners": "2-2-3-4",
+   "last3f": null,
+   "popularity": 12
+  },
+  {
+   "finish": "9",
+   "number": 3,
+   "name": "ハルフロンティア",
+   "time": "2:14.1",
+   "margin": "クビ",
+   "corners": "1-1-1-2",
+   "last3f": null,
+   "popularity": 9
+  },
+  {
+   "finish": "10",
+   "number": 8,
+   "name": "レッドヴァリアート",
+   "time": "2:14.7",
+   "margin": "３ 1/2",
+   "corners": "12-12-10-9",
+   "last3f": null,
+   "popularity": 6
+  },
+  {
+   "finish": "11",
+   "number": 6,
+   "name": "アオイタケル",
+   "time": "2:15.1",
+   "margin": "２ 1/2",
+   "corners": "3-2-2-1",
+   "last3f": null,
+   "popularity": 7
+  },
+  {
+   "finish": "12",
+   "number": 11,
+   "name": "ショウナンハウル",
+   "time": "2:15.3",
+   "margin": "１ 1/4",
+   "corners": "12-12-10-12",
+   "last3f": null,
+   "popularity": 13
+  },
+  {
+   "finish": "13",
+   "number": 4,
+   "name": "コリカンチャ",
+   "time": "2:15.5",
+   "margin": "１ 1/4",
+   "corners": "5-5-3-8",
+   "last3f": null,
+   "popularity": 10
+  }
+ ],
+ "payouts": {
+  "単勝": [
+   {
+    "combo": "9",
+    "yen": 210,
+    "pop": 1
+   }
+  ],
+  "複勝": [
+   {
+    "combo": "9",
+    "yen": 130,
+    "pop": 1
+   },
+   {
+    "combo": "13",
+    "yen": 200,
+    "pop": 5
+   },
+   {
+    "combo": "12",
+    "yen": 150,
+    "pop": 2
+   }
+  ],
+  "枠連": [
+   {
+    "combo": "6-8",
+    "yen": 320,
+    "pop": 1
+   }
+  ],
+  "ワイド": [
+   {
+    "combo": "9-13",
+    "yen": 290,
+    "pop": 3
+   },
+   {
+    "combo": "9-12",
+    "yen": 280,
+    "pop": 1
+   },
+   {
+    "combo": "12-13",
+    "yen": 590,
+    "pop": 6
+   }
+  ],
+  "馬連": [
+   {
+    "combo": "9-13",
+    "yen": 790,
+    "pop": 3
+   }
+  ],
+  "馬単": [
+   {
+    "combo": "9-13",
+    "yen": 1060,
+    "pop": 3
+   }
+  ],
+  "3連複": [
+   {
+    "combo": "9-12-13",
+    "yen": 970,
+    "pop": 2
+   }
+  ],
+  "3連単": [
+   {
+    "combo": "9-13-12",
+    "yen": 3410,
+    "pop": 2
+   }
+  ]
+ },
+ "source": "jra",
+ "date": "20261129",
+ "venue_code": "08",
+ "race_no": 8,
+ "url": "/JRADB/accessS.html?CNAME=pw01sde0108202605080820261129/C3",
+ "title": "レース結果 JRA"
+}
