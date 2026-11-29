@@ -1,0 +1,208 @@
+{
+ "rows": [
+  {
+   "finish": "1",
+   "number": 10,
+   "name": "ルークススペイ",
+   "time": "1:23.2",
+   "margin": "",
+   "corners": "5-4",
+   "last3f": 36.5,
+   "popularity": 1
+  },
+  {
+   "finish": "2",
+   "number": 9,
+   "name": "シゲルショウグン",
+   "time": "1:23.2",
+   "margin": "アタマ",
+   "corners": "7-5",
+   "last3f": 36.2,
+   "popularity": 6
+  },
+  {
+   "finish": "3",
+   "number": 11,
+   "name": "ニシキギミッチー",
+   "time": "1:23.5",
+   "margin": "１ 3/4",
+   "corners": "12-11",
+   "last3f": 36.0,
+   "popularity": 2
+  },
+  {
+   "finish": "4",
+   "number": 7,
+   "name": "アスクアイルビゼア",
+   "time": "1:24.0",
+   "margin": "３",
+   "corners": "7-8",
+   "last3f": 36.9,
+   "popularity": 5
+  },
+  {
+   "finish": "5",
+   "number": 5,
+   "name": "メイクアリープ",
+   "time": "1:24.5",
+   "margin": "３",
+   "corners": "10-11",
+   "last3f": 37.1,
+   "popularity": 11
+  },
+  {
+   "finish": "6",
+   "number": 2,
+   "name": "ヒルノドゴール",
+   "time": "1:24.7",
+   "margin": "１ 1/4",
+   "corners": "10-5",
+   "last3f": 37.4,
+   "popularity": 8
+  },
+  {
+   "finish": "7",
+   "number": 3,
+   "name": "ノーブルロジャー",
+   "time": "1:24.9",
+   "margin": "１",
+   "corners": "9-8",
+   "last3f": 37.8,
+   "popularity": 3
+  },
+  {
+   "finish": "8",
+   "number": 1,
+   "name": "エコロアゼル",
+   "time": "1:25.1",
+   "margin": "１",
+   "corners": "1-1",
+   "last3f": 39.3,
+   "popularity": 7
+  },
+  {
+   "finish": "8",
+   "number": 12,
+   "name": "スリーピース",
+   "time": "1:25.1",
+   "margin": "同着",
+   "corners": "5-8",
+   "last3f": 38.3,
+   "popularity": 10
+  },
+  {
+   "finish": "10",
+   "number": 4,
+   "name": "ハワイアンタイム",
+   "time": "1:26.2",
+   "margin": "７",
+   "corners": "4-5",
+   "last3f": 39.7,
+   "popularity": 4
+  },
+  {
+   "finish": "11",
+   "number": 6,
+   "name": "スリールミニョン",
+   "time": "1:26.3",
+   "margin": "１／２",
+   "corners": "3-2",
+   "last3f": 40.1,
+   "popularity": 9
+  },
+  {
+   "finish": "12",
+   "number": 8,
+   "name": "レアンダー",
+   "time": "1:27.0",
+   "margin": "４",
+   "corners": "2-2",
+   "last3f": 41.0,
+   "popularity": 12
+  }
+ ],
+ "payouts": {
+  "単勝": [
+   {
+    "combo": "10",
+    "yen": 370,
+    "pop": 1
+   }
+  ],
+  "複勝": [
+   {
+    "combo": "10",
+    "yen": 150,
+    "pop": 1
+   },
+   {
+    "combo": "9",
+    "yen": 370,
+    "pop": 8
+   },
+   {
+    "combo": "11",
+    "yen": 160,
+    "pop": 3
+   }
+  ],
+  "枠連": [
+   {
+    "combo": "7-7",
+    "yen": 4660,
+    "pop": 20
+   }
+  ],
+  "ワイド": [
+   {
+    "combo": "9-10",
+    "yen": 1490,
+    "pop": 22
+   },
+   {
+    "combo": "10-11",
+    "yen": 310,
+    "pop": 1
+   },
+   {
+    "combo": "9-11",
+    "yen": 760,
+    "pop": 7
+   }
+  ],
+  "馬連": [
+   {
+    "combo": "9-10",
+    "yen": 4400,
+    "pop": 19
+   }
+  ],
+  "馬単": [
+   {
+    "combo": "10-9",
+    "yen": 8810,
+    "pop": 37
+   }
+  ],
+  "3連複": [
+   {
+    "combo": "9-10-11",
+    "yen": 4440,
+    "pop": 14
+   }
+  ],
+  "3連単": [
+   {
+    "combo": "10-9-11",
+    "yen": 32820,
+    "pop": 105
+   }
+  ]
+ },
+ "source": "jra",
+ "date": "20261129",
+ "venue_code": "08",
+ "race_no": 11,
+ "url": "/JRADB/accessS.html?CNAME=pw01sde0108202605081120261129/22",
+ "title": "レース結果 JRA"
+}
