@@ -1,0 +1,138 @@
+{
+ "rows": [
+  {
+   "finish": "1",
+   "number": 6,
+   "name": "ゴーラッキー",
+   "time": "1:57.8",
+   "margin": "",
+   "corners": "",
+   "last3f": null,
+   "popularity": 1
+  },
+  {
+   "finish": "2",
+   "number": 11,
+   "name": "ログラール",
+   "time": "",
+   "margin": "３ 1/2",
+   "corners": "",
+   "last3f": null,
+   "popularity": 7
+  },
+  {
+   "finish": "3",
+   "number": 3,
+   "name": "スピンザブラッド",
+   "time": "",
+   "margin": "３",
+   "corners": "",
+   "last3f": null,
+   "popularity": 10
+  },
+  {
+   "finish": "4",
+   "number": 8,
+   "name": "マイネルフーガ",
+   "time": "",
+   "margin": "１／２",
+   "corners": "",
+   "last3f": null,
+   "popularity": 9
+  },
+  {
+   "finish": "5",
+   "number": 10,
+   "name": "ユキワリザクラ",
+   "time": "",
+   "margin": "１／２",
+   "corners": "",
+   "last3f": null,
+   "popularity": 6
+  }
+ ],
+ "payouts": {
+  "単勝": [
+   {
+    "combo": "6",
+    "yen": 190,
+    "pop": 1
+   }
+  ],
+  "複勝": [
+   {
+    "combo": "6",
+    "yen": 140,
+    "pop": 1
+   },
+   {
+    "combo": "11",
+    "yen": 410,
+    "pop": 7
+   },
+   {
+    "combo": "3",
+    "yen": 820,
+    "pop": 10
+   }
+  ],
+  "枠連": [
+   {
+    "combo": "5-7",
+    "yen": 840,
+    "pop": 4
+   }
+  ],
+  "ワイド": [
+   {
+    "combo": "6-11",
+    "yen": 610,
+    "pop": 5
+   },
+   {
+    "combo": "3-6",
+    "yen": 1100,
+    "pop": 12
+   },
+   {
+    "combo": "3-11",
+    "yen": 4270,
+    "pop": 41
+   }
+  ],
+  "馬連": [
+   {
+    "combo": "6-11",
+    "yen": 1280,
+    "pop": 4
+   }
+  ],
+  "馬単": [
+   {
+    "combo": "6-11",
+    "yen": 1840,
+    "pop": 5
+   }
+  ],
+  "3連複": [
+   {
+    "combo": "3-6-11",
+    "yen": 10050,
+    "pop": 36
+   }
+  ],
+  "3連単": [
+   {
+    "combo": "6-11-3",
+    "yen": 26920,
+    "pop": 89
+   }
+  ]
+ },
+ "source": "jra",
+ "date": "20261129",
+ "venue_code": "05",
+ "race_no": 11,
+ "url": "/JRADB/accessS.html?CNAME=pw01sde0105202605081120261129/44",
+ "title": "レース結果 JRA"
+}
