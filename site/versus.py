@@ -67,7 +67,7 @@ if(card&&!app){
  var named=ls('vs_name');
  if(!ls('vs_token')||!named){note.textContent='';note.appendChild(el('a',{href:'/vs/',text:'月間ランキングに参加する（名前を決めるだけ・無料）'}));note.appendChild(document.createTextNode('　'));note.appendChild(el('a',{href:'/vs/guide/',text:'遊び方'}));return;}
  note.textContent='ここで選んだ◎は、月間ランキングに記録されます（'+named+'）。';
- var lead=card.querySelector('p.meta');if(lead)lead.textContent=lead.textContent.replace('（選んだ馬は、いまお使いのブラウザにだけ保存されます）','');
+ var lead=card.querySelector('p.meta');if(lead)lead.textContent=lead.textContent.replace('（月間ランキングに参加していなければ、選んだ馬はいまお使いのブラウザにだけ保存されます）','');
  function send(n){api('POST','/api/vs/pick',{path:path,number:+n}).then(function(j){
   note.textContent=j.ok?'月間ランキングに記録しました（'+named+'）。':'ランキングには記録できませんでした：'+j.error;
   if(j.ok){note.appendChild(document.createTextNode(' '));note.appendChild(el('a',{href:'/vs/',text:'ランキングを見る'}));ev('vs_rank_pick',{race:card.dataset.label});}});}

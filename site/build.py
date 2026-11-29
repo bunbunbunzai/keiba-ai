@@ -947,7 +947,7 @@ def race_page(date: str, p: dict, prev_next: tuple) -> str:
         post = f"{date}{(r.get('post_time') or '23:59').replace(':', '')}"
         vs_html = (f"<section class='card vs' id='vs' data-key='vs:{date}:{race_path(date, p)}' data-post='{post}' data-ai='{esc(hon)}' "
                    f"data-result='{esc(json.dumps(result))}' data-url='{esc(url)}' data-label='{esc(race_label(p))}'{versus.race_attrs(LEAGUE_URL, VS_PUBLIC)}>"
-                   f"<h2>AI vs あなた</h2><p class='meta'>あなたの◎を1頭選んで、AIの◎（{esc(hon)}番）と勝負。発走前まで選べる（選んだ馬は、いまお使いのブラウザにだけ保存されます）。</p>"
+                   f"<h2>AI vs あなた</h2><p class='meta'>あなたの◎を1頭選んで、AIの◎（{esc(hon)}番）と勝負。発走前まで選び直せる（月間ランキングに参加していなければ、選んだ馬はいまお使いのブラウザにだけ保存されます）。</p>"
                    f"<div class='pick'><select aria-label='あなたの◎にする馬'><option value=''>馬を選ぶ</option>{opts}</select> <button type='button' class='go'>この馬に決める</button></div>"
                    f"<p class='r'></p><p class='meta'><a href='/me/'>あなたの成績（累計）を見る</a></p></section>" + (versus.SCRIPT if LEAGUE_URL else ""))
     bias_html = ""
@@ -2552,8 +2552,8 @@ PRIVACY = f"""<h1>プライバシーポリシー</h1>
 <section class="card"><h2>アフィリエイトについて</h2><p>本サイトは、A8.net・TGアフィリエイト（楽天競馬など）のアフィリエイトプログラムに参加しています。紹介したサービスへの登録や申し込みがあった場合、運営者が報酬を受け取ることがあります。各サービスは成果を確認するためにCookieなどを使用することがあります。</p></section>
 <section class="card"><h2>広告の表記</h2><p>本サイトに掲載する広告・アフィリエイトリンクには「PR」と明記します。予想の印・買い目・成績は、広告の有無や報酬によって変えていません。</p></section>
 <section class="card"><h2>全頭くんへの質問（AIの回答）について</h2><p>レースページの「全頭くんに質問」に入力した質問は、回答を作るために、Cloudflare社のサーバーを通じてAnthropic社のAI（Claude）に送られます。続きの質問に答えるため、レースと会話IDに結び付けて直近3往復の質問・回答をCloudflare社のサーバーに一時保存します。会話開始から30分で利用期限が切れ、期限を迎えた履歴は自動削除します。送られた質問のAnthropic社での取り扱いは、<a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener">同社のプライバシーポリシー</a>に従います。使いすぎを防ぐため、IPアドレスごとの質問回数を1日単位で記録し、期限が過ぎた記録は自動で消します。質問欄には、氏名・連絡先などの個人情報を入力しないでください。</p></section>
-<section class="card"><h2>「AI vs あなた」月間ランキングについて</h2><p>月間ランキングに参加すると、決めた名前と、各レースで選んだ◎の記録を、ランキングの集計と表示のためにCloudflare社のサーバーに保存します。登録の集中を防ぐため、接続元のIPアドレスから日替わりの鍵で作った識別子と登録回数を記録します。元のIPアドレスは登録制限の記録に保存しません。識別子・鍵・回数は日本時間の翌0時に期限を迎え、定期処理で削除します。名前・回収率・的中数・AIとの対戦成績はランキングのページで誰でも見られます。メールアドレスなどは集めません。参加しない場合、選んだ◎はお使いのブラウザにだけ保存されます。</p></section>
-<section class="card"><h2>ブラウザへの保存</h2><p>表示の設定（ライト・ダーク）、レース一覧の絞り込み、「AI vs あなた」で選んだ馬、その日の質問回数、サイト案内を見たかどうかは、お使いのブラウザの中（ローカルストレージ）にだけ保存し、本サイトのサーバーには送りません。ブラウザの設定から消すことができます。</p></section>
+<section class="card"><h2>「AI vs あなた」月間ランキングについて</h2><p>月間ランキングに参加すると、決めた名前と、各レースで選んだ◎の記録を、ランキングの集計と表示のためにCloudflare社のサーバーに保存します。登録の集中を防ぐため、接続元のIPアドレスから日替わりの鍵で作った識別子と登録回数を記録します。元のIPアドレスは登録制限の記録に保存しません。識別子・鍵・回数は日本時間の翌0時に期限を迎え、定期処理で削除します。名前・回収率・的中数・AIとの対戦成績はランキングのページで誰でも見られます。メールアドレスなどは集めません。参加する前にこのブラウザで選んでいた◎のうち、発走前のレースのものは、参加後にそのレースのページを開いたときにランキングに記録します。参加しない場合、選んだ◎はお使いのブラウザにだけ保存されます。</p></section>
+<section class="card"><h2>ブラウザへの保存</h2><p>表示の設定（ライト・ダーク）、レース一覧の絞り込み、「AI vs あなた」で選んだ馬、その日の質問回数、サイト案内を見たかどうかは、お使いのブラウザの中（ローカルストレージ）に保存します。このうち「AI vs あなた」で選んだ馬は、月間ランキングに参加している場合だけ、上のとおりランキングのためにCloudflare社のサーバーにも記録します。それ以外は本サイトのサーバーには送りません。ブラウザの設定から消すことができます。</p></section>
 <section class="card"><h2>外部のサービスに送られる情報</h2><p>ページを表示すると、次のサービスにアクセスの情報（IPアドレス、ブラウザの種類、見たページのURLなど）が送られます。</p>
 <div class="scroll"><table class="facts"><tbody>
 <tr><th>Googleアナリティクス（Google LLC）</th><td>アクセス解析</td></tr>
@@ -2822,7 +2822,7 @@ function matchText(number,rc) {
    rows.push([p,r?r.label:p.path,out.text]);});
   var html="<div class='kpis'><div><b>"+win+"勝"+lose+"敗"+(draw?draw+"分":"")+"</b><span>あなた vs AI</span></div><div><b>"+(win+lose?Math.round(100*win/(win+lose)):0)+"%</b><span>あなたの勝率</span></div><div><b>"+pend+"</b><span>結果待ち</span></div></div>";
   html+="<ul class='days'>"+rows.map(function(x){var p=x[0],lab=x[1],t=x[2];return "<li><a href='"+p.path+"'><span>"+p.d.slice(4,6).replace(/^0/,'')+"/"+p.d.slice(6).replace(/^0/,'')+" "+lab+"</span><span>"+t+"</span></a></li>"}).join('')+"</ul>";el.innerHTML=html;});})();
-var st={venue:'all',conf:'all'};try{var sv=JSON.parse(localStorage.getItem('filters')||'{}');if(sv.venue&&document.querySelector(".filters button[data-venue='"+sv.venue+"']"))st.venue=sv.venue;if(sv.conf)st.conf=sv.conf;}catch(e){}
+var st={venue:'all',conf:'all'};try{var sv=JSON.parse(localStorage.getItem('filters')||'{}');if(sv.venue&&document.querySelector(".filters button[data-venue='"+sv.venue+"']"))st.venue=sv.venue;if(sv.conf&&document.querySelector(".filters button[data-conf='"+sv.conf+"']"))st.conf=sv.conf;}catch(e){}
 document.querySelectorAll('.filters[data-kind]').forEach(function(f){var k=f.dataset.kind;f.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset[k]===st[k])});});if(st.venue!=='all'||st.conf!=='all')setTimeout(function(){apply()},0);
 (function(){var b=document.querySelector('.totop');if(!b)return;window.addEventListener('scroll',function(){b.hidden=window.scrollY<800},{passive:true});})();
 (function(){var btn=document.querySelector('.theme');if(!btn)return;var modes=['auto','light','dark'],lbl={auto:'表示：自動',light:'表示：ライト',dark:'表示：ダーク'};var m='auto';try{m=localStorage.getItem('theme')||'auto'}catch(e){}
@@ -2833,8 +2833,8 @@ document.querySelectorAll('.filters[data-kind]').forEach(function(f){var k=f.dat
   rows.forEach(function(r){tb.appendChild(r)});ths.forEach(function(h){delete h.dataset.dir});th.dataset.dir=asc?'asc':'desc';});});});})();
 (function(){var li=document.querySelector('.races li.next');if(!li)return;var p=li.dataset.post;if(!p||p.length<12)return;var t=new Date(p.slice(0,4)+'-'+p.slice(4,6)+'-'+p.slice(6,8)+'T'+p.slice(8,10)+':'+p.slice(10,12)+':00+09:00').getTime();var el=li.querySelector('.rsub');if(!el)return;var sp=document.createElement('span');sp.className='cd';el.appendChild(sp);
  function tick(){var m=Math.round((t-Date.now())/60000);sp.textContent=m>0?'　あと'+(m>=60?Math.floor(m/60)+'時間'+(m%60)+'分':m+'分'):'';}tick();setInterval(tick,30000);})();
-function apply(){document.querySelectorAll('.races li').forEach(function(li){
- var ok=(st.venue==='all'||li.dataset.venue===st.venue)&&(st.conf==='all'||li.dataset.conf===st.conf);li.style.display=ok?'':'none';});}
+function apply(){var fs=document.querySelectorAll('.filters[data-kind]');if(!fs.length)return;var last=fs[fs.length-1];[].forEach.call(document.querySelectorAll('.races'),function(ul){if(!(last.compareDocumentPosition(ul)&4))return;ul.querySelectorAll('li').forEach(function(li){
+ var ok=(st.venue==='all'||li.dataset.venue===st.venue)&&(st.conf==='all'||li.dataset.conf===st.conf);li.style.display=ok?'':'none';});});}
 document.querySelectorAll('.filters[data-kind]').forEach(function(f){f.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
  f.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});var k=f.dataset.kind;st[k]=b.dataset[k];try{localStorage.setItem('filters',JSON.stringify(st))}catch(e){}apply();});});
 var now=new Date(Date.now()+9*3600e3),s=now.toISOString().replace(/[-:T]/g,'').slice(0,12),first=null;
@@ -2852,8 +2852,11 @@ document.querySelectorAll('.vs').forEach(function(v){
  var key=v.dataset.key,result={},pick=null;try{result=JSON.parse(v.dataset.result||'{}');result.ai=v.dataset.ai;}catch(e){}
  try{pick=localStorage.getItem(key)}catch(e){}
  var started=v.dataset.post<=s,r=v.querySelector('.r'),sel=v.querySelector('select'),btn=v.querySelector('.go');
+ function nowk(){return new Date(Date.now()+9*3600e3).toISOString().replace(/[-:T]/g,'').slice(0,12);}
  function show(){
+  started=v.dataset.post<=nowk();
   if(!pick){if(started){v.querySelector('.pick').style.display='none';r.textContent='発走済みのため選べません。';}return;}
+  if(!started){v.querySelector('.pick').style.display='';sel.value=pick;btn.textContent='この馬に変更する';r.textContent='あなたの◎：'+pick+'番（発走前なら選び直せます）';return;}
   v.querySelector('.pick').style.display='none';
   var match=matchText(pick,result);
   r.textContent=match.vs?match.text:'あなたの◎'+pick+'番：'+match.text;
@@ -2861,7 +2864,7 @@ document.querySelectorAll('.vs').forEach(function(v){
   var t=v.dataset.label+'で競馬全頭ログのAIと勝負：'+match.text;
   var a2=document.createElement('a');a2.href='https://twitter.com/intent/tweet?text='+encodeURIComponent(t)+'&url='+encodeURIComponent(v.dataset.url)+'&hashtags='+encodeURIComponent('競馬全頭ログ');a2.target='_blank';a2.rel='noopener';a2.textContent='結果をXでシェア';
   var d=document.createElement('div');d.className='share';d.appendChild(a2);v.appendChild(d);}
- if(btn)btn.addEventListener('click',function(){if(!sel.value||v.dataset.post<=s)return;pick=sel.value;try{localStorage.setItem(key,pick)}catch(e){}ga('vs_pick',{race:v.dataset.label});show();});
+ if(btn)btn.addEventListener('click',function(){if(!sel.value)return;if(v.dataset.post<=nowk()){show();return;}pick=sel.value;try{localStorage.setItem(key,pick)}catch(e){}ga('vs_pick',{race:v.dataset.label});show();});
  show();});
 })();
 (function(){
@@ -3150,7 +3153,7 @@ def build() -> None:
     write("/search/", page(f"検索 | {SITE_NAME}", "<p class='crumb'><a href='/'>トップ</a> › 検索</p><h1>検索</h1>" + banner("search") + "<p class='meta'>馬名・レース名・競馬場名で探せる。</p><div id='sr'></div>", "/search/", noindex=True))
     write("/me/", page(f"あなたの成績（AI vs あなた） | {SITE_NAME}",
                        "<p class='crumb'><a href='/'>トップ</a> › あなたの成績</p><h1>あなたの成績</h1>" + banner("mine") +
-                       "<p class='answer'>各レースページの「AI vs あなた」で選んだ◎の成績。記録は、いまお使いのブラウザにだけ保存され、外部には送られない。</p>"
+                       "<p class='answer'>各レースページの「AI vs あなた」で選んだ◎の成績。記録は、いまお使いのブラウザに保存される。月間ランキングに参加している場合は、選んだ◎がランキングの集計のためにCloudflare社のサーバーにも記録される。</p>"
                        "<div id='me'><p class='meta'>読み込み中…</p></div>"
                        + ("<p class='notice'><a href='/vs/'>月間ランキングに参加する（名前を決めるだけ・無料）→</a>　<a href='/vs/guide/'>遊び方</a></p>" if LEAGUE_URL and VS_PUBLIC else "") +
                        "<p class='meta'>勝敗は「あなたの◎の着順」と「AIの◎の着順」を比べて決める。同着は引き分け。結果がまだ出ていないレースは数えない。</p>", "/me/", noindex=True))

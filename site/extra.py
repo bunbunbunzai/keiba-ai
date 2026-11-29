@@ -21,7 +21,9 @@ def _is_hit(sc: dict) -> bool:
         return int(sc["hit_count"]) > 0
     return (sc.get("return") or 0) > 0
 
-GRADE_RE = re.compile(r"\((G|Jpn|JPN|S|SP|M|H|BG|重賞)\s*([1-3ⅠⅡⅢ]|I{1,3})\)")
+GRADE_RE = re.compile(r"[\(〔【\[]\s*(G|Jpn|JPN|S|SP|M|H|BG|重賞)\s*([1-3ⅠⅡⅢ]|I{1,3})\s*[\)〕】\]]")
+# 出馬表に格付けの記号が出ない地方重賞（主催者の番組で重賞と確認したもの）。名前の前方一致で見る
+KNOWN_GRADED = ("黒潮マイルチャンピオンシップ",)
 GRADE_NUM = {"Ⅰ": "1", "Ⅱ": "2", "Ⅲ": "3", "I": "1", "II": "2", "III": "3"}
 
 # 主な重賞の英語スラッグ（年をまたいで同じURLにするため）。無いものは名前から作る
@@ -199,7 +201,9 @@ def grade_of(race: dict, name: str = "") -> str | None:
     m = GRADE_RE.search(text)
     if m:
         return f"{m.group(1)}{GRADE_NUM.get(m.group(2), m.group(2))}"
-    return "重賞" if PLAIN_GRADED_RE.search(text) else None
+    if PLAIN_GRADED_RE.search(text) or text.lstrip().startswith(KNOWN_GRADED):
+        return "重賞"
+    return None
 
 
 _JOCKEYS: dict | None = None
