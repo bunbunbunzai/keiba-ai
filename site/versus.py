@@ -9,6 +9,7 @@ LEAGUE_URL（API のURL）が設定されているときだけ作る。一般公
 """
 from __future__ import annotations
 
+import re
 import json
 
 MIN_PICKS = 1  # ランキングに載る最少レース数（表示用。実際の判定は API 側：league/wrangler.toml の VS_MIN_PICKS）。いまは下限なし
@@ -19,7 +20,7 @@ RULES = f"""
 <li><b>順位は回収率</b>：その月に選んだ◎の単勝を、1レース100円ずつ買ったとして計算します（払戻の合計÷購入額の合計）。人気薄を当てるほど上がります。</li>
 <li><b>ランキングの対象</b>：その月に1レースでも結果が出た人は全員（レース数の下限はありません）。</li>
 <li><b>AIとの対戦成績</b>：同じレースで、あなたの◎とAIの◎の着順をくらべます。着順が上なら勝ち、同じ馬・同着なら引き分け。順位には使いませんが、ランキングに並べて出します。</li>
-<li><b>取消・除外・中止</b>：選んだ馬が出走取消・競走除外になったレースと、払戻の無かったレースは、買わなかった扱いで数えません。</li>
+<li><b>取消・除外・中止</b>：レースの取止めと選んだ馬の出走取消・除外は集計対象外です。単勝が成立したレースでの出走後の中止・失格は、購入100円・払戻0円で集計します。着順や払戻がそろうまでは結果待ちです。</li>
 <li><b>結果と払戻</b>：このサイトの成績と同じデータで自動集計します（確定から反映まで数分〜10分ほど）。正式な結果は主催者の発表をご確認ください。</li>
 <li><b>同じ成績のとき</b>：回収率が同じなら的中数、それも同じならレース数の多い人が上。すべて同じなら同じ順位です。</li>
 <li>参加は無料で、賞品はありません。馬券の購入は参加の条件ではありません。1人1つの名前でお願いします。不適切な名前は運営が変更・削除することがあります。</li>
@@ -121,8 +122,8 @@ function rankCard(d,ai){var c=el('section',{cls:'card'},[el('h2',{text:ym.replac
  if(ai&&ai.n)c.appendChild(el('p',{cls:'meta',text:'参考の行は、AIの◎の単勝を同じ月の全レースで100円ずつ買った場合（サイトの成績ページの買い目とは別の計算）。'}));
  return c;}
 function histCard(h){var c=el('section',{cls:'card'},[el('h2',{text:'最近選んだ◎'})]),ul=el('ul',{cls:'vs-hist'});
- h.forEach(function(x){var t;if(!x.settled)t='結果待ち';else if(!x.counted)t=(x.finish==='取消'||x.finish==='除外'?x.finish:'払戻なし')+'（数えない）';
-  else t=x.finish+'着'+(x.hit?'・的中 '+yen(x.ret)+'円':'')+(x.vs?'／AIの◎'+x.ai+'番は'+(x.ai_finish||'-')+(/^\d+$/.test(x.ai_finish||'')?'着':'')+' → '+({win:'あなたの勝ち',lose:'AIの勝ち',draw:'引き分け'})[x.vs]:'');
+ h.forEach(function(x){var t;if(!x.settled||x.pending)t='結果待ち';else if(!x.counted)t=(x.finish||'払戻なし')+'（数えない）';
+  else t=x.finish+(/^\d+$/.test(x.finish)?'着':'')+(x.hit?'・的中 '+yen(x.ret)+'円':'')+(x.vs?'／AIの◎'+x.ai+'番は'+(x.ai_finish||'-')+(/^\d+$/.test(x.ai_finish||'')?'着':'')+' → '+({win:'あなたの勝ち',lose:'AIの勝ち',draw:'引き分け'})[x.vs]:'');
   ul.appendChild(el('li',{},[el('a',{href:x.path,text:x.post.slice(4,6)+'/'+x.post.slice(6,8)+' '+x.label}),el('br'),el('span',{cls:x.hit?'w':'',text:'◎'+x.number+'番：'+t})]));});
  if(!h.length)return null;c.appendChild(ul);return c;}
 function load(){
@@ -172,7 +173,7 @@ GUIDE_FAQ = [
     ("何レース選べばランキングに載りますか", "1レースでも結果が出れば載ります。レース数の下限はありません。回収率が同じときは、的中数、レース数の多い人が上になります。"),
     ("◎はいつまで選べますか", "そのレースの発走時刻までです。それまでは何度でも選び直せます。発走後は変えられません。"),
     ("AIの◎と同じ馬を選んでもいいですか", "かまいません。その場合、AIとの対戦は引き分けになります。回収率にはそのまま数えます。"),
-    ("選んだ馬が出走取消になったらどうなりますか", "そのレースは買わなかった扱いで、成績に数えません。払戻の無かったレースも同じです。"),
+    ("選んだ馬が出走取消になったらどうなりますか", "そのレースは買わなかった扱いで、成績に数えません。出走後の中止・失格は単勝100円の外れです。"),
     ("結果はいつ反映されますか", "レースの結果がこのサイトに載ってから、1〜2分でランキングに反映されます。"),
     ("スマホとパソコンの両方で使えますか", "使えます。ランキングのページの「名前を変える・ほかの端末に引き継ぐ」にある引き継ぎコードを、もう一方の端末に入れてください。"),
     ("名前はあとで変えられますか", "変えられます。ランキングのページの「名前を変える・ほかの端末に引き継ぐ」から変更できます。ほかの人が使っている名前は使えません。"),
@@ -214,7 +215,7 @@ def guide_page(page, jsonld, zk_art, site_name: str, base_url: str) -> str:
         "<p>同じレースで、あなたの◎とAIの◎の<b>着順</b>をくらべます。あなたの◎が先に入れば勝ち、後なら負け、同じ馬を選んだときと同着は引き分けです。</p>"
         "<p>対戦成績は順位には使いませんが、ランキングに「3勝2敗」のような形で並びます。「AIに勝ち越している人が何人いるか」もランキングのページに出ます。</p></section>"
         "<section class='card'><h2>数えないレース</h2><ul>"
-        "<li>選んだ馬が出走取消・競走除外になったレース</li><li>払戻の無かったレース（中止など）</li>"
+        "<li>選んだ馬が出走取消・競走除外になったレース</li><li>レース自体が取り止めになった場合（払戻未発表は結果待ち）</li>"
         "<li>AIが「見送り」にしたレースと、予想がまだ出ていないレース（◎を選べません）</li></ul>"
         "<p class='meta'>結果と払戻は、このサイトの成績と同じデータで自動集計します。正式な結果は主催者の発表をご確認ください。</p></section>"
         f"<section class='card'><h2>よくある質問</h2>{faq}</section>"
@@ -226,6 +227,25 @@ def guide_page(page, jsonld, zk_art, site_name: str, base_url: str) -> str:
     return page(f"AI vs あなた 月間ランキングの遊び方｜AIの◎と勝負する無料企画｜{site_name}", body, "/vs/guide/",
                 desc="競馬全頭ログのAIの◎と、あなたの◎で勝負する無料の月間ランキングの遊び方。参加のしかた、回収率による順位の決まり方、AIとの対戦成績、よくある質問。",
                 head_extra="<link rel='stylesheet' href='/assets/versus.css'>" + jsonld(ld) + jsonld(bc))
+
+
+def race_result(res: dict, nums) -> dict:
+    """レースページ・端末履歴・月間ランキングで同じ着順と単勝の状態を使う。"""
+    rows = res.get("rows") or []
+    fin = {str(r["number"]): str(r.get("finish") or "").strip()
+           for r in rows if r.get("number") is not None}
+    void_marks = {"取止", "取り止め", "競走取止", "取止め", "競走取止め"}
+    void = (res.get("cancelled") is True or res.get("canceled") is True or
+            res.get("status") in void_marks | {"中止", "不成立"} or
+            bool(fin) and all(f in void_marks for f in fin.values()))
+    win = []
+    for w in (res.get("payouts") or {}).get("単勝") or []:
+        try:
+            win.append([int(str(w.get("combo")).strip()), int(w.get("yen"))])
+        except (TypeError, ValueError):
+            continue
+    state = "void" if void else "final" if win and fin else "pending"
+    return {"state": state, "fin": fin, "win": win}
 
 
 def game_data(by_date: dict, race_path, race_label, post_of, horses_of) -> tuple[dict, dict]:
@@ -245,24 +265,14 @@ def game_data(by_date: dict, race_path, race_label, post_of, horses_of) -> tuple
                 continue
             hon = p.get("marks", {}).get("◎")
             rc = {"post": post, "nums": nums, "ai": hon, "label": race_label(p)}
-            res = p.get("_result") or {}
-            rows = res.get("rows") or []
-            if rows:
-                rc["fin"] = {str(x.get("number")): str(x.get("finish")) for x in rows if x.get("number") is not None}
-                win = []
-                for w in (res.get("payouts") or {}).get("単勝") or []:
-                    try:
-                        win.append([int(str(w.get("combo")).strip()), int(w.get("yen"))])
-                    except (TypeError, ValueError):
-                        pass
-                rc["win"] = win
-                # 参考：AIの◎の単勝（取消・除外と払戻なしは数えない。API 側の判定と同じ）
-                if hon is not None and win and str(rc["fin"].get(str(hon), "")).isdigit():
-                    m = ai.setdefault(d[:6], {"n": 0, "hits": 0, "ret": 0})
-                    m["n"] += 1
-                    pay = next((y for n, y in win if n == hon), 0)
-                    m["ret"] += pay
-                    m["hits"] += 1 if pay else 0
+            rc.update(race_result(p.get("_result") or {}, nums))
+            finish = rc["fin"].get(str(hon), "")
+            if rc["state"] == "final" and (re.fullmatch(r"[1-9][0-9]*", finish) or finish in ("中止", "競走中止", "失格")):
+                m = ai.setdefault(d[:6], {"n": 0, "hits": 0, "ret": 0})
+                m["n"] += 1
+                pay = next((y for n, y in rc["win"] if str(n) == str(hon) and finish == "1"), 0)
+                m["ret"] += pay
+                m["hits"] += 1 if pay else 0
             day[race_path(d, p)] = rc
         days[d] = day
     for m in ai.values():

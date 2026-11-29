@@ -55,7 +55,7 @@ test("判定：的中・取消・払戻なし・AIとの勝敗", () => {
   assert.equal(judge(5, res).counted, false);   // 着順が付かなかった馬も同じ
   assert.equal(judge(7, res).counted, false);   // 成績に載っていない馬
   assert.equal(judge(1, { ...res, win: [] }).counted, false);  // 払戻の無いレース
-  assert.equal(judge(3, { ...res, ai: 4 }).vs, "win");         // AIの◎が取消なら、着順の付いたあなたの勝ち
+  assert.equal(judge(3, { ...res, ai: 4 }).vs, null);         // AIの◎が取消なら対戦を数えない
   assert.equal(judge(1, { ...res, ai: null }).vs, null);
   const dead = { ai: 1, fin: { 1: "1", 2: "1", 3: "3" }, win: [[1, 180], [2, 260]] };  // 1着同着
   assert.equal(judge(2, dead).ret, 260); assert.equal(judge(2, dead).vs, "draw");
@@ -116,4 +116,16 @@ test("管理者は不適切な名前の参加者を消せる", async () => {
   assert.equal(vs.removePlayer("ワルイナマエ").removed, true);
   assert.equal(vs.player(a), null); assert.equal(vs.myPick(a, P("07", 1)).number, null);
   assert.equal(vs.saveName(a, "フツウノナマエ").name, "フツウノナマエ");
+});
+
+test("出走後の中止・失格は双方100円の外れ、取消と未取得は別の状態", () => {
+  const rc={fin:{1:"1",2:"中止",3:"失格",4:"除外"},win:[[1,380]],ai:2};
+  const a=judge(2,rc);
+  assert.deepEqual([a.counted,a.hit,a.ret,a.vs],[true,false,0,"draw"]);
+  assert.equal(judge(2,{...rc,ai:1}).vs,"lose");
+  assert.equal(judge(1,rc).vs,"win");
+  assert.equal(judge(3,{...rc,ai:2}).vs,"draw");
+  assert.equal(judge(4,rc).counted,false); assert.equal(judge(1,{...rc,ai:4}).vs,null);
+  assert.equal(judge(7,rc).pending,true);
+  assert.equal(judge(2,{...rc,state:"void"}).counted,false);
 });

@@ -942,11 +942,11 @@ def race_page(date: str, p: dict, prev_next: tuple) -> str:
     vs_html = ""
     hon = p.get("marks", {}).get("◎")
     if p.get("confidence") != "見送り" and horses:
-        fin_map = {str(x.get("number")): str(x.get("finish")) for x in (p.get("_result") or {}).get("rows", []) or [] if x.get("number") is not None}
+        result = versus.race_result(p.get("_result") or {}, horses)
         opts = "".join(f"<option value='{n}'>{n} {esc(h.get('name'))}</option>" for n, h in sorted(horses.items(), key=lambda kv: (kv[0] is None, kv[0])) if n is not None)
         post = f"{date}{(r.get('post_time') or '23:59').replace(':', '')}"
         vs_html = (f"<section class='card vs' id='vs' data-key='vs:{date}:{race_path(date, p)}' data-post='{post}' data-ai='{esc(hon)}' "
-                   f"data-fin='{esc(json.dumps(fin_map))}' data-url='{esc(url)}' data-label='{esc(race_label(p))}'{versus.race_attrs(LEAGUE_URL, VS_PUBLIC)}>"
+                   f"data-result='{esc(json.dumps(result))}' data-url='{esc(url)}' data-label='{esc(race_label(p))}'{versus.race_attrs(LEAGUE_URL, VS_PUBLIC)}>"
                    f"<h2>AI vs あなた</h2><p class='meta'>あなたの◎を1頭選んで、AIの◎（{esc(hon)}番）と勝負。発走前まで選べる（選んだ馬は、いまお使いのブラウザにだけ保存されます）。</p>"
                    f"<div class='pick'><select aria-label='あなたの◎にする馬'><option value=''>馬を選ぶ</option>{opts}</select> <button type='button' class='go'>この馬に決める</button></div>"
                    f"<p class='r'></p><p class='meta'><a href='/me/'>あなたの成績（累計）を見る</a></p></section>" + (versus.SCRIPT if LEAGUE_URL else ""))
@@ -2802,13 +2802,26 @@ document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)
   inp.addEventListener('blur',function(){setTimeout(function(){box.hidden=true},200)});inp.addEventListener('focus',function(){if(inp.value)render(inp.value,box,8)});
   f.addEventListener('submit',function(e){if(!inp.value.trim())e.preventDefault();});}
  var sr=document.getElementById('sr');if(sr){var q=new URLSearchParams(location.search).get('q')||'';if(inp)inp.value=q;render(q,sr,100);sr.hidden=false;}})();
+/*VS_JUDGE*/
+function matchText(number,rc) {
+ if (!rc || !rc.state || rc.state==='pending') return {text:'結果待ち',pending:true};
+ var j=judge(number,rc);
+ if (j.pending) return {text:'結果待ち',pending:true};
+ if (!j.vs) return {text:'対戦対象外'};
+ function finish(f){return /^[0-9]+$/.test(f)?f+'着':f;}
+ var outcome={win:'あなたの勝ち',lose:'AIの勝ち',draw:'引き分け'}[j.vs];
+ return {vs:j.vs,text:'あなたの◎'+number+'番は'+finish(j.finish)+'、AIの◎'+rc.ai+'番は'+finish(j.ai_finish)+' → '+outcome};
+}
 (function(){var el=document.getElementById('me');if(!el)return;var picks=[];try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf('vs:')===0){var m=k.match(/^vs:(\\d{8}):(.+)$/);if(m)picks.push({d:m[1],path:m[2],pick:localStorage.getItem(k)});}}}catch(e){}
  if(!picks.length){el.innerHTML="<p>まだ選んだレースがありません。<a href='/'>今日の予想</a>のレースページで、発走前に自分の◎を選べます。</p>";return;}
  var dates=picks.map(function(p){return p.d}).filter(function(v,i,a){return a.indexOf(v)===i});var win=0,lose=0,draw=0,pend=0,rows=[];
  Promise.all(dates.map(function(d){return fetch('/vsdata/'+d+'.json').then(function(r){return r.ok?r.json():{}}).catch(function(){return {}}).then(function(j){return [d,j]})})).then(function(all){var data={};all.forEach(function(x){data[x[0]]=x[1]});
-  picks.sort(function(a,b){return a.d<b.d?1:-1}).forEach(function(p){var r=(data[p.d]||{})[p.path];if(!r||!r.fin||!Object.keys(r.fin).length){pend++;rows.push([p,null]);return;}var me=parseInt(r.fin[p.pick])||99,ai=parseInt(r.fin[String(r.ai)])||99;var res=me<ai?'win':me>ai?'lose':'draw';if(res==='win')win++;else if(res==='lose')lose++;else draw++;rows.push([p,{me:r.fin[p.pick]||'-',ai:r.fin[String(r.ai)]||'-',aiNo:r.ai,res:res,label:r.label}]);});
+  picks.sort(function(a,b){return a.d<b.d?1:-1}).forEach(function(p){
+   var r=(data[p.d]||{})[p.path],out=matchText(p.pick,r);
+   if(out.vs==='win')win++;else if(out.vs==='lose')lose++;else if(out.vs==='draw')draw++;else if(out.pending)pend++;
+   rows.push([p,r?r.label:p.path,out.text]);});
   var html="<div class='kpis'><div><b>"+win+"勝"+lose+"敗"+(draw?draw+"分":"")+"</b><span>あなた vs AI</span></div><div><b>"+(win+lose?Math.round(100*win/(win+lose)):0)+"%</b><span>あなたの勝率</span></div><div><b>"+pend+"</b><span>結果待ち</span></div></div>";
-  html+="<ul class='days'>"+rows.map(function(x){var p=x[0],r=x[1];var lab=r?r.label:p.path;var t=r?("あなた◎"+p.pick+"番 "+r.me+"着／AI◎"+r.aiNo+"番 "+r.ai+"着 → "+(r.res==='win'?'あなたの勝ち':r.res==='lose'?'AIの勝ち':'引き分け')):("あなた◎"+p.pick+"番　結果待ち");return "<li><a href='"+p.path+"'><span>"+p.d.slice(4,6).replace(/^0/,'')+"/"+p.d.slice(6).replace(/^0/,'')+" "+lab+"</span><span>"+t+"</span></a></li>"}).join('')+"</ul>";el.innerHTML=html;});})();
+  html+="<ul class='days'>"+rows.map(function(x){var p=x[0],lab=x[1],t=x[2];return "<li><a href='"+p.path+"'><span>"+p.d.slice(4,6).replace(/^0/,'')+"/"+p.d.slice(6).replace(/^0/,'')+" "+lab+"</span><span>"+t+"</span></a></li>"}).join('')+"</ul>";el.innerHTML=html;});})();
 var st={venue:'all',conf:'all'};try{var sv=JSON.parse(localStorage.getItem('filters')||'{}');if(sv.venue&&document.querySelector(".filters button[data-venue='"+sv.venue+"']"))st.venue=sv.venue;if(sv.conf)st.conf=sv.conf;}catch(e){}
 document.querySelectorAll('.filters[data-kind]').forEach(function(f){var k=f.dataset.kind;f.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset[k]===st[k])});});if(st.venue!=='all'||st.conf!=='all')setTimeout(function(){apply()},0);
 (function(){var b=document.querySelector('.totop');if(!b)return;window.addEventListener('scroll',function(){b.hidden=window.scrollY<800},{passive:true});})();
@@ -2836,17 +2849,16 @@ if(tl&&tb){var gone=tl.querySelectorAll('li.gone');if(gone.length>3&&first){gone
  tb.addEventListener('click',function(){var f=tl.classList.toggle('fold');tb.textContent=f?'発走済み'+gone.length+'レースを表示':'発走済みを隠す';ga('toggle_gone',{open:!f});});}else{tb.style.display='none';}}
 if(tn&&!first){tn.style.display='none';}
 document.querySelectorAll('.vs').forEach(function(v){
- var key=v.dataset.key,fin={},pick=null;try{fin=JSON.parse(v.dataset.fin||'{}')}catch(e){}
+ var key=v.dataset.key,result={},pick=null;try{result=JSON.parse(v.dataset.result||'{}');result.ai=v.dataset.ai;}catch(e){}
  try{pick=localStorage.getItem(key)}catch(e){}
  var started=v.dataset.post<=s,r=v.querySelector('.r'),sel=v.querySelector('select'),btn=v.querySelector('.go');
  function show(){
   if(!pick){if(started){v.querySelector('.pick').style.display='none';r.textContent='発走済みのため選べません。';}return;}
   v.querySelector('.pick').style.display='none';
-  var me=fin[pick],ai=fin[v.dataset.ai];
-  if(!me){r.textContent='あなたの◎は'+pick+'番。結果が出たら勝敗を表示します。';return;}
-  var a=parseInt(me)||99,b=parseInt(ai)||99,res=a<b?'あなたの勝ち！':a>b?'AIの勝ち':'引き分け';
-  r.textContent='あなたの◎'+pick+'番は'+me+'着、AIの◎'+v.dataset.ai+'番は'+(ai||'-')+'着 → '+res;
-  var t=v.dataset.label+'で競馬全頭ログのAIと勝負：'+res+'（私の◎'+pick+'番'+me+'着／AIの◎'+(ai||'-')+'着）';
+  var match=matchText(pick,result);
+  r.textContent=match.vs?match.text:'あなたの◎'+pick+'番：'+match.text;
+  if(!match.vs)return;
+  var t=v.dataset.label+'で競馬全頭ログのAIと勝負：'+match.text;
   var a2=document.createElement('a');a2.href='https://twitter.com/intent/tweet?text='+encodeURIComponent(t)+'&url='+encodeURIComponent(v.dataset.url)+'&hashtags='+encodeURIComponent('競馬全頭ログ');a2.target='_blank';a2.rel='noopener';a2.textContent='結果をXでシェア';
   var d=document.createElement('div');d.className='share';d.appendChild(a2);v.appendChild(d);}
  if(btn)btn.addEventListener('click',function(){if(!sel.value||v.dataset.post<=s)return;pick=sel.value;try{localStorage.setItem(key,pick)}catch(e){}ga('vs_pick',{race:v.dataset.label});show();});
@@ -2903,6 +2915,8 @@ setTimeout(function(){if(document.querySelector('.askpop.open')||seen())return;t
 
 import hashlib as _hashlib
 CSS += racesim.CSS
+# 同じ単勝・勝敗判定をブラウザのレース画面と端末履歴にも組み込む。
+JS = JS.replace("/*VS_JUDGE*/", (ROOT / "league/src/judge.js").read_text(encoding="utf-8").replace("export function ", "function "))
 RACESIM_JS = (Path(__file__).resolve().parent / "racesim.js").read_text(encoding="utf-8")  # レースページでだけ読み込む
 RACESIM_V = _hashlib.md5(RACESIM_JS.encode("utf-8")).hexdigest()[:8]
 RACESIM3D_JS = (Path(__file__).resolve().parent / "racesim3d.js").read_bytes()  # 重賞の3D表示（site/3d で three.js から作る）
@@ -3118,9 +3132,10 @@ def build() -> None:
     for d, ps in by_date.items():
         fins = {}
         for p_ in ps:
-            rows = (p_.get("_result") or {}).get("rows") or []
-            if rows:
-                fins[race_path(d, p_)] = {"ai": p_.get("marks", {}).get("◎"), "fin": {str(x.get("number")): str(x.get("finish")) for x in rows if x.get("number") is not None}, "label": race_label(p_)}
+            if p_.get("_result"):
+                nums = [h["number"] for h in p_["_race"].get("horses", []) if h.get("number") is not None]
+                fins[race_path(d, p_)] = {**versus.race_result(p_["_result"], nums),
+                                          "ai": p_.get("marks", {}).get("◎"), "label": race_label(p_)}
         (OUT / "vsdata").mkdir(exist_ok=True)
         (OUT / "vsdata" / f"{d}.json").write_text(json.dumps(fins, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     # 圧縮した形：{"r":[[path,label],...],"e":[[name,type,rIndex],...]}

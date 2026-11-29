@@ -37,21 +37,8 @@ export function nameKey(name) {
   return String(name).normalize("NFKC").toLowerCase().replace(/[\s　]/g, "");
 }
 
-/** 1つの◎の結果。counted=false は「買わなかった扱い」（取消・除外、払戻なし）。 */
-export function judge(number, res) {
-  const fin = res.fin || {}, win = res.win || [];
-  const mine = fin[String(number)];
-  if (!win.length || mine === undefined || !/^\d+$/.test(String(mine))) return { counted: false, finish: mine === undefined ? "取消" : String(mine) };
-  const w = win.find((x) => Number(x[0]) === Number(number));
-  const out = { counted: true, finish: String(mine), ret: w ? Number(w[1]) : 0, hit: !!w, vs: null, ai: res.ai ?? null, ai_finish: null };
-  if (res.ai != null) {
-    const a = fin[String(res.ai)];
-    out.ai_finish = a === undefined ? null : String(a);
-    const me = parseInt(mine, 10), ai = /^\d+$/.test(String(a)) ? parseInt(a, 10) : 99;  // AIの◎が取消・中止なら最下位扱い（今の「AI vs あなた」と同じ）
-    out.vs = me < ai ? "win" : me > ai ? "lose" : "draw";
-  }
-  return out;
-}
+export { judge } from "./judge.js";
+import { judge } from "./judge.js";
 
 export class Versus {
   /** sql: { exec(query, ...binds) → { toArray() } }、now: () => epoch ms、load: async (date "YYYYMMDD") → /vsgame/<date>.json の中身（無ければ null） */
