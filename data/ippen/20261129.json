@@ -1,6 +1,6 @@
 {
  "date": "20261129",
- "updated": "2026-11-29 16:15",
+ "updated": "2026-11-29 16:21",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -2789,8 +2789,8 @@
     "field": 12,
     "popularity": 8
    },
-   "odds": 21.4,
-   "popularity": 5
+   "odds": 22.9,
+   "popularity": 6
   },
   {
    "race_id": "202611292218150307",
@@ -2801,7 +2801,8 @@
    "number": 7,
    "name": "マリアディオーサ",
    "types": [
-    "rebound"
+    "rebound",
+    "letdown"
    ],
    "gap_days": 19,
    "last": {
@@ -2810,8 +2811,8 @@
     "field": 11,
     "popularity": 3
    },
-   "odds": 10.6,
-   "popularity": 3
+   "odds": 13.3,
+   "popularity": 4
   },
   {
    "race_id": "202611293129110205",
@@ -2823,7 +2824,8 @@
    "name": "クレド",
    "types": [
     "layoff",
-    "rebound"
+    "rebound",
+    "aitop"
    ],
    "gap_days": 174,
    "last": {
@@ -2832,7 +2834,7 @@
     "field": 16,
     "popularity": null
    },
-   "odds": 7.2,
+   "odds": 7.6,
    "popularity": 4
   },
   {
