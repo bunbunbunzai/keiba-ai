@@ -403,7 +403,7 @@ def banner(slug: str, alt: str = "") -> str:
     f = ASSETS / f"ban-{slug}.jpg"
     if not f.exists():
         return ""
-    vs = webp_variants(f, OUT / "assets")
+    vs = webp_variants(f, OUT / "assets", widths=(400, 800, 1600))  # 400px は小さい画面・画素比1の端末向け（点検 T30）
     src = (f"<source type='image/webp' srcset='{', '.join(f'/assets/{n} {w}w' for w, n in vs)}' sizes='(max-width: 960px) 100vw, 928px'>"
            if vs else "")
     return (f"<div class='banner'><picture>{src}<img src='/assets/ban-{slug}.jpg' alt='{esc(alt)}' width='1600' height='580' "
@@ -411,6 +411,24 @@ def banner(slug: str, alt: str = "") -> str:
 
 
 NOINDEX_PAGES: dict[str, str] = {}  # Google にだけ載せないページ → その設定に変わった日（"" は最初から）。/sitemap-noindex.xml を作る
+
+
+_OG_SIZE: dict = {}
+
+
+def og_size(og_image: str) -> tuple[int, int]:
+    """OG画像の実寸（記事の挿絵は1200×800などで、共通の1200×630と違う。点検 T28）。読めなければ1200×630。"""
+    if og_image not in _OG_SIZE:
+        size = (1200, 630)
+        if og_image.startswith("/assets/") and (ASSETS / og_image[len("/assets/"):]).exists():
+            try:
+                from PIL import Image
+                with Image.open(ASSETS / og_image[len("/assets/"):]) as im:
+                    size = im.size
+            except Exception:  # noqa: BLE001
+                pass
+        _OG_SIZE[og_image] = size
+    return _OG_SIZE[og_image]
 
 
 def page(title: str, body: str, path: str, desc: str = "", noindex: bool | str = False, head_extra: str = "",
@@ -436,7 +454,7 @@ def page(title: str, body: str, path: str, desc: str = "", noindex: bool | str =
 {robots}
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(d)}">
 <meta property="og:url" content="{BASE_URL}{path}"><meta property="og:type" content="website"><meta property="og:site_name" content="{SITE_NAME}">
-<meta property="og:image" content="{BASE_URL}{og_image}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image" content="{BASE_URL}{og_image}"><meta property="og:image:width" content="{og_size(og_image)[0]}"><meta property="og:image:height" content="{og_size(og_image)[1]}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{BASE_URL}{og_image}">
 <meta name="theme-color" content="#146b45"><link rel="manifest" href="/manifest.webmanifest">
 {FAVICON}<link rel="alternate" type="application/rss+xml" title="{SITE_NAME}" href="/feed.xml">
@@ -2752,6 +2770,7 @@ th.sortable{cursor:pointer;user-select:none}th.sortable:hover{color:var(--acc)}t
 .zkbar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;max-width:560px;margin:0 auto;display:flex;align-items:center;gap:8px;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-left:4px solid var(--acc);box-shadow:0 6px 18px rgba(0,0,0,.18);padding:8px 8px 8px 10px;font-size:14px;line-height:1.5}
 .zkbar.fab{right:92px}.zkbar img{flex:none;width:36px;height:36px}.zkbar span{flex:1;min-width:0}.zkbar button{font:inherit;cursor:pointer;flex:none}
 .zkbar .go{background:var(--acc);color:var(--bg);border:0;padding:8px 12px;font-weight:700;border-radius:2px}.zkbar .x{background:transparent;border:0;color:var(--mut);font-size:20px;line-height:1;padding:6px 8px}
+@media (max-width:380px){.zkbar{flex-wrap:wrap;font-size:13px}.zkbar.fab{right:12px;bottom:calc(88px + env(safe-area-inset-bottom))}.zkbar span{flex-basis:calc(100% - 44px)}.zkbar .go{margin-left:auto}}
 @media print{.zkbar{display:none}}
 .zkw-bg{position:fixed;inset:0;z-index:80;background:rgba(10,20,14,.45);display:flex;align-items:center;justify-content:center;padding:16px}
 .zkw{position:relative;width:420px;max-width:100%;background:var(--panel);color:var(--fg);border-radius:18px;padding:20px 20px 16px;box-shadow:0 16px 40px rgba(0,0,0,.3);border-top:6px solid var(--acc)}
