@@ -1,6 +1,6 @@
 {
  "date": "20261129",
- "updated": "2026-11-29 13:36",
+ "updated": "2026-11-29 13:40",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -1565,6 +1565,27 @@
    "venue": "金沢",
    "race_no": 4,
    "post_time": "15:05",
+   "number": 2,
+   "name": "ウエスウィン",
+   "types": [
+    "letdown"
+   ],
+   "gap_days": 14,
+   "last": {
+    "date": "2026-11-15",
+    "finish": 6,
+    "field": 11,
+    "popularity": 3
+   },
+   "odds": 25.8,
+   "popularity": 9
+  },
+  {
+   "race_id": "202611292218150304",
+   "results_key": "202611292218150304",
+   "venue": "金沢",
+   "race_no": 4,
+   "post_time": "15:05",
    "number": 3,
    "name": "コンヤザカ",
    "types": [
@@ -1577,7 +1598,7 @@
     "field": 11,
     "popularity": 9
    },
-   "odds": 28.0,
+   "odds": 11.0,
    "popularity": 7
   },
   {
@@ -1598,8 +1619,8 @@
     "field": 11,
     "popularity": 7
    },
-   "odds": null,
-   "popularity": null
+   "odds": 22.1,
+   "popularity": 8
   },
   {
    "race_id": "202611292218150304",
@@ -1619,8 +1640,8 @@
     "field": 11,
     "popularity": 5
    },
-   "odds": 9.3,
-   "popularity": 5
+   "odds": 4.3,
+   "popularity": 2
   },
   {
    "race_id": "202611291106080107",
