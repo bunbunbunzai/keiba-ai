@@ -197,6 +197,24 @@ def _post_dt(date: str, race: dict) -> datetime | None:
         return None
 
 
+def frozen(date: str, rid: str, race: dict, pred: dict, now: datetime, done_key: str) -> bool:
+    """この予想をもう書き換えないか。発走20分前を過ぎた・結果が出た、のどちらかなら書き換えない。
+    発走時刻が読めないときは、すでに一度書いた予想（done_key がある）を固定する（点検 P15。以前は時刻が読めないと
+    締切がかからず、締切後でも◎・自信度・買い目を書き換え得た）。初めて書くときだけは通す。"""
+    rf = DATA_DIR / "results" / date / f"{rid}.json"
+    if rf.exists():
+        try:
+            pay = json.loads(rf.read_text(encoding="utf-8")).get("payouts") or {}
+        except Exception:  # noqa: BLE001
+            pay = {}
+        if any(not k.startswith("_") for k in pay):
+            return True
+    post = _post_dt(date, race)
+    if post is None:
+        return done_key in pred
+    return now > post - timedelta(minutes=LOCK_MIN)
+
+
 def _same(a: list[dict], b: list[dict]) -> bool:
     key = lambda x: [(y.get("type"), str(y.get("combo"))) for y in x]  # noqa: E731
     return sorted(key(a)) == sorted(key(b))
@@ -216,14 +234,13 @@ def apply(date: str, race_ids: list[str] | None = None, write: bool = False, for
         if not rf.exists():
             continue
         race = json.loads(rf.read_text(encoding="utf-8"))
-        post = _post_dt(date, race)
-        locked = post is not None and now > post - timedelta(minutes=LOCK_MIN)
+        locked = frozen(date, rid, race, pred, now, "bet_note")
         bets, note = build(pred, race, load_trio(date, rid))
         old = pred.get("bets") or []
         same = _same(old, bets)
         line = (f"{rid} 自信度{pred.get('confidence')} "
                 + " / ".join(f"{b['type']}{b['combo']}" + (f"({b['odds']}倍)" if b.get("odds") else "") for b in bets)
-                + (f" ／{note}" if note else "") + ("" if same else "  ← 変更" + ("（発走20分前を過ぎたので変えない）" if locked and not force else "")))
+                + (f" ／{note}" if note else "") + ("" if same else "  ← 変更" + ("（発走20分前を過ぎた・結果が出た・発走時刻が読めないので変えない）" if locked and not force else "")))
         print(line)
         if not write or (locked and not force):
             continue

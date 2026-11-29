@@ -79,6 +79,22 @@ def too_many_failures() -> bool:
     return FAILS[0] >= 3
 
 
+def _fail_exit() -> None:
+    """APIの失敗が続いて打ち切ったまま終わるときは、終了コードを1にする（以前は作成件数を出して正常終了し、
+    鍵の期限切れなどに気づけなかった。点検 P7）。"""
+    if too_many_failures():
+        import sys
+        print("::error::AIの呼び出しが続けて失敗したので打ち切った（鍵・利用上限・APIの障害を確認）", flush=True)
+        sys.stdout.flush()
+        sys.stderr.flush()
+        os._exit(1)
+
+
+import atexit  # noqa: E402
+
+atexit.register(_fail_exit)
+
+
 def _log(rec: dict) -> None:
     try:
         p = DATA_DIR / "ai_usage.jsonl"

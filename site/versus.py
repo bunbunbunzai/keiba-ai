@@ -13,6 +13,18 @@ import re
 import hashlib
 import json
 
+def resolve_url(raw) -> str:
+    """設定（LEAGUE_URL）からAPIのアドレスを決める。off・空・https で始まらない値は「使わない」（空文字）。
+    以前は "off" がそのままアドレスとして埋め込まれ、ランキングのページと導線が残っていた（点検 P16）。"""
+    v = str(raw or "").strip()
+    if not v or v.lower() in ("off", "0", "false", "none"):
+        return ""
+    if not v.startswith("https://"):
+        print(f"LEAGUE_URL が https で始まらないので、ランキングを出さない: {v[:40]}")
+        return ""
+    return v.rstrip("/")
+
+
 RULES = f"""
 <section class='card' id='rules'><h2>ルール</h2><p><a href='/vs/guide/'>はじめての方へ：遊び方と順位の決まり方（全頭くんの案内）</a></p><ul>
 <li><b>参加のしかた</b>：下で名前を決めたら、各レースページの「AI vs あなた」で◎を1頭選ぶだけ。発走時刻までなら選び直せます。発走後は変えられません。</li>

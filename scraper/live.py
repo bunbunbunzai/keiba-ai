@@ -262,6 +262,20 @@ def cycle(date: str) -> None:
         push(date, after[0])
 
 
+def successor_needed(t: datetime, target: datetime) -> bool:
+    """実行時間の上限（345分）で終わるのに、終了予定まで10分以上残っているか（点検 P10）。"""
+    return target - t > timedelta(minutes=10)
+
+
+def relay(date: str, until: str) -> None:
+    """続きのライブ集計を起動する（同じ live の後継。concurrency で古いほう＝この実行は止まるが、最後の周回は済んでいる）。"""
+    if not os.environ.get("GH_TOKEN"):
+        return
+    repo = os.environ.get("GITHUB_REPOSITORY", "bunbunbunzai/keiba-ai")
+    r = sh("gh", "workflow", "run", "live.yml", "-R", repo, "-f", f"date={date}", "-f", f"until={until}")
+    print("live relay:", "ok" if r.returncode == 0 else r.stderr.strip()[:200])
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--date", required=True)
@@ -270,8 +284,8 @@ def main() -> None:
     ap.add_argument("--max-minutes", type=int, default=345)
     a = ap.parse_args()
     h, m = map(int, a.until.split(":"))
-    end = min(datetime.strptime(a.date, "%Y%m%d").replace(hour=h, minute=m, tzinfo=JST),
-              now() + timedelta(minutes=a.max_minutes))
+    target = datetime.strptime(a.date, "%Y%m%d").replace(hour=h, minute=m, tzinfo=JST)
+    end = min(target, now() + timedelta(minutes=a.max_minutes))
     print("live until", end)
     while now() < end:
         t0 = time.monotonic()
@@ -282,6 +296,8 @@ def main() -> None:
         elif rest > 0:
             break
     cycle(a.date)
+    if successor_needed(now(), target):
+        relay(a.date, a.until)
     if PUSH_FAILED:
         print("::error::ライブ集計の最後の保存（push）に失敗した")
         raise SystemExit(1)

@@ -79,7 +79,7 @@ AFF_RAKUTEN_IMG = "https://srv2.trafficgate.net/t/b/{id}/1958/319633_399587"
 
 
 ASK_URL = __import__("os").environ.get("ASK_URL", "").rstrip("/")  # 「AIに質問」の Workers のURL（空なら機能を出さない）
-LEAGUE_URL = os.environ.get("LEAGUE_URL", "").rstrip("/")  # 「AI vs あなた」月間ランキング（とオーナーズリーグ）のAPI。空なら何も作らない
+LEAGUE_URL = versus.resolve_url(os.environ.get("LEAGUE_URL"))  # 「AI vs あなた」月間ランキング（とオーナーズリーグ）のAPI。off・空なら何も作らない
 VS_PUBLIC = os.environ.get("VS_PUBLIC") == "1"  # 月間ランキングを一般公開するか（それまでは noindex・プレビューのコードを入れた人だけ）
 VS_FOOT = '<a href="/vs/">AI vs あなた ランキング</a>\u3000' if LEAGUE_URL and VS_PUBLIC else ""
 LEAGUE_OWNERS = os.environ.get("LEAGUE_OWNERS") == "1"  # オーナーズリーグ（仮想馬）の画面も作るか。いまは出さない

@@ -28,6 +28,7 @@ jobs:
           python-version: "3.12"
       - run: pip install -r requirements.txt
       - name: 実行
+        id: x
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           SCRIPT: ${{ inputs.script }}
@@ -44,3 +45,8 @@ jobs:
           git add data results_ledger.csv columns predictions
           git commit -m "run ${{ inputs.script }} ${{ inputs.args }}" || echo "no changes"
           git pull --rebase && git push
+      - name: 途中の失敗を表示（保存は済んでいる）
+        if: ${{ always() && (steps.x.outcome == 'failure') }}
+        run: |
+          echo "::error::生成・取得の手順が失敗した（途中までの成果は保存済み）"
+          exit 1

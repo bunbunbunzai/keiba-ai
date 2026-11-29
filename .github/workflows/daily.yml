@@ -16,8 +16,10 @@ on:
   workflow_dispatch:
     inputs:
       phase:
-        description: "eve / morn / noon / mid / night"
+        description: "eve（前日夕方）/ morn / noon / mid / night"
         required: true
+        type: choice
+        options: [eve, morn, noon, mid, night]
       date:
         description: "対象日 YYYYMMDD（空なら自動）"
         required: false
@@ -37,23 +39,12 @@ jobs:
       phase: ${{ steps.p.outputs.phase }}
       date: ${{ steps.p.outputs.date }}
     steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts
       - id: p
-        run: |
-          PHASE="${{ inputs.phase }}"
-          if [ -z "$PHASE" ]; then
-            case "${{ github.event.schedule }}" in
-              "7 8 * * *"|"41 9 * * *") PHASE=eve ;;
-              "51 22 * * *") PHASE=morn ;;
-              "13 1 * * *"|"47 1 * * *") PHASE=noon ;;
-              "7 7 * * *") PHASE=mid ;;
-              *) PHASE=night ;;
-            esac
-          fi
-          D="${{ inputs.date }}"
-          if [ -z "$D" ]; then
-            if [ "$PHASE" = eve ]; then D=$(TZ=Asia/Tokyo date -d tomorrow +%Y%m%d); else D=$(TZ=Asia/Tokyo date +%Y%m%d); fi
-          fi
-          echo "phase=$PHASE" >> "$GITHUB_OUTPUT"; echo "date=$D" >> "$GITHUB_OUTPUT"
+        # 手入力の phase・date を検査し、空なら日本時間で決める（0時を過ぎてから始まった夜・夕方の回も、本来の開催日を選ぶ）
+        run: bash scripts/daily_plan.sh "${{ inputs.phase }}" "${{ inputs.date }}" "${{ github.event.schedule }}" | tee -a "$GITHUB_OUTPUT"
 
   fetch:
     needs: plan
@@ -176,6 +167,7 @@ jobs:
           python-version: "3.12"
       - run: pip install -r requirements.txt
       - name: 生成
+        id: gen
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           PHASE: ${{ needs.plan.outputs.phase }}
@@ -195,6 +187,11 @@ jobs:
           if git diff --cached --quiet; then echo "変更なし"; exit 0; fi
           git commit -m "ai ${{ needs.plan.outputs.phase }} ${{ needs.plan.outputs.date }}"
           bash scripts/push_retry.sh -X theirs
+      - name: 途中の失敗を表示（保存は済んでいる）
+        if: ${{ always() && (steps.gen.outcome == 'failure') }}
+        run: |
+          echo "::error::生成・取得の手順が失敗した（途中までの成果は保存済み）"
+          exit 1
 
   live:
     # 朝・昼・午後の取得が終わったら、レースごとの即時集計（live.yml）を起動する
@@ -208,7 +205,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           # 予備の回で、すでにライブ集計が動いていれば起動し直さない（動いている分を止めないため）
-          if [ "${{ github.event_name }}" = schedule ] && [ -n "$(gh run list -R "${{ github.repository }}" --workflow live.yml --status in_progress --json databaseId -q '.[].databaseId')" ]; then
-            echo "live already running"; exit 0
+          # ただし動き始めてから300分以上たっていれば（実行時間の上限が近いので）起動し直す。点検 P10
+          if [ "${{ github.event_name }}" = schedule ]; then
+            S=$(gh run list -R "${{ github.repository }}" --workflow live.yml --status in_progress --json createdAt -q '.[0].createdAt // empty')
+            if [ -n "$S" ] && [ $(( ($(date +%s) - $(date -d "$S" +%s)) / 60 )) -lt 300 ]; then
+              echo "live already running (since $S)"; exit 0
+            fi
           fi
           gh workflow run live.yml -R "${{ github.repository }}" -f date=${{ needs.plan.outputs.date }} -f until=21:25

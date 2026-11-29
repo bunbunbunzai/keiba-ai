@@ -157,8 +157,7 @@ def apply(date: str, race_ids: list[str] | None = None, write: bool = False, for
         if not rf.exists():
             continue
         race = json.loads(rf.read_text(encoding="utf-8"))
-        post = BT._post_dt(date, race)
-        locked = post is not None and now > post - timedelta(minutes=BT.LOCK_MIN)
+        locked = BT.frozen(date, rid, race, pred, now, "blend")
         q = blend(pred, race)
         if q is None:
             continue

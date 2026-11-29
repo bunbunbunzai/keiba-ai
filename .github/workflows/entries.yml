@@ -56,17 +56,20 @@ jobs:
           PROBE: ${{ inputs.probe && '--probe' || '' }}
         run: python -u jra_entries.py --days "$DAYS" ${SLUG:+--slug "$SLUG"} ${DATE:+--date "$DATE"} $PROBE
       - name: 特別レース登録馬（馬ページへのリンク）
+        id: e1
         working-directory: scraper
         continue-on-error: true
         env:
           PROBE: ${{ inputs.probe && '--probe' || '' }}
         run: python -u jra_nominations.py $PROBE
       - name: 出走予定馬・重賞の登録馬の馬ページ（毛色・馬名の意味・全成績。馬のページに使う）
+        id: e2
         working-directory: scraper
         continue-on-error: true
         timeout-minutes: 20
         run: python -u horse_info.py --entrants --fresh 7
       - name: G1の事前評価（登録馬の段階のAIの評価。重賞ページに出す。成績には数えない）
+        id: e3
         working-directory: scraper
         continue-on-error: true
         timeout-minutes: 10
@@ -74,6 +77,7 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: python -u pre_eval.py
       - name: WIN5の対象レース（JRAの発表から。/win5/ と、前日夜の予想の対象に使う）
+        id: e4
         working-directory: scraper
         continue-on-error: true
         timeout-minutes: 5
@@ -89,3 +93,8 @@ jobs:
           gh workflow run pages.yml --ref main
         env:
           GH_TOKEN: ${{ github.token }}
+      - name: 途中の失敗を表示（保存は済んでいる）
+        if: ${{ always() && (steps.e1.outcome == 'failure' || steps.e2.outcome == 'failure' || steps.e3.outcome == 'failure' || steps.e4.outcome == 'failure') }}
+        run: |
+          echo "::error::生成・取得の手順が失敗した（途中までの成果は保存済み）"
+          exit 1

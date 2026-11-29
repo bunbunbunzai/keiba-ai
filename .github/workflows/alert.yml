@@ -5,16 +5,43 @@ name: alert (自動処理が失敗したら知らせる)
 # 取り消し（次の実行に追い越された公開など）は失敗に数えない。
 on:
   workflow_run:
-    workflows: ["daily (毎日の自動取得)", "live (レースごとの結果・回収率の即時集計)", "pages (サイトの生成と公開)", "social (X・Instagramへの自動投稿)", "graded (重賞の過去成績を集めてデータ記事を作る)", "size (サイトの大きさの見張り)"]
+    workflows: ["daily (毎日の自動取得)", "live (レースごとの結果・回収率の即時集計)", "pages (サイトの生成と公開)", "social (X・Instagramへの自動投稿)", "graded (重賞の過去成績を集めてデータ記事を作る)", "size (サイトの大きさの見張り)",
+                "entries (G1の出走予定馬)", "waku (重賞の出走馬・枠順)", "history (過去のレース結果をさかのぼって集める)", "ai_gen (コース解説・馬の寸評をAIで作る)",
+                "horse_info (JRAの馬ページの詳しい情報)", "worker (「AIに質問」のCloudflare Workersを配備)", "league (AI vs あなた 月間ランキング・オーナーズリーグ：テストと Workers への配備)"]
     types: [completed]
+  # 実行そのものが始まらなかった日（終了の知らせが来ない）を見張る：毎日 1:23 JST に前日の完了印と、最後の公開の時刻を調べる
+  schedule:
+    - cron: "23 16 * * *"
 
 permissions:
   issues: write
   contents: read
 
 jobs:
+  watch:
+    if: ${{ github.event_name == 'schedule' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 前日の取得と、最後の公開を調べる
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          D=$(TZ=Asia/Tokyo date -d yesterday +%Y%m%d)
+          msg=""
+          python3 scripts/check_runs.py --date "$D" > out.txt || msg="$(cat out.txt)"
+          last=$(gh run list -R "$REPO" -w pages.yml -s success -L 1 --json createdAt --jq '.[0].createdAt // empty')
+          if [ -z "$last" ] || [ $(( $(date +%s) - $(date -d "$last" +%s) )) -gt 21600 ]; then
+            msg="$msg 最後に公開（pages）が成功したのは ${last:-不明}（6時間以上前）。"
+          fi
+          [ -z "$msg" ] && { echo "問題なし"; exit 0; }
+          body="$(TZ=Asia/Tokyo date "+%m/%d %H:%M")　見張り：$msg"
+          n=$(gh issue list -R "$REPO" --state open --search "自動処理の失敗 in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$n" ]; then gh issue comment "$n" -R "$REPO" --body "$body"; else gh issue create -R "$REPO" --title "自動処理の失敗" --body "$body"; fi
+
   alert:
-    if: ${{ github.event.workflow_run.conclusion == 'failure' || github.event.workflow_run.conclusion == 'timed_out' }}
+    if: ${{ github.event_name == 'workflow_run' && (github.event.workflow_run.conclusion == 'failure' || github.event.workflow_run.conclusion == 'timed_out') }}
     runs-on: ubuntu-latest
     steps:
       - name: Issue に記録

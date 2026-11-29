@@ -61,6 +61,8 @@ jobs:
           done
           echo "prepared=$P" >> "$GITHUB_OUTPUT"
       - name: Threadsの鍵の延長（週1回。GH_SECRETS_PAT を登録してある場合だけ）
+        id: th
+        continue-on-error: true
         # Threadsの鍵は60日で切れる。延長した鍵を GitHub Secrets に書き戻すには、Secrets を書ける鍵（GH_SECRETS_PAT）が要る。
         # 無ければ何もしない（その場合は60日以内に開発者サイトで鍵を作り直して THREADS_ACCESS_TOKEN を更新する）。
         env:
@@ -71,10 +73,17 @@ jobs:
           [ -n "$THREADS_ACCESS_TOKEN" ] && [ -n "$GH_TOKEN" ] || exit 0
           LAST=$(python -c 'import json;print(json.load(open("social/status.json")).get("threads_refreshed",""))' 2>/dev/null || true)
           if [ -n "$LAST" ] && [ $(( ($(date +%s) - $(date -d "$LAST" +%s)) / 86400 )) -lt 7 ]; then exit 0; fi
-          F="$RUNNER_TEMP/th_new"
-          python scraper/social.py --threads-refresh "$F" || true
-          if [ -s "$F" ]; then gh secret set THREADS_ACCESS_TOKEN -R "$R" < "$F" || echo "::warning::Threadsの鍵を保存できませんでした"; fi
+          F="$RUNNER_TEMP/th_new"; cp social/status.json "$RUNNER_TEMP/status.bak" 2>/dev/null || true
+          ok=0
+          if python scraper/social.py --threads-refresh "$F" && [ -s "$F" ]; then
+            if gh secret set THREADS_ACCESS_TOKEN -R "$R" < "$F"; then ok=1; fi
+          fi
           rm -f "$F"
+          if [ "$ok" != 1 ]; then
+            # 延長か保存に失敗したら「延長済み」の記録を戻し（次の回にやり直す）、この手順を失敗にして知らせる。X・Instagram の投稿は続ける
+            [ -f "$RUNNER_TEMP/status.bak" ] && cp "$RUNNER_TEMP/status.bak" social/status.json
+            echo "::error::Threadsの鍵を延長・保存できなかった（60日で切れるので、期限までに対応が必要）"; exit 1
+          fi
       - name: 保存
         run: |
           git config user.name "keiba-ai-bot"
@@ -91,11 +100,25 @@ jobs:
         # GITHUB_TOKEN で起動した pages の完了は workflow_run を発火しない（GitHub の仕様）ので、
         # 「次の回」が自然には来ない。pages の完了を待ってから自分を手動起動する（chained=1 で連鎖は1回まで）。
         run: |
+          START=$(date -u +%FT%TZ)
           gh workflow run pages.yml -R "$R"
-          sleep 20
-          ID=$(gh run list -R "$R" --workflow pages.yml --event workflow_dispatch --limit 1 --json databaseId -q '.[0].databaseId')
-          [ -n "$ID" ] && gh run watch "$ID" -R "$R" --exit-status || echo "pages run not found or failed"
+          # 自分が依頼した公開（依頼の後に作られた手動起動）を探す。別の依頼の実行を拾わないよう、作成時刻で選ぶ（点検 P9）
+          ID=""
+          for i in 1 2 3 4 5 6; do
+            sleep 10
+            ID=$(gh run list -R "$R" --workflow pages.yml --event workflow_dispatch --limit 5 --json databaseId,createdAt \
+                 -q "[.[] | select(.createdAt >= \"$START\")] | sort_by(.createdAt) | .[0].databaseId // empty")
+            [ -n "$ID" ] && break
+          done
+          if [ -z "$ID" ] || ! gh run watch "$ID" -R "$R" --exit-status >/dev/null; then
+            # 公開できなかったときは次の投稿を起動しない（画像が出ていないまま投稿しないため）。次の定時の回で続きをやる
+            echo "::warning::画像の公開（pages）を確認できなかったので、続きの投稿は次の定時の回に回す（run: ${ID:-見つからない}）"
+            exit 0
+          fi
           D="${{ inputs.date }}"
           if [ "${{ inputs.chained }}" != "1" ]; then
             gh workflow run social.yml -R "$R" -f chained=1 ${D:+-f date=$D}
           fi
+      - name: Threadsの鍵の延長に失敗したことを知らせる
+        if: ${{ always() && steps.th.outcome == 'failure' }}
+        run: exit 1

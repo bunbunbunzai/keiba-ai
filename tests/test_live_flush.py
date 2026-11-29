@@ -96,3 +96,10 @@ def test_confirmed_counts_races_with_payouts(monkeypatch, tmp_path):
     write(tmp_path, "jra_1", FULL, PAY)
     write(tmp_path, "jra_2", TOP5, {})
     assert live.confirmed(DATE) == 1
+
+
+def test_successor_needed_when_time_remains():
+    from datetime import datetime
+    t = datetime(2026, 11, 29, 15, 0, tzinfo=live.JST)
+    assert live.successor_needed(t, t.replace(hour=21, minute=25))
+    assert not live.successor_needed(t.replace(hour=21, minute=20), t.replace(hour=21, minute=25))
