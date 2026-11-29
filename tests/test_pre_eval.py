@@ -198,6 +198,12 @@ def test_prompt_lists_the_race_and_every_horse_with_runs():
     assert "12戦6勝" in text and "成績なし" in text
 
 
+def test_system_prompt_keeps_claims_inside_the_five_runs_given():
+    """渡すのは直近5走だけ。それより前の出走は渡していないので、「初めて」「未知数」と言い切らせない。内部の言葉（材料）も文に出させない。"""
+    assert "6走より前" in P.SYSTEM and "言い切らない" in P.SYSTEM
+    assert "「材料」" in P.SYSTEM and "使わない" in P.SYSTEM
+
+
 # ---- 実行（保存・作り直し） ----
 class Ask:
     def __init__(self, reply):
