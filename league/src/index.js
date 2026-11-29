@@ -29,9 +29,19 @@ export class LeagueDO {
     this.vs = new Versus(state.storage.sql, () => Date.now(), async (date) => {
       if (!/^\d{8}$/.test(date)) return null;
       // サイトの配信は10分ほど古い内容を返すことがあるので、分ごとに違うURLで読んで、公開されたばかりの結果を拾う
-      const r = await fetch(`${origin}/vsgame/${date}.json?t=${Math.floor(Date.now() / 60000)}`);
+      const r = await fetch(`${origin}/vsgame/${date}.json?t=${Math.floor(Date.now() / 60000)}`,
+        { signal: AbortSignal.timeout(10_000) });
       return r.ok ? r.json() : null;
-    });
+    }, fn => state.storage.transactionSync(fn));
+  }
+  allowUpdate(key) {
+    const minute=Math.floor(Date.now()/60000), lg=this.lg;
+    lg.run("CREATE TABLE IF NOT EXISTS update_limits(k TEXT PRIMARY KEY, minute INTEGER NOT NULL, n INTEGER NOT NULL)");
+    lg.run("DELETE FROM update_limits WHERE minute<>?",minute);
+    for (const [k,max] of [["all",300],[key,30]]) {
+      if ((lg.one("SELECT n FROM update_limits WHERE k=?",k)?.n || 0)>=max) throw new LeagueError(429,"更新が続いています。1分ほど待ってからもう一度どうぞ。");
+    }
+    for (const k of ["all",key]) lg.run("INSERT INTO update_limits VALUES(?,?,1) ON CONFLICT(k) DO UPDATE SET n=n+1",k,minute);
   }
   vsMin() { const n = parseInt(this.env.VS_MIN_PICKS || "", 10); return n > 0 ? n : MIN_PICKS; }
   async fetch(req) {
@@ -41,6 +51,11 @@ export class LeagueDO {
     try {
       const flags = lg.flags(env);
       const uid = async () => lg.auth(token);
+      if (op==="sync.monthly") { await this.vs.settle(); return Response.json({ok:true}); }
+      if (WRITE_OPS.has(op)) {
+        const who=admin ? "admin" : token ? await uid().catch(() => "visitor") : "visitor";
+        this.allowUpdate("user:"+who);
+      }
       let out;
       switch (op) {
         // 読者
@@ -126,6 +141,25 @@ const ROUTES = {
   "GET /api/vs/history": "vs.history", "GET /api/vs/ranking": "vs.ranking",
 };
 
+const WRITE_OPS = new Set(Object.entries(ROUTES).filter(([route])=>route.startsWith("POST ")).map(([,op])=>op));
+async function readPost(req) {
+  const max=16384;
+  if (Number(req.headers.get("content-length"))>max) throw new RangeError();
+  if (!req.body) return {};
+  const reader=req.body.getReader(), dec=new TextDecoder("utf-8",{fatal:true});
+  let raw="", count=0;
+  try {
+    while (true) {
+      const {value,done}=await reader.read();
+      if (done) break;
+      count+=value.byteLength;
+      if (count>max) { await reader.cancel(); throw new RangeError(); }
+      raw+=dec.decode(value,{stream:true});
+    }
+    raw+=dec.decode(); return raw.trim()?JSON.parse(raw):{};
+  } finally { reader.releaseLock(); }
+}
+
 function safeEqual(a, b) {
   if (!a || !b || a.length !== b.length) return false;
   let d = 0;
@@ -134,6 +168,11 @@ function safeEqual(a, b) {
 }
 
 export default {
+  async scheduled(event,env) {
+    const stub=env.LEAGUE.get(env.LEAGUE.idFromName("league"));
+    const res=await stub.fetch("https://league/",{method:"POST",body:JSON.stringify({op:"sync.monthly",args:{}})});
+    if (!res.ok) throw new Error("月間ランキングの同期を完了できませんでした");
+  },
   async fetch(req, env) {
     const h = cors(env, req);
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: h });
@@ -153,8 +192,8 @@ export default {
     }
     let args = {};
     if (req.method === "POST") {
-      const raw = await req.text();
-      try { args = raw.trim() ? JSON.parse(raw) : {}; } catch { return reply(400, { ok: false, error: "形式が正しくありません。" }); }
+      try { args=await readPost(req); }
+      catch(e) { return reply(e instanceof RangeError?413:400,{ok:false,error:"送信内容を読み取れませんでした。"}); }
       if (!args || typeof args !== "object" || Array.isArray(args)) return reply(400, { ok: false, error: "形式が正しくありません。" });
     } else {
       args = Object.fromEntries(url.searchParams);

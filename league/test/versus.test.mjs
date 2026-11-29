@@ -77,12 +77,14 @@ test("月間ランキング：回収率順・最少レース数・同順位・�
   for (let i = 1; i <= 4; i++) { await vs.pick(a, P("05", i), 2); await vs.pick(b, P("05", i), 1); await vs.pick(c, P("05", i), 1); }
   await vs.pick(d, P("05", 1), 2);
   at("2026-12-05T12:00");
+  await vs.settle();
   let r = await vs.ranking("2026-12", a, 3);
   assert.equal(r.ranked.length, 0); assert.equal(r.me.pending, 4);            // まだ結果が無い
   // 1Rは2番が勝って600円、2〜4Rは1番（AIの◎）が勝って150円。4Rは3番が取消
   day[P("05", 1)] = result(day[P("05", 1)], [2, 1, 3, 4, 5, 6, 7, 8], 600);
   for (let i = 2; i <= 4; i++) day[P("05", i)] = result(day[P("05", i)], [1, 2, 4, 5, 6, 7, 8], 150, { 3: "取消" });
   at("2026-12-05T12:10");                                                      // 同じ日の読み直しは1分に1回
+  await vs.settle();
   r = await vs.ranking("2026-12", a, 3);
   const row = (n) => r.ranked.find((x) => x.name === n);
   assert.deepEqual([row("アオゾラ").roi, row("アオゾラ").hits, row("アオゾラ").n], [150, 1, 4]);       // 600/400
@@ -105,12 +107,14 @@ test("結果の訂正は上書きされ、二重に数えない", async () => {
   await vs.pick(a, P("06", 1), 2);
   at("2026-12-06T10:30");
   days["20261206"][P("06", 1)] = result(race("202612061000", 1), [2, 1, 3], 300);
+  await vs.settle();
   assert.equal((await vs.ranking("2026-12", a, 1)).me.stats.ret, 300);
   // 降着で1着が入れ替わった（訂正）。次に未確定の◎がある日を読み直したときではなく、同じ日のデータを読み直せば直る
   days["20261206"][P("06", 2)] = race("202612061100", 1);
   at("2026-12-06T10:40"); await vs.pick(a, P("06", 2), 1);
   days["20261206"][P("06", 1)] = result(race("202612061000", 1), [1, 2, 3], 150);
   at("2026-12-06T11:10");
+  await vs.settle();
   const r = await vs.ranking("2026-12", a, 1);
   assert.equal(r.me.stats.n, 1); assert.equal(r.me.stats.ret, 0); assert.equal(r.me.pending, 1);
 });
@@ -146,4 +150,17 @@ test("全投票確定後の訂正と、着順後に届く払戻を再照合す�
  await vs.settle(); assert.equal(vs.history(uid)[0].ret,340);
  at("2026-12-05T11:31"); Object.assign(rc,{win:[[1,380]],revision:"v2"});
  await vs.settle(); assert.equal(vs.history(uid)[0].ret,380);
+});
+
+test("閲覧は同期しない。同期済み投票は保存した月別集計から返す",async()=>{
+ const {vs,days,at,user}=make("2026-12-05T09:00"); const path=P("05",1),uid=await user("読者名");
+ days["20261205"]={[path]:race("202612051100",1)}; await vs.pick(uid,path,1); at("2026-12-05T11:11");
+ days["20261205"][path]=result(days["20261205"][path],[1,2],350);
+ let n=0;const load=vs.load;vs.load=d=>{n++;return load(d)};
+ await vs.ranking("2026-12"); assert.equal(n,0);
+ await vs.settle(); assert.equal(n,1);
+ assert.equal((await vs.ranking("2026-12",uid,1)).me.stats.ret,350);
+ const saved=vs.one("SELECT n,ret FROM vs_month_scores WHERE user_id=?",uid);
+ assert.deepEqual([saved.n,saved.ret],[1,350]);
+ await vs.settle(); assert.equal(n,1);
 });

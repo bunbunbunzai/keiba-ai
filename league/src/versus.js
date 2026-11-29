@@ -8,6 +8,7 @@
  *
  * 利用者の登録とトークンは core.js（オーナーズリーグ）の users をそのまま使う。
  */
+import { initMonthly, gradeChunk } from "./monthly.js";
 import { LeagueError } from "./core.js";
 
 export const MIN_PICKS = 5;      // 月間ランキングの対象になる最少レース数
@@ -43,9 +44,11 @@ import { judge } from "./judge.js";
 
 export class Versus {
   /** sql: { exec(query, ...binds) → { toArray() } }、now: () => epoch ms、load: async (date "YYYYMMDD") → /vsgame/<date>.json の中身（無ければ null） */
-  constructor(sql, now = () => Date.now(), load = async () => null) {
-    this.sql = sql; this.now = now; this.load = load;
+  constructor(sql, now = () => Date.now(), load = async () => null, transaction = fn => fn()) {
+    this.sql = sql; this.now = now; this.load = load; this.transaction = transaction;
     for (const q of VS_SCHEMA) this.sql.exec(q);
+    this.boardCache = new Map();
+    initMonthly(this);
   }
   all(q, ...b) { return this.sql.exec(q, ...b).toArray(); }
   one(q, ...b) { return this.all(q, ...b)[0] || null; }
@@ -65,6 +68,7 @@ export class Versus {
     if (dup && dup.user_id !== uid) bad("その名前はすでに使われています。", 409);
     this.run("INSERT INTO vs_players (user_id, name, name_key, created_at) VALUES (?, ?, ?, ?) ON CONFLICT(user_id) DO UPDATE SET name = excluded.name, name_key = excluded.name_key",
       uid, name, key, this.nowKey());
+    this.boardCache.clear();
     return { name };
   }
 
@@ -72,6 +76,8 @@ export class Versus {
   removePlayer(name) {
     const r = this.one("SELECT user_id FROM vs_players WHERE name_key = ?", nameKey(String(name || "")));
     if (!r) bad("その名前の参加者はいません。", 404);
+    this.run("DELETE FROM vs_scored WHERE user_id=?",r.user_id);
+    this.boardCache.clear();
     this.run("DELETE FROM vs_picks WHERE user_id = ?", r.user_id);
     this.run("DELETE FROM vs_players WHERE user_id = ?", r.user_id);
     return { removed: true };
@@ -101,71 +107,99 @@ export class Versus {
   }
 
   // ---------------- 結果の取り込み ----------------
-  /** 発走を過ぎたのに結果がまだ無い◎がある日のデータを読み直す（同じ日は1分に1回まで）。 */
+  // スケジュールからだけ呼ぶ。同じDO内では進行中の処理を共有する。
   async settle() {
-    const now = this.nowKey(), sec = Math.floor(this.now() / 1000);
-    const days = this.all("SELECT DISTINCT p.date AS date FROM vs_picks p LEFT JOIN vs_results r ON r.path=p.path LEFT JOIN vs_result_versions v ON v.path=p.path WHERE p.post<=? AND (p.date>=? OR r.path IS NULL OR v.path IS NULL OR v.state='pending') ORDER BY p.date", now, now.slice(0,6)+"01");
-    for (const { date } of days) {
-      const f = this.one("SELECT at FROM vs_fetch WHERE date = ?", date);
-      if (f && sec - f.at < 60) continue;
-      this.run("INSERT INTO vs_fetch (date, at) VALUES (?, ?) ON CONFLICT(date) DO UPDATE SET at = excluded.at", date, sec);
+    if (!this.syncing) this.syncing = this.syncDays().finally(() => { this.syncing = null; });
+    return this.syncing;
+  }
+  async syncDays() {
+    const sec = Math.floor(this.now()/1000), month = this.nowKey().slice(0,6);
+    const days = this.all("SELECT * FROM vs_sync_days WHERE due<=? ORDER BY due,date DESC LIMIT 2",sec);
+    for (const job of days) {
+      const { date, failures } = job;
+      // 取得中に停止した場合も、次の実行でやり直せる。
+      this.run("UPDATE vs_sync_days SET due=? WHERE date=?",sec+60,date);
+      // 大きな日は保存した改版を最後まで採点してから次の改版を取り込む。
+      const refresh = !job.cursor && sec >= job.refresh_after;
       let day = null;
-      try { day = await this.load(date); } catch { day = null; }
-      if (!day) continue;
-      for (const [path, rc] of Object.entries(day)) {
-        if (!rc || (!rc.fin && rc.state !== "void")) continue;
-        const state = rc.state === "void" ? "void" : rc.state === "pending" || !rc.win?.length ? "pending" : "final";
-        const revision = rc.revision || JSON.stringify([state, rc.fin, rc.win, rc.ai]);
-        const old = this.one("SELECT state,revision FROM vs_result_versions WHERE path=?", path);
-        // 公開データが一時的に欠けても、取り込み済みの確定成績は残す。
-        if (old?.revision === revision || (state === "pending" && old && old.state !== "pending")) continue;
-        this.run("INSERT INTO vs_result_versions VALUES(?,?,?) ON CONFLICT(path) DO UPDATE SET state=excluded.state, revision=excluded.revision",path,state,revision);
-        if (state === "pending") {
-          this.run("DELETE FROM vs_results WHERE path=?", path);  // 旧版で着順だけを確定とした行
-          continue;
-        }
-        this.run("INSERT INTO vs_results (path, date, ai, fin, win, label) VALUES (?, ?, ?, ?, ?, ?) "
-          + "ON CONFLICT(path) DO UPDATE SET ai = excluded.ai, fin = excluded.fin, win = excluded.win, label = excluded.label",
-          path, date, rc.ai ?? null, JSON.stringify(rc.fin || {}), JSON.stringify(rc.win || []), String(rc.label || "").slice(0, 60));
+      if (refresh) {
+        try { day = await this.load(date); } catch { /* 再試行時刻を後で記録 */ }
       }
+      this.transaction(() => {
+        if (refresh) {
+          const complete = day && this.importDay(date, day);
+          const failed = !day || !Object.keys(day).length;
+          const retry = failed ? Math.min(3600, 60 * 2 ** failures) : 300;
+          const closed = date.slice(0,6) < month && complete;
+          this.run("UPDATE vs_sync_days SET failures=?,refresh_after=?,closing_ready=? WHERE date=?",
+            failed ? Math.min(6, failures + 1) : 0, sec + retry, closed ? 1 : 0, date);
+        }
+        const more = gradeChunk(this, date);
+        const next = this.one("SELECT refresh_after,closing_ready,pending FROM vs_sync_days WHERE date=?", date);
+        let due = next.refresh_after;
+        if (more) due = sec + 5;
+        else if (next.closing_ready && !next.pending) due = Number.MAX_SAFE_INTEGER;
+        this.run("UPDATE vs_sync_days SET due=? WHERE date=?", due, date);
+      });
     }
+  }
+  importDay(date, day) {
+    let changed = false, complete = true;
+    for (const {path} of this.all("SELECT path FROM vs_sync_paths WHERE date=?", date)) {
+      const rc = day[path];
+      if (!rc || (!rc.fin && rc.state !== "void")) { complete = false; continue; }
+      const state = rc.state === "void" ? "void" : rc.state === "pending" || !rc.win?.length ? "pending" : "final";
+      const revision = rc.revision || JSON.stringify([state, rc.fin, rc.win, rc.ai]);
+      const old = this.one("SELECT state,revision FROM vs_result_versions WHERE path=?", path);
+      if (state === "pending") {
+        complete = false;
+        // 旧DBの払戻つき成績も、配信中の一時欠落から守る。
+        if (old ? old.state !== "pending" : this.one("SELECT 1 FROM vs_results WHERE path=? AND win<>'[]'", path)) continue;
+      }
+      if (old?.revision === revision && old.state === state) continue;
+      changed = true;
+      this.run("INSERT INTO vs_result_versions VALUES(?,?,?) ON CONFLICT(path) DO UPDATE SET state=excluded.state, revision=excluded.revision",path,state,revision);
+      if (state === "pending") this.run("DELETE FROM vs_results WHERE path=?", path);
+      else this.run("INSERT INTO vs_results (path, date, ai, fin, win, label) VALUES (?, ?, ?, ?, ?, ?) "
+        + "ON CONFLICT(path) DO UPDATE SET ai = excluded.ai, fin = excluded.fin, win = excluded.win, label = excluded.label",
+        path, date, rc.ai ?? null, JSON.stringify(rc.fin || {}), JSON.stringify(rc.win || []), String(rc.label || "").slice(0, 60));
+    }
+    if (changed) this.run("UPDATE vs_sync_days SET dirty=1,cursor=0,rescan=0 WHERE date=?", date);
+    return complete;
   }
 
   // ---------------- 集計 ----------------
   /** その月（"YYYY-MM"）の利用者ごとの成績。確定したレースだけ。 */
   stats(ym) {
-    const pre = ym.replace("-", "");
-    const rows = this.all("SELECT p.user_id, p.path, p.number, r.ai, r.fin, r.win, v.state FROM vs_picks p JOIN vs_results r ON r.path = p.path LEFT JOIN vs_result_versions v ON v.path=p.path WHERE p.date LIKE ? ORDER BY p.date, p.path", pre + "%");
-    const by = new Map();
-    for (const x of rows) {
-      const j = judge(x.number, { state: x.state, ai: x.ai, fin: JSON.parse(x.fin), win: JSON.parse(x.win) });
-      if (!j.counted) continue;
-      const s = by.get(x.user_id) || { user_id: x.user_id, n: 0, hits: 0, ret: 0, win: 0, lose: 0, draw: 0 };
-      s.n++; s.ret += j.ret; if (j.hit) s.hits++;
-      if (j.vs) s[j.vs]++;
-      by.set(x.user_id, s);
-    }
+    const by = new Map(this.all("SELECT s.user_id,p.name,s.n,s.hits,s.ret,s.win,s.lose,s.draw FROM vs_month_scores s JOIN vs_players p ON p.user_id=s.user_id WHERE s.ym=? AND s.n>0",ym).map(x=>[x.user_id,x]));
     for (const s of by.values()) { s.stake = s.n * STAKE; s.roi = s.stake ? Math.round(s.ret * 1000 / s.stake) / 10 : 0; }
     return by;
   }
   async ranking(ym, uid = null, minPicks = MIN_PICKS) {
     if (!/^\d{4}-\d{2}$/.test(String(ym || ""))) bad("月の指定が正しくありません。");
-    await this.settle();
-    const by = this.stats(ym);
-    const names = new Map(this.all("SELECT user_id, name FROM vs_players").map((r) => [r.user_id, r.name]));
-    const rows = [...by.values()].filter((s) => names.has(s.user_id)).map((s) => ({ ...s, name: names.get(s.user_id) }));
-    // 回収率の高い順。同じなら的中数、レース数の多い順。まったく同じなら同順位
-    const cmp = (a, b) => b.roi - a.roi || b.hits - a.hits || b.n - a.n;
-    const ranked = rows.filter((s) => s.n >= minPicks).sort(cmp);
-    ranked.forEach((s, i) => { s.rank = i > 0 && cmp(ranked[i - 1], s) === 0 ? ranked[i - 1].rank : i + 1; });
+    const cacheKey=ym+"/"+minPicks;
+    let board=this.boardCache.get(cacheKey);
+    if (!board || board.until <= this.now()) {
+      const by = this.stats(ym);
+      const rows = [...by.values()];
+      // 回収率の高い順。同じなら的中数、レース数の多い順。まったく同じなら同順位
+      const cmp = (a, b) => b.roi - a.roi || b.hits - a.hits || b.n - a.n;
+      const ranked = rows.filter((s) => s.n >= minPicks).sort(cmp);
+      ranked.forEach((s, i) => { s.rank = i > 0 && cmp(ranked[i - 1], s) === 0 ? ranked[i - 1].rank : i + 1; });
+      const months=this.all("SELECT DISTINCT substr(date,1,6) AS m FROM vs_sync_days ORDER BY m DESC LIMIT 12").map(r=>r.m.slice(0,4)+"-"+r.m.slice(4));
+      board={until:this.now()+30000,by,ranked:ranked.slice(0,100),months,beatAI:rows.filter(s=>s.win>s.lose).length};
+      if (this.boardCache.size>=12) this.boardCache.delete(this.boardCache.keys().next().value);
+      this.boardCache.set(cacheKey,board);
+    }
+    const {by,ranked,months,beatAI}=board;
     const pub = (s) => ({ rank: s.rank ?? null, name: s.name, n: s.n, hits: s.hits, stake: s.stake, ret: s.ret, roi: s.roi, win: s.win, lose: s.lose, draw: s.draw, me: s.user_id === uid });
-    const meRow = uid ? rows.find((s) => s.user_id === uid) : null;
-    const pending = uid ? this.one("SELECT COUNT(*) AS n FROM vs_picks p LEFT JOIN vs_results r ON r.path = p.path WHERE p.user_id = ? AND p.date LIKE ? AND r.path IS NULL", uid, ym.replace("-", "") + "%").n : 0;
+    const meRow = by.get(uid);
+    const pending = uid ? this.one("SELECT COUNT(*) AS n FROM vs_picks p LEFT JOIN vs_scored s ON s.user_id=p.user_id AND s.path=p.path WHERE p.user_id=? AND p.date LIKE ? AND s.path IS NULL", uid, ym.replace("-", "") + "%").n : 0;
     return {
-      ym, min_picks: minPicks, ranked: ranked.slice(0, 100).map(pub), players: rows.length,
-      beat_ai: rows.filter((s) => s.win > s.lose).length,
-      me: uid ? { name: names.get(uid) || null, stats: meRow ? pub(meRow) : null, pending } : null,
-      months: this.all("SELECT DISTINCT substr(date, 1, 6) AS m FROM vs_picks ORDER BY m DESC LIMIT 12").map((r) => r.m.slice(0, 4) + "-" + r.m.slice(4)),
+      ym, min_picks: minPicks, ranked: ranked.map(pub), players: by.size,
+      beat_ai: beatAI,
+      me: uid ? { name: meRow?.name || this.player(uid)?.name || null, stats: meRow ? pub(meRow) : null, pending } : null,
+      months,
     };
   }
   /** 自分の最近の◎（結果つき） */
@@ -173,7 +207,10 @@ export class Versus {
     const rows = this.all("SELECT p.path, p.number, p.label, p.post, r.ai, r.fin, r.win, v.state FROM vs_picks p LEFT JOIN vs_results r ON r.path = p.path LEFT JOIN vs_result_versions v ON v.path=p.path WHERE p.user_id = ? ORDER BY p.post DESC LIMIT ?", uid, limit);
     return rows.map((x) => {
       const o = { path: x.path, label: x.label, post: x.post, number: x.number, settled: !!x.fin };
-      if (x.fin) Object.assign(o, judge(x.number, { state: x.state, ai: x.ai, fin: JSON.parse(x.fin), win: JSON.parse(x.win) }));
+      if (x.fin) {
+        Object.assign(o, judge(x.number, { state: x.state, ai: x.ai, fin: JSON.parse(x.fin), win: JSON.parse(x.win) }));
+        o.settled = !o.pending;
+      }
       return o;
     });
   }

@@ -21,3 +21,6 @@ VS_PUBLIC = "1"
 # 公式順位に必要な月間レース数。自分の成績は1戦から表示する
 VS_MIN_PICKS = "5"
 # 秘密の値（wrangler secret で登録。ここには書かない）：ADMIN_TOKEN、PREVIEW_CODE
+
+[triggers]
+crons = ["* * * * *"]
