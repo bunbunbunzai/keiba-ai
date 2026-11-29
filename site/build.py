@@ -848,7 +848,7 @@ def ask_context(date: str, p: dict) -> str:
     sub = "、".join(f"{m}{'・'.join(str(x) for x in (v if isinstance(v, list) else [v]))}" for m, v in ((k, mk.get(k)) for k in ("△", "☆")) if v)
     ev = "\n".join(f"{e.get('number')} {e.get('name')}：評価点{e.get('score')}" + (f" 補正勝率{e.get('adj_pct'):.0f}%" if isinstance(e.get("adj_pct"), (int, float)) else "") + (f" AIの想定勝率{e.get('win_pct')}%" if e.get("win_pct") is not None else "") + f" {e.get('comment') or ''}" for e in p.get("horses", []))
     bets = "、".join(f"{b['type']} {b['combo']}" for b in p.get("bets", []))
-    ctx = (f"{base}\n\n【AIの予想】印：{marks}" + (f"、{sub}" if sub else "") + f"。自信度{p.get('confidence')}\n要約：{p.get('summary')}\n展開予想：{p.get('pace')}\n買い目（各100円）：{bets}\n全頭の評価：\n{ev}")
+    ctx = (f"{base}\n\n【AIの予想】印：{marks}" + (f"、{sub}" if sub else "") + f"。自信度{p.get('confidence')}（A＝補正勝率50%以上。オッズ・人気は予想を書いた時点の値で、いまのオッズとは違うことがある）\n要約：{p.get('summary')}\n展開予想：{p.get('pace')}\n買い目（各100円）：{bets}\n全頭の評価：\n{ev}")
     ck = course_key(p)
     hist = "\n\n".join(x for x in (mark_stats_text("全体", "全レース"), mark_stats_text(venue_of(p), f"{venue_of(p)}のレース"),
                                     mark_stats_text(ck, f"このコース（{ck}）のレース", full=False) if ck else "") if x)
