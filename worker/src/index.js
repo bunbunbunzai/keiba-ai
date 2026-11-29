@@ -31,8 +31,12 @@ export class Limits {
   constructor(state) {
     this.state = state;
     this.sql = state.storage.sql;
+    this.sql.exec("CREATE TABLE IF NOT EXISTS ask_calls (id TEXT NOT NULL, turn INTEGER NOT NULL, day TEXT NOT NULL, bytes INTEGER NOT NULL, max_out INTEGER NOT NULL, actual_in INTEGER, actual_out INTEGER, settled INTEGER NOT NULL DEFAULT 0, exp INTEGER NOT NULL, PRIMARY KEY(id,turn))");
+    this.sql.exec("CREATE INDEX IF NOT EXISTS ask_calls_day ON ask_calls(day)");
+    this.sql.exec("CREATE INDEX IF NOT EXISTS ask_calls_exp ON ask_calls(exp)");
     this.sql.exec("CREATE TABLE IF NOT EXISTS ask_search (id TEXT PRIMARY KEY, day TEXT NOT NULL, held INTEGER NOT NULL, used INTEGER, exp INTEGER NOT NULL)");
     this.sql.exec("CREATE INDEX IF NOT EXISTS ask_search_day ON ask_search(day)");
+    this.sql.exec("CREATE INDEX IF NOT EXISTS ask_search_exp ON ask_search(exp)");
     this.sql.exec("CREATE TABLE IF NOT EXISTS c (k TEXT PRIMARY KEY, n INTEGER NOT NULL, exp INTEGER NOT NULL)");
   }
   async fetch(req) {
@@ -40,6 +44,24 @@ export class Limits {
     const now = Math.floor(Date.now() / 1000);
     this.sql.exec("DELETE FROM c WHERE exp < ?", now);
     this.sql.exec("DELETE FROM ask_search WHERE exp < ?", now);
+    this.sql.exec("DELETE FROM ask_calls WHERE exp < ?", now);
+    if (body.call) {
+      const c = body.call;
+      const out = this.state.storage.transactionSync(() => {
+        if (c.usage) {
+          this.sql.exec("UPDATE ask_calls SET actual_in=?, actual_out=?, settled=1 WHERE id=? AND turn=? AND settled=0",
+            c.usage.input_tokens, c.usage.output_tokens, c.id, c.turn);
+          return { ok: true };
+        }
+        const daily = this.sql.exec("SELECT coalesce(sum(bytes),0) AS b, coalesce(sum(coalesce(actual_out,max_out)),0) AS o FROM ask_calls WHERE day=?", c.day).toArray()[0];
+        const q = this.sql.exec("SELECT coalesce(sum(bytes),0) AS b, coalesce(sum(coalesce(actual_out,max_out)),0) AS o FROM ask_calls WHERE id=?", c.id).toArray()[0];
+        const max = Math.min(c.output - q.o, c.dailyOutput - daily.o);
+        if (max <= 0 || c.bytes + q.b > c.input || c.bytes + daily.b > c.dailyInput) return { max: 0 };
+        this.sql.exec("INSERT INTO ask_calls(id,turn,day,bytes,max_out,exp) VALUES(?,?,?,?,?,?)", c.id, c.turn, c.day, c.bytes, max, now+7*86400);
+        return { max };
+      });
+      return Response.json(out);
+    }
     if (body.search) {
       const { id, day, limit, used } = body.search;
       const out = this.state.storage.transactionSync(() => {
@@ -98,10 +120,15 @@ function boosted(env) {
   return !!env.BOOST_UNTIL && new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10) <= env.BOOST_UNTIL;
 }
 
-async function askClaude(env, context, q, allowSearch, history) {
+function positive(value, fallback) {
+  const n = Number(value ?? fallback);
+  return Number.isSafeInteger(n) && n >= 0 ? n : 0;
+}
+class BudgetError extends Error {}
+async function askClaude(env, context, q, allowSearch, history, budget) {
   const body = {
     model: boosted(env) && env.MODEL_BOOST ? env.MODEL_BOOST : (env.MODEL || "claude-haiku-5-5"),
-    max_tokens: 4000,
+    max_tokens: budget.output,
     system: SYSTEM + (allowSearch ? SEARCH_NOTE : NO_SEARCH_NOTE),
     messages: buildMessages(context, q, history),
   };
@@ -109,9 +136,30 @@ async function askClaude(env, context, q, allowSearch, history) {
     body.tools = [{ type: "web_search_20250305", name: "web_search", max_uses: 1,
       user_location: { type: "approximate", country: "JP", timezone: "Asia/Tokyo" } }];
   }
-  let j, content = [], searches = 0, knownSearch = true;
+  let j, content = [];
   for (let turn = 0; turn < 3; turn++) {  // サーバー側ツール（Web検索）は pause_turn で途中返しになることがある
-    if (searches || turn > 0 && !knownSearch) delete body.tools;
+    if (budget.searchUsed !== 0) delete body.tools;
+    body.max_tokens = budget.output; // 並行予約の精算で残枠が増えても、送信時の桁数を過小計上しない
+    // 送信直前のJSON全体を計る。継続時の回答・検索結果も同じ質問の入力枠を使う。
+    const size = () => new TextEncoder().encode(JSON.stringify(body)).length;
+    if (turn === 0 && size() > budget.input) {
+      const chars = Array.from(context);
+      let low = 0, high = chars.length;
+      while (low < high) {
+        const mid = Math.ceil((low + high) / 2);
+        body.messages = buildMessages(chars.slice(0, mid).join("") + "（資料の一部を省略）", q, history);
+        if (size() <= budget.input) low = mid; else high = mid - 1;
+      }
+      body.messages = buildMessages(chars.slice(0, low).join("") + "（資料の一部を省略）", q, history);
+    }
+    const { max } = await budget.call(turn, { bytes: size() });
+    if (!max) {
+      if (!content.some(c => c.type === "text" && c.text?.trim())) throw new BudgetError();
+      break;
+    }
+    body.max_tokens = max;
+    // 送信後に通信が切れた場合は、実績が確定するまで検索予約を保持する。
+    if (body.tools) budget.searchUsed = null;
     const r = await fetch("https://api.anthropic.com/v1/messages", {
       method: "POST",
       headers: { "x-api-key": env.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01", "content-type": "application/json" },
@@ -119,10 +167,16 @@ async function askClaude(env, context, q, allowSearch, history) {
     });
     if (!r.ok) throw new Error(`api ${r.status} ${(await r.text()).slice(0, 200)}`);
     j = await r.json();
-    if (body.tools && !j.usage) knownSearch = false;
+    if (body.tools) {
+      const count = j.usage?.server_tool_use?.web_search_requests;
+      if (Number.isSafeInteger(count) && count >= 0) budget.searchUsed = count;
+    }
     content = content.concat(j.content || []);
-    searches += (j.usage && j.usage.server_tool_use && j.usage.server_tool_use.web_search_requests) || 0;
-    if (j.stop_reason !== "pause_turn") break;
+    const usage = j.usage;
+    const valid = usage && [usage.input_tokens, usage.output_tokens].every(n => Number.isSafeInteger(n) && n >= 0);
+    if (valid) await budget.call(turn, { usage: { input_tokens: usage.input_tokens, output_tokens: usage.output_tokens } });
+    // 使用量が分からなければ予約を残す。後続の送信による二重使用も防ぐ。
+    if (!valid || j.stop_reason !== "pause_turn") break;
     body.messages = body.messages.concat([{ role: "assistant", content: j.content }]);
   }
   const texts = content.filter((c) => c.type === "text");
@@ -135,7 +189,7 @@ async function askClaude(env, context, q, allowSearch, history) {
   }
   const text = texts.map((c) => c.text).join("").trim();
   if (!text) console.log("empty answer", j.stop_reason, JSON.stringify(j.usage), content.map((c) => c.type).join(","));
-  return { text, sources, searches: knownSearch ? searches : null, stop: j.stop_reason, types: content.map((c) => c.type).join(",") };
+  return { text, sources, stop: j.stop_reason, types: content.map((c) => c.type).join(",") };
 }
 
 // 直近のやりとり（読者の画面から送られてくる）を会話の形に直す。レース情報は最初の質問にだけ付ける
@@ -218,8 +272,20 @@ export default {
       })).json();
       const limit = Number((boosted(env) && env.LIMIT_SEARCH_DAY_BOOST) || env.LIMIT_SEARCH_DAY || "20");
       const { held } = await search({ limit });
-      const ans = await askClaude(env, data.context, q, held === 1, cleanHistory(body.history, maxQ));
-      if (ans.searches !== null) await search({ used: ans.searches });
+      const caps = { input: positive(env.QUESTION_INPUT_BYTES, 98304), output: positive(env.MAX_ANSWER_TOKENS, 1200),
+        dailyInput: positive(env.DAILY_INPUT_BYTES, 29491200), dailyOutput: positive(env.DAILY_OUTPUT_TOKENS, 360000) };
+      const budget = { ...caps, searchUsed: 0, call: async (turn, values) => (await lim.fetch("https://limits/", {
+        method: "POST", body: JSON.stringify({ call: { id: questionId, day, turn, ...caps, ...values } })
+      })).json() };
+      let ans;
+      try {
+        ans = await askClaude(env, data.context, q, held === 1, cleanHistory(body.history, maxQ), budget);
+      } catch (error) {
+        if (!(error instanceof BudgetError)) throw error;
+        return reply(env, req, 429, { error: "質問の受付枠に達しました。時間をおいてもう一度お試しください。" });
+      } finally {
+        if (budget.searchUsed !== null) await search({ used: budget.searchUsed });
+      }
       return reply(env, req, 200, { answer: ans.text || "うまく答えられませんでした。聞き方を変えて、もう一度どうぞ。", sources: ans.sources,
         ...(ans.text ? {} : { debug: `${ans.stop}|${ans.types}` }) });
     } catch (e) {

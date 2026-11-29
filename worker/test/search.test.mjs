@@ -16,6 +16,27 @@ test("切替中の旧Workerは新たに検索せず、応答待ちだった検�
   assert.equal(f.log.models[0].tools, undefined);
 });
 
+test("検索回数が欠けた応答では、継続も次の質問も検索枠を再利用しない", async t => {
+  const f = local(t);
+  f.reply(() => ({
+    content: [{ type: "text", text: "回答" }],
+    stop_reason: f.log.models.length === 1 ? "pause_turn" : "end_turn",
+    usage: { input_tokens: 100, output_tokens: 4 },
+  }));
+  await f.ask();
+  await f.ask();
+  assert.deepEqual(f.log.models.map(m => Boolean(m.tools)), [true, false, false]);
+});
+
+test("旧版で当日計上した検索を新しい予約台帳の残数に反映する", async t => {
+  const f = local(t);
+  const now = new Date(Date.now() + 9 * 3600e3);
+  const day = now.toISOString().slice(0, 10).replace(/-/g, "");
+  f.db.prepare("INSERT INTO c VALUES (?, 1, ?)").run("search:" + day, Math.floor(Date.now() / 1000) + 86400);
+  await f.ask();
+  assert.equal(f.log.models[0].tools, undefined);
+});
+
 test("日次1枠は前の質問が終わるまで予約され、未使用の精算後に戻る",async t=>{
   const f=local(t); let resume, started;
   const ready=new Promise(r=>{started=r});

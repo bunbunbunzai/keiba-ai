@@ -14,7 +14,7 @@ new_sqlite_classes = ["Limits"]
 [vars]
 SITE_ORIGIN = "https://www.ai-keiba-log.com"
 MODEL = "claude-sonnet-5-5"
-# 制限（1日あたり）。費用の上限はこれで決まる：1回あたり約1〜4円（Sonnet・続きの質問は少し増える）
+# 日本時間の質問回数と、質問・日単位のモデル利用枠
 LIMIT_IP_DAY = "30"
 LIMIT_IP_MIN = "5"
 LIMIT_SITE_DAY = "600"
@@ -27,3 +27,9 @@ LIMIT_SEARCH_DAY = "20"
 BOOST_UNTIL = "2026-11-12"
 MODEL_BOOST = "claude-sonnet-5-5"
 LIMIT_SEARCH_DAY_BOOST = "100"
+
+# 全継続リクエストの合計。入力は送信JSONのUTF-8バイト数。
+QUESTION_INPUT_BYTES = "98304"
+MAX_ANSWER_TOKENS = "1200"
+DAILY_INPUT_BYTES = "29491200"
+DAILY_OUTPUT_TOKENS = "360000"
