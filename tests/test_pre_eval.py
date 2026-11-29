@@ -81,6 +81,42 @@ def test_material_hash_changes_when_a_horse_drops_out():
     assert P.material_hash(RACE, P.material(HORSES[:2], INFO)) != P.material_hash(RACE, mat())
 
 
+# ---- このレースの過去の成績（直近5走より前でも、同じレースの結果は渡す） ----
+HIST = {2026: {"date": "20261206", "rows": []},
+        2025: {"date": "20251207", "rows": [{"name": "アルファ", "fin": 4, "pop": 6}, {"name": "ベータ", "fin": 1, "pop": 3}]},
+        2024: {"date": "20241201", "rows": [{"name": "アルファ", "fin": 2, "pop": 12}]}}
+
+
+def test_same_race_lists_past_runs_of_this_race_newest_first():
+    got = P.same_race(HIST, "20261206")
+    assert got["アルファ"] == [{"year": 2025, "finish": 4, "popularity": 6}, {"year": 2024, "finish": 2, "popularity": 12}]
+    assert got["ベータ"] == [{"year": 2025, "finish": 1, "popularity": 3}] and "ガンマ" not in got
+
+
+def test_same_race_ignores_this_year_and_later():
+    assert P.same_race({2026: {"date": "20261206", "rows": [{"name": "アルファ", "fin": 1, "pop": 1}]}}, "20261206") == {}
+    assert P.same_race({}, "20261206") == {}
+
+
+def test_material_carries_same_race_history_and_prompt_shows_it():
+    m = P.material(HORSES, INFO, P.same_race(HIST, "20261206"))
+    assert m[0]["same_race"][0] == {"year": 2025, "finish": 4, "popularity": 6} and m[2]["same_race"] == []
+    assert "このレースの過去の成績：2025年 4着（6番人気）、2024年 2着（12番人気）" in P.prompt(RACE, m)
+    assert "このレースの過去の成績" not in P.prompt(RACE, mat())
+
+
+def test_material_hash_changes_with_same_race_history():
+    assert P.material_hash(RACE, P.material(HORSES, INFO, P.same_race(HIST, "20261206"))) != P.material_hash(RACE, mat())
+
+
+def test_check_allows_numbers_from_same_race_history():
+    m = P.material(HORSES[1:], INFO, P.same_race(HIST, "20261206"))
+    j = answer(); j["horses"] = j["horses"][1:]; j["marks"] = {"◎": "ベータ", "△": []}
+    j["horses"][0]["comment"] = "2025年のこのレースを勝っている。"
+    assert P.check(RACE, m, j)[0]["horses"][0]["comment"] == "2025年のこのレースを勝っている。"
+    assert P.check(RACE, P.material(HORSES[1:], INFO), j)[0]["horses"][0]["comment"] != "2025年のこのレースを勝っている。"  # 渡していなければ通さない
+
+
 # ---- 作り直すかどうか ----
 def test_needs_run_when_there_is_no_previous_version():
     assert P.needs_run(None, "h1", "2026-11-30")

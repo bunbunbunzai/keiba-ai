@@ -4,7 +4,8 @@
 確定版の予想（predictions/）とは別物で、成績（results_ledger.csv）には数えない。
 
 - 対象：今日から --days 日以内のJRAのG1（J・G1を含む）で、馬の一覧があり、その日の予想がまだ無いレース
-- 材料：data/entries（出走予定馬とレーティング）か data/nominations（特別登録馬）と、data/horse_info（JRAの馬ページ：通算成績・近走）だけ
+- 材料：data/entries（出走予定馬とレーティング）か data/nominations（特別登録馬）、data/horse_info（JRAの馬ページ：通算成績・近走）と、
+  data/graded_hist（JRAの公式の結果）にある「このレースの過去の成績」だけ
 - AIに頼むのは、軸ごとの点（1〜5）・想定勝率・短評・全体の見立て・暫定の印。評価点（45点満点）はここで計算する
 - 返事は検算してから保存する。通らなければ保存しない（前の版があれば残る）。短評に材料に無い数字があれば、その短評だけ材料から作った文に置き換える
 - 渡す材料が前と同じなら呼ばない。1レースにつき1日1回まで。ANTHROPIC_API_KEY が無ければ何もしない
@@ -50,7 +51,7 @@ SYSTEM = (
     "評価は5つの軸で、各1〜5点の整数（3が平均）：\n"
     "- ability（能力）：直近5走の着順（頭数に対する順位）・相手（レースの格）・人気。いちばん結果に効く軸\n"
     "- human（人的）：調教師。騎手はまだ決まっていないので、材料が無ければ3\n"
-    "- aptitude（条件適性）：今回の距離・芝かダートか・競馬場と、近走の条件との合い方\n"
+    "- aptitude（条件適性）：今回の距離・芝かダートか・競馬場と、近走の条件との合い方。「このレースの過去の成績」があれば、それも見る\n"
     "- pace（展開利）：枠順が出ていないので、原則3\n"
     "- condition（状態）：前走からの間隔。極端なもの（半年以上の休み明けなど）のほかは3\n"
     "材料の無い軸は3。成績が1走も無い馬は、全部の軸を3にする。\n"
@@ -60,7 +61,7 @@ SYSTEM = (
     "文は「だ・である」調。絵文字なし。「必ず」「鉄板」などの誇大な言い方はしない。競馬を始めたばかりの人にも分かる言葉で書く。"
     "馬名は与えられた表記のまま。数字（着順・人気・距離・頭数・レーティング・日付・戦績）は材料に書いてあるものだけを使い、"
     "自分で数えた回数や、材料に無いタイム・着差・オッズは書かない。\n"
-    "渡しているのは直近5走だけで、6走より前の出走は渡していない。だから「この距離は初めて」「実績が無い」「未知数」のように、"
+    "渡しているのは直近5走と、このレースの過去の成績（走っていれば）だけで、ほかの6走より前の出走は渡していない。だから「この距離は初めて」「実績が無い」「未知数」のように、"
     "近5走に無いことを言い切らない。「近5走は1600m以下が中心」のように、近5走の範囲のこととして書く。"
     "過去のレースの格付け（G1・Jpn1・G2・重賞・オープンなど）も渡していないので、過去のレースに格付けを付けて書かない"
     "（「G1の帝王賞」ではなく「帝王賞」と書く。今回のレースの格は書いてよい）。"
@@ -104,11 +105,36 @@ def _predicted(slug: str, date: str) -> bool:
     return False
 
 
+_K: dict = {}
+
+
+def _keyed() -> dict:
+    """JRAの重賞の日程と過去の結果（data/graded_hist）を、レースごと・年ごとに束ねたもの。1回だけ読む。"""
+    if not _K:
+        import graded_cols as G  # noqa: PLC0415
+        with contextlib.redirect_stdout(io.StringIO()):
+            _K.update(G.keyed(G.load_all()))
+    return _K
+
+
+def same_race(years: dict, date: str) -> dict[str, list[dict]]:
+    """このレースの過去の年の成績（JRAの公式の結果）：馬名 → [{year, finish, popularity}]（新しい順）。
+    直近5走より前でも、同じレースで走った結果は条件適性の大事な材料なので渡す（3年続けて2着の馬を「距離が課題」と書かせない）。"""
+    out: dict[str, list[dict]] = {}
+    for y in sorted(years or {}, reverse=True):
+        r = years[y] or {}
+        if (r.get("date") or "9") >= date:
+            continue
+        for x in r.get("rows") or []:
+            if x.get("name") and x.get("fin") not in (None, ""):
+                out.setdefault(_nf(x["name"]), []).append({"year": int(y), "finish": x["fin"], "popularity": x.get("pop")})
+    return out
+
+
 def targets(today: str, days: int = 14) -> list[dict]:
     """今日から days 日以内のJRAのG1（J・G1を含む）で、予想がまだ無いレース：[{slug, date, name, grade, venue, course}]。"""
     import graded_cols as G  # noqa: PLC0415
-    with contextlib.redirect_stdout(io.StringIO()):
-        keyed = G.keyed(G.load_all())
+    keyed = _keyed()
     hi = (datetime.strptime(today, "%Y%m%d") + timedelta(days=days)).strftime("%Y%m%d")
     out = []
     for slug, years in keyed.items():
@@ -151,8 +177,9 @@ def load_info(names: list[str]) -> dict[str, dict]:
 
 
 # ---------------- 材料 ----------------
-def material(horses: list[dict], info: dict[str, dict]) -> list[dict]:
-    """AIに渡す馬ごとの材料：性齢・調教師・レーティング・通算成績・直近5走。成績が1走も無い馬は thin（材料が少ない）。"""
+def material(horses: list[dict], info: dict[str, dict], same: dict[str, list[dict]] | None = None) -> list[dict]:
+    """AIに渡す馬ごとの材料：性齢・調教師・レーティング・通算成績・直近5走と、このレースの過去の成績（same）。
+    成績が1走も無い馬は thin（材料が少ない）。"""
     out = []
     for h in horses:
         x = info.get(h["name"]) or {}
@@ -167,6 +194,7 @@ def material(horses: list[dict], info: dict[str, dict]) -> list[dict]:
             "rating_race": h.get("rating_race") or "",
             "record": x.get("record") or None,
             "runs": runs,
+            "same_race": list((same or {}).get(_nf(h["name"])) or [])[:5],
             "thin": not runs,
         })
     return out
@@ -175,7 +203,8 @@ def material(horses: list[dict], info: dict[str, dict]) -> list[dict]:
 def material_hash(race: dict, mat: list[dict]) -> str:
     """渡す材料の印。馬の一覧・レーティング・直近の出走が変わると変わる（並び順では変わらない）。"""
     key = {"race": [race.get("slug"), race.get("date")],
-           "horses": sorted([m["name"], m["rating"], m["rating_race"], [[r.get("date"), r.get("race_name"), r.get("finish")] for r in m["runs"]]] for m in mat)}
+           "horses": sorted([m["name"], m["rating"], m["rating_race"], [[r.get("date"), r.get("race_name"), r.get("finish")] for r in m["runs"]],
+                              [[x.get("year"), x.get("finish")] for x in m.get("same_race") or []]] for m in mat)}
     return hashlib.sha1(json.dumps(key, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()[:16]
 
 
@@ -206,6 +235,10 @@ def prompt(race: dict, mat: list[dict]) -> str:
             head.append(f"通算：{rec.get('starts', 0)}戦{rec.get('wins', 0)}勝（2着{rec.get('second', 0)}回・3着{rec.get('third', 0)}回）")
         lines.append("■ " + " / ".join(head))
         lines += ["  " + _run_line(r) for r in m["runs"]] or ["  成績なし（JRAの馬ページに出走の記録が無い）"]
+        if m.get("same_race"):
+            lines.append("  このレースの過去の成績：" + "、".join(
+                f"{x['year']}年 {x['finish']}{'着' if str(x['finish']).isdigit() else ''}" + (f"（{x['popularity']}番人気）" if x.get("popularity") else "")
+                for x in m["same_race"]))
     lines.append("上の材料だけをもとに、全頭の事前評価をJSONで。")
     return "\n".join(lines)
 
@@ -308,7 +341,8 @@ def plan_jobs(today: str, days: int = 14, only: str = "") -> list[dict]:
         if not hl or not hl["horses"]:
             print("pre_eval: 馬の一覧がまだ無い", race["slug"], race["date"], flush=True)
             continue
-        jobs.append({"race": race, "kind": hl["kind"], "mat": material(hl["horses"], load_info([h["name"] for h in hl["horses"]]))})
+        same = same_race(_keyed().get(race["slug"]) or {}, race["date"])
+        jobs.append({"race": race, "kind": hl["kind"], "mat": material(hl["horses"], load_info([h["name"] for h in hl["horses"]]), same)})
     return jobs
 
 
