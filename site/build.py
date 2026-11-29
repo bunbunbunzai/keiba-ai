@@ -142,7 +142,7 @@ def share_links(url: str, text: str, tags: str = "競馬全頭ログ") -> str:
     """X・LINE の共有ボタン（レースページ以外：コラム・重賞ページ用）。"""
     return (f"<div class='share'><a href='https://twitter.com/intent/tweet?text={quote(text[:110])}&url={quote(url)}&hashtags={quote(tags)}' target='_blank' rel='noopener'>Xでシェア</a>"
             f"<a href='https://social-plugins.line.me/lineit/share?url={quote(url)}' target='_blank' rel='noopener'>LINEで送る</a>"
-            f"<a href='{X_URL}' target='_blank' rel='noopener me'>Xでフォロー（重賞予想と大きな的中を配信）</a></div>")
+            f"<a href='{X_URL}' target='_blank' rel='noopener me'>Xでフォロー（G1の予想と結果を配信）</a></div>")
 
 
 def aff_saikyo() -> str:
@@ -965,7 +965,7 @@ def race_page(date: str, p: dict, prev_next: tuple) -> str:
     url = BASE_URL + race_path(date, p)
     share_html = (f"<div class='share'><a href='https://twitter.com/intent/tweet?text={quote(share_text[:110])}&url={quote(url)}&hashtags={quote(tags)}' target='_blank' rel='noopener'>Xでシェア</a>"
                   f"<a href='https://social-plugins.line.me/lineit/share?url={quote(url)}' target='_blank' rel='noopener'>LINEで送る</a>"
-                  f"<a href='{X_URL}' target='_blank' rel='noopener me'>Xでフォロー（重賞予想と大きな的中を配信）</a></div>")
+                  f"<a href='{X_URL}' target='_blank' rel='noopener me'>Xでフォロー（G1の予想と結果を配信）</a></div>")
     # AI vs あなた（発走前だけ選べる。結果が出たら勝敗を表示）
     vs_html = ""
     hon = p.get("marks", {}).get("◎")
@@ -1016,7 +1016,7 @@ def race_page(date: str, p: dict, prev_next: tuple) -> str:
         ask_html = (f"<section class='card zkteaser'>{zk('normal', 48)}<p>{'このレースの結果と予想の振り返りを' if ask_done else 'このレースのことを'}<b>全頭くん</b>に聞ける。<br><span class='meta'>画面右下のボタンからも開けます</span></p><button type='button' class='zkopen'>質問する</button></section>"
                     f"<button type='button' class='zkfab' aria-label='全頭くんに質問できるよ' aria-expanded='false' aria-controls='askpop'>{zk('normal', 56) or '?'}<span class='zktip'>質問できるよ</span></button>"
                     f"<section id='askpop' class='card ask askpop' role='dialog' aria-label='全頭くんに質問' data-page='{race_path(date, p)}' data-post='{post_key}' data-url='{ASK_URL}'{" data-zk='1'" if HAS_ZK else ''}{" data-done='1'" if ask_done else ''}>"
-                    f"<h2 class='zkh'>{zk('normal', 48)}<span>全頭くんに質問<small>{esc(race_label(p))}について答えます</small></span><button type='button' class='zkclose' aria-label='閉じる'>×</button></h2><p class='meta'>出走馬の近走やAIの評価、これまでの予想の記録をもとに答えます。下の質問をタップして聞けます。続けて質問できるよう、会話開始から30分だけ直近3往復を一時保存します。氏名や連絡先は入力しないでください。発走前の質問は5分前まで受け付けます。日ごとの上限や混雑状況により、早めに受付を終えることがあります（予想そのものは発走20分前以降は変わりません）。<span class='zkquota'></span></p>"
+                    f"<h2 class='zkh'>{zk('normal', 48)}<span>全頭くんに質問<small>{esc(race_label(p))}について答えます</small></span><button type='button' class='zkclose' aria-label='閉じる'>×</button></h2><p class='meta'>出走馬の近走やAIの評価、これまでの予想の記録をもとに答えます。下の質問をタップして聞けます。続けて質問できるよう、会話開始から30分だけ直近3往復を一時保存します。氏名や連絡先は入力しないでください。{'結果についての質問は、レースの日から7日間受け付けます。' if ask_done else '発走前の質問は5分前まで受け付けます。'}日ごとの上限や混雑状況により、早めに受付を終えることがあります{'' if ask_done else '（予想そのものは発走20分前以降は変わりません）'}。<span class='zkquota'></span></p>"
                     f"<div class='zkchips' role='group' aria-label='質問の例'>{''.join(f"<button type='button' class='zkchip'>{esc(c)}</button>" for c in (ASK_CHIPS_DONE if ask_done else ASK_CHIPS))}</div>"
                     f"<div class='pick'><input type='text' maxlength='200' placeholder='{'「なぜ外れた？」など、結果について質問' if ask_done else '自分の言葉で質問してもOK'}' aria-label='質問'> <button type='button' class='go'>聞く</button></div>"
                     f"<div class='alog'></div><p class='meta'>答えはAIの見立てで、的中を保証するものではありません。サイトの記録に無いことはWebで調べて答えることがあり、そのときは出典を表示します。質問の内容は回答にだけ使い、保存しません。</p></section>")
@@ -2389,7 +2389,7 @@ def furusato_items(group: str | None = None) -> list[dict]:
 def furusato_card(it: dict, page_link: bool = False) -> str:
     u = furusato_url(it)
     a = f"href='{u}' target='_blank' rel='nofollow sponsored noopener' data-aff='rakuten-furusato'"
-    return (f"<li><a class='fimg' {a}><img src='{esc(it['img'])}?_ex=128x128' alt='' width='96' height='96' loading='lazy'></a>"
+    return (f"<li><a class='fimg' {a} tabindex='-1' aria-hidden='true'><img src='{esc(it['img'])}?_ex=128x128' alt='' width='96' height='96' loading='lazy'></a>"
             f"<div><b>{esc(it['title'])}</b>" + (f"<a class='fhorse' href='/meiba/{MEIBA_SLUG[it['horse']]}/'>{esc(it['horse'])}の現在</a>" if page_link and it.get("horse") in MEIBA_SLUG else "") + f"<span class='meta'>{esc(it['city'])}・寄付額 {esc(it['price'])}</span>"
             f"<p>{esc(it['note'])}</p><a class='fbtn' {a}>楽天ふるさと納税で見る</a></div></li>")
 
@@ -2586,12 +2586,12 @@ PRIVACY = f"""<h1>プライバシーポリシー</h1>
 <div class="scroll"><table class="facts"><tbody>
 <tr><th>Googleアナリティクス（Google LLC）</th><td>アクセス解析</td></tr>
 <tr><th>Google AdSense（Google LLC）</th><td>広告の配信</td></tr>
-<tr><th>Google Fonts（Google LLC）</th><td>文字（フォント）の表示</td></tr>
 <tr><th>A8.net・TGアフィリエイト</th><td>広告の表示と成果の確認（広告のあるページだけ）</td></tr>
 <tr><th>Cloudflare・Anthropic</th><td>全頭くんへの質問の回答（質問したときだけ）</td></tr>
+<tr><th>Cloudflare</th><td>「AI vs あなた」月間ランキング：ランキングと自分の成績の表示（ランキングのページやレースページを開いたとき）、名前の登録と◎の記録（参加して◎を選んだときだけ）</td></tr>
 <tr><th>FormSubmit</th><td>お問い合わせの転送（送信したときだけ）</td></tr>
 </tbody></table></div></section>
-<section class="card"><h2>改定</h2><p>本ポリシーは必要に応じて改定することがあります。制定日：2026年10月27日／改定日：2026年11月13日（広告・アフィリエイト・全頭くんへの質問・ブラウザへの保存・外部のサービスに送られる情報について追記）</p></section>"""
+<section class="card"><h2>改定</h2><p>本ポリシーは必要に応じて改定することがあります。制定日：2026年10月27日／改定日：2026年11月29日（「AI vs あなた」月間ランキングで送る情報と送るときを明記。使わなくなったGoogle Fontsを一覧から削除）。それまでの改定：2026年11月13日（広告・アフィリエイト・全頭くんへの質問・ブラウザへの保存・外部のサービスに送られる情報について追記）</p></section>"""
 
 CSS = """.ask .alog{margin-top:10px}.ask .qa{border-top:1px solid var(--line);padding:8px 0}.ask .qa .q{color:var(--mut);font-size:13px}.ask .qa .a{margin:4px 0 0;line-height:1.7;white-space:pre-wrap}.zkchips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.zkchip{background:var(--acc-soft);color:inherit;border:1px solid var(--acc);border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer}.zkchip:disabled{opacity:.4;cursor:not-allowed}.ask input{flex:1;min-width:0}.ask .pick{display:flex;gap:8px}.ask .err{color:var(--hit);font-size:13px}
 .kaiko{display:flex;gap:10px;align-items:flex-start;border-left:3px solid var(--acc);padding:8px 10px;background:var(--acc-soft);line-height:1.7}.kaiko p{margin:0}.kaiko b{display:block;font-size:12px;color:var(--mut)}
@@ -2602,7 +2602,7 @@ CSS = """.ask .alog{margin-top:10px}.ask .qa{border-top:1px solid var(--line);pa
 .gl-list{list-style:none;padding:0}.gl-list li{padding:6px 0;border-bottom:1px solid var(--line)}.gl-list li span{display:block;color:var(--mut);font-size:13px}.facts th{text-align:left;white-space:nowrap;padding-right:12px}
 .zkfoot{display:flex;gap:12px;align-items:center}.zkfoot p{margin:0}.ask .src{margin:4px 0 0 48px;font-size:12px;color:var(--mut)}.ask .src a{color:var(--mut)}
 .card.zkteaser{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--panel)}.zkteaser p{margin:0;flex:1}
-.zkopen,.ask .go{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer}
+.zkopen,.ask .go{background:var(--acc);color:var(--on-acc);border:0;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer}
 .ask .go:disabled{opacity:.4;cursor:not-allowed}.ask input:disabled{cursor:not-allowed}
 .zkfab{position:fixed;right:16px;bottom:16px;z-index:60;width:68px;height:68px;border-radius:50%;border:3px solid var(--acc);background:#fff;padding:2px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.22)}
 .zkfab img{width:100%;height:100%}body:has(.zkfab) .totop{right:30px;bottom:96px}body:has(.askpop.open) .totop{display:none}.zkfab[aria-expanded=true]{transform:scale(.9)}
@@ -2615,8 +2615,8 @@ CSS = """.ask .alog{margin-top:10px}.ask .qa{border-top:1px solid var(--line);pa
 @media (prefers-reduced-motion:no-preference){.askpop.open{animation:zkup .18s ease-out}@keyframes zkup{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}}
 .aff{font-size:13px;color:var(--mut);margin:10px 0 0;padding:8px 10px;border:1px dashed var(--line);background:var(--bg)}.aff a{color:var(--acc);font-weight:700}.pr{display:inline-block;font-size:10px;border:1px solid var(--mut);border-radius:2px;padding:0 4px;margin-right:6px;vertical-align:middle;color:var(--mut)}
 .affbox{margin:24px 0}.affbox.affrace{margin:12px 0 0}.affbox .pr{margin-bottom:6px}.affbn{display:block;max-width:100%}.affbn.pc{display:none}@media (min-width:800px){.affbn.pc{display:block}.affbn.sp{display:none}}.affbox p{margin:0 0 8px;font-size:14px;color:var(--fg)}.affbox img{max-width:100%;height:auto;display:block}
-:root{--bg:#f2f3f0;--panel:#fff;--fg:#17201b;--mut:#5f6761;--line:#d9dcd6;--rule:#17201b;--acc:#146b45;--acc-soft:#e3efe8;--hit:#c0122d;--hit-soft:#fbe9ec;--tg:#8a6100;--miss:#7a807b;--card:var(--panel);--won:var(--hit-soft)}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#141614;--panel:#1c1f1c;--fg:#ecefe9;--mut:#a4aba5;--line:#343934;--rule:#ecefe9;--acc:#6cc497;--acc-soft:#1f2e26;--hit:#ff7b8c;--hit-soft:#3a2126;--tg:#d9a93a;--miss:#8b918c}}
+:root{--on-acc:#fff;--bg:#f2f3f0;--panel:#fff;--fg:#17201b;--mut:#5f6761;--line:#d9dcd6;--rule:#17201b;--acc:#146b45;--acc-soft:#e3efe8;--hit:#c0122d;--hit-soft:#fbe9ec;--tg:#8a6100;--miss:#7a807b;--card:var(--panel);--won:var(--hit-soft)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#141614;--panel:#1c1f1c;--fg:#ecefe9;--mut:#a4aba5;--line:#343934;--rule:#ecefe9;--acc:#6cc497;--on-acc:#0f1a14;--acc-soft:#1f2e26;--hit:#ff7b8c;--hit-soft:#3a2126;--tg:#d9a93a;--miss:#8b918c}}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.75 "BIZ UDPGothic","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;font-variant-numeric:tabular-nums}
 a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}main p a:not([class]),.col li a:not([class]),.card ul:not([class]) li>a:not([class]),.foot p:not(.sitemap-links):not(.sns) a{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}.foot .sitemap-links a,.foot .sns a{display:inline-block;padding:6px 2px;min-height:24px}:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
@@ -2645,7 +2645,7 @@ main{padding-bottom:24px}
 .gensen{display:inline-block;font-size:11px;font-weight:700;color:var(--acc);border:1px solid var(--acc);border-radius:2px;padding:0 4px;margin-left:6px;line-height:16px;vertical-align:1px;font-family:inherit}
 .card h2 small{font-size:13px;color:var(--mut);margin-left:8px;font-weight:400;font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic","Noto Sans JP","Noto Sans CJK JP",Meiryo,system-ui,sans-serif}.ippen ul{margin:4px 0;padding-left:1.2em}.ippen-list li{margin:4px 0}
 .gensen-box{border-left:3px solid var(--acc)}.odds.pre{color:var(--mut);border:1px dashed var(--line);padding:0 4px;margin-left:4px;border-radius:2px}
-.cA{background:var(--acc);color:#fff;border-color:var(--acc)}.cB{color:var(--acc);border-color:var(--acc)}.cC{color:var(--mut)}.c見送り{color:var(--mut);border-style:dashed}
+.cA{background:var(--acc);color:var(--on-acc);border-color:var(--acc)}.cB{color:var(--acc);border-color:var(--acc)}.cC{color:var(--mut)}.c見送り{color:var(--mut);border-style:dashed}
 .bets{display:flex;flex-wrap:wrap;gap:6px 8px;list-style:none;padding:0;margin:6px 0}.bets li{border:1px solid var(--line);background:var(--panel);border-radius:2px;padding:2px 9px;font-size:14px}.bets li.won{background:var(--hit-soft);border-color:var(--hit);color:var(--hit);font-weight:700}
 /* 一覧：出馬表のような罫線の行 */
 .races{list-style:none;padding:0;margin:0;background:var(--panel);border-top:2px solid var(--rule);border-bottom:1px solid var(--line)}
@@ -2677,12 +2677,12 @@ table{border-collapse:collapse;width:100%;font-size:14px;background:var(--panel)
 .sp{display:grid;grid-template-columns:270px 1fr;gap:16px}.sp img{width:100%;height:auto}.sp pre{white-space:pre-wrap;font:inherit;font-size:13px;background:var(--panel);padding:8px;border:1px solid var(--line)}
 @media (max-width:720px){.sp{grid-template-columns:1fr}}
 /* 全頭評価：馬柱 */
-.hl{list-style:none;padding:0;margin:0;background:var(--panel);border-top:2px solid var(--rule)}.hr{display:grid;grid-template-columns:48px 28px minmax(150px,1.4fr) 70px 64px 76px 48px 2.2fr;gap:4px 10px;align-items:start;padding:8px 6px;border-bottom:1px solid var(--line);font-size:14px}
+.hl .hr[hidden]{display:none}.hl{list-style:none;padding:0;margin:0;background:var(--panel);border-top:2px solid var(--rule)}.hr{display:grid;grid-template-columns:48px 28px minmax(150px,1.4fr) 70px 64px 76px 48px 2.2fr;gap:4px 10px;align-items:start;padding:8px 6px;border-bottom:1px solid var(--line);font-size:14px}
 .hr small{display:block;color:var(--mut);font-size:12px;font-weight:400}.hr.hd{font-size:12px;color:var(--mut);font-weight:700;border-bottom:2px solid var(--rule)}
 .hr.mk{background:var(--acc-soft)}.hr.top .c-fn{color:var(--hit);font-weight:700}.c-cm{color:var(--fg);font-size:13px;line-height:1.6}.c-mk{font-size:18px;color:var(--acc);font-weight:700;line-height:1}
 .fr{display:inline-block;min-width:28px;text-align:center;border-radius:2px;border:1px solid var(--line);padding:1px 4px;font-weight:700}
 .f1{background:#fff;color:#111}.f2{background:#222;color:#fff}.f3{background:#d33;color:#fff}.f4{background:#2a5bd7;color:#fff}.f5{background:#f2c200;color:#111}.f6{background:#197a3f;color:#fff}.f7{background:#f08a24;color:#111}.f8{background:#f4a6c6;color:#111}
-.tag{display:inline-block;margin-left:4px;font-size:11px;border-radius:2px;padding:0 4px}.tag.good{background:var(--acc);color:#fff}.tag.bad{background:var(--line);color:var(--fg)}
+.tag{display:inline-block;margin-left:4px;font-size:11px;border-radius:2px;padding:0 4px}.tag.good{background:var(--acc);color:var(--on-acc)}.tag.bad{background:var(--line);color:var(--fg)}
 .bias .conf{margin-left:8px;vertical-align:middle}
 @media (max-width:720px){h1{font-size:24px}.roi-badge{border:0;padding:0;font-size:12px;flex-basis:100%;margin:0}.roi-badge b{font-size:16px}.logo b{font-size:20px}.logo small{font-size:11px}.hr.hd{display:none}.hr{grid-template-columns:40px 22px 1fr 1fr 1fr;grid-template-areas:"no mk nm nm fn" "no mk od sc vl" "cm cm cm cm cm";padding:10px 4px;gap:4px 8px}
 .c-no{grid-area:no}.c-mk{grid-area:mk}.c-nm{grid-area:nm}.c-fn{grid-area:fn;text-align:right}.c-od{grid-area:od}.c-sc{grid-area:sc}.c-vl{grid-area:vl;text-align:right}.c-cm{grid-area:cm}
@@ -2726,7 +2726,7 @@ h1 small{display:block;font-size:14px;color:var(--mut);font-family:"Hiragino San
 
 .banner{margin:6px 0 14px}.banner img{width:100%;height:auto;aspect-ratio:16/5;object-fit:cover;object-position:right center;display:block;border:1px solid var(--line)}@media (max-width:720px){.banner img{aspect-ratio:16/8}}.live .banner{margin:4px 0 10px}.venue-pic{float:right;width:min(42%,360px);margin:0 0 10px 16px}.venue-pic img{width:100%;height:auto;display:block;border:1px solid var(--line)}@media (max-width:720px){.venue-pic{float:none;width:100%;margin:0 0 10px}}
 
-.support{margin-top:10px}.btn{display:inline-block;background:var(--acc);color:#fff;padding:7px 16px;border-radius:2px;font-weight:700}.btn:hover{text-decoration:none;opacity:.9}
+.support{margin-top:10px}.btn{display:inline-block;background:var(--acc);color:var(--on-acc);padding:7px 16px;border-radius:2px;font-weight:700}.btn:hover{text-decoration:none;opacity:.9}
 
 .contact{max-width:560px;display:grid;gap:12px}.contact label{display:grid;gap:4px;font-size:14px;font-weight:700}.contact input,.contact select,.contact textarea{font:inherit;font-weight:400;padding:8px 10px;border:1px solid var(--line);border-radius:2px;background:var(--panel);color:var(--fg);width:100%}.contact textarea{resize:vertical}.contact .btn{border:0;font:inherit;font-weight:700;cursor:pointer;justify-self:start}
 
@@ -2736,7 +2736,7 @@ h1 small{display:block;font-size:14px;color:var(--mut);font-family:"Hiragino San
 
 .srch{position:relative;margin:0 0 6px}.srch input{width:100%;max-width:360px;font:inherit;font-size:14px;padding:6px 10px;border:1px solid var(--line);border-radius:2px;background:var(--panel);color:var(--fg)}.sres{position:absolute;z-index:20;left:0;top:100%;width:100%;max-width:360px;background:var(--panel);border:1px solid var(--line);box-shadow:0 6px 18px rgba(0,0,0,.08)}.sres a{display:flex;flex-direction:column;padding:6px 10px;color:var(--fg);border-bottom:1px solid var(--line)}.sres a:hover{background:var(--acc-soft);text-decoration:none}.sres small{color:var(--mut);font-size:12px}.sres p{padding:6px 10px}#sr a{display:flex;justify-content:space-between;gap:12px;padding:8px 10px;border-bottom:1px solid var(--line);color:var(--fg)}#sr{background:var(--panel);border-top:2px solid var(--rule)}
 
-:root[data-theme=dark]{--bg:#141614;--panel:#1c1f1c;--fg:#ecefe9;--mut:#a4aba5;--line:#343934;--rule:#ecefe9;--acc:#6cc497;--acc-soft:#1f2e26;--hit:#ff7b8c;--hit-soft:#3a2126;--tg:#d9a93a;--miss:#8b918c}
+:root[data-theme=dark]{--bg:#141614;--panel:#1c1f1c;--fg:#ecefe9;--mut:#a4aba5;--line:#343934;--rule:#ecefe9;--acc:#6cc497;--on-acc:#0f1a14;--acc-soft:#1f2e26;--hit:#ff7b8c;--hit-soft:#3a2126;--tg:#d9a93a;--miss:#8b918c}
 :root[data-theme=light]{--bg:#f2f3f0;--panel:#fff;--fg:#17201b;--mut:#5f6761;--line:#d9dcd6;--rule:#17201b;--acc:#146b45;--acc-soft:#e3efe8;--hit:#c0122d;--hit-soft:#fbe9ec;--tg:#8a6100;--miss:#7a807b}
 .skip{position:absolute;left:-999px;top:8px;background:var(--rule);color:var(--bg);padding:6px 12px;z-index:50}.skip:focus{left:8px}
 .totop{position:fixed;right:14px;bottom:18px;width:40px;height:40px;border-radius:50%;background:var(--rule);color:var(--bg);display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 2px 8px rgba(0,0,0,.2);z-index:30}.totop:hover{text-decoration:none}
@@ -2747,7 +2747,7 @@ th.sortable{cursor:pointer;user-select:none}th.sortable:hover{color:var(--acc)}t
 .gkpi{display:flex;flex-wrap:wrap;gap:4px 22px;margin:6px 0 8px}.gkpi div{display:flex;flex-direction:column}.gkpi b{font-family:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP","Noto Serif CJK JP",serif;font-size:24px;line-height:1.2;color:var(--acc)}.gkpi span{font-size:12px;color:var(--mut)}
 .live0{margin:10px 0}.hits h2 small{font-size:12px;color:var(--mut);font-weight:400;margin-left:8px}.rcap li:nth-child(n+13){display:none}.rmore{margin:8px 0 0}details.fold summary{cursor:pointer;color:var(--acc);font-size:14px}
 @media (max-width:720px){.logo small{display:none}.bar{padding:8px 0 6px;flex-wrap:nowrap}.bar .logo{flex:1 1 auto}.logo img{width:36px;height:36px}.roi-badge{flex-basis:auto!important;margin-left:auto!important;text-align:right;white-space:nowrap}.roi-badge .rn{display:none}ul.rtoc{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}ul.rtoc li{flex:0 0 auto}.gkpi{gap:4px 16px}.gkpi b{font-size:20px}.mtop .marks{gap:2px 18px}.mtop .marks b{font-size:22px}.mtop .marks span{font-size:16px}.mtop .marks .m:first-child span{font-size:18px}}
-.fhorse{display:inline-block;font-size:12px;margin:2px 0;color:var(--acc)}.ftoc{display:flex;flex-wrap:wrap;gap:6px 8px;margin:12px 0 6px}.ftoc a{border:1px solid var(--line);padding:4px 10px;font-size:13px;text-decoration:none;background:var(--panel)}.furu{list-style:none;margin:0;padding:0}.furu li{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line)}.furu li:first-child{border-top:0}.furu .fimg{flex:0 0 96px}.furu img{display:block;width:96px;height:96px;object-fit:cover;background:var(--panel)}.furu b{display:block;line-height:1.5}.furu .meta{display:block;margin:2px 0}.furu p{margin:4px 0 8px;font-size:14px}.fbtn{display:inline-block;border:1px solid var(--acc);color:var(--acc);padding:4px 12px;font-size:13px;font-weight:700;text-decoration:none;border-radius:2px}.fbtn:hover{background:var(--acc);color:#fff}
+.fhorse{display:inline-block;font-size:12px;margin:2px 0;color:var(--acc)}.ftoc{display:flex;flex-wrap:wrap;gap:6px 8px;margin:12px 0 6px}.ftoc a{border:1px solid var(--line);padding:4px 10px;font-size:13px;text-decoration:none;background:var(--panel)}.furu{list-style:none;margin:0;padding:0}.furu li{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line)}.furu li:first-child{border-top:0}.furu .fimg{flex:0 0 96px}.furu img{display:block;width:96px;height:96px;object-fit:cover;background:var(--panel)}.furu b{display:block;line-height:1.5}.furu .meta{display:block;margin:2px 0}.furu p{margin:4px 0 8px;font-size:14px}.fbtn{display:inline-block;border:1px solid var(--acc);color:var(--acc);padding:4px 12px;font-size:13px;font-weight:700;text-decoration:none;border-radius:2px}.fbtn:hover{background:var(--acc);color:var(--on-acc)}
 .refc{margin-top:14px;padding-top:10px;border-top:1px dashed var(--line)}.refc h3{margin:0 0 4px;font-size:14px}.bets.ref li{border-style:dashed;background:transparent}
 .zkbar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;max-width:560px;margin:0 auto;display:flex;align-items:center;gap:8px;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-left:4px solid var(--acc);box-shadow:0 6px 18px rgba(0,0,0,.18);padding:8px 8px 8px 10px;font-size:14px;line-height:1.5}
 .zkbar.fab{right:92px}.zkbar img{flex:none;width:36px;height:36px}.zkbar span{flex:1;min-width:0}.zkbar button{font:inherit;cursor:pointer;flex:none}
@@ -2759,7 +2759,7 @@ th.sortable{cursor:pointer;user-select:none}th.sortable:hover{color:var(--acc)}t
 .zkw h2{margin:2px 0 6px;font-size:18px;line-height:1.4}.zkw p{margin:0 0 6px;line-height:1.75;font-size:15px}.zkw ul{margin:4px 0 6px;padding-left:1.2em;line-height:1.7;font-size:14px}
 .zkw .mk{display:inline-block;min-width:1.4em;font-weight:700;color:var(--acc)}
 .zkw-nav{display:flex;align-items:center;gap:8px;margin-top:12px}.zkw-dots{display:flex;gap:6px;flex:1}.zkw-dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}.zkw-dots i.on{background:var(--acc)}
-.zkw button{font:inherit;cursor:pointer;border-radius:8px;padding:8px 14px;font-weight:700}.zkw .pri{background:var(--acc);color:#fff;border:0}.zkw .sec{background:transparent;color:var(--mut);border:1px solid var(--line)}
+.zkw button{font:inherit;cursor:pointer;border-radius:8px;padding:8px 14px;font-weight:700}.zkw .pri{background:var(--acc);color:var(--on-acc);border:0}.zkw .sec{background:transparent;color:var(--mut);border:1px solid var(--line)}
 .zkw .x{position:absolute;right:8px;top:8px;border:0;background:transparent;color:var(--mut);font-size:20px;line-height:1;padding:6px 8px}
 .zkw .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.zkw .links a{font-size:14px}
 .zkw-start{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.zkw-start .pri{flex:1}
@@ -2827,7 +2827,7 @@ document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)
  function render(q,el,limit){var k=norm(q);if(!k){el.innerHTML='';el.hidden=true;return;}load(function(j){var E=j.e||[],R=j.r||[];var hits=E.filter(function(e){return norm(e[0]).indexOf(k)>=0}).slice(0,limit);
   el.innerHTML=hits.length?hits.map(function(e){var r=R[e[2]]||['#',''];return "<a href='"+r[0]+"'><b>"+e[0]+"</b><small>"+e[1]+(r[1]?'・'+r[1]:'')+"</small></a>"}).join(''):"<p class='meta'>見つかりませんでした。</p>";el.hidden=false;});}
  if(inp){inp.addEventListener('input',function(){clearTimeout(t);t=setTimeout(function(){render(inp.value,box,8)},120)});
-  inp.addEventListener('blur',function(){setTimeout(function(){box.hidden=true},200)});inp.addEventListener('focus',function(){if(inp.value)render(inp.value,box,8)});
+  inp.addEventListener('blur',function(e){if(e.relatedTarget&&box.contains(e.relatedTarget))return;setTimeout(function(){if(!box.contains(document.activeElement))box.hidden=true},200)});box&&box.addEventListener('focusout',function(e){if(!e.relatedTarget||(!box.contains(e.relatedTarget)&&e.relatedTarget!==inp))box.hidden=true;});inp.addEventListener('focus',function(){if(inp.value)render(inp.value,box,8)});
   f.addEventListener('submit',function(e){if(!inp.value.trim())e.preventDefault();});}
  var sr=document.getElementById('sr');if(sr){var q=new URLSearchParams(location.search).get('q')||'';if(inp)inp.value=q;render(q,sr,100);sr.hidden=false;}})();
 /*VS_JUDGE*/
@@ -2856,9 +2856,9 @@ document.querySelectorAll('.filters[data-kind]').forEach(function(f){var k=f.dat
 (function(){var btn=document.querySelector('.theme');if(!btn)return;var modes=['auto','light','dark'],lbl={auto:'表示：自動',light:'表示：ライト',dark:'表示：ダーク'};var m='auto';try{m=localStorage.getItem('theme')||'auto'}catch(e){}
  function apply(){if(m==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',m);btn.textContent=lbl[m];btn.dataset.mode=m;}
  apply();btn.addEventListener('click',function(){m=modes[(modes.indexOf(m)+1)%3];try{localStorage.setItem('theme',m)}catch(e){}apply();});})();
-(function(){document.querySelectorAll('table').forEach(function(t){var ths=t.querySelectorAll('thead th');if(ths.length<2||t.querySelectorAll('tbody tr').length<3)return;ths.forEach(function(th,i){th.classList.add('sortable');th.addEventListener('click',function(){var tb=t.querySelector('tbody'),rows=[].slice.call(tb.rows),asc=th.dataset.dir!=='asc';
+(function(){document.querySelectorAll('table').forEach(function(t){var ths=t.querySelectorAll('thead th');if(ths.length<2||t.querySelectorAll('tbody tr').length<3)return;ths.forEach(function(th,i){th.classList.add('sortable');th.tabIndex=0;th.setAttribute('role','columnheader');th.setAttribute('aria-sort','none');th.title='押すと並べ替え';th.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();th.click();}});th.addEventListener('click',function(){var tb=t.querySelector('tbody'),rows=[].slice.call(tb.rows),asc=th.dataset.dir!=='asc';
   rows.sort(function(a,b){var x=(a.cells[i]||{}).textContent||'',y=(b.cells[i]||{}).textContent||'';var nx=parseFloat(x.replace(/[^0-9.+-]/g,'')),ny=parseFloat(y.replace(/[^0-9.+-]/g,''));if(!isNaN(nx)&&!isNaN(ny))return asc?nx-ny:ny-nx;return asc?x.localeCompare(y,'ja'):y.localeCompare(x,'ja');});
-  rows.forEach(function(r){tb.appendChild(r)});ths.forEach(function(h){delete h.dataset.dir});th.dataset.dir=asc?'asc':'desc';});});});})();
+  rows.forEach(function(r){tb.appendChild(r)});ths.forEach(function(h){delete h.dataset.dir;h.setAttribute('aria-sort','none')});th.dataset.dir=asc?'asc':'desc';th.setAttribute('aria-sort',asc?'ascending':'descending');});});});})();
 (function(){var li=document.querySelector('.races li.next');if(!li)return;var p=li.dataset.post;if(!p||p.length<12)return;var t=new Date(p.slice(0,4)+'-'+p.slice(4,6)+'-'+p.slice(6,8)+'T'+p.slice(8,10)+':'+p.slice(10,12)+':00+09:00').getTime();var el=li.querySelector('.rsub');if(!el)return;var sp=document.createElement('span');sp.className='cd';el.appendChild(sp);
  function tick(){var m=Math.round((t-Date.now())/60000);sp.textContent=m>0?'　あと'+(m>=60?Math.floor(m/60)+'時間'+(m%60)+'分':m+'分'):'';}tick();setInterval(tick,30000);})();
 function apply(){var fs=document.querySelectorAll('.filters[data-kind]');if(!fs.length)return;var last=fs[fs.length-1];[].forEach.call(document.querySelectorAll('.races'),function(ul){if(!(last.compareDocumentPosition(ul)&4))return;ul.querySelectorAll('li').forEach(function(li){
@@ -2871,8 +2871,10 @@ var now=new Date(Date.now()+9*3600e3),s=now.toISOString().replace(/[-:T]/g,'').s
   if(pend){setInterval(function(){var ae=document.activeElement;if(document.visibilityState!=='visible'||(ae&&/^(INPUT|SELECT|TEXTAREA)$/.test(ae.tagName))||document.querySelector('.zkw-bg,.askpop.open'))return;location.reload();},5*60*1000);}}})();
 document.querySelectorAll('.races li[data-post]').forEach(function(li){var p=li.dataset.post;if(p.length<12)return;
  if(p<=s){li.classList.add('gone');if(!li.querySelector('.res')&&li.dataset.conf!=='見送り'){var w=document.createElement('span');w.className='res wait';w.textContent='結果待ち';li.querySelector('a').appendChild(w);}}else if(!first){first=li;}});
-if(first&&document.body.contains(first)&&document.querySelector('.today')){first.classList.add('next');first.id='next';}
-var tl=document.querySelector('.today ul.races:not(.picks ul)'),tb=document.querySelector('.toggle-gone'),tn=document.querySelector('.to-next');
+var tn=document.querySelector('.to-next'),tb=document.querySelector('.toggle-gone'),jp=tn&&tn.closest('.jump'),tl=jp&&jp.nextElementSibling&&jp.nextElementSibling.matches('ul.races')?jp.nextElementSibling:null;
+/* 「次の発走へ」の行は、ボタンの下の一覧の中から選ぶ（トップでも日付別の一覧でも同じ。以前はトップの .today だけで動いていた） */
+if(tl){first=null;[].some.call(tl.querySelectorAll('li[data-post]'),function(li){if(li.dataset.post.length>=12&&li.dataset.post>s){first=li;return true;}return false;});}
+if(first&&tl){first.classList.add('next');first.id='next';}
 if(tl&&tb){var gone=tl.querySelectorAll('li.gone');if(gone.length>3&&first){gone.forEach(function(li,i){if(i>=gone.length-2)li.classList.add('keep')});tl.classList.add('fold');tb.textContent='発走済み'+gone.length+'レースを表示';
  tb.addEventListener('click',function(){var f=tl.classList.toggle('fold');tb.textContent=f?'発走済み'+gone.length+'レースを表示':'発走済みを隠す';ga('toggle_gone',{open:!f});});}else{tb.style.display='none';}}
 if(tn&&!first){tn.style.display='none';}
@@ -3146,6 +3148,9 @@ def build() -> None:
                     [(k, "月次レポート " + k.split("/")[2]) for k in lastmod if k.startswith("/monthly/2")][:2]
     # 検索索引（馬名・レース名・重賞名 → ページ）。小さく保つため、馬は最新1件のレースページへ
     idx: dict[str, list] = {}
+    RECENT_NAMED = (datetime.strptime(TODAY or max(by_date), "%Y%m%d") - timedelta(days=30)).strftime("%Y%m%d") if by_date else ""
+    NAMED_RACE = re.compile(r"(ステークス|Ｓ|S|賞|特別|カップ|杯|記念|ハンデ|オープン|ジャンプ|ダービー|オークス|マイル|スプリント|チャレンジ)")
+    CLASS_ONLY = re.compile(r"^(\d歳.*|.*クラス|新馬|未勝利|[A-C]\d.*|.*選抜.*|一般.*)$")
     for d in sorted(by_date):  # 古い順に回して最新で上書き
         for p_ in by_date[d]:
             for e in p_.get("horses", []):
@@ -3157,6 +3162,10 @@ def build() -> None:
             if rn and extra.grade_of(p_["_race"], rn):
                 cn = extra.clean_name(rn)
                 idx[cn] = ["重賞", f"/graded/{extra.graded_slug(rn, VENUE_SLUG.get(venue_of(p_), 'venue'))}/", f"{md(d)} {VENUE_NAME.get(venue_of(p_), venue_of(p_))}"]
+            elif rn and d >= RECENT_NAMED and NAMED_RACE.search(rn) and not CLASS_ONLY.search(extra.clean_name(rn)):
+                # 重賞以外でも、固有の名前があるレース（〇〇ステークス・〇〇賞など）は直近30日分をレースページへ（点検 T12）
+                nm_ = re.sub(r"\s*(?:[A-C]\d[A-Za-z0-9\-一二三四五六七八九十]*|競走)$", "", extra.clean_name(rn)).strip()
+                idx[nm_ or extra.clean_name(rn)] = ["レース", race_path(d, p_), f"{md(d)} {VENUE_NAME.get(venue_of(p_), venue_of(p_))}{race_no(p_)}R"]
     for v, slug in VENUE_SLUG.items():
         if (OUT / "venue" / slug / "index.html").exists():
             idx[VENUE_NAME.get(v, v) + "競馬"] = ["競馬場", f"/venue/{slug}/", ""]
@@ -3178,7 +3187,7 @@ def build() -> None:
             paths[key] = len(paths)
         ents.append([k, typ, paths[key]])
     (OUT / "search.json").write_text(json.dumps({"r": [list(k) for k in paths], "e": ents}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    write("/search/", page(f"検索 | {SITE_NAME}", "<p class='crumb'><a href='/'>トップ</a> › 検索</p><h1>検索</h1>" + banner("search") + "<p class='meta'>馬名・レース名・競馬場名で探せる。</p><div id='sr'></div>", "/search/", noindex=True))
+    write("/search/", page(f"検索 | {SITE_NAME}", "<p class='crumb'><a href='/'>トップ</a> › 検索</p><h1>検索</h1>" + banner("search") + "<p class='meta'>馬名・レース名（重賞と、直近30日の名前のあるレース）・競馬場名で探せる。</p><div id='sr'></div>", "/search/", noindex=True))
     write("/me/", page(f"あなたの成績（AI vs あなた） | {SITE_NAME}",
                        "<p class='crumb'><a href='/'>トップ</a> › あなたの成績</p><h1>あなたの成績</h1>" + banner("mine") +
                        "<p class='answer'>各レースページの「AI vs あなた」で選んだ◎の成績。記録は、いまお使いのブラウザに保存される。月間ランキングに参加している場合は、選んだ◎がランキングの集計のためにCloudflare社のサーバーにも記録される。</p>"
@@ -3289,7 +3298,7 @@ def build() -> None:
         imgutil.prune()  # 使われなくなった画像の作り置きを消す
     except Exception:  # noqa: BLE001
         pass
-    (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n" + ("Disallow: /league/\n" if LEAGUE_URL and LEAGUE_OWNERS and os.environ.get("LEAGUE_PUBLIC") != "1" else "") + ("Disallow: /vs/\n" if LEAGUE_URL and not VS_PUBLIC else "")
+    (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n"  # 公開前のランキングは各ページの noindex で検索から外す（robots.txt で拒否すると noindex を読めない。点検 T31）
                                     + f"Sitemap: {BASE_URL}/sitemap.xml\n", encoding="utf-8")
     # AI検索向けの案内：主なページに加えて、特集（G1ごと）とデータ記事（G1の記録・今年の振り返り・競走馬のデータ）も載せる
     try:

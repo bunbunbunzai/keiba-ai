@@ -57,7 +57,7 @@ def build_pages(B, by_date: dict, led: list[dict], venue_of_race: dict, today: s
                     best.append((k, b.roi(), b.n))
         best.sort(key=lambda x: -x[1])
         # 最高払戻
-        top = max(rows, key=lambda r: int(r["return"]) - int(r["stake"]), default=None)
+        top = max(rows, key=lambda r: (int(r["return"]), -int(r["stake"])), default=None)  # 見出しどおり払戻の額で選ぶ（点検 T27）
         top_p = None
         if top:
             for d, ps in sub.items():
