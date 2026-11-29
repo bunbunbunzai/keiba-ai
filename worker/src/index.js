@@ -11,7 +11,7 @@ const JSON_HEADERS = { "content-type": "application/json; charset=utf-8" };
 
 function cors(env, req) {
   const origin = req.headers.get("Origin") || "";
-  const allow = origin === env.SITE_ORIGIN || /^http:\/\/localhost(:\d+)?$/.test(origin) ? origin : env.SITE_ORIGIN;
+  const allow = origin === env.SITE_ORIGIN || (env.DEV_ORIGIN && origin === env.DEV_ORIGIN) ? origin : "";
   return { "access-control-allow-origin": allow, "access-control-allow-methods": "POST, OPTIONS", "access-control-allow-headers": "content-type", "vary": "Origin" };
 }
 
@@ -237,22 +237,58 @@ const SEARCH_NOTE = `
 const NO_SEARCH_NOTE = `
 （今日はWeb検索の上限に達しているので、Webで調べる必要がある質問には「今日はこれ以上Webで調べられません。また明日どうぞ」と答える。）`;
 
+async function readQuestion(req) {
+  const limit = 8192;
+  if (Number(req.headers.get("content-length")) > limit) throw new RangeError();
+  if (!req.body) throw new TypeError();
+  const reader = req.body.getReader(), decoder = new TextDecoder("utf-8", { fatal: true });
+  let size = 0, raw = "";
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      size += value.byteLength;
+      if (size > limit) { await reader.cancel(); throw new RangeError(); }
+      raw += decoder.decode(value, { stream: true });
+    }
+    return JSON.parse(raw + decoder.decode());
+  } finally { reader.releaseLock(); }
+}
+
 export default {
   async fetch(req, env) {
+    if (req.headers.has("Origin") && !cors(env, req)["access-control-allow-origin"])
+      return reply(env, req, 403, { error: "レースのページから質問してください。" });
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors(env, req) });
     const url = new URL(req.url);
     if (req.method !== "POST" || url.pathname !== "/ask") return reply(env, req, 404, { error: "not found" });
     if (!env.ANTHROPIC_API_KEY) return reply(env, req, 503, { error: "この機能は準備中です。" });
     let body;
-    try { body = await req.json(); } catch { return reply(env, req, 400, { error: "うまく受け取れませんでした。ページを再読み込みしてから、もう一度どうぞ。" }); }
-    const page = String(body.page || "");
-    const q = String(body.q || "").trim();
+    if ((req.headers.get("content-type") || "").split(";")[0].trim().toLowerCase() !== "application/json")
+      return reply(env, req, 415, { error: "質問を読み取れませんでした。" });
+    try { body = await readQuestion(req); } catch (e) {
+      return reply(env, req, e instanceof RangeError ? 413 : 400, { error: "質問を読み取れませんでした。入力内容を確認してください。" });
+    }
+    if (!body || typeof body.page !== "string" || typeof body.q !== "string" ||
+        (body.conversation != null && typeof body.conversation !== "string"))
+      return reply(env, req, 400, { error: "質問の形式を確認してください。" });
+    const page = body.page, q = body.q.trim();
     const m = page.match(/^\/(\d{4})\/(\d{2})\/(\d{2})\/([a-z]+)\/(\d{2})r\/$/);
     if (!m) return reply(env, req, 400, { error: "質問はレースのページから送ってください。" });
     const maxQ = parseInt(env.MAX_Q_CHARS || "200", 10);
     if (!q || q.length > maxQ) return reply(env, req, 400, { error: `質問は${maxQ}字以内で入力してください。` });
     const date = m[1] + m[2] + m[3];
     const key = `${m[4]}-${m[5]}`;
+    const now = jstNow();
+    const nowKey = ymd(now) + now.toISOString().slice(11, 16).replace(":", "");
+    const ip = req.headers.get("CF-Connecting-IP") || "0";
+    const day = ymd(now), minute = nowKey;
+    const lim = env.LIMITS.get(env.LIMITS.idFromName("global"));
+    // 資料を読む前の軽い受付制限。存在しないページでサイト全体の質問枠まで消費しない。
+    const gate = await (await lim.fetch("https://limits/", { method:"POST", body:JSON.stringify({
+      checks:[{ k:"entry:"+ip+":"+minute, limit:Number(env.LIMIT_IP_MIN || 5), ttl:120 }]
+    }) })).json();
+    if (!gate.ok) return reply(env, req, 429, { error: "質問が続いています。1分ほど待ってからどうぞ。" });
     // レース情報（サイトが公開している静的JSON）。5分キャッシュ（DATA_VER を変えると即座に入れ替わる）
     const dataUrl = `${env.SITE_ORIGIN}/askdata/${date}/${key}.json?v=${env.DATA_VER || "1"}`;
     const cache = caches.default;
@@ -264,15 +300,8 @@ export default {
     if (!res.ok) return reply(env, req, 404, { error: "このレースは、まだ予想が出ていないか、終わったレースのため質問できません。" });
     const data = await res.json();
     // 発走5分前を過ぎたら受け付けない（締め切り時刻はサイト側の data.post で決まる）（後出し防止と費用の節約）
-    const now = jstNow();
-    const nowKey = ymd(now) + now.toISOString().slice(11, 16).replace(":", "");
     if (data.post && nowKey >= String(data.post) && !data.done) return reply(env, req, 410, { error: "発走5分前を過ぎたので、このレースの質問は受け付けていません。結果が出たら、ページの結果欄で全頭くんの振り返りが読めます。" });
     // 回数制限
-    const ip = req.headers.get("CF-Connecting-IP") || "0";
-    const day = ymd(now);
-    const minute = nowKey;
-    const id = env.LIMITS.idFromName("global");
-    const lim = env.LIMITS.get(id);
     const chk = await lim.fetch("https://limits/", { method: "POST", body: JSON.stringify({ checks: [
       { k: `site:${day}`, limit: parseInt(env.LIMIT_SITE_DAY || "600", 10), ttl: 86400 },
       { k: `ip:${ip}:${day}`, limit: parseInt(env.LIMIT_IP_DAY || "30", 10), ttl: 86400 },

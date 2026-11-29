@@ -1,0 +1,4 @@
+# 手元で確認するときだけ .dev.vars にコピーする。レース資料もローカルに用意する。
+SITE_ORIGIN="http://127.0.0.1:8000"
+DEV_ORIGIN="http://localhost:8000"
+# API のモックと SQLite を使う回帰テストは、鍵を設定せず node --test test/*.test.mjs で実行できる。
