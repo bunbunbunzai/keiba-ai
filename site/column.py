@@ -464,6 +464,11 @@ def hero_of(c: dict) -> str:
     """記事の挿絵（assets/<stem>.jpg の stem）。専用の絵が無い重賞記事は、コース・季節に合う汎用の絵を使う。"""
     if (ASSET / f"col-{c['slug']}.jpg").exists():
         return f"col-{c['slug']}"
+    if str(c.get("hero", "")).startswith("col-") and (ASSET / f"{c['hero']}.jpg").exists():  # 記事専用に描いた絵
+        return c["hero"]
+    own = __import__("build").g1_pic(c.get("title", ""))  # G1の特集は、そのG1の専用の絵（汎用の季節の絵より優先）
+    if own:
+        return own
     if c.get("hero") and (ASSET / f"{c['hero']}.jpg").exists():  # 特集記事などは、既存の汎用の絵を名前で指定できる
         return c["hero"]
     if c.get("auto") != "true":

@@ -330,9 +330,37 @@ NORTH_VENUES = {"門別", "盛岡", "水沢"}
 OVERSEAS_WORDS = ("メルボルン", "凱旋門", "香港", "ドバイ", "ブリーダーズ", "サウジ", "コックス", "ケンタッキー", "フレミントン")
 
 
+# G1・交流G1ごとの専用の挿絵（assets/g-<slug>.jpg）。レース名に含まれる語で選ぶ。長い名前・紛らわしいものを先に置く
+G1_PICS = (
+    ("マイルチャンピオンシップ南部杯", "g-nambu"), ("南部杯", "g-nambu"), ("マイルチャンピオンシップ", "g-milecs"),
+    ("チャンピオンズカップ", "g-champions"), ("阪神ジュベナイルフィリーズ", "g-hjf"), ("朝日杯フューチュリティ", "g-afs"),
+    ("中山大障害", "g-daishogai"), ("ホープフルステークス", "g-hopeful"), ("有馬記念", "g-arima"),
+    ("東京大賞典", "g-tokyo-daishoten"), ("フェブラリーステークス", "g-feb"), ("高松宮記念", "g-takamatsu"),
+    ("大阪杯", "g-osaka"), ("桜花賞", "g-oka"), ("中山グランドジャンプ", "g-ngj"), ("皐月賞", "g-satsuki"),
+    ("天皇賞(春)", "g-tenno-spring"), ("天皇賞（春）", "g-tenno-spring"), ("天皇賞(秋)", "g-tenno-autumn"), ("天皇賞（秋）", "g-tenno-autumn"),
+    ("NHKマイルカップ", "g-nhk"), ("ＮＨＫマイルカップ", "g-nhk"), ("ヴィクトリアマイル", "g-victoria"),
+    ("優駿牝馬", "g-oaks"), ("オークス", "g-oaks"), ("東京優駿", "g-derby"), ("日本ダービー", "g-derby"),
+    ("安田記念", "g-yasuda"), ("宝塚記念", "g-takarazuka"), ("スプリンターズステークス", "g-sprinters"),
+    ("秋華賞", "g-shuka"), ("菊花賞", "g-kikka"), ("エリザベス女王杯", "g-elizabeth"), ("ジャパンカップ", "g-japancup"),
+    ("ジャパンダートクラシック", "g-jdc"), ("かしわ記念", "g-kashiwa"), ("川崎記念", "g-kawasaki"), ("帝王賞", "g-teio"),
+    ("全日本2歳優駿", "g-zennihon"), ("全日本２歳優駿", "g-zennihon"),
+)
+
+
+def g1_pic(name: str) -> str:
+    """G1の専用の挿絵の stem（無ければ空文字）。金杯は G3 だが年始の特集に専用の絵がある。"""
+    for word, slug in (*G1_PICS, ("金杯", "g-kimpai")):
+        if word in (name or "") and (ASSETS / f"{slug}.jpg").exists():
+            return slug
+    return ""
+
+
 def race_pic(name: str = "", venue: str = "", surface: str = "", distance=0, post_time: str = "", date: str = "") -> str:
-    """重賞の挿絵（assets/<stem>.jpg の stem）を、コース・季節・時間帯から選ぶ。無ければ空文字。"""
+    """重賞の挿絵（assets/<stem>.jpg の stem）を、G1は専用の絵、それ以外はコース・季節・時間帯から選ぶ。無ければ空文字。"""
     n, sf = name or "", surface or ""
+    own = g1_pic(n)
+    if own:
+        return own
     try:
         dist = int(distance or 0)
     except (TypeError, ValueError):
