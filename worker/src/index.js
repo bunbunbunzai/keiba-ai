@@ -1,6 +1,6 @@
 /* 「AIに質問」の裏側（Cloudflare Workers）。
  *
- * POST /ask  {page: "/2026/11/03/funabashi/01r/", q: "◎を軽視した理由は？", history: [{q, a}]（直近のやりとり・任意）}
+ * POST /ask  {page: "/2026/11/03/funabashi/01r/", q: "◎を軽視した理由は？", conversation: "前回の応答の会話ID"（任意）}
  *   → サイトが公開している /askdata/<date>/<venue>-<NN>.json（出馬表・近走・AIの予想）を読み、
  *     その情報だけを根拠に Anthropic API（Sonnet）で答える。直近3往復までの続きの質問に対応。
  * 制限：質問200字まで、発走5分前以降は受けない、IPごとに1分5回・1日30回、サイト全体で1日600回。
@@ -37,12 +37,42 @@ export class Limits {
     this.sql.exec("CREATE TABLE IF NOT EXISTS ask_search (id TEXT PRIMARY KEY, day TEXT NOT NULL, held INTEGER NOT NULL, used INTEGER, exp INTEGER NOT NULL)");
     this.sql.exec("CREATE INDEX IF NOT EXISTS ask_search_day ON ask_search(day)");
     this.sql.exec("CREATE INDEX IF NOT EXISTS ask_search_exp ON ask_search(exp)");
+    this.sql.exec("CREATE TABLE IF NOT EXISTS ask_history (id TEXT PRIMARY KEY, page TEXT NOT NULL, turns TEXT NOT NULL, exp INTEGER NOT NULL)");
+    this.sql.exec("CREATE INDEX IF NOT EXISTS ask_history_exp ON ask_history(exp)");
     this.sql.exec("CREATE TABLE IF NOT EXISTS c (k TEXT PRIMARY KEY, n INTEGER NOT NULL, exp INTEGER NOT NULL)");
+  }
+  async alarm() {
+    const now = Math.floor(Date.now() / 1000);
+    this.sql.exec("DELETE FROM ask_history WHERE exp <= ?", now);
+    const next = this.sql.exec("SELECT min(exp) AS exp FROM ask_history").toArray()[0].exp;
+    if (next !== null) await this.state.storage.setAlarm(next * 1000);
   }
   async fetch(req) {
     const body = await req.json(); // {checks:[{k, limit, ttl}]} または {peek:k} または {add:{k, n, ttl}}
     const now = Math.floor(Date.now() / 1000);
     this.sql.exec("DELETE FROM c WHERE exp < ?", now);
+    this.sql.exec("DELETE FROM ask_history WHERE exp <= ?", now);
+    if (body.history) {
+      const { id, page, turn } = body.history;
+      if (turn) {
+        return this.state.blockConcurrencyWhile(async () => {
+          const previous = typeof id === "string" && this.sql.exec(
+            "SELECT turns, exp FROM ask_history WHERE id=? AND page=? AND exp>?", id, page, now
+          ).toArray()[0];
+          // 続きの質問で過去の発言の保存期限が延びないよう、会話の最初の期限を使う。
+          const exp = previous ? previous.exp : now + 1800;
+          const turns = previous ? JSON.parse(previous.turns).slice(-2) : [];
+          const earliest = this.sql.exec("SELECT min(exp) AS exp FROM ask_history").toArray()[0].exp;
+          await this.state.storage.setAlarm(Math.min(earliest ?? exp, exp) * 1000);
+          const key = previous ? id : crypto.randomUUID();
+          this.sql.exec("INSERT INTO ask_history VALUES(?,?,?,?) ON CONFLICT(id) DO UPDATE SET turns=excluded.turns",
+            key, page, JSON.stringify(turns.concat(turn)), exp);
+          return Response.json({ conversation: key });
+        });
+      }
+      const row = this.sql.exec("SELECT turns FROM ask_history WHERE id=? AND page=? AND exp>?", id, page, now).toArray()[0];
+      return Response.json({ turns: row ? JSON.parse(row.turns) : [] });
+    }
     this.sql.exec("DELETE FROM ask_search WHERE exp < ?", now);
     this.sql.exec("DELETE FROM ask_calls WHERE exp < ?", now);
     if (body.call) {
@@ -192,18 +222,6 @@ async function askClaude(env, context, q, allowSearch, history, budget) {
   return { text, sources, stop: j.stop_reason, types: content.map((c) => c.type).join(",") };
 }
 
-// 直近のやりとり（読者の画面から送られてくる）を会話の形に直す。レース情報は最初の質問にだけ付ける
-function cleanHistory(raw, maxQ) {
-  if (!Array.isArray(raw)) return [];
-  const out = [];
-  for (const h of raw.slice(-3)) {
-    const q = String((h && h.q) || "").trim().slice(0, maxQ);
-    const a = String((h && h.a) || "").trim().slice(0, 600);
-    if (q && a) out.push({ q, a });
-  }
-  return out;
-}
-
 function buildMessages(context, q, history) {
   const qs = (history || []).map((h) => h.q).concat([q]);
   const msgs = [];
@@ -266,6 +284,11 @@ export default {
       return reply(env, req, 429, { error: msg });
     }
     try {
+      const conversation = async fields => (await lim.fetch("https://limits/", {
+        method: "POST", body: JSON.stringify({ history: { page, ...fields } })
+      })).json();
+      const turns = typeof body.conversation === "string" && /^[a-f0-9-]{36}$/.test(body.conversation)
+        ? (await conversation({ id: body.conversation })).turns : [];
       const questionId = crypto.randomUUID();
       const search = async values => (await lim.fetch("https://limits/", {
         method: "POST", body: JSON.stringify({ search: { id: questionId, day, ...values } })
@@ -279,14 +302,15 @@ export default {
       })).json() };
       let ans;
       try {
-        ans = await askClaude(env, data.context, q, held === 1, cleanHistory(body.history, maxQ), budget);
+        ans = await askClaude(env, data.context, q, held === 1, turns, budget);
       } catch (error) {
         if (!(error instanceof BudgetError)) throw error;
         return reply(env, req, 429, { error: "質問の受付枠に達しました。時間をおいてもう一度お試しください。" });
       } finally {
         if (budget.searchUsed !== null) await search({ used: budget.searchUsed });
       }
-      return reply(env, req, 200, { answer: ans.text || "うまく答えられませんでした。聞き方を変えて、もう一度どうぞ。", sources: ans.sources,
+      const next = ans.text ? await conversation({ id: body.conversation, turn: { q, a: ans.text.slice(0, 600) } }) : {};
+      return reply(env, req, 200, { ...next, answer: ans.text || "うまく答えられませんでした。聞き方を変えて、もう一度どうぞ。", sources: ans.sources,
         ...(ans.text ? {} : { debug: `${ans.stop}|${ans.types}` }) });
     } catch (e) {
       console.log("ask failed", String(e));

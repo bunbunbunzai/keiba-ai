@@ -8,7 +8,9 @@ export function local(t, overrides = {}) {
     const rows = st.columns().length ? st.all(...params) : (st.run(...params), []);
     return { toArray: () => rows };
   }};
-  const state = {storage:{sql, transactionSync(fn) {
+  let alarmAt = null;
+  const state = {blockConcurrencyWhile: fn => fn(), storage:{sql,
+    setAlarm: async time => { alarmAt = time; }, transactionSync(fn) {
     db.exec("BEGIN");
     try { const result = fn(); db.exec("COMMIT"); return result; }
     catch (err) { db.exec("ROLLBACK"); throw err; }
@@ -36,5 +38,5 @@ export function local(t, overrides = {}) {
     method:"POST", headers:{"Content-Type":"application/json",Origin:env.SITE_ORIGIN,...headers},
     body:JSON.stringify({page:"/2026/11/28/tokyo/01r/",q:"レースについて教えて",...body})
   }),env);
-  return {env,db,log,ask,reply(fn){answer=fn}};
+  return {env,db,log,ask,nextAlarm: () => alarmAt, fireAlarm: async () => { alarmAt = null; await obj.alarm(); }, reply(fn){answer=fn}};
 }
