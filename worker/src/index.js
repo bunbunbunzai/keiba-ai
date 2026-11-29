@@ -31,20 +31,42 @@ export class Limits {
   constructor(state) {
     this.state = state;
     this.sql = state.storage.sql;
+    this.sql.exec("CREATE TABLE IF NOT EXISTS ask_search (id TEXT PRIMARY KEY, day TEXT NOT NULL, held INTEGER NOT NULL, used INTEGER, exp INTEGER NOT NULL)");
+    this.sql.exec("CREATE INDEX IF NOT EXISTS ask_search_day ON ask_search(day)");
     this.sql.exec("CREATE TABLE IF NOT EXISTS c (k TEXT PRIMARY KEY, n INTEGER NOT NULL, exp INTEGER NOT NULL)");
   }
   async fetch(req) {
     const body = await req.json(); // {checks:[{k, limit, ttl}]} または {peek:k} または {add:{k, n, ttl}}
     const now = Math.floor(Date.now() / 1000);
     this.sql.exec("DELETE FROM c WHERE exp < ?", now);
-    if (body.peek) {
-      const row = this.sql.exec("SELECT n FROM c WHERE k = ?", body.peek).toArray()[0];
-      return new Response(JSON.stringify({ n: row ? row.n : 0 }), { headers: JSON_HEADERS });
+    this.sql.exec("DELETE FROM ask_search WHERE exp < ?", now);
+    if (body.search) {
+      const { id, day, limit, used } = body.search;
+      const out = this.state.storage.transactionSync(() => {
+        if (used !== undefined) {
+          this.sql.exec("UPDATE ask_search SET used = min(held, ?) WHERE id = ? AND used IS NULL", used, id);
+          return { ok: true };
+        }
+        const old = this.sql.exec("SELECT held FROM ask_search WHERE id = ?", id).toArray()[0];
+        if (old) return { held: old.held };
+        // 旧版が同じJST日に記録した実績も引き継ぐ。不明のまま終了した呼び出しは予約分を残す。
+        const past = this.sql.exec("SELECT n FROM c WHERE k = ?", "search:" + day).toArray()[0]?.n || 0;
+        const spent = this.sql.exec("SELECT COALESCE(SUM(COALESCE(used,held)),0) AS n FROM ask_search WHERE day = ?", day).toArray()[0].n;
+        const held = past + spent < limit ? 1 : 0;
+        this.sql.exec("INSERT INTO ask_search VALUES (?,?,?,NULL,?)", id, day, held, now + 172800);
+        return { held };
+      });
+      return Response.json(out);
     }
+    // 切替中の旧Workerには予約なしの検索を許さず、既に送信済みの実績だけ受ける。
+    if (body.peek) return Response.json({ n: Number.MAX_SAFE_INTEGER });
     if (body.add) {
-      const a = body.add;
-      this.sql.exec("INSERT INTO c (k, n, exp) VALUES (?, ?, ?) ON CONFLICT(k) DO UPDATE SET n = n + ?", a.k, a.n, now + a.ttl, a.n);
-      return new Response(JSON.stringify({ ok: true }), { headers: JSON_HEADERS });
+      const { k, n } = body.add;
+      if (!/^search:\d{8}$/.test(k) || !Number.isSafeInteger(n) || n < 0)
+        return Response.json({ ok: false }, { status: 400 });
+      this.sql.exec("INSERT INTO c(k,n,exp) VALUES(?,?,?) ON CONFLICT(k) DO UPDATE SET n=n+excluded.n",
+        k, n, now + 86400);
+      return Response.json({ ok: true });
     }
     const { checks } = body;
     for (const c of checks) {
@@ -87,8 +109,9 @@ async function askClaude(env, context, q, allowSearch, history) {
     body.tools = [{ type: "web_search_20250305", name: "web_search", max_uses: 1,
       user_location: { type: "approximate", country: "JP", timezone: "Asia/Tokyo" } }];
   }
-  let j, content = [], searches = 0;
+  let j, content = [], searches = 0, knownSearch = true;
   for (let turn = 0; turn < 3; turn++) {  // サーバー側ツール（Web検索）は pause_turn で途中返しになることがある
+    if (searches || turn > 0 && !knownSearch) delete body.tools;
     const r = await fetch("https://api.anthropic.com/v1/messages", {
       method: "POST",
       headers: { "x-api-key": env.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01", "content-type": "application/json" },
@@ -96,6 +119,7 @@ async function askClaude(env, context, q, allowSearch, history) {
     });
     if (!r.ok) throw new Error(`api ${r.status} ${(await r.text()).slice(0, 200)}`);
     j = await r.json();
+    if (body.tools && !j.usage) knownSearch = false;
     content = content.concat(j.content || []);
     searches += (j.usage && j.usage.server_tool_use && j.usage.server_tool_use.web_search_requests) || 0;
     if (j.stop_reason !== "pause_turn") break;
@@ -111,7 +135,7 @@ async function askClaude(env, context, q, allowSearch, history) {
   }
   const text = texts.map((c) => c.text).join("").trim();
   if (!text) console.log("empty answer", j.stop_reason, JSON.stringify(j.usage), content.map((c) => c.type).join(","));
-  return { text, sources, searches, stop: j.stop_reason, types: content.map((c) => c.type).join(",") };
+  return { text, sources, searches: knownSearch ? searches : null, stop: j.stop_reason, types: content.map((c) => c.type).join(",") };
 }
 
 // 直近のやりとり（読者の画面から送られてくる）を会話の形に直す。レース情報は最初の質問にだけ付ける
@@ -188,11 +212,14 @@ export default {
       return reply(env, req, 429, { error: msg });
     }
     try {
-      const sk = `search:${day}`;
-      const used = await (await lim.fetch("https://limits/", { method: "POST", body: JSON.stringify({ peek: sk }) })).json();
-      const allowSearch = used.n < parseInt((boosted(env) && env.LIMIT_SEARCH_DAY_BOOST) || env.LIMIT_SEARCH_DAY || "20", 10);
-      const ans = await askClaude(env, data.context, q, allowSearch, cleanHistory(body.history, maxQ));
-      if (ans.searches) await lim.fetch("https://limits/", { method: "POST", body: JSON.stringify({ add: { k: sk, n: ans.searches, ttl: 86400 } }) });
+      const questionId = crypto.randomUUID();
+      const search = async values => (await lim.fetch("https://limits/", {
+        method: "POST", body: JSON.stringify({ search: { id: questionId, day, ...values } })
+      })).json();
+      const limit = Number((boosted(env) && env.LIMIT_SEARCH_DAY_BOOST) || env.LIMIT_SEARCH_DAY || "20");
+      const { held } = await search({ limit });
+      const ans = await askClaude(env, data.context, q, held === 1, cleanHistory(body.history, maxQ));
+      if (ans.searches !== null) await search({ used: ans.searches });
       return reply(env, req, 200, { answer: ans.text || "うまく答えられませんでした。聞き方を変えて、もう一度どうぞ。", sources: ans.sources,
         ...(ans.text ? {} : { debug: `${ans.stop}|${ans.types}` }) });
     } catch (e) {
