@@ -1,6 +1,6 @@
 {
  "date": "20261129",
- "updated": "2026-11-29 12:18",
+ "updated": "2026-11-29 12:32",
  "bias": {
   "東京ダ": {
    "judgement": "フラット・内",
@@ -16,16 +16,17 @@
    "horses": 6
   },
   "東京芝": {
-   "judgement": "差し有利・内",
-   "confidence": "弱",
+   "judgement": "フラット・内",
+   "confidence": "中",
    "races": [
     2,
-    4
+    4,
+    6
    ],
-   "front_share": 0.25,
+   "front_share": 0.5,
    "inner_share": 0.5,
    "outer_share": 0.0,
-   "horses": 4
+   "horses": 6
   },
   "京都ダ": {
    "judgement": "フラット",

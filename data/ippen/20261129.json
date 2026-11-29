@@ -1,6 +1,6 @@
 {
  "date": "20261129",
- "updated": "2026-11-29 12:14",
+ "updated": "2026-11-29 12:32",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -600,6 +600,20 @@
    "popularity": 8
   },
   {
+   "race_id": "jra_20261129_京都_07",
+   "results_key": "jra_08_07",
+   "venue": "京都",
+   "race_no": 7,
+   "post_time": "13:01",
+   "number": 10,
+   "name": "エイシンティザー",
+   "types": [
+    "aitop"
+   ],
+   "odds": 6.5,
+   "popularity": 2
+  },
+  {
    "race_id": "jra_20261129_東京_08",
    "results_key": "jra_05_08",
    "venue": "東京",
@@ -680,29 +694,8 @@
     "field": 9,
     "popularity": 9
    },
-   "odds": 6.4,
-   "popularity": 3
-  },
-  {
-   "race_id": "202611292218150301",
-   "results_key": "202611292218150301",
-   "venue": "金沢",
-   "race_no": 1,
-   "post_time": "13:20",
-   "number": 8,
-   "name": "アミノショコラ",
-   "types": [
-    "letdown"
-   ],
-   "gap_days": 14,
-   "last": {
-    "date": "2026-11-15",
-    "finish": 8,
-    "field": 9,
-    "popularity": 3
-   },
-   "odds": 9.6,
-   "popularity": 4
+   "odds": 12.5,
+   "popularity": 7
   },
   {
    "race_id": "202611291106080104",
@@ -722,8 +715,22 @@
     "field": 11,
     "popularity": null
    },
-   "odds": 34.4,
-   "popularity": 10
+   "odds": 8.9,
+   "popularity": 5
+  },
+  {
+   "race_id": "jra_20261129_京都_08",
+   "results_key": "jra_08_08",
+   "venue": "京都",
+   "race_no": 8,
+   "post_time": "13:30",
+   "number": 1,
+   "name": "プレスバーン",
+   "types": [
+    "aitop"
+   ],
+   "odds": 10.1,
+   "popularity": 4
   },
   {
    "race_id": "jra_20261129_京都_08",
@@ -849,8 +856,8 @@
     "field": 10,
     "popularity": 7
    },
-   "odds": null,
-   "popularity": null
+   "odds": 3.6,
+   "popularity": 2
   },
   {
    "race_id": "202611290304170501",
@@ -870,8 +877,8 @@
     "field": 10,
     "popularity": 8
    },
-   "odds": null,
-   "popularity": null
+   "odds": 3.2,
+   "popularity": 1
   },
   {
    "race_id": "202611290304170501",
@@ -891,8 +898,8 @@
     "field": 10,
     "popularity": 4
    },
-   "odds": null,
-   "popularity": null
+   "odds": 46.0,
+   "popularity": 8
   },
   {
    "race_id": "202611290304170501",
@@ -912,8 +919,29 @@
     "field": 10,
     "popularity": 7
    },
-   "odds": null,
-   "popularity": null
+   "odds": 46.0,
+   "popularity": 8
+  },
+  {
+   "race_id": "202611290304170501",
+   "results_key": "202611290304170501",
+   "venue": "帯広ば",
+   "race_no": 1,
+   "post_time": "13:45",
+   "number": 10,
+   "name": "ホクセイジュリア",
+   "types": [
+    "letdown"
+   ],
+   "gap_days": 22,
+   "last": {
+    "date": "2026-11-07",
+    "finish": 8,
+    "field": 10,
+    "popularity": 3
+   },
+   "odds": 46.0,
+   "popularity": 8
   },
   {
    "race_id": "jra_20261129_東京_09",
@@ -1573,6 +1601,20 @@
    "popularity": 5
   },
   {
+   "race_id": "202611291106080107",
+   "results_key": "202611291106080107",
+   "venue": "水沢",
+   "race_no": 7,
+   "post_time": "15:10",
+   "number": 1,
+   "name": "デュアルロンド",
+   "types": [
+    "aitop"
+   ],
+   "odds": 3.6,
+   "popularity": 2
+  },
+  {
    "race_id": "jra_20261129_京都_11",
    "results_key": "jra_08_11",
    "venue": "京都",
@@ -1592,6 +1634,20 @@
    },
    "odds": 10.8,
    "popularity": 7
+  },
+  {
+   "race_id": "jra_20261129_京都_11",
+   "results_key": "jra_08_11",
+   "venue": "京都",
+   "race_no": 11,
+   "post_time": "15:15",
+   "number": 3,
+   "name": "ノーブルロジャー",
+   "types": [
+    "aitop"
+   ],
+   "odds": 6.4,
+   "popularity": 3
   },
   {
    "race_id": "jra_20261129_京都_11",
@@ -3358,7 +3414,8 @@
    "number": 4,
    "name": "ブランカアンヘル",
    "types": [
-    "rebound"
+    "rebound",
+    "aitop"
    ],
    "gap_days": 15,
    "last": {
