@@ -429,7 +429,7 @@ def page(title: str, body: str, path: str, desc: str = "", noindex: bool | str =
 <p>出走表や結果など正式な情報は、各主催者の発表をご確認ください。成績は、すべての買い目を1点100円ずつ買ったとして計算しています。</p>
 <p class="support">このサイトは個人が運営しています。サーバー代やX投稿のAPI代の支援は <a href="{OFUSE_URL}" target="_blank" rel="noopener">OFUSE（投げ銭・ファンレター）</a> から。支援の有無で予想の内容や公開範囲は変わりません。</p>
 <p class="sns">重賞の予想と大きな的中は <a href="{X_URL}" target="_blank" rel="noopener me">X（@zentou_log）</a> でも配信中</p>
-<p class="sitemap-links"><a href="/graded/">重賞</a>　<a href="/review/">重賞回顧</a>　<a href="/monthly/">月次レポート</a>　<a href="/days/">過去の予想</a>　<a href="/furusato/">馬のふるさと納税</a>　{VS_FOOT}<a href="/strategy/">買い方別の回収率</a>　<a href="/venue/">競馬場別</a>　<a href="/about/">予想の方法</a>　<a href="/ippen/">実験中の狙い馬</a>　<a href="/course/">コース別</a>　<a href="/jockey/">騎手別</a>　<a href="/horse/">馬別</a>　<a href="/column/">コラム</a>　<a href="/glossary/">用語集</a>　<a href="/limits/">AI予想の限界</a>　<a href="/changelog/">更新履歴</a></p>
+<p class="sitemap-links"><a href="/graded/">重賞</a>　<a href="/review/">重賞回顧</a>　<a href="/monthly/">月次レポート</a>　<a href="/days/">過去の予想</a>　<a href="/furusato/">馬のふるさと納税</a>　{VS_FOOT}<a href="/strategy/">買い方別の回収率</a>　{WIN5_FOOT}<a href="/venue/">競馬場別</a>　<a href="/about/">予想の方法</a>　<a href="/ippen/">実験中の狙い馬</a>　<a href="/course/">コース別</a>　<a href="/jockey/">騎手別</a>　<a href="/horse/">馬別</a>　<a href="/column/">コラム</a>　<a href="/glossary/">用語集</a>　<a href="/limits/">AI予想の限界</a>　<a href="/changelog/">更新履歴</a></p>
 <p class="prefs"><button type="button" class="theme" data-mode="auto">表示：自動</button></p>
 <p><a href="/operator/">運営者情報</a>　<a href="/privacy/">プライバシーポリシー</a>　<a href="/contact/">お問い合わせ</a></p>
 </footer>
@@ -975,7 +975,7 @@ def race_page(date: str, p: dict, prev_next: tuple) -> str:
     ]
     body = f"""
 <p class="crumb"><a href="/">トップ</a> › <a href="{day_path(date)}">{fmt_date(date)}</a> › <a href="{venue_path(venue)}">{esc(VENUE_NAME.get(venue, venue))}</a> › {race_no(p)}R</p>
-<h1>{esc(race_label(p))} 予想</h1><p class="meta">{esc(meta)}{course_link(p)}</p>
+<h1>{esc(race_label(p))} 予想</h1><p class="meta">{esc(meta)}{course_link(p)}</p>{win5_tag(date, p)}
 <div class="mtop"><div class="marks">{marks_html}</div>{f"<p class='subs'>{esc(subs)}</p>" if subs else ''}
 <p class="mconf">{term("confidence", "自信度")} <span class="conf c{esc(p.get('confidence'))}">{esc(p.get('confidence'))}</span>{"<a class='gensen' href='/results/#gensen'>厳選レース</a>" if p.get('confidence') == 'A' and date >= GENSEN_FROM else ''}</p></div>
 <p class="answer">{esc(answer_sentence(date, p))}</p>
@@ -1863,8 +1863,9 @@ def upcoming_cards(today: str) -> dict[str, dict[str, list[dict]]]:
 
 
 def race_early(date: str, card: dict) -> bool:
-    """前日の夜に予想を出すレースか（重賞）。13時より前に発走するレースは sitekit.publish_note が発走時刻で見る。"""
-    return bool(extra.grade_of(card, card.get("race_name") or ""))
+    """前日の夜に予想を出すレースか（重賞・WIN5の対象）。13時より前に発走するレースは sitekit.publish_note が発走時刻で見る。"""
+    return bool(extra.grade_of(card, card.get("race_name") or "")
+                or sitekit.win5_leg(WIN5_DAYS, date, card.get("venue") or "", card.get("race_no")))
 
 
 def soon_item(date: str, card: dict) -> str:
@@ -1992,6 +1993,138 @@ def venue_pages(by_date: dict, led: list[dict], venue_of_race: dict) -> dict[str
                           "/venue/", desc="競馬場ごとの、次の開催日の全レースのAI予想と、回収率・トラックバイアスの履歴。"))
     out["/venue/"] = max((x for x in out.values() if x), default=None)
     return out
+
+
+# ---------------- WIN5（対象5レースのAI予想を1ページで。対象レースは JRA の発表から scraper/jra_win5.py が取る） ----------------
+WIN5_DAYS: dict = (load_json(ROOT / "data" / "win5.json") or {}).get("days") or {}  # 開催日 → {close, legs}
+WIN5_FOOT = '<a href="/win5/">WIN5予想</a>　' if WIN5_DAYS else ""
+WIN5_HISTORY = 8  # 「これまでの記録」に出す開催日の数
+
+
+def win5_tag(date: str, p: dict) -> str:
+    """レースページに出す「WIN5の◯レース目」の札（対象レースだけ）。"""
+    n = sitekit.win5_leg(WIN5_DAYS, date, venue_of(p), race_no(p))
+    return (f"<p class='meta'><span class='gensen'>WIN5の{n}レース目</span>　<a href='/win5/'>WIN5の対象5レースとAI予想を見る</a></p>" if n else "")
+
+
+def _win5_legs(date: str, by_date: dict) -> list[dict]:
+    """その開催日の対象5レース：[{n, venue, race_no, p（予想。無ければ None）, card（出馬表。無ければ {}）, honmei, winner, fin}]"""
+    cards = None
+    out = []
+    for n, leg in enumerate(WIN5_DAYS[date]["legs"], 1):
+        p = next((q for q in by_date.get(date) or [] if venue_of(q) == leg["venue"] and race_no(q) == int(leg["race_no"])), None)
+        card = (p or {}).get("_race") or {}
+        if not p:
+            if cards is None:
+                cards = [c for c in (load_json(f) for f in sorted((ROOT / "data" / "races" / date).glob("*.json"))) if c]
+            card = next((c for c in cards if c.get("venue") == leg["venue"] and int(c.get("race_no") or 0) == int(leg["race_no"])), {})
+        rows = ((p or {}).get("_result") or {}).get("rows") or []
+        hon = (p or {}).get("marks", {}).get("◎") if p and p.get("confidence") != "見送り" else None
+        out.append({"n": n, "venue": leg["venue"], "race_no": int(leg["race_no"]), "p": p, "card": card, "honmei": hon,
+                    "winner": next((x.get("number") for x in rows if str(x.get("finish")) == "1"), None),
+                    "fin": next((str(x.get("finish")) for x in rows if hon is not None and x.get("number") == hon), "")})
+    return out
+
+
+def win5_page(by_date: dict) -> dict[str, str]:
+    """/win5/：次のWIN5の開催日（今日を含む、いちばん近い日）の対象5レースと、AIの◎。{path: lastmod} を返す。
+    対象レースのデータがまだ無いときはページを作らない。買い方はすすめない（点数の計算だけ）。成績には数えない。"""
+    if not WIN5_DAYS:
+        return {}
+    path = "/win5/"
+    nd = sitekit.win5_next(WIN5_DAYS, TODAY)
+    # これまでの記録：結果が出ている開催日を新しい順に
+    hist = ""
+    n_hist = 0
+    for d in sorted((x for x in WIN5_DAYS if x <= TODAY and x != nd), reverse=True):
+        if n_hist >= WIN5_HISTORY:
+            break
+        legs = _win5_legs(d, by_date)
+        hit, done = sitekit.win5_hits([{"honmei": x["honmei"], "winner": x["winner"]} if x["p"] else None for x in legs])
+        if not done:
+            continue
+        n_hist += 1
+        cells = "".join(f"<td class='nw'>{'○' if x['honmei'] is not None and x['honmei'] == x['winner'] else '―' if not x['p'] or x['winner'] is None else '×'}</td>" for x in legs)
+        hist += (f"<tr><td class='nw'><a href='{day_path(d)}'>{esc(sitekit.md_wd(d))}</a></td>{cells}"
+                 f"<td class='nw'>{done}レース中{hit}レース</td></tr>")
+    hist_html = ("<section class='card' id='record'><h2>これまでの記録（◎が1着だったレース）</h2>"
+                 "<div class='scroll'><table><thead><tr><th>開催日</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>◎が1着</th></tr></thead>"
+                 f"<tbody>{hist}</tbody></table></div>"
+                 "<p class='meta'>○は◎が1着、×はそれ以外、―は予想や結果が無いレース。WIN5は5レースすべての1着を当てたときだけ的中になる。"
+                 "この表は◎の記録を並べただけで、このサイトの成績（回収率）には数えていない。</p></section>") if hist else ""
+    src = ("<p class='meta'>対象レースと発売の締め切り時刻は、JRAの発表（<a href='https://www.jra.go.jp/kouza/win5/info/racelist.html' rel='nofollow noopener' target='_blank'>WIN5対象レース</a>）による。"
+           "締め切り時刻は変わることがあるので、買う前にJRAの案内で確かめてほしい。馬券は20歳から購入できる。</p>")
+    gl = load_json(ROOT / "data" / "glossary" / "win5.json") or {}
+    what = (gl.get("short") or "JRAが指定する5つのレースの1着をすべて当てる馬券。") + "くわしくは用語集の「WIN5」にまとめた。"
+    if not nd:  # 次の開催日の対象レースが、まだJRAから出ていない
+        title = f"WIN5予想｜対象5レースのAI予想と、これまでの記録｜{SITE_NAME}"
+        body = ("<p class='crumb'><a href='/'>トップ</a> › WIN5予想</p><h1>WIN5予想</h1>"
+                "<p class='answer'>WIN5の対象5レースについて、AIの◎と自信度を1ページにまとめている。次回の対象レースは、JRAの発表後に掲載する。</p>"
+                + hist_html + sitekit.faq_html([("WIN5とは？", what)]) + "<p class='meta'><a href='/glossary/win5/'>用語集：WIN5</a></p>" + src)
+        write(path, page(title, body, path, desc="WIN5の対象5レースのAI予想（◎と自信度）と、これまでの◎の記録。次回の対象レースはJRAの発表後に掲載する。"))
+        return {path: f"{TODAY[:4]}-{TODAY[4:6]}-{TODAY[6:8]}"}
+    close = WIN5_DAYS[nd]["close"]
+    legs = _win5_legs(nd, by_date)
+    day = sitekit.md_wd(nd)
+    names = "・".join(f"{x['venue']}{x['race_no']}R" for x in legs)
+    n_pred = sum(1 for x in legs if x["p"])
+    trs = ""
+    for x in legs:
+        p, card = x["p"], x["card"]
+        q = p or {"race_id": card.get("race_id"), "_race": card, "venue": x["venue"], "race_no": x["race_no"]}
+        rname = f"{esc(x['venue'])}{x['race_no']}R {esc(race_short(q, 22))}{grade_badge(q)}"
+        pt = card.get("post_time") or ""
+        if p:
+            mm = p.get("marks") or {}
+            aite = "　".join(f"{m}{mm[m]} {horse_name(p, mm[m])}" for m in ("〇", "▲") if mm.get(m) is not None)
+            hon = "見送り" if x["honmei"] is None else f"◎{x['honmei']} {horse_name(p, x['honmei'])}"
+            res = (f"{x['fin']}{'着' if x['fin'].isdigit() else ''}" if x["fin"] else "") if x["winner"] is not None else ""
+            trs += (f"<tr><td class='nw'>{x['n']}</td><td><a href='{race_path(nd, p)}'>{rname}</a></td><td class='nw'>{esc(pt)}</td>"
+                    f"<td>{esc(hon)}</td><td class='nw'><span class='conf c{esc(p.get('confidence'))}'>{esc(p.get('confidence'))}</span></td>"
+                    f"<td>{esc(aite)}</td><td class='nw'>{esc(res)}</td></tr>")
+        else:
+            note = sitekit.publish_note(nd, pt, True, NOW_KEY)  # WIN5の対象レースは、重賞と同じく前日の夜に予想する
+            trs += (f"<tr><td class='nw'>{x['n']}</td><td>{rname}</td><td class='nw'>{esc(pt)}</td>"
+                    f"<td colspan='4' class='meta'>{esc(note)}</td></tr>")
+    closed = bool(NOW_KEY) and NOW_KEY >= sitekit.post_key(nd, close)  # 作った時点で、発売の締め切りを過ぎている
+    lead = (f"{day}のWIN5は、{names}の5レースが対象。発売の締め切りは{close}（JRAの発表。変わることがある）"
+            + ("で、この日の発売は終わっている。" if closed else "。")
+            + (f"AIの予想は{n_pred}レースを公開している。" if n_pred
+               else "AIの予想は準備中。" if sitekit.publish_note(nd, "", True, NOW_KEY) == "予想は準備中" else f"AIの予想は、{sitekit.NIGHT_BEFORE}に公開する。"))
+    faq = [(f"{day}のWIN5の締め切りは何時？", f"{close}（JRAの発表）。変わることがあるので、買う前にJRAの案内で確かめてほしい。"),
+           (f"{day}のWIN5の対象レースは？", f"{names}の5レース（JRAの発表）。"),
+           ("WIN5のAI予想はいつ出る？", f"対象の5レースは、{sitekit.NIGHT_BEFORE}に公開する。当日のオッズや馬体重が出たら見直すことがある。"),
+           ("WIN5とは？", what)]
+    body = (f"<p class='crumb'><a href='/'>トップ</a> › WIN5予想</p><h1>WIN5予想（{esc(day)}の対象5レース）</h1>"
+            f"<p class='answer'>{esc(lead)}</p>"
+            f"<section class='card' id='legs'><h2>{esc(day)}のWIN5 対象5レースとAIの◎</h2>"
+            "<div class='scroll'><table><thead><tr><th></th><th>レース</th><th>発走</th><th>AIの◎</th><th>自信度</th><th>相手</th><th>◎の結果</th></tr></thead>"
+            f"<tbody>{trs}</tbody></table></div>"
+            "<p class='meta'>レース名を押すと、全頭の評価と印の理由を見られる。◎と自信度は、単勝オッズとAIの評価点を合わせて決めている"
+            "（<a href='/about/'>予想の方法</a>）。発走時刻は変わることがある。</p></section>"
+            "<section class='card' id='points'><h2>点数の目安</h2>"
+            f"<p>5レースとも◎だけを選ぶと{sitekit.win5_points(1)}点（100円）。◎と〇の2頭ずつなら2×2×2×2×2＝{sitekit.win5_points(2)}点（3,200円）、"
+            f"◎〇▲の3頭ずつなら3×3×3×3×3＝{sitekit.win5_points(3)}点（24,300円）になる。1点は100円。"
+            "5レースすべての1着を当てたときだけ的中になり、1レースでも外れると払戻は無い。ここに載せているのは点数の計算だけで、買い方をすすめるものではない。</p></section>"
+            + hist_html + sitekit.faq_html(faq, "WIN5のよくある質問")
+            + "<p class='meta'><a href='/glossary/win5/'>用語集：WIN5</a>　<a href='/weekend/'>今週末の競馬まとめ</a></p>" + src)
+    ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": SITE_NAME, "item": BASE_URL + "/"},
+        {"@type": "ListItem", "position": 2, "name": "WIN5予想", "item": BASE_URL + path}]}
+    write(path, page(sitekit.win5_title(nd, close, SITE_NAME), body, path,
+                     desc=f"{day}のWIN5の対象5レース（{names}）と、AIの◎・自信度。発売の締め切りは{close}。予想は{sitekit.NIGHT_BEFORE}に公開し、当日のオッズで見直す。",
+                     head_extra=jsonld(ld) + jsonld(sitekit.faq_ld(faq))))
+    INDEXNOW_SUFFIX[path] = sitekit.meeting_mark(nd, 5, n_pred)
+    return {path: f"{TODAY[:4]}-{TODAY[4:6]}-{TODAY[6:8]}"}
+
+
+def win5_notice(where: str = "top", soon_only: bool = True) -> str:
+    """トップ・今週末の競馬まとめに出す1行。soon_only のときは、次のWIN5が今日か明日のときだけ（トップ：中央の開催がある日とその前の日）。"""
+    nd = sitekit.win5_next(WIN5_DAYS, TODAY) if WIN5_DAYS and TODAY else None
+    if not nd or (soon_only and (datetime.strptime(nd, "%Y%m%d") - datetime.strptime(TODAY, "%Y%m%d")).days > 1):
+        return ""
+    return (f"<p class='notice'><a href='/win5/' data-ns='{esc(where)}' data-ns-to='win5'><b>WIN5予想</b></a>　{esc(sitekit.md_wd(nd))}の対象5レースの、AIの◎と自信度を1ページにまとめた"
+            f"（発売の締め切りは{esc(WIN5_DAYS[nd]['close'])}）。</p>")
 
 
 # ---------------- SNS投稿の確認ページ（検索には出さない） ----------------
@@ -2137,6 +2270,7 @@ def glossary_term_pages() -> dict[str, str]:
                 f"<section class='card'><h2>説明</h2><p>{esc(x['body'])}</p>"
                 + (f"<h3>例</h3><p>{esc(x['example'])}</p>" if x.get("example") else "")
                 + (f"<h3>予想やデータを見るときのポイント</h3><p>{esc(x['tip'])}</p>" if x.get("tip") else "") + "</section>"
+                + ("<p class='notice'><a href='/win5/'>WIN5の対象5レースと、AIの◎を見る →</a></p>" if x["slug"] == "win5" and WIN5_DAYS else "")
                 + col_html
                 + (f"<section class='card'><h2>関連する用語</h2><ul>{rel}</ul></section>" if rel else "")
                 + (f"<section class='card'><h2>「{esc(x.get('category', ''))}」のほかの用語</h2><p>" + "　".join(f"<a href='/glossary/{y['slug']}/'>{esc(y['term'])}</a>" for y in same) + "</p></section>" if same else "")
@@ -2862,6 +2996,7 @@ def build() -> None:
         head = "今日の予想" if main_d == today else f"{fmt_date(main_d)}の予想"
         _mid = (recent_hits(by_date, main_d) + feature_banner()
                 + "<p class='notice'><a href='/weekend/' data-ns='top' data-ns-to='weekend'><b>今週末の競馬まとめ</b></a>　重賞のAI予想の公開状況・特集・先週の結果を毎週入れ替えています（ブックマーク推奨）。</p>"
+                + win5_notice("top")
                 + (furusato_line("top") if TODAY[4:6] in ("11", "12") else ""))
         if main_d == today and any(not str(p["race_id"]).startswith("jra_") for p in by_date[main_d]):
             _mid += aff_rakuten("top")  # 地方の開催がある日だけ（全体の3割が見るページに、収益の出口が無かった）
@@ -2905,6 +3040,7 @@ def build() -> None:
                              + "<p class='meta'>全体の成績は<a href='/results/'>成績ページ</a>、券種の説明は<a href='/column/baken-shurui/'>コラム</a>へ。</p>",
                              "/strategy/", desc=f"同じAI予想でも買い方で回収率はどう変わるか。◎の単勝だけ、自信度別、期待値別、人気別、券種別の回収率を全レースの実データで比較。{s_best}"))
     lastmod.update(venue_pages(by_date, led, venue_of_race))
+    lastmod.update(win5_page(by_date))
     import sys as _sys
     weekly.prepare(_sys.modules[__name__], by_date, today)
     LINK_HORSES.update(horses.extra_names())  # G1の出走予定馬（JRAの馬ページの情報がある馬）にもページを作り、出走予定馬の表からリンクする

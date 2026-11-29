@@ -3,6 +3,7 @@ name: entries (G1の出走予定馬)
 # 毎日1回：10日以内に行われるJRAのG1について、JRAの「GⅠ競走プレレーティング」（レース週の月曜11時ごろ発表）から
 # 出走予定馬を取り、data/entries に保存する。あわせて特別レース登録馬（馬ページへのリンク）と、出走予定馬・重賞の登録馬のJRAの馬ページも取る。
 # 変わったときだけ保存してサイトを作り直す。
+# あわせて、JRAの「WIN5対象レース」のページ（1ページ）から、開催日ごとの対象5レースと締め切り時刻を data/win5.json に保存する。
 # 最後に、14日以内のG1について「事前評価」（登録馬の段階のAIの評価。scraper/pre_eval.py）を作る。AIを呼ぶのはここだけで、
 # 渡す材料（馬の一覧・レーティング・近走）が前と同じなら呼ばない。ANTHROPIC_API_KEY が無い・切れているときは何もしない。
 on:
@@ -72,13 +73,18 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: python -u pre_eval.py
+      - name: WIN5の対象レース（JRAの発表から。/win5/ と、前日夜の予想の対象に使う）
+        working-directory: scraper
+        continue-on-error: true
+        timeout-minutes: 5
+        run: python -u jra_win5.py
       - name: 保存
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for d in data/entries data/nominations data/horse_info data/raw data/pre_eval data/ai_usage.jsonl; do [ -e "$d" ] && git add "$d"; done
+          for d in data/entries data/nominations data/horse_info data/raw data/pre_eval data/ai_usage.jsonl data/win5.json; do [ -e "$d" ] && git add "$d"; done
           if git diff --cached --quiet; then echo "変更なし"; exit 0; fi
-          git commit -q -m "entries: G1の出走予定馬を更新"
+          git commit -q -m "entries: G1の出走予定馬・事前評価・WIN5の対象レースを更新"
           for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && break; sleep 7; done
           gh workflow run pages.yml --ref main
         env:

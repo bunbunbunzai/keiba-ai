@@ -250,3 +250,37 @@ def pre_eval_rows(pe: dict) -> list[dict]:
     rows = [{"mark": mark.get(h["name"], ""), "name": h["name"], "score": h.get("score"), "win_pct": h.get("win_pct"), "comment": h.get("comment") or ""}
             for h in pe.get("horses") or []]
     return sorted(rows, key=lambda r: (-(r["score"] or 0), -(r["win_pct"] or 0), r["name"]))
+
+
+# ---------------- WIN5（テストは tests/test_win5.py） ----------------
+def win5_leg(days: dict, date: str, venue: str, race_no) -> int | None:
+    """そのレースがWIN5の何レース目か（1〜5）。対象でなければ None。days は data/win5.json の "days"。"""
+    try:
+        no = int(race_no)
+    except (TypeError, ValueError):
+        return None
+    for i, leg in enumerate(((days or {}).get(date) or {}).get("legs") or [], 1):
+        if leg.get("venue") == venue and int(leg.get("race_no") or 0) == no:
+            return i
+    return None
+
+
+def win5_next(days: dict, today: str) -> str | None:
+    """今日を含めて、いちばん近いWIN5の開催日。まだ発表されていなければ None。"""
+    return min((d for d in days or {} if d >= today), default=None)
+
+
+def win5_points(k: int) -> int:
+    """5レースとも k 頭ずつ選んだときの点数（k の5乗）。"""
+    return k ** 5
+
+
+def win5_hits(legs: list[dict | None]) -> tuple[int, int]:
+    """(◎が1着だったレースの数, 結果が出ているレースの数)。各要素は {"honmei": 馬番, "winner": 1着の馬番} か None（予想が無い）。
+    見送りなどで◎が無いレースは、結果が出ていれば分母に数える（当たりには数えない）。"""
+    done = [x for x in legs if x and x.get("winner") is not None]
+    return sum(1 for x in done if x.get("honmei") is not None and x["honmei"] == x["winner"]), len(done)
+
+
+def win5_title(date: str, close: str, site: str) -> str:
+    return f"WIN5予想｜{md_wd(date)}の対象5レースをAIが予想【締め切り{close}】｜{site}"

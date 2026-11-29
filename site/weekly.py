@@ -1205,6 +1205,7 @@ def build_page(by_date: dict) -> dict[str, str]:
         body += f"<section class='card'><h2>今週末の重賞（中央）</h2><ul class='wk'>{''.join(_race_card(r) for r in races)}</ul></section>"
     else:
         body += "<section class='card'><h2>今週末の重賞（中央）</h2><p>この期間に中央の重賞はありません。</p></section>"
+    body += B.win5_notice("weekend", soon_only=False)  # 次のWIN5の対象5レースのAI予想へ
     if nar:
         body += f"<section class='card'><h2>今週の地方の重賞（AI予想を公開済み）</h2><ul class='wk'>{''.join(_race_card(r) for r in nar)}</ul></section>"
     if _vs_ok():

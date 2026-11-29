@@ -255,9 +255,40 @@ def check_buy_guide_link(site: Path) -> list[str]:
     return out[:10]
 
 
+def check_win5(site: Path) -> list[str]:
+    """WIN5の対象レースのデータがあるとき、/win5/ があり、次の開催日の5レースと締め切り時刻が載っている。"""
+    try:
+        days = json.loads((HERE.parent / "data" / "win5.json").read_text(encoding="utf-8")).get("days") or {}
+    except (OSError, ValueError):
+        return []  # データがまだ無いうちは、ページも作らない
+    s = read(site, "win5/index.html")
+    if not days:
+        return ["data/win5.json に開催日が無いのに、win5/ がある"] if s else []
+    if not s:
+        return ["win5/index.html が無い（data/win5.json はある）"]
+    out = []
+    built = re.search(r'data-built="(\d{4})-(\d{2})-(\d{2})', s)
+    today = "".join(built.groups()) if built else datetime.now(timezone(timedelta(hours=9))).strftime("%Y%m%d")
+    nd = sitekit.win5_next(days, today)
+    title = (re.search(r"<title>(.*?)</title>", s, re.S) or [None, ""])[1]
+    if "WIN5予想" not in title:
+        out.append(f"win5/：題名に「WIN5予想」が無い（{title}）")
+    if nd:
+        m = re.search(r"<section class='card' id='legs'>(.*?)</section>", s, re.S)
+        body = text_of(m.group(1)) if m else ""
+        for leg in days[nd]["legs"]:
+            if f"{leg['venue']}{leg['race_no']}R" not in body:
+                out.append(f"win5/：対象レースの表に {leg['venue']}{leg['race_no']}R が無い（{nd}）")
+        if days[nd]["close"] not in title or sitekit.md_wd(nd) not in title:
+            out.append(f"win5/：題名に開催日か締め切り時刻が無い（{title}）")
+    if "/win5/</loc>" not in read(site, "sitemap.xml"):
+        out.append("sitemap.xml に /win5/ が無い")
+    return out[:10]
+
+
 CHECKS = [check_footer_helpline, check_no_webfont, check_race_names, check_gensen_zero_day, check_noindex_sitemap,
           check_sitemap_pages_are_indexable, check_feed, check_build_stats, check_even_badge, check_strategy_baseline,
-          check_buy_guide_link]
+          check_buy_guide_link, check_win5]
 
 
 def main() -> int:
