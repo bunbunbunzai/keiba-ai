@@ -14,6 +14,13 @@ import unicodedata
 from collections import defaultdict
 from pathlib import Path
 
+
+def _is_hit(sc: dict) -> bool:
+    """当たり券が1点以上あるか（返還だけのレースは的中ではない）。scraper/score.py の is_hit と同じ決まり。"""
+    if sc.get("hit_count") is not None:
+        return int(sc["hit_count"]) > 0
+    return (sc.get("return") or 0) > 0
+
 GRADE_RE = re.compile(r"\((G|Jpn|JPN|S|SP|M|H|BG|重賞)\s*([1-3ⅠⅡⅢ]|I{1,3})\)")
 GRADE_NUM = {"Ⅰ": "1", "Ⅱ": "2", "Ⅲ": "3", "I": "1", "II": "2", "III": "3"}
 
@@ -375,7 +382,7 @@ def build_pages(B, by_date: dict, today: str) -> dict[str, str]:
             sc = B.scored(p)
             res = ""
             if sc and sc["stake"]:
-                res = (f"的中・回収率{B.roi_txt(sc['stake'], sc['return'])}" if sc["return"] else "不的中")
+                res = (f"的中・回収率{B.roi_txt(sc['stake'], sc['return'])}" if _is_hit(sc) else "不的中")
             hon = p.get("marks", {}).get("◎")
             lis.append(f"<li><a href='{B.race_path(d, p)}'><span>{int(d[:4])}年 {esc(B.fmt_date(d))}</span>"
                        f"<span>◎{esc(hon)} {esc(B.horse_name(p, hon))}　{esc(res)}</span></a></li>")

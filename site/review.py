@@ -11,6 +11,13 @@ from datetime import date as _date, timedelta
 from extra import clean_name, grade_of
 
 
+
+def _is_hit(sc: dict) -> bool:
+    """当たり券が1点以上あるか（返還だけのレースは的中ではない）。scraper/score.py の is_hit と同じ決まり。"""
+    if sc.get("hit_count") is not None:
+        return int(sc["hit_count"]) > 0
+    return (sc.get("return") or 0) > 0
+
 def week_key(d: str) -> tuple[str, _date, _date]:
     dt = _date(int(d[:4]), int(d[4:6]), int(d[6:8]))
     mon = dt - timedelta(days=dt.weekday())
@@ -42,7 +49,7 @@ def build_pages(B, by_date: dict, today: str) -> dict[str, str]:
         items.sort(key=lambda x: (x[0], x[1]["_race"].get("post_time") or ""))
         st = sum(s["stake"] for *_, s in done)
         rt = sum(s["return"] for *_, s in done)
-        hit = sum(1 for *_, s in done if s["return"] > 0)
+        hit = sum(1 for *_, s in done if _is_hit(s))
         win = sum(1 for *_, s in done if str(s.get("honmei_finish")) == "1")
         top3 = sum(1 for *_, s in done if str(s.get("honmei_finish")) in ("1", "2", "3"))
         label = f"{a.year}年{a.month}月{a.day}日〜{b.month}月{b.day}日"

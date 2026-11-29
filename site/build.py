@@ -553,6 +553,31 @@ def before_post(date: str, p: dict) -> bool:
     return f"{date}{pt.zfill(5).replace(':', '')}" > NOW_KEY
 
 
+def is_hit(sc: dict) -> bool:
+    """当たり券が1点以上あるか。返還（取消・除外）だけのレースは的中に数えない。hit_count が無い古い採点は払戻の有無で見る。"""
+    if sc.get("hit_count") is not None:
+        return int(sc["hit_count"]) > 0
+    return (sc.get("return") or 0) > 0
+
+
+def row_hit(r: dict) -> bool:
+    """成績の記録（results_ledger.csv）の1行が的中か。hit_n 列が空の古い行は払戻の有無で見る。"""
+    if str(r.get("hit_n") or "").strip() != "":
+        return int(r["hit_n"]) > 0
+    return int(r.get("return") or 0) > 0
+
+
+def top_txt(sc: dict) -> str:
+    """1〜3着の馬番。同着は「6・10（1着同着）」のようにまとめる。"""
+    pl = sc.get("placings")
+    if not pl:
+        return "-".join(str(x) for x in sc.get("top3", []) if x is not None)
+    groups: dict = {}
+    for pos, n in pl:
+        groups.setdefault(pos, []).append(str(n))
+    return "-".join("・".join(v) + (f"（{pos}着同着）" if len(v) > 1 else "") for pos, v in sorted(groups.items()))
+
+
 def result_text(p: dict, date: str = "") -> str:
     sc = p.get("_score")
     if not sc or "stake" not in sc:
@@ -560,8 +585,14 @@ def result_text(p: dict, date: str = "") -> str:
     if sc.get("voided"):
         # 結果のファイルは発走前から空のまま置かれるので、発走前のレースには結果の文を付けない
         return "" if date and before_post(date, p) else "結果待ち、または返還"
-    top = "-".join(str(x) for x in sc.get("top3", []) if x is not None)
-    return f"結果は{top}で{'的中（払戻' + format(sc['return'], ',') + '円）' if sc['return'] else '不的中'}"
+    top = top_txt(sc)
+    if not sc.get("stake"):
+        return f"結果は{top}（買い目なし・印のみ）"
+    if is_hit(sc):
+        return f"結果は{top}で的中（払戻{sc['return']:,}円）"
+    if sc.get("return"):
+        return f"結果は{top}で不的中（取消・除外の返還{sc['return']:,}円）"
+    return f"結果は{top}で不的中"
 
 
 def answer_sentence(date: str, p: dict) -> str:
@@ -597,8 +628,11 @@ def build_mark_stats(by_date: dict) -> dict:
             continue
         for p in preds:
             sc = p.get("_score") or {}
-            top = [x for x in (sc.get("top3") or []) if x is not None]
-            if len(top) < 3 or sc.get("voided") or not p.get("marks"):
+            # 同着でも各馬を正式な順位で数える（placings が無い古い採点は top3 の並びを順位とみなす）
+            pl = sc.get("placings") or [[i, x] for i, x in enumerate(sc.get("top3") or [], 1) if x is not None]
+            top = [n for _, n in pl]
+            winners = [n for pos, n in pl if pos == 1]
+            if not winners or len(top) < 3 or sc.get("voided") or not p.get("marks"):
                 continue
             mk = mark_map(p)
             horses = p["_race"].get("horses", []) or []
@@ -607,7 +641,7 @@ def build_mark_stats(by_date: dict) -> dict:
             odds = sorted((h.get("odds"), h.get("number")) for h in horses if h.get("odds"))
             fav = odds[0][1] if odds and len(odds) == field else None
             rows = {x.get("number"): x for x in (p.get("_result") or {}).get("rows", []) or []}
-            w = rows.get(top[0]) or {}
+            w = rows.get(winners[0]) or {}
             pays = (p.get("_result") or {}).get("payouts") or {}
             for key in {"全体", venue_of(p), course_key(p)} - {""}:
                 a = acc.setdefault(key, {"races": 0, "pos": {k: {m: 0 for m in labels} for k in (1, 2, 3)},
@@ -618,27 +652,27 @@ def build_mark_stats(by_date: dict) -> dict:
                 a["races"] += 1
                 for n in nums:
                     a["horses"][mk.get(n, "無印")] += 1
-                for i, n in enumerate(top[:3], 1):
+                for i, n in pl:
                     m = mk.get(n, "無印")
                     a["pos"][i][m] += 1
                     a["fin"][m][i] += 1
-                a["top2m"] += all(n in mk for n in top[:2])
-                a["top3m"] += all(n in mk for n in top[:3])
+                a["top2m"] += all(n in mk for pos, n in pl if pos <= 2)
+                a["top3m"] += all(n in mk for n in top)
                 for t in BET_TYPES:
                     a["pay"][t] += [int(x["yen"]) for x in pays.get(t, []) if x.get("yen")]
                 if fav is not None:
                     a["fav_n"] += 1
-                    a["fav_win"] += fav == top[0]
-                    a["fav_top3"] += fav in top[:3]
+                    a["fav_win"] += fav in winners
+                    a["fav_top3"] += fav in top
                 if w.get("pos4") and field:
                     a["w_n"] += 1
                     a["w_front"] += int(w["pos4"]) <= 3
-                    a["w_inner"] += int(top[0]) <= max(1, field // 3)
+                    a["w_inner"] += int(winners[0]) <= max(1, field // 3)
                 if sc.get("stake"):
                     a["stake"] += sc["stake"]
                     a["ret"] += sc.get("return") or 0
                     a["bet_n"] += 1
-                    a["hit"] += (sc.get("return") or 0) > 0
+                    a["hit"] += is_hit(sc)
     return acc
 
 
@@ -823,8 +857,10 @@ def race_page(date: str, p: dict, prev_next: tuple) -> str:
         h, e = horses.get(num, {}), evals.get(num, {})
         fr = fin_by.get(num) or {}
         fin = fr.get("finish")
-        if fin is None and num in top3:
-            fin = top3.index(num) + 1
+        if fin is None:  # 着順の表が欠けているときは採点の順位（同着も正式な順位）で補う
+            fin = next((pos for pos, x in (sc.get("placings") or []) if x == num), None)
+            if fin is None and num in top3 and not sc.get("placings"):
+                fin = top3.index(num) + 1
         fin_txt = f"{fin}着" if str(fin or "").isdigit() else (esc(fin) if fin else "")
         odds, wp = h.get("odds"), e.get("win_pct")
         val, tag = "", ""
@@ -868,13 +904,18 @@ def race_page(date: str, p: dict, prev_next: tuple) -> str:
     subs = "　".join(f"{m}{'・'.join(str(x) for x in (v if isinstance(v, list) else [v]))}"
                     for m, v in zip(("△", "☆"), sub) if v)
     res_html = ""
-    if sc and "stake" in sc and not sc.get("voided"):
-        hit = sc["return"] > 0
-        tg = 0 < sc["return"] < sc["stake"]
-        even = hit and sc["return"] == sc["stake"]
-        res_html = (f"<section class='card'><h2>結果</h2><p>1〜3着：{esc(' - '.join(str(x) for x in top3))}"
+    if sc and "stake" in sc and not sc.get("voided") and not sc.get("stake"):
+        # 見送り・買い目0点：購入していないので的中・不的中は出さない（◎の着順だけ示す）
+        res_html = (f"<section class='card'><h2>結果</h2><p>1〜3着：{esc(top_txt(sc))}"
                     f"／◎は{esc(sc.get('honmei_finish') or '-')}着</p>"
-                    f"<p class='big {'tg' if tg else 'hit' if hit else 'miss'}'>{'的中（トリガミ：払戻が購入額を下回る）' if tg else '的中（元返し：払戻が購入額と同じ）' if even else '的中' if hit else '不的中'}　購入{sc['stake']:,}円・払戻{sc['return']:,}円・"
+                    f"<p class='big'>{'見送り' if p.get('confidence') == '見送り' else '買い目なし（印のみ）'}　このレースは購入していない</p></section>")
+    elif sc and "stake" in sc and not sc.get("voided"):
+        hit = is_hit(sc)
+        tg = hit and sc["return"] < sc["stake"]
+        even = hit and sc["return"] == sc["stake"]
+        res_html = (f"<section class='card'><h2>結果</h2><p>1〜3着：{esc(top_txt(sc))}"
+                    f"／◎は{esc(sc.get('honmei_finish') or '-')}着</p>"
+                    f"<p class='big {'tg' if tg else 'hit' if hit else 'miss'}'>{'的中（トリガミ：払戻が購入額を下回る）' if tg else '的中（元返し：払戻が購入額と同じ）' if even else '的中' if hit else '不的中（取消・除外の返還あり）' if sc['return'] else '不的中'}　購入{sc['stake']:,}円・払戻{sc['return']:,}円・"
                     f"このレースの回収率{roi_txt(sc['stake'], sc['return'])}（収支{sc['return'] - sc['stake']:+,}円）</p>"
                     + "".join(f"<p>{esc(x)}</p>" for x in sc.get("hits", []))
                     + (f"<h3>回顧</h3><div class='kaiko'>{zk('joy' if hit and not tg and not even else 'sorry', 48)}<p><b>全頭くん</b>{esc(rv['text'])}</p></div>" if (rv := load_json(ROOT / "data" / "reviews" / date / f"{p['race_id']}.json")) and rv.get("text") else "")
@@ -1105,7 +1146,7 @@ def race_og(date: str, p: dict) -> str:
     sc = scored(p)
     res = None
     if sc and sc["stake"]:
-        res = ((f"的中 回収率{roi_txt(sc['stake'], sc['return'])}", sc["return"] >= sc["stake"]) if sc["return"] else ("不的中", False))
+        res = ((f"的中 回収率{roi_txt(sc['stake'], sc['return'])}", sc["return"] >= sc["stake"]) if is_hit(sc) else ("不的中", False))
     meta = "・".join(x for x in [f"{r['post_time']}発走" if r.get("post_time") else "",
                                 f"{r.get('surface') or ''}{r.get('distance')}m" if r.get("distance") else "",
                                 f"{r.get('field')}頭" if r.get("field") else ""] if x)
@@ -1190,9 +1231,9 @@ def hero(date: str, preds: list[dict]) -> tuple[str, str | None]:
     wp, od, val = honmei_value(p)
     marks = "".join(f"<span><b>{m}</b>{p['marks'][m]} {esc(horse_name(p, p['marks'][m]))}</span>" for m in ("◎", "〇", "▲") if p["marks"].get(m) is not None)
     if sc and sc["stake"]:
-        top = "-".join(str(x) for x in sc.get("top3", []) if x is not None)
-        res = (f"<p class='hres {'hit' if sc['return'] >= sc['stake'] else 'tg' if sc['return'] else 'miss'}'>結果 {esc(top)}　"
-               f"{'的中' if sc['return'] else '不的中'}　回収率{roi_txt(sc['stake'], sc['return'])}</p>")
+        top = top_txt(sc)
+        res = (f"<p class='hres {'hit' if is_hit(sc) and sc['return'] >= sc['stake'] else 'tg' if is_hit(sc) else 'miss'}'>結果 {esc(top)}　"
+               f"{'的中' if is_hit(sc) else '不的中'}　回収率{roi_txt(sc['stake'], sc['return'])}</p>")
     else:
         res = f"<p class='hres'>{esc(r.get('post_time') or '')}発走" + (f"　{'補正勝率' if p.get('blend') else '想定勝率'}{wp:.0f}%" if wp is not None else "") + (f"　単勝{od:.1f}倍" if od else "") + "</p>"
     img = race_og(date, p)
@@ -1319,12 +1360,13 @@ def filters(venues: list[str]) -> str:
 
 def scoreboard(date: str, preds: list[dict]) -> str:
     """当日のここまでの成績（レースが確定するたびに更新）。"""
-    bet = [p for p in preds if p.get("confidence") != "見送り"]
+    # 見送りと買い目0点（印だけ）のレースは購入していないので、的中率の分母に入れない
+    bet = [p for p in preds if p.get("confidence") != "見送り" and p.get("bets")]
     done = [scored(p) for p in bet if scored(p)]
     if not done:
         return f"<p class='meta live0'>当日の成績：結果が出たレース 0／{len(bet)}。最初のレースの結果が出ると、的中数と回収率がここに出る。</p>"
     st, rt = sum(s["stake"] for s in done), sum(s["return"] for s in done)
-    hit = sum(1 for s in done if s["return"] > 0)
+    hit = sum(1 for s in done if is_hit(s))
     win = sum(1 for s in done if str(s.get("honmei_finish")) == "1")
     top3 = sum(1 for s in done if str(s.get("honmei_finish")) in ("1", "2", "3"))
     rows = []
@@ -1333,7 +1375,7 @@ def scoreboard(date: str, preds: list[dict]) -> str:
         vd = [scored(p) for p in vb if scored(p)]
         vs, vr = sum(s["stake"] for s in vd), sum(s["return"] for s in vd)
         rows.append(f"<tr><td>{esc(VENUE_NAME.get(v, v))}</td><td>{len(vd)}／{len(vb)}</td>"
-                    f"<td>{sum(1 for s in vd if s['return'] > 0)}</td><td>{roi_txt(vs, vr)}</td><td>{vr - vs:+,}円</td></tr>")
+                    f"<td>{sum(1 for s in vd if is_hit(s))}</td><td>{roi_txt(vs, vr)}</td><td>{vr - vs:+,}円</td></tr>")
     upd = SCORE_UPDATED.get(date)
     return (f"<section class='card live'><h2>当日の成績{f'（{esc(upd)}時点）' if upd else ''}</h2>"
             f"<div class='kpis'><div><b>{len(done)}／{len(bet)}</b><span>結果が出たレース</span></div>"
@@ -1409,7 +1451,7 @@ def picks_html(date: str, preds: list[dict], today: bool, exclude: str | None = 
         wp, od, val = honmei_value(p)
         sc = scored(p)
         if sc and sc["stake"]:
-            res = (f"<span class='res miss'>不的中</span>" if not sc["return"] else
+            res = (f"<span class='res miss'>不的中</span>" if not is_hit(sc) else
                    f"<span class='res {'tg' if sc['return'] < sc['stake'] else 'hit'}'>的中 回収率{roi_txt(sc['stake'], sc['return'])}</span>")
         else:
             res = f"<span class='res wait'>{esc(p['_race'].get('post_time') or '')}発走</span>"
@@ -1590,7 +1632,7 @@ def recent_hits(by_date: dict, upto: str) -> str:
         f"<span class='hon'>◎{p['marks'].get('◎')} {esc(horse_name(p, p['marks'].get('◎')))}</span>"
         f"<span class='res hit'>{esc((sc.get('hits') or [''])[0])}</span></a></li>" for d, p, sc in wins)
     return (f"<section class='card picks hits'><h2>直近{len(ds)}日の的中<small>払戻の大きい順</small></h2><ul class='races'>{lis}</ul>"
-            f"<p class='meta'>この{len(ds)}日間は{len(done)}レース中{sum(1 for x in done if x[2]['return'] > 0)}レース的中・回収率{roi_txt(st, rt)}（外れたレースも含む）。"
+            f"<p class='meta'>この{len(ds)}日間は{len(done)}レース中{sum(1 for x in done if is_hit(x[2]))}レース的中・回収率{roi_txt(st, rt)}（外れたレースも含む）。"
             f"<a href='/results/'>すべての成績</a></p></section>")
 
 
@@ -1687,7 +1729,7 @@ def totals(rows) -> dict:
     return {"n": n, "stake": st, "ret": rt, "roi": roi_txt(st, rt),
             "win": f"{100 * sum(r['honmei_finish'] == '1' for r in rows) / n:.1f}%" if n else "―",
             "top3": f"{100 * sum(r['honmei_finish'] in ('1', '2', '3') for r in rows) / n:.1f}%" if n else "―",
-            "hit": f"{100 * sum(int(r['return']) > 0 for r in rows) / n:.1f}%" if n else "―"}
+            "hit": f"{100 * sum(row_hit(r) for r in rows) / n:.1f}%" if n else "―"}
 
 
 def gensen_chart() -> str:
@@ -2982,7 +3024,7 @@ def build() -> None:
             dog = f"/og/{d}/day.jpg"
             _done = [scored(p) for p in ps if scored(p) and scored(p)["stake"]]
             og.site_image(OUT / dog.lstrip("/"), f"{fmt_date(d)}の予想　{len({venue_of(p) for p in ps})}場・{len(ps)}レース",
-                          [f"確定{len(_done)}レース　的中{sum(1 for x in _done if x['return'] > 0)}　回収率{roi_txt(st, rt)}" if _done else "全レースの印・買い目を公開中",
+                          [f"確定{len(_done)}レース　的中{sum(1 for x in _done if is_hit(x))}　回収率{roi_txt(st, rt)}" if _done else "全レースの印・買い目を公開中",
                            "外れも含めた全成績を公開"])
         write(day_path(d), page(f"{fmt_date(d)}の競馬AI予想 全{len(ps)}レース | {SITE_NAME}",
                                 f"<p class='crumb'><a href='/'>トップ</a> › {fmt_date(d)}</p><h1>{fmt_date(d)}のAI予想</h1>"

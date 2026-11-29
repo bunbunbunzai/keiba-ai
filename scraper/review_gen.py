@@ -15,6 +15,13 @@ from datetime import datetime, timedelta, timezone
 import ai
 from common import DATA_DIR, save_json
 
+
+def _is_hit(sc: dict) -> bool:
+    """当たり券が1点以上あるか（返還だけのレースは的中ではない）。scraper/score.py の is_hit と同じ決まり。"""
+    if sc.get("hit_count") is not None:
+        return int(sc["hit_count"]) > 0
+    return (sc.get("return") or 0) > 0
+
 ROOT = DATA_DIR.parent
 JST = timezone(timedelta(hours=9))
 SYSTEM = (
@@ -57,7 +64,7 @@ def prompt_for(pred: dict, race: dict, res: dict, sc: dict) -> str:
     hon_pos = next((r.get("pos4") for r in res.get("rows", []) if r.get("number") == hon), None)
     pay = "、".join(f"{k} {'/'.join(x['combo'] + ' ' + str(x['yen']) + '円' for x in v[:3])}" for k, v in (res.get("payouts") or {}).items()
                    if not k.startswith("_") and k in ("単勝", "複勝", "3連複", "馬連"))
-    outcome = ("的中（払戻が投資を下回るトリガミ）" if 0 < sc["return"] < sc["stake"] else "的中" if sc["return"] else "不的中")
+    outcome = (("的中（払戻が投資を下回るトリガミ）" if sc["return"] < sc["stake"] else "的中") if _is_hit(sc) else "不的中")
     return (f"レース：{race.get('venue')}{race.get('race_no')}R {race.get('race_name') or ''} {race.get('surface') or ''}{race.get('distance') or ''}m {race.get('field')}頭\n"
             f"予想の印：{marks}" + (f"、{'、'.join(sub)}" if sub else "") + f"。自信度{pred.get('confidence')}\n"
             f"予想の要約：{pred.get('summary')}\n展開予想：{pred.get('pace')}\n"

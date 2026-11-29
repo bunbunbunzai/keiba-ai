@@ -21,6 +21,13 @@ import ai
 import digest
 from common import DATA_DIR
 
+
+def _is_hit(sc: dict) -> bool:
+    """当たり券が1点以上あるか（返還だけのレースは的中ではない）。scraper/score.py の is_hit と同じ決まり。"""
+    if sc.get("hit_count") is not None:
+        return int(sc["hit_count"]) > 0
+    return (sc.get("return") or 0) > 0
+
 ROOT = DATA_DIR.parent
 sys.path.insert(0, str(ROOT / "site"))
 import extra  # noqa: E402
@@ -213,7 +220,7 @@ def add_result(date: str, pred: dict, race: dict, slug: str, name: str, grade: s
         f"| {r['finish']} | {r.get('number')} | {r.get('name') or horse(race, r.get('number')).get('name') or ''} | {mkmap.get(r.get('number'), '')} | "
         f"{r.get('popularity') or ''} | {r.get('pos4') or ''} | {r.get('margin') or ''} | {r.get('last3f') or ''} |" for r in rows[:8])
     pay = "、".join(f"{k} {'/'.join(x['combo'] + ' ' + format(x['yen'], ',') + '円' for x in v[:3])}" for k, v in (res.get("payouts") or {}).items() if not k.startswith("_"))
-    outcome = "的中（トリガミ）" if 0 < sc["return"] < sc["stake"] else "的中" if sc["return"] else "不的中"
+    outcome = ("的中（トリガミ）" if sc["return"] < sc["stake"] else "的中") if _is_hit(sc) else "不的中"
     roi = f"{100 * sc['return'] / sc['stake']:.1f}%" if sc["stake"] else "―"
     user = (f"【レース】{name}（{grade}）{date}\n【予想】印：{json.dumps(pred.get('marks'), ensure_ascii=False)}、自信度{pred.get('confidence')}\n要約：{pred.get('summary')}\n展開予想：{pred.get('pace')}\n"
             f"買い目：{'、'.join(b['type'] + ' ' + b['combo'] for b in pred.get('bets', []))}\n"

@@ -41,6 +41,13 @@ from pathlib import Path
 
 from common import DATA_DIR
 
+
+def _is_hit(sc: dict) -> bool:
+    """当たり券が1点以上あるか（返還だけのレースは的中ではない）。scraper/score.py の is_hit と同じ決まり。"""
+    if sc.get("hit_count") is not None:
+        return int(sc["hit_count"]) > 0
+    return (sc.get("return") or 0) > 0
+
 ROOT = DATA_DIR.parent
 SOCIAL = ROOT / "social"
 JST = timezone(timedelta(hours=9))
@@ -223,7 +230,7 @@ def threads_text(date: str, c: dict) -> str:
         rs = c["rs"]
         done = [p["_score"] for p in rs if p["_score"]]
         st, rt = sum(s["stake"] for s in done), sum(s["return"] for s in done)
-        hit = sum(1 for s in done if s["return"] > 0)
+        hit = sum(1 for s in done if _is_hit(s))
         venues = "・".join(sorted({venue(p) for p in rs}))
         lines = [f"{fmt_md(date)}のAI予想、全{len(done)}レースの成績です（{venues}）。",
                  f"的中{hit}レース、回収率{100 * rt / st:.1f}%、収支{rt - st:+,}円。" if st else "",
@@ -247,7 +254,7 @@ def threads_text(date: str, c: dict) -> str:
         lines = [f"{head}、AIの本命は◎{hon}{horse(p, hon)}です。", f"{venue(p)}{rno(p)}R・{when}", marks_line(p), f"自信度{p.get('confidence')}",
                  summ[:120] + ("…" if len(summ) > 120 else "")]
         return fit_threads(lines, [pick_q("grade_pre", seed), note, tag])
-    win = sc["return"] > 0
+    win = _is_hit(sc)
     if win:
         lines = [f"{head}、AI予想は的中でした。", marks_line(p)] + hits_line(sc) + [f"投資{sc['stake']:,}円→払戻{sc['return']:,}円（回収率{100 * sc['return'] / sc['stake']:.0f}%）"]
         q = pick_q("hit" if kind == "hit" else "grade_res_hit", seed)
@@ -298,7 +305,8 @@ def candidates(date: str) -> list[dict]:
             ps = [p for p in picks(rs) if not p["_score"]]
             if len(ps) >= 2:
                 out.append({"id": f"picks-{date}", "kind": "picks", "ps": ps})
-    bet = [p for p in rs if p.get("confidence") != "見送り"]
+    # 見送りと買い目0点（印だけ）のレースは購入していないので、日計の的中率の分母に入れない
+    bet = [p for p in rs if p.get("confidence") != "見送り" and p.get("bets")]
     done = [p for p in bet if p["_score"]]
     if bet and done and (len(done) == len(bet) or t.strftime("%Y%m%d") > date or t.strftime("%H:%M") >= "21:40"):
         out.append({"id": f"sum-{date}", "kind": "summary", "rs": bet})
@@ -323,7 +331,7 @@ def gensen_result_text(date: str, rs: list[dict]) -> str:
     if not a:
         return ""
     st, rt = sum(p["_score"]["stake"] for p in a), sum(p["_score"]["return"] for p in a)
-    hit = sum(1 for p in a if p["_score"]["return"] > 0)
+    hit = sum(1 for p in a if _is_hit(p["_score"]))
     head = f"【{fmt_md(date)} 厳選レース（自信度A）の結果】{len(a)}レース 的中{hit}・回収率{100 * rt / st:.0f}%"
     lines = []
     for p in sorted(a, key=lambda q: q["_race"].get("post_time") or ""):
@@ -382,7 +390,7 @@ def texts(date: str, c: dict, cfg: dict) -> dict:
         rs = c["rs"]
         done = [p["_score"] for p in rs if p["_score"]]
         st, rt = sum(s["stake"] for s in done), sum(s["return"] for s in done)
-        hit = sum(1 for s in done if s["return"] > 0)
+        hit = sum(1 for s in done if _is_hit(s))
         plus = sum(1 for s in done if s["return"] > s["stake"])
         best = max((p for p in rs if p["_score"]), key=lambda p: p["_score"]["return"] - p["_score"]["stake"], default=None)
         venues = "・".join(sorted({venue(p) for p in rs}))
@@ -437,7 +445,7 @@ def texts(date: str, c: dict, cfg: dict) -> dict:
             if summ:
                 lines.append(summ[:60] + ("…" if len(summ) > 60 else ""))
         else:
-            win = sc["return"] > 0
+            win = _is_hit(sc)
             lines = [(f"【的中】" if win else "【結果】") + head, marks_line(p)]
             if win:
                 lines += hits_line(sc)
@@ -470,7 +478,7 @@ def card(date: str, c: dict) -> dict:
         rs = c["rs"]
         done = [p["_score"] for p in rs if p["_score"]]
         st, rt = sum(s["stake"] for s in done), sum(s["return"] for s in done)
-        hit = sum(1 for s in done if s["return"] > 0)
+        hit = sum(1 for s in done if _is_hit(s))
         plus = sum(1 for s in done if s["return"] > s["stake"])
         by_v = {}
         for p in rs:
@@ -514,7 +522,7 @@ def card(date: str, c: dict) -> dict:
     if kind == "grade_pre":
         return {"kind": kind, "label": "明日の重賞AI予想" if c.get("eve") else "重賞AI予想", "date": md, "head": head, "sub": sub, "lines": lines,
                 "rows": [f"買い目 {len(p.get('bets', []))}点（各100円）"]}
-    win = sc["return"] > 0
+    win = _is_hit(sc)
     top = "-".join(str(x) for x in (sc.get("top3") or []) if x is not None)
     return {"kind": "hit" if win else kind, "label": "的中" if win else "結果", "date": md, "head": head,
             "sub": f"1〜3着 {top}　◎は{sc.get('honmei_finish') or '-'}着", "lines": lines, "rows": hits_line(sc),
@@ -595,7 +603,7 @@ def extra_cards(date: str, c: dict) -> list[dict]:
         return []
     md = f"{int(date[:4])}.{int(date[4:6])}.{int(date[6:8])}"
     out = []
-    hits = [p for p in c["rs"] if p["_score"] and p["_score"]["return"] > 0]
+    hits = [p for p in c["rs"] if p["_score"] and _is_hit(p["_score"])]
     hits.sort(key=lambda p: -(p["_score"]["return"] - p["_score"]["stake"]))
     if hits:
         rows = [f"{venue(p)}{rno(p)}R　払戻{p['_score']['return']:,}円（{100 * p['_score']['return'] / p['_score']['stake']:.0f}%）" for p in hits[:11]]

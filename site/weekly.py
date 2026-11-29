@@ -18,6 +18,13 @@ import re
 import sys
 from datetime import datetime, timedelta
 
+
+def _is_hit(sc: dict) -> bool:
+    """当たり券が1点以上あるか（返還だけのレースは的中ではない）。scraper/score.py の is_hit と同じ決まり。"""
+    if sc.get("hit_count") is not None:
+        return int(sc["hit_count"]) > 0
+    return (sc.get("return") or 0) > 0
+
 WD = "月火水木金土日"
 JRA = ("札幌", "函館", "福島", "新潟", "東京", "中山", "中京", "京都", "阪神", "小倉")
 # 手で書いた特集（columns の series）と重賞ページの対応
@@ -1126,7 +1133,7 @@ def _race_card(r: dict) -> str:
         hon = (p.get("marks") or {}).get("◎")
         sc = B.scored(p)
         if sc and sc.get("stake"):
-            res = "的中" if sc["return"] else "不的中"
+            res = "的中" if _is_hit(sc) else "不的中"
             fin = sc.get("honmei_finish") or "-"
             status = (f"<p class='wk-st done'>確定：AIの◎{esc(hon)} {B.link_horse(B.horse_name(p, hon))}は{esc(fin)}着（{res}・このレースの回収率{B.roi_txt(sc['stake'], sc['return'])}）"
                       f"　<a href='{path}' data-ns='weekend' data-ns-to='race'>結果と回顧</a></p>")
