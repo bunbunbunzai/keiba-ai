@@ -22,6 +22,23 @@
    ],
    "stake": 100,
    "return": 160,
+   "hit_return": 160,
+   "refund": 0,
+   "hit_count": 1,
+   "placings": [
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     7
+    ],
+    [
+     3,
+     5
+    ]
+   ],
    "roi": 160.0,
    "hits": [
     "複勝 3 160円"
@@ -40,6 +57,23 @@
    ],
    "stake": 100,
    "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     7
+    ],
+    [
+     3,
+     4
+    ]
+   ],
    "roi": 0.0,
    "hits": [],
    "voided": false
@@ -56,6 +90,23 @@
    ],
    "stake": 100,
    "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     8
+    ],
+    [
+     2,
+     10
+    ],
+    [
+     3,
+     3
+    ]
+   ],
    "roi": 0.0,
    "hits": [],
    "voided": false
@@ -68,10 +119,32 @@
    "top3": [
     10,
     6,
-    7
+    7,
+    8
    ],
    "stake": 100,
    "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     10
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     3,
+     8
+    ]
+   ],
    "roi": 0.0,
    "hits": [],
    "voided": false
@@ -88,6 +161,23 @@
    ],
    "stake": 100,
    "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     3
+    ]
+   ],
    "roi": 0.0,
    "hits": [],
    "voided": false
@@ -104,6 +194,23 @@
    ],
    "stake": 100,
    "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     10
+    ],
+    [
+     2,
+     9
+    ],
+    [
+     3,
+     6
+    ]
+   ],
    "roi": 0.0,
    "hits": [],
    "voided": false
@@ -120,6 +227,23 @@
    ],
    "stake": 100,
    "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     7
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     1
+    ]
+   ],
    "roi": 0.0,
    "hits": [],
    "voided": false
@@ -136,6 +260,23 @@
    ],
    "stake": 100,
    "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     8
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     3,
+     7
+    ]
+   ],
    "roi": 0.0,
    "hits": [],
    "voided": false
@@ -152,6 +293,23 @@
    ],
    "stake": 100,
    "return": 290,
+   "hit_return": 290,
+   "refund": 0,
+   "hit_count": 1,
+   "placings": [
+    [
+     1,
+     10
+    ],
+    [
+     2,
+     9
+    ],
+    [
+     3,
+     1
+    ]
+   ],
    "roi": 290.0,
    "hits": [
     "複勝 9 290円"
@@ -170,6 +328,23 @@
    ],
    "stake": 100,
    "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     9
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     5
+    ]
+   ],
    "roi": 0.0,
    "hits": [],
    "voided": false
@@ -186,6 +361,23 @@
    ],
    "stake": 100,
    "return": 110,
+   "hit_return": 110,
+   "refund": 0,
+   "hit_count": 1,
+   "placings": [
+    [
+     1,
+     10
+    ],
+    [
+     2,
+     8
+    ],
+    [
+     3,
+     6
+    ]
+   ],
    "roi": 110.0,
    "hits": [
     "複勝 10 110円"
@@ -204,6 +396,23 @@
    ],
    "stake": 100,
    "return": 500,
+   "hit_return": 500,
+   "refund": 0,
+   "hit_count": 1,
+   "placings": [
+    [
+     1,
+     5
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     4
+    ]
+   ],
    "roi": 500.0,
    "hits": [
     "単勝 5 500円"
@@ -222,6 +431,23 @@
    ],
    "stake": 100,
    "return": 100,
+   "hit_return": 100,
+   "refund": 0,
+   "hit_count": 1,
+   "placings": [
+    [
+     1,
+     10
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     1
+    ]
+   ],
    "roi": 100.0,
    "hits": [
     "複勝 10 100円"
@@ -240,6 +466,23 @@
    ],
    "stake": 100,
    "return": 220,
+   "hit_return": 220,
+   "refund": 0,
+   "hit_count": 1,
+   "placings": [
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     3,
+     5
+    ]
+   ],
    "roi": 220.0,
    "hits": [
     "複勝 3 220円"
@@ -258,6 +501,23 @@
    ],
    "stake": 100,
    "return": 100,
+   "hit_return": 100,
+   "refund": 0,
+   "hit_count": 1,
+   "placings": [
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     10
+    ]
+   ],
    "roi": 100.0,
    "hits": [
     "複勝 4 100円"
@@ -276,6 +536,23 @@
    ],
    "stake": 100,
    "return": 100,
+   "hit_return": 100,
+   "refund": 0,
+   "hit_count": 1,
+   "placings": [
+    [
+     1,
+     10
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     8
+    ]
+   ],
    "roi": 100.0,
    "hits": [
     "複勝 10 100円"
@@ -294,6 +571,23 @@
    ],
    "stake": 100,
    "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     7
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     3
+    ]
+   ],
    "roi": 0.0,
    "hits": [],
    "voided": false
@@ -310,6 +604,23 @@
    ],
    "stake": 100,
    "return": 110,
+   "hit_return": 110,
+   "refund": 0,
+   "hit_count": 1,
+   "placings": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     9
+    ]
+   ],
    "roi": 110.0,
    "hits": [
     "複勝 1 110円"
@@ -328,6 +639,23 @@
    ],
    "stake": 100,
    "return": 100,
+   "hit_return": 100,
+   "refund": 0,
+   "hit_count": 1,
+   "placings": [
+    [
+     1,
+     12
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     11
+    ]
+   ],
    "roi": 100.0,
    "hits": [
     "複勝 12 100円"
@@ -346,6 +674,23 @@
    ],
    "stake": 100,
    "return": 120,
+   "hit_return": 120,
+   "refund": 0,
+   "hit_count": 1,
+   "placings": [
+    [
+     1,
+     8
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     11
+    ]
+   ],
    "roi": 120.0,
    "hits": [
     "複勝 3 120円"
@@ -364,6 +709,23 @@
    ],
    "stake": 100,
    "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     3,
+     9
+    ]
+   ],
    "roi": 0.0,
    "hits": [],
    "voided": false
@@ -380,6 +742,23 @@
    ],
    "stake": 100,
    "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     10
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     2
+    ]
+   ],
    "roi": 0.0,
    "hits": [],
    "voided": false
@@ -396,6 +775,23 @@
    ],
    "stake": 100,
    "return": 100,
+   "hit_return": 100,
+   "refund": 0,
+   "hit_count": 1,
+   "placings": [
+    [
+     1,
+     6
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     4
+    ]
+   ],
    "roi": 100.0,
    "hits": [
     "複勝 6 100円"
@@ -414,6 +810,23 @@
    ],
    "stake": 100,
    "return": 100,
+   "hit_return": 100,
+   "refund": 0,
+   "hit_count": 1,
+   "placings": [
+    [
+     1,
+     11
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     1
+    ]
+   ],
    "roi": 100.0,
    "hits": [
     "複勝 11 100円"
@@ -432,6 +845,23 @@
    ],
    "stake": 100,
    "return": 100,
+   "hit_return": 100,
+   "refund": 0,
+   "hit_count": 1,
+   "placings": [
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     9
+    ],
+    [
+     3,
+     6
+    ]
+   ],
    "roi": 100.0,
    "hits": [
     "複勝 4 100円"
@@ -450,6 +880,23 @@
    ],
    "stake": 100,
    "return": 100,
+   "hit_return": 100,
+   "refund": 0,
+   "hit_count": 1,
+   "placings": [
+    [
+     1,
+     8
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     3,
+     7
+    ]
+   ],
    "roi": 100.0,
    "hits": [
     "複勝 8 100円"
@@ -468,6 +915,23 @@
    ],
    "stake": 100,
    "return": 120,
+   "hit_return": 120,
+   "refund": 0,
+   "hit_count": 1,
+   "placings": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     7
+    ],
+    [
+     3,
+     3
+    ]
+   ],
    "roi": 120.0,
    "hits": [
     "複勝 1 120円"
@@ -486,6 +950,23 @@
    ],
    "stake": 100,
    "return": 140,
+   "hit_return": 140,
+   "refund": 0,
+   "hit_count": 1,
+   "placings": [
+    [
+     1,
+     7
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     9
+    ]
+   ],
    "roi": 140.0,
    "hits": [
     "複勝 3 140円"
@@ -504,6 +985,23 @@
    ],
    "stake": 100,
    "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     8
+    ],
+    [
+     3,
+     3
+    ]
+   ],
    "roi": 0.0,
    "hits": [],
    "voided": false
@@ -520,6 +1018,23 @@
    ],
    "stake": 100,
    "return": 110,
+   "hit_return": 110,
+   "refund": 0,
+   "hit_count": 1,
+   "placings": [
+    [
+     1,
+     7
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     3,
+     6
+    ]
+   ],
    "roi": 110.0,
    "hits": [
     "複勝 7 110円"
@@ -538,6 +1053,23 @@
    ],
    "stake": 100,
    "return": 120,
+   "hit_return": 120,
+   "refund": 0,
+   "hit_count": 1,
+   "placings": [
+    [
+     1,
+     5
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     1
+    ]
+   ],
    "roi": 120.0,
    "hits": [
     "複勝 5 120円"
@@ -556,6 +1088,23 @@
    ],
    "stake": 100,
    "return": 120,
+   "hit_return": 120,
+   "refund": 0,
+   "hit_count": 1,
+   "placings": [
+    [
+     1,
+     9
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     3
+    ]
+   ],
    "roi": 120.0,
    "hits": [
     "複勝 1 120円"
@@ -574,6 +1123,23 @@
    ],
    "stake": 100,
    "return": 100,
+   "hit_return": 100,
+   "refund": 0,
+   "hit_count": 1,
+   "placings": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     5
+    ]
+   ],
    "roi": 100.0,
    "hits": [
     "複勝 3 100円"
@@ -592,6 +1158,23 @@
    ],
    "stake": 100,
    "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     6
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     4
+    ]
+   ],
    "roi": 0.0,
    "hits": [],
    "voided": false
@@ -608,6 +1191,23 @@
    ],
    "stake": 100,
    "return": 140,
+   "hit_return": 140,
+   "refund": 0,
+   "hit_count": 1,
+   "placings": [
+    [
+     1,
+     8
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     6
+    ]
+   ],
    "roi": 140.0,
    "hits": [
     "複勝 4 140円"
@@ -626,6 +1226,23 @@
    ],
    "stake": 100,
    "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     10
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     3,
+     6
+    ]
+   ],
    "roi": 0.0,
    "hits": [],
    "voided": false
@@ -642,6 +1259,23 @@
    ],
    "stake": 100,
    "return": 140,
+   "hit_return": 140,
+   "refund": 0,
+   "hit_count": 1,
+   "placings": [
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     8
+    ],
+    [
+     3,
+     9
+    ]
+   ],
    "roi": 140.0,
    "hits": [
     "複勝 8 140円"
@@ -660,6 +1294,23 @@
    ],
    "stake": 100,
    "return": 100,
+   "hit_return": 100,
+   "refund": 0,
+   "hit_count": 1,
+   "placings": [
+    [
+     1,
+     6
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     5
+    ]
+   ],
    "roi": 100.0,
    "hits": [
     "複勝 6 100円"
@@ -678,6 +1329,23 @@
    ],
    "stake": 100,
    "return": 100,
+   "hit_return": 100,
+   "refund": 0,
+   "hit_count": 1,
+   "placings": [
+    [
+     1,
+     8
+    ],
+    [
+     2,
+     9
+    ],
+    [
+     3,
+     10
+    ]
+   ],
    "roi": 100.0,
    "hits": [
     "複勝 8 100円"
@@ -696,6 +1364,23 @@
    ],
    "stake": 100,
    "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     7
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     1
+    ]
+   ],
    "roi": 0.0,
    "hits": [],
    "voided": false
@@ -712,6 +1397,23 @@
    ],
    "stake": 100,
    "return": 100,
+   "hit_return": 100,
+   "refund": 0,
+   "hit_count": 1,
+   "placings": [
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     5
+    ]
+   ],
    "roi": 100.0,
    "hits": [
     "複勝 1 100円"
@@ -730,6 +1432,23 @@
    ],
    "stake": 100,
    "return": 100,
+   "hit_return": 100,
+   "refund": 0,
+   "hit_count": 1,
+   "placings": [
+    [
+     1,
+     5
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     1
+    ]
+   ],
    "roi": 100.0,
    "hits": [
     "複勝 1 100円"
@@ -748,6 +1467,23 @@
    ],
    "stake": 100,
    "return": 150,
+   "hit_return": 150,
+   "refund": 0,
+   "hit_count": 1,
+   "placings": [
+    [
+     1,
+     8
+    ],
+    [
+     2,
+     10
+    ],
+    [
+     3,
+     7
+    ]
+   ],
    "roi": 150.0,
    "hits": [
     "複勝 10 150円"
@@ -766,6 +1502,23 @@
    ],
    "stake": 100,
    "return": 110,
+   "hit_return": 110,
+   "refund": 0,
+   "hit_count": 1,
+   "placings": [
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     7
+    ]
+   ],
    "roi": 110.0,
    "hits": [
     "複勝 2 110円"
@@ -784,6 +1537,23 @@
    ],
    "stake": 100,
    "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     6
+    ]
+   ],
    "roi": 0.0,
    "hits": [],
    "voided": false
@@ -800,6 +1570,23 @@
    ],
    "stake": 100,
    "return": 110,
+   "hit_return": 110,
+   "refund": 0,
+   "hit_count": 1,
+   "placings": [
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     3,
+     7
+    ]
+   ],
    "roi": 110.0,
    "hits": [
     "複勝 4 110円"
@@ -818,6 +1605,23 @@
    ],
    "stake": 100,
    "return": 110,
+   "hit_return": 110,
+   "refund": 0,
+   "hit_count": 1,
+   "placings": [
+    [
+     1,
+     12
+    ],
+    [
+     2,
+     13
+    ],
+    [
+     3,
+     11
+    ]
+   ],
    "roi": 110.0,
    "hits": [
     "複勝 12 110円"
@@ -836,6 +1640,23 @@
    ],
    "stake": 100,
    "return": 110,
+   "hit_return": 110,
+   "refund": 0,
+   "hit_count": 1,
+   "placings": [
+    [
+     1,
+     8
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     7
+    ]
+   ],
    "roi": 110.0,
    "hits": [
     "複勝 2 110円"
@@ -854,6 +1675,23 @@
    ],
    "stake": 100,
    "return": 110,
+   "hit_return": 110,
+   "refund": 0,
+   "hit_count": 1,
+   "placings": [
+    [
+     1,
+     5
+    ],
+    [
+     2,
+     8
+    ],
+    [
+     3,
+     4
+    ]
+   ],
    "roi": 110.0,
    "hits": [
     "複勝 5 110円"
@@ -872,6 +1710,23 @@
    ],
    "stake": 0,
    "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     12
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     6
+    ]
+   ],
    "roi": null,
    "hits": [],
    "voided": false
@@ -888,6 +1743,23 @@
    ],
    "stake": 0,
    "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     5
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     12
+    ]
+   ],
    "roi": null,
    "hits": [],
    "voided": false
@@ -904,6 +1776,23 @@
    ],
    "stake": 100,
    "return": 130,
+   "hit_return": 130,
+   "refund": 0,
+   "hit_count": 1,
+   "placings": [
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     14
+    ],
+    [
+     3,
+     15
+    ]
+   ],
    "roi": 130.0,
    "hits": [
     "複勝 14 130円"
@@ -922,6 +1811,23 @@
    ],
    "stake": 100,
    "return": 120,
+   "hit_return": 120,
+   "refund": 0,
+   "hit_count": 1,
+   "placings": [
+    [
+     1,
+     10
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     15
+    ]
+   ],
    "roi": 120.0,
    "hits": [
     "複勝 15 120円"
@@ -940,6 +1846,23 @@
    ],
    "stake": 100,
    "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     7
+    ]
+   ],
    "roi": 0.0,
    "hits": [],
    "voided": false
@@ -956,6 +1879,23 @@
    ],
    "stake": 100,
    "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     11
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     7
+    ]
+   ],
    "roi": 0.0,
    "hits": [],
    "voided": false
@@ -972,6 +1912,23 @@
    ],
    "stake": 100,
    "return": 140,
+   "hit_return": 140,
+   "refund": 0,
+   "hit_count": 1,
+   "placings": [
+    [
+     1,
+     12
+    ],
+    [
+     2,
+     10
+    ],
+    [
+     3,
+     8
+    ]
+   ],
    "roi": 140.0,
    "hits": [
     "複勝 10 140円"
@@ -990,6 +1947,23 @@
    ],
    "stake": 100,
    "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     6
+    ],
+    [
+     2,
+     18
+    ],
+    [
+     3,
+     17
+    ]
+   ],
    "roi": 0.0,
    "hits": [],
    "voided": false
@@ -1006,6 +1980,23 @@
    ],
    "stake": 100,
    "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     5
+    ],
+    [
+     2,
+     11
+    ],
+    [
+     3,
+     1
+    ]
+   ],
    "roi": 0.0,
    "hits": [],
    "voided": false
@@ -1022,6 +2013,23 @@
    ],
    "stake": 100,
    "return": 110,
+   "hit_return": 110,
+   "refund": 0,
+   "hit_count": 1,
+   "placings": [
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     3,
+     8
+    ]
+   ],
    "roi": 110.0,
    "hits": [
     "複勝 5 110円"
@@ -1040,6 +2048,23 @@
    ],
    "stake": 100,
    "return": 110,
+   "hit_return": 110,
+   "refund": 0,
+   "hit_count": 1,
+   "placings": [
+    [
+     1,
+     11
+    ],
+    [
+     2,
+     8
+    ],
+    [
+     3,
+     5
+    ]
+   ],
    "roi": 110.0,
    "hits": [
     "複勝 11 110円"
@@ -1058,6 +2083,23 @@
    ],
    "stake": 100,
    "return": 110,
+   "hit_return": 110,
+   "refund": 0,
+   "hit_count": 1,
+   "placings": [
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     10
+    ],
+    [
+     3,
+     3
+    ]
+   ],
    "roi": 110.0,
    "hits": [
     "複勝 4 110円"
@@ -1076,6 +2118,23 @@
    ],
    "stake": 0,
    "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     16
+    ],
+    [
+     2,
+     10
+    ],
+    [
+     3,
+     4
+    ]
+   ],
    "roi": null,
    "hits": [],
    "voided": false
@@ -1092,6 +2151,23 @@
    ],
    "stake": 100,
    "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     14
+    ],
+    [
+     2,
+     12
+    ],
+    [
+     3,
+     6
+    ]
+   ],
    "roi": 0.0,
    "hits": [],
    "voided": false
@@ -1108,6 +2184,23 @@
    ],
    "stake": 100,
    "return": 170,
+   "hit_return": 170,
+   "refund": 0,
+   "hit_count": 1,
+   "placings": [
+    [
+     1,
+     12
+    ],
+    [
+     2,
+     8
+    ],
+    [
+     3,
+     14
+    ]
+   ],
    "roi": 170.0,
    "hits": [
     "複勝 12 170円"
@@ -1126,6 +2219,23 @@
    ],
    "stake": 100,
    "return": 180,
+   "hit_return": 180,
+   "refund": 0,
+   "hit_count": 1,
+   "placings": [
+    [
+     1,
+     11
+    ],
+    [
+     2,
+     14
+    ],
+    [
+     3,
+     5
+    ]
+   ],
    "roi": 180.0,
    "hits": [
     "複勝 14 180円"
@@ -1144,6 +2254,23 @@
    ],
    "stake": 100,
    "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     12
+    ],
+    [
+     2,
+     13
+    ],
+    [
+     3,
+     15
+    ]
+   ],
    "roi": 0.0,
    "hits": [],
    "voided": false
@@ -1160,6 +2287,23 @@
    ],
    "stake": 100,
    "return": 140,
+   "hit_return": 140,
+   "refund": 0,
+   "hit_count": 1,
+   "placings": [
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     11
+    ],
+    [
+     3,
+     3
+    ]
+   ],
    "roi": 140.0,
    "hits": [
     "複勝 3 140円"
@@ -1178,6 +2322,23 @@
    ],
    "stake": 100,
    "return": 140,
+   "hit_return": 140,
+   "refund": 0,
+   "hit_count": 1,
+   "placings": [
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     8
+    ],
+    [
+     3,
+     10
+    ]
+   ],
    "roi": 140.0,
    "hits": [
     "複勝 8 140円"
@@ -1196,6 +2357,23 @@
    ],
    "stake": 100,
    "return": 420,
+   "hit_return": 420,
+   "refund": 0,
+   "hit_count": 1,
+   "placings": [
+    [
+     1,
+     6
+    ],
+    [
+     2,
+     10
+    ],
+    [
+     3,
+     4
+    ]
+   ],
    "roi": 420.0,
    "hits": [
     "単勝 6 420円"

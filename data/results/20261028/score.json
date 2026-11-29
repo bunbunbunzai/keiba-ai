@@ -1,9 +1,11 @@
 {
  "date": "20261028",
+ "updated": "2026-11-29 21:53",
+ "races_total": 48,
  "races_scored": 48,
  "stake": 29800,
- "return": 23380,
- "roi": 78.5,
+ "return": 23480,
+ "roi": 78.8,
  "hit_races": 22,
  "honmei_win": 10,
  "honmei_top3": 26,
@@ -20,6 +22,24 @@
    ],
    "stake": 600,
    "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     6
+    ],
+    [
+     2,
+     7
+    ],
+    [
+     3,
+     11
+    ]
+   ],
+   "roi": 0.0,
    "hits": [],
    "voided": false
   },
@@ -35,6 +55,24 @@
    ],
    "stake": 500,
    "return": 320,
+   "hit_return": 320,
+   "refund": 0,
+   "hit_count": 2,
+   "placings": [
+    [
+     1,
+     6
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   "roi": 64.0,
    "hits": [
     "馬連 5-6 210円",
     "ワイド 4-6 110円"
@@ -53,6 +91,24 @@
    ],
    "stake": 0,
    "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     6
+    ],
+    [
+     2,
+     8
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   "roi": null,
    "hits": [],
    "voided": false
   },
@@ -68,6 +124,24 @@
    ],
    "stake": 700,
    "return": 1980,
+   "hit_return": 1980,
+   "refund": 0,
+   "hit_count": 2,
+   "placings": [
+    [
+     1,
+     12
+    ],
+    [
+     2,
+     7
+    ],
+    [
+     3,
+     6
+    ]
+   ],
+   "roi": 282.9,
    "hits": [
     "馬連 7-12 1430円",
     "ワイド 7-12 550円"
@@ -86,6 +160,24 @@
    ],
    "stake": 700,
    "return": 1080,
+   "hit_return": 1080,
+   "refund": 0,
+   "hit_count": 1,
+   "placings": [
+    [
+     1,
+     10
+    ],
+    [
+     2,
+     8
+    ],
+    [
+     3,
+     7
+    ]
+   ],
+   "roi": 154.3,
    "hits": [
     "馬連 8-10 1080円"
    ],
@@ -103,6 +195,24 @@
    ],
    "stake": 700,
    "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     11
+    ],
+    [
+     3,
+     13
+    ]
+   ],
+   "roi": 0.0,
    "hits": [],
    "voided": false
   },
@@ -118,6 +228,24 @@
    ],
    "stake": 700,
    "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     11
+    ],
+    [
+     2,
+     10
+    ],
+    [
+     3,
+     6
+    ]
+   ],
+   "roi": 0.0,
    "hits": [],
    "voided": false
   },
@@ -133,6 +261,24 @@
    ],
    "stake": 600,
    "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     5
+    ],
+    [
+     2,
+     9
+    ],
+    [
+     3,
+     10
+    ]
+   ],
+   "roi": 0.0,
    "hits": [],
    "voided": false
   },
@@ -148,6 +294,24 @@
    ],
    "stake": 700,
    "return": 710,
+   "hit_return": 710,
+   "refund": 0,
+   "hit_count": 2,
+   "placings": [
+    [
+     1,
+     7
+    ],
+    [
+     2,
+     8
+    ],
+    [
+     3,
+     1
+    ]
+   ],
+   "roi": 101.4,
    "hits": [
     "馬連 7-8 450円",
     "ワイド 7-8 260円"
@@ -166,6 +330,24 @@
    ],
    "stake": 600,
    "return": 620,
+   "hit_return": 620,
+   "refund": 0,
+   "hit_count": 2,
+   "placings": [
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     8
+    ],
+    [
+     3,
+     10
+    ]
+   ],
+   "roi": 103.3,
    "hits": [
     "馬連 2-8 430円",
     "ワイド 2-8 190円"
@@ -184,6 +366,24 @@
    ],
    "stake": 700,
    "return": 630,
+   "hit_return": 630,
+   "refund": 0,
+   "hit_count": 2,
+   "placings": [
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     7
+    ],
+    [
+     3,
+     13
+    ]
+   ],
+   "roi": 90.0,
    "hits": [
     "馬連 3-7 420円",
     "ワイド 3-7 210円"
@@ -202,6 +402,24 @@
    ],
    "stake": 700,
    "return": 1070,
+   "hit_return": 1070,
+   "refund": 0,
+   "hit_count": 2,
+   "placings": [
+    [
+     1,
+     13
+    ],
+    [
+     2,
+     11
+    ],
+    [
+     3,
+     3
+    ]
+   ],
+   "roi": 152.9,
    "hits": [
     "馬連 11-13 740円",
     "ワイド 11-13 330円"
@@ -220,6 +438,24 @@
    ],
    "stake": 600,
    "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     11
+    ],
+    [
+     2,
+     9
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   "roi": 0.0,
    "hits": [],
    "voided": false
   },
@@ -235,6 +471,24 @@
    ],
    "stake": 600,
    "return": 210,
+   "hit_return": 210,
+   "refund": 0,
+   "hit_count": 1,
+   "placings": [
+    [
+     1,
+     8
+    ],
+    [
+     2,
+     7
+    ],
+    [
+     3,
+     5
+    ]
+   ],
+   "roi": 35.0,
    "hits": [
     "ワイド 5-8 210円"
    ],
@@ -252,6 +506,24 @@
    ],
    "stake": 700,
    "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     9
+    ],
+    [
+     2,
+     12
+    ],
+    [
+     3,
+     5
+    ]
+   ],
+   "roi": 0.0,
    "hits": [],
    "voided": false
   },
@@ -267,6 +539,24 @@
    ],
    "stake": 700,
    "return": 210,
+   "hit_return": 210,
+   "refund": 0,
+   "hit_count": 1,
+   "placings": [
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     3,
+     7
+    ]
+   ],
+   "roi": 30.0,
    "hits": [
     "馬連 4-5 210円"
    ],
@@ -284,6 +574,24 @@
    ],
    "stake": 700,
    "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     12
+    ],
+    [
+     2,
+     11
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   "roi": 0.0,
    "hits": [],
    "voided": false
   },
@@ -299,6 +607,24 @@
    ],
    "stake": 600,
    "return": 1590,
+   "hit_return": 1590,
+   "refund": 0,
+   "hit_count": 1,
+   "placings": [
+    [
+     1,
+     7
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     11
+    ]
+   ],
+   "roi": 265.0,
    "hits": [
     "馬連 3-7 1590円"
    ],
@@ -316,6 +642,24 @@
    ],
    "stake": 700,
    "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     10
+    ],
+    [
+     2,
+     11
+    ],
+    [
+     3,
+     5
+    ]
+   ],
+   "roi": 0.0,
    "hits": [],
    "voided": false
   },
@@ -331,6 +675,24 @@
    ],
    "stake": 600,
    "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     5
+    ]
+   ],
+   "roi": 0.0,
    "hits": [],
    "voided": false
   },
@@ -346,6 +708,24 @@
    ],
    "stake": 700,
    "return": 220,
+   "hit_return": 220,
+   "refund": 0,
+   "hit_count": 1,
+   "placings": [
+    [
+     1,
+     12
+    ],
+    [
+     2,
+     8
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   "roi": 31.4,
    "hits": [
     "馬連 8-12 220円"
    ],
@@ -363,6 +743,24 @@
    ],
    "stake": 700,
    "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     12
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     11
+    ]
+   ],
+   "roi": 0.0,
    "hits": [],
    "voided": false
   },
@@ -378,6 +776,24 @@
    ],
    "stake": 600,
    "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     11
+    ],
+    [
+     2,
+     10
+    ],
+    [
+     3,
+     7
+    ]
+   ],
+   "roi": 0.0,
    "hits": [],
    "voided": false
   },
@@ -393,6 +809,24 @@
    ],
    "stake": 700,
    "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     6
+    ],
+    [
+     2,
+     8
+    ],
+    [
+     3,
+     2
+    ]
+   ],
+   "roi": 0.0,
    "hits": [],
    "voided": false
   },
@@ -408,6 +842,24 @@
    ],
    "stake": 500,
    "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     7
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     3,
+     8
+    ]
+   ],
+   "roi": 0.0,
    "hits": [],
    "voided": false
   },
@@ -423,6 +875,24 @@
    ],
    "stake": 600,
    "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     10
+    ],
+    [
+     2,
+     8
+    ],
+    [
+     3,
+     9
+    ]
+   ],
+   "roi": 0.0,
    "hits": [],
    "voided": false
   },
@@ -438,6 +908,24 @@
    ],
    "stake": 0,
    "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     5
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     3
+    ]
+   ],
+   "roi": null,
    "hits": [],
    "voided": false
   },
@@ -453,6 +941,24 @@
    ],
    "stake": 500,
    "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     9
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     3,
+     1
+    ]
+   ],
+   "roi": 0.0,
    "hits": [],
    "voided": false
   },
@@ -468,6 +974,24 @@
    ],
    "stake": 600,
    "return": 370,
+   "hit_return": 370,
+   "refund": 0,
+   "hit_count": 2,
+   "placings": [
+    [
+     1,
+     5
+    ],
+    [
+     2,
+     10
+    ],
+    [
+     3,
+     6
+    ]
+   ],
+   "roi": 61.7,
    "hits": [
     "馬連 5-10 210円",
     "ワイド 5-10 160円"
@@ -486,6 +1010,24 @@
    ],
    "stake": 800,
    "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     12
+    ],
+    [
+     2,
+     11
+    ],
+    [
+     3,
+     8
+    ]
+   ],
+   "roi": 0.0,
    "hits": [],
    "voided": false
   },
@@ -501,6 +1043,24 @@
    ],
    "stake": 0,
    "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     9
+    ],
+    [
+     3,
+     10
+    ]
+   ],
+   "roi": null,
    "hits": [],
    "voided": false
   },
@@ -516,6 +1076,24 @@
    ],
    "stake": 800,
    "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     7
+    ],
+    [
+     3,
+     8
+    ]
+   ],
+   "roi": 0.0,
    "hits": [],
    "voided": false
   },
@@ -531,6 +1109,24 @@
    ],
    "stake": 600,
    "return": 1530,
+   "hit_return": 1530,
+   "refund": 0,
+   "hit_count": 1,
+   "placings": [
+    [
+     1,
+     6
+    ],
+    [
+     2,
+     8
+    ],
+    [
+     3,
+     5
+    ]
+   ],
+   "roi": 255.0,
    "hits": [
     "馬連 6-8 1530円"
    ],
@@ -548,6 +1144,24 @@
    ],
    "stake": 700,
    "return": 360,
+   "hit_return": 360,
+   "refund": 0,
+   "hit_count": 2,
+   "placings": [
+    [
+     1,
+     10
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     9
+    ]
+   ],
+   "roi": 51.4,
    "hits": [
     "馬連 2-10 220円",
     "ワイド 2-10 140円"
@@ -566,6 +1180,24 @@
    ],
    "stake": 700,
    "return": 580,
+   "hit_return": 580,
+   "refund": 0,
+   "hit_count": 2,
+   "placings": [
+    [
+     1,
+     8
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     3
+    ]
+   ],
+   "roi": 82.9,
    "hits": [
     "馬連 2-8 420円",
     "ワイド 2-8 160円"
@@ -584,6 +1216,24 @@
    ],
    "stake": 800,
    "return": 8020,
+   "hit_return": 8020,
+   "refund": 0,
+   "hit_count": 1,
+   "placings": [
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     9
+    ],
+    [
+     3,
+     12
+    ]
+   ],
+   "roi": 1002.5,
    "hits": [
     "馬連 3-9 8020円"
    ],
@@ -601,6 +1251,24 @@
    ],
    "stake": 600,
    "return": 210,
+   "hit_return": 210,
+   "refund": 0,
+   "hit_count": 1,
+   "placings": [
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     3,
+     7
+    ]
+   ],
+   "roi": 35.0,
    "hits": [
     "ワイド 5-7 210円"
    ],
@@ -618,6 +1286,24 @@
    ],
    "stake": 600,
    "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     7
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     8
+    ]
+   ],
+   "roi": 0.0,
    "hits": [],
    "voided": false
   },
@@ -633,6 +1319,24 @@
    ],
    "stake": 700,
    "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     8
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   "roi": 0.0,
    "hits": [],
    "voided": false
   },
@@ -648,6 +1352,24 @@
    ],
    "stake": 700,
    "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     11
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     5
+    ]
+   ],
+   "roi": 0.0,
    "hits": [],
    "voided": false
   },
@@ -662,8 +1384,27 @@
     5
    ],
    "stake": 700,
-   "return": 130,
+   "return": 230,
+   "hit_return": 130,
+   "refund": 100,
+   "hit_count": 1,
+   "placings": [
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     9
+    ],
+    [
+     3,
+     5
+    ]
+   ],
+   "roi": 32.9,
    "hits": [
+    "馬連 3-5 返還100円",
     "ワイド 4-5 130円"
    ],
    "voided": false
@@ -680,6 +1421,24 @@
    ],
    "stake": 700,
    "return": 420,
+   "hit_return": 420,
+   "refund": 0,
+   "hit_count": 1,
+   "placings": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     7
+    ],
+    [
+     3,
+     2
+    ]
+   ],
+   "roi": 60.0,
    "hits": [
     "馬連 1-7 420円"
    ],
@@ -697,6 +1456,24 @@
    ],
    "stake": 700,
    "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     12
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   "roi": 0.0,
    "hits": [],
    "voided": false
   },
@@ -712,6 +1489,24 @@
    ],
    "stake": 700,
    "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     12
+    ],
+    [
+     2,
+     7
+    ],
+    [
+     3,
+     3
+    ]
+   ],
+   "roi": 0.0,
    "hits": [],
    "voided": false
   },
@@ -727,6 +1522,24 @@
    ],
    "stake": 700,
    "return": 210,
+   "hit_return": 210,
+   "refund": 0,
+   "hit_count": 1,
+   "placings": [
+    [
+     1,
+     7
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     3,
+     8
+    ]
+   ],
+   "roi": 30.0,
    "hits": [
     "馬連 5-7 210円"
    ],
@@ -744,6 +1557,24 @@
    ],
    "stake": 700,
    "return": 2540,
+   "hit_return": 2540,
+   "refund": 0,
+   "hit_count": 1,
+   "placings": [
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     12
+    ],
+    [
+     3,
+     8
+    ]
+   ],
+   "roi": 362.9,
    "hits": [
     "馬連 4-12 2540円"
    ],
@@ -761,6 +1592,24 @@
    ],
    "stake": 600,
    "return": 370,
+   "hit_return": 370,
+   "refund": 0,
+   "hit_count": 2,
+   "placings": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   "roi": 61.7,
    "hits": [
     "馬連 1-6 160円",
     "ワイド 1-4 210円"
@@ -779,6 +1628,24 @@
    ],
    "stake": 700,
    "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     8
+    ],
+    [
+     3,
+     11
+    ]
+   ],
+   "roi": 0.0,
    "hits": [],
    "voided": false
   }
