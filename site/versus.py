@@ -1,7 +1,7 @@
 """「AI vs あなた」月間ランキングのページ（/vs/）と、レースページの◎をランキングに記録する部品。
 
 読者が各レースページで選んだ◎を league/ の API（Cloudflare Workers）に記録し、月ごとに
-  - 順位：選んだ◎の単勝を100円ずつ買ったとしたときの回収率（MIN_PICKS レース以上）
+  - 順位：選んだ◎の単勝を100円ずつ買ったとしたときの回収率（公式順位の対象レース数は API の設定による）
   - AIとの対戦成績：同じレースでの◎どうしの着順くらべ
 を出す。レース・発走時刻・結果・払戻は、このサイトが公開する /vsgame/<日付>.json を API が読む（手入力なし）。
 LEAGUE_URL（API のURL）が設定されているときだけ作る。一般公開（VS_PUBLIC=1）までは noindex で、
@@ -13,13 +13,11 @@ import re
 import hashlib
 import json
 
-MIN_PICKS = 1  # ランキングに載る最少レース数（表示用。実際の判定は API 側：league/wrangler.toml の VS_MIN_PICKS）。いまは下限なし
-
 RULES = f"""
 <section class='card' id='rules'><h2>ルール</h2><p><a href='/vs/guide/'>はじめての方へ：遊び方と順位の決まり方（全頭くんの案内）</a></p><ul>
 <li><b>参加のしかた</b>：下で名前を決めたら、各レースページの「AI vs あなた」で◎を1頭選ぶだけ。発走時刻までなら選び直せます。発走後は変えられません。</li>
 <li><b>順位は回収率</b>：その月に選んだ◎の単勝を、1レース100円ずつ買ったとして計算します（払戻の合計÷購入額の合計）。人気薄を当てるほど上がります。</li>
-<li><b>ランキングの対象</b>：その月に1レースでも結果が出た人は全員（レース数の下限はありません）。</li>
+<li><b>ランキングの対象</b>：自分の成績は月1戦から確認できます。公式順位には、ランキング表に表示されたレース数に達すると載ります。</li>
 <li><b>AIとの対戦成績</b>：同じレースで、あなたの◎とAIの◎の着順をくらべます。着順が上なら勝ち、同じ馬・同着なら引き分け。順位には使いませんが、ランキングに並べて出します。</li>
 <li><b>取消・除外・中止</b>：レースの取止めと選んだ馬の出走取消・除外は集計対象外です。単勝が成立したレースでの出走後の中止・失格は、購入100円・払戻0円で集計します。着順や払戻がそろうまでは結果待ちです。</li>
 <li><b>結果と払戻</b>：このサイトの成績と同じデータで自動集計します（確定から反映まで数分〜10分ほど）。正式な結果は主催者の発表をご確認ください。</li>
@@ -49,7 +47,7 @@ CSS = """
 JS = r"""(function(){
 var app=document.getElementById('vs-app'),card=document.querySelector('.card.vs[data-api]');
 var host=app||card;if(!host)return;
-var API=host.dataset.api,PUB=host.dataset.public==='1',MIN=+host.dataset.min||20;
+var API=host.dataset.api,PUB=host.dataset.public==='1';
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v);}catch(e){}return null;}
 function el(t,a,c){var e=document.createElement(t);if(a)for(var k in a){if(k==='text')e.textContent=a[k];else if(k==='cls')e.className=a[k];else e.setAttribute(k,a[k]);}
  (c||[]).forEach(function(x){if(x!=null)e.appendChild(typeof x==='string'?document.createTextNode(x):x);});return e;}
@@ -113,12 +111,12 @@ function meCard(d){var me=d.me,c=el('section',{cls:'card'},[el('h2',{text:'あ�
  return c;}
 function rankCard(d,ai){var c=el('section',{cls:'card'},[el('h2',{text:ym.replace('-','年')+'月のランキング'})]);
  if(d.months&&d.months.length>1){var nav=el('nav',{cls:'vs-months','aria-label':'月を選ぶ'});d.months.forEach(function(m){var a=el('a',{href:'/vs/?ym='+m,text:m.replace('-','年')+'月'});if(m===ym)a.setAttribute('aria-current','page');nav.appendChild(a);});c.appendChild(nav);}
- c.appendChild(el('p',{cls:'meta',text:'◎の単勝を100円ずつ買ったときの回収率の順'+(d.min_picks>1?'（'+d.min_picks+'レース以上）':'')+'。参加'+d.players+'人のうち、AIに勝ち越しているのは'+d.beat_ai+'人。'}));
+ c.appendChild(el('p',{cls:'meta',text:'◎の単勝を100円ずつ買ったときの回収率の順（月'+d.min_picks+'レース以上）。参加名義数は'+d.players+'。このうちAIに勝ち越しているのは'+d.beat_ai+'名義です。'}));
  var tb=el('tbody');
  function row(r,cls,rk){var tr=el('tr',cls?{cls:cls}:{},[el('td',{text:rk}),el('td',{cls:'nm',text:r.name}),el('td',{text:pct(r.roi)}),el('td',{text:r.hits+'／'+r.n}),el('td',{text:r.win==null?'—':r.win+'勝'+r.lose+'敗'+(r.draw?r.draw+'分':'')})]);tb.appendChild(tr);}
  d.ranked.forEach(function(r){row(r,r.me?'me':'',r.rank+'位');});
  if(ai&&ai.n)row({name:'AI（このサイトの◎）',roi:ai.roi,hits:ai.hits,n:ai.n,win:null},'ai','参考');
- if(!d.ranked.length)c.appendChild(el('p',{text:(d.min_picks>1?'まだ'+d.min_picks+'レースに届いた人がいません。':'まだ結果の出た参加者がいません。')+'最初の1人になれます。'}));
+ if(!d.ranked.length)c.appendChild(el('p',{text:'今月はまだ公式順位の条件に達した名義がありません。'}));
  c.appendChild(el('div',{cls:'scroll'},[el('table',{cls:'vs-rank'},[el('thead',{},[el('tr',{},[el('th',{text:'順位'}),el('th',{text:'名前'}),el('th',{text:'回収率'}),el('th',{text:'的中／レース'}),el('th',{text:'AIとの対戦'})])]),tb])]));
  if(ai&&ai.n)c.appendChild(el('p',{cls:'meta',text:'参考の行は、AIの◎の単勝を同じ月の全レースで100円ずつ買った場合（サイトの成績ページの買い目とは別の計算）。'}));
  return c;}
@@ -129,7 +127,6 @@ function histCard(h){var c=el('section',{cls:'card'},[el('h2',{text:'最近選�
  if(!h.length)return null;c.appendChild(ul);return c;}
 function load(){
  /* 公開かどうかは、ページに書かれた値ではなくサーバーの返事で決める（ブラウザに古いページが残っていても、コード欄を出さない） */
- /* 成績の取り込みはランキングを読むときに行われるので、履歴はそのあとに読む */
  Promise.all([api('GET','/api/vs/ranking?ym='+ym).then(function(j){return (ls('vs_token')&&j.ok?api('GET','/api/vs/history'):Promise.resolve({ok:true,data:{picks:[]}})).then(function(h){return [j,h];});}),
   fetch('/vsgame/ai-'+ym.replace('-','')+'.json').then(function(r){return r.ok?r.json():null}).catch(function(){return null})]).then(function(x){var a=[x[0][0],x[1],x[0][1]];
   var j=a[0];if(!j.ok){if(j.preview_required){var had=ls('vs_pv');ls('vs_pv',null);gate(had?'コードが正しくないようです。':'');return;}app.textContent='';app.appendChild(el('p',{cls:'vs-msg',text:j.error}));return;}
@@ -147,7 +144,7 @@ def race_attrs(api_url: str, public: bool) -> str:
     """レースページの「AI vs あなた」に足す属性と読み込み（API が無ければ空）。"""
     if not api_url:
         return ""
-    return f" data-api='{api_url}' data-public='{'1' if public else '0'}' data-min='{MIN_PICKS}'"
+    return f" data-api='{api_url}' data-public='{'1' if public else '0'}'"
 
 
 SCRIPT = "<script src='/assets/versus.js' defer></script>"
@@ -160,7 +157,7 @@ def build(write, page, out_dir, api_url: str, site_name: str, public: bool, json
     body = ("<p class='crumb'><a href='/'>トップ</a> › AI vs あなた 月間ランキング</p><h1>AI vs あなた 月間ランキング</h1>"
             "<p class='answer'>各レースであなたの◎を1頭選び、AIの◎と勝負する。月ごとに、選んだ◎の単勝の回収率で順位を出す（参加無料）。"
             + ("<a href='/vs/guide/'>遊び方を見る</a>" if public else "") + "</p>"
-            f"<div id='vs-app' data-api='{api_url}' data-public='{'1' if public else '0'}' data-min='{MIN_PICKS}'><p class='meta'>読み込み中…</p></div>"
+            f"<div id='vs-app' data-api='{api_url}' data-public='{'1' if public else '0'}'><p class='meta'>読み込み中…</p></div>"
             + RULES + SCRIPT)
     write("/vs/", page(f"AI vs あなた 月間ランキング｜{site_name}", body, "/vs/", noindex=not public,
                        desc="競馬全頭ログのAIの◎と、あなたの◎で勝負する月間ランキング。順位は単勝の回収率、AIとの対戦成績も表示。参加無料。",
@@ -171,11 +168,11 @@ def build(write, page, out_dir, api_url: str, site_name: str, public: bool, json
 
 GUIDE_FAQ = [
     ("参加にお金はかかりますか", "かかりません。名前を決めるだけで参加できます。賞品はなく、馬券を買う必要もありません。"),
-    ("何レース選べばランキングに載りますか", "1レースでも結果が出れば載ります。レース数の下限はありません。回収率が同じときは、的中数、レース数の多い人が上になります。"),
+    ("何レース選べばランキングに載りますか", "自分の成績は月1戦から確認できます。公式順位に必要なレース数はランキング表に表示されます。回収率が同じときは、的中数、レース数の多い人が上になります。"),
     ("◎はいつまで選べますか", "そのレースの発走時刻までです。それまでは何度でも選び直せます。発走後は変えられません。"),
     ("AIの◎と同じ馬を選んでもいいですか", "かまいません。その場合、AIとの対戦は引き分けになります。回収率にはそのまま数えます。"),
     ("選んだ馬が出走取消になったらどうなりますか", "そのレースは買わなかった扱いで、成績に数えません。出走後の中止・失格は単勝100円の外れです。"),
-    ("結果はいつ反映されますか", "レースの結果がこのサイトに載ってから、1〜2分でランキングに反映されます。"),
+    ("結果はいつ反映されますか", "結果と払戻がそろったレースから、定期集計でランキングに反映されます。"),
     ("スマホとパソコンの両方で使えますか", "使えます。ランキングのページの「名前を変える・ほかの端末に引き継ぐ」にある引き継ぎコードを、もう一方の端末に入れてください。"),
     ("名前はあとで変えられますか", "変えられます。ランキングのページの「名前を変える・ほかの端末に引き継ぐ」から変更できます。ほかの人が使っている名前は使えません。"),
     ("AIの成績は載りますか", "ランキングの表のいちばん下に、参考として「AIの◎の単勝を同じ月の全レースで買った場合」の回収率を出しています。順位は付きません。"),
@@ -214,7 +211,7 @@ def guide_page(page, jsonld, zk_art, site_name: str, base_url: str) -> str:
         "<p class='meta'>回収率が同じときは、的中数、レース数の多い人が上。すべて同じなら同じ順位です。</p></section>"
         "<section class='card'><h2>AIとの対戦成績</h2>"
         "<p>同じレースで、あなたの◎とAIの◎の<b>着順</b>をくらべます。あなたの◎が先に入れば勝ち、後なら負け、同じ馬を選んだときと同着は引き分けです。</p>"
-        "<p>対戦成績は順位には使いませんが、ランキングに「3勝2敗」のような形で並びます。「AIに勝ち越している人が何人いるか」もランキングのページに出ます。</p></section>"
+        "<p>対戦成績は順位には使いませんが、ランキングに「3勝2敗」のような形で並びます。「AIに勝ち越している名義の数」もランキングのページに出ます。</p></section>"
         "<section class='card'><h2>数えないレース</h2><ul>"
         "<li>選んだ馬が出走取消・競走除外になったレース</li><li>レース自体が取り止めになった場合（払戻未発表は結果待ち）</li>"
         "<li>AIが「見送り」にしたレースと、予想がまだ出ていないレース（◎を選べません）</li></ul>"

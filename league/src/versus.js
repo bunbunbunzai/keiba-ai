@@ -10,7 +10,7 @@
  */
 import { LeagueError } from "./core.js";
 
-export const MIN_PICKS = 20;      // 月間ランキングの対象になる最少レース数
+export const MIN_PICKS = 5;      // 月間ランキングの対象になる最少レース数
 export const STAKE = 100;         // 1レースの購入額（円）
 export const NAME_MIN = 2, NAME_MAX = 12;
 

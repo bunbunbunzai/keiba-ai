@@ -84,13 +84,12 @@ export class League {
 
   // ---------------- 利用者 ----------------
   async register(ipKey = "") {
-    if (ipKey) {
-      const now = Math.floor(this.now() / 1000);
-      this.run("DELETE FROM reg_limits WHERE exp < ?", now);
-      const r = this.one("SELECT n FROM reg_limits WHERE k = ?", ipKey);
-      if (r && r.n >= 5) throw new LeagueError(429, "登録が多すぎます。時間をおいてからどうぞ。");
-      this.run("INSERT INTO reg_limits (k, n, exp) VALUES (?, 1, ?) ON CONFLICT(k) DO UPDATE SET n = n + 1", ipKey, now + 86400);
-    }
+    ipKey ||= "missing";  // 接続元を取得できない登録は同じ枠を使う
+    const now = Math.floor(this.now() / 1000);
+    this.run("DELETE FROM reg_limits WHERE exp < ?", now);
+    const r = this.one("SELECT n FROM reg_limits WHERE k = ?", ipKey);
+    if (r && r.n >= 5) throw new LeagueError(429, "登録が多すぎます。時間をおいてからどうぞ。");
+    this.run("INSERT INTO reg_limits (k, n, exp) VALUES (?, 1, ?) ON CONFLICT(k) DO UPDATE SET n = n + 1", ipKey, now + 86400);
     const id = "u_" + randomId(9);
     const token = randomId(24);
     this.run("INSERT INTO users (id, token_hash, created_at) VALUES (?, ?, ?)", id, await sha256(token), this.nowStr());
