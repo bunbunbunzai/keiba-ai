@@ -1,6 +1,6 @@
 {
  "date": "20261129",
- "updated": "2026-11-29 16:00",
+ "updated": "2026-11-29 16:07",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -2670,8 +2670,8 @@
    "types": [
     "aitop"
    ],
-   "odds": 7.3,
-   "popularity": 3
+   "odds": 5.7,
+   "popularity": 2
   },
   {
    "race_id": "202611293230140504",
@@ -2691,7 +2691,7 @@
     "field": 11,
     "popularity": 7
    },
-   "odds": 71.6,
+   "odds": 81.7,
    "popularity": 11
   },
   {
@@ -2712,8 +2712,8 @@
     "field": 11,
     "popularity": 5
    },
-   "odds": 14.1,
-   "popularity": 6
+   "odds": 15.7,
+   "popularity": 7
   },
   {
    "race_id": "202611290304170507",
@@ -2854,8 +2854,22 @@
     "field": 11,
     "popularity": 10
    },
-   "odds": null,
-   "popularity": null
+   "odds": 67.8,
+   "popularity": 11
+  },
+  {
+   "race_id": "202611291106080111",
+   "results_key": "202611291106080111",
+   "venue": "水沢",
+   "race_no": 11,
+   "post_time": "17:30",
+   "number": 8,
+   "name": "ペルルセレスト",
+   "types": [
+    "aitop"
+   ],
+   "odds": 13.0,
+   "popularity": 8
   },
   {
    "race_id": "202611291106080111",
@@ -2875,8 +2889,8 @@
     "field": 11,
     "popularity": null
    },
-   "odds": 2.9,
-   "popularity": 2
+   "odds": 8.6,
+   "popularity": 6
   },
   {
    "race_id": "202611291106080111",
@@ -2887,7 +2901,8 @@
    "number": 11,
    "name": "スピリチュアル",
    "types": [
-    "rebound"
+    "rebound",
+    "letdown"
    ],
    "gap_days": 14,
    "last": {
@@ -2896,8 +2911,8 @@
     "field": 11,
     "popularity": 3
    },
-   "odds": null,
-   "popularity": null
+   "odds": 113.0,
+   "popularity": 12
   },
   {
    "race_id": "202611293230140505",
