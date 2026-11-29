@@ -1,6 +1,6 @@
 {
  "date": "20261129",
- "updated": "2026-11-29 16:33",
+ "updated": "2026-11-29 16:40",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -2725,7 +2725,7 @@
    "types": [
     "aitop"
    ],
-   "odds": 5.8,
+   "odds": 5.6,
    "popularity": 2
   },
   {
@@ -2746,8 +2746,8 @@
     "field": 10,
     "popularity": 7
    },
-   "odds": 36.2,
-   "popularity": 6
+   "odds": 40.0,
+   "popularity": 7
   },
   {
    "race_id": "202611290304170507",
@@ -2767,7 +2767,7 @@
     "field": 10,
     "popularity": 2
    },
-   "odds": 74.7,
+   "odds": 70.6,
    "popularity": 10
   },
   {
@@ -2933,7 +2933,7 @@
     "field": 11,
     "popularity": 8
    },
-   "odds": 85.3,
+   "odds": 90.1,
    "popularity": 10
   },
   {
@@ -2963,6 +2963,27 @@
    "venue": "水沢",
    "race_no": 12,
    "post_time": "18:05",
+   "number": 6,
+   "name": "レーザースペックル",
+   "types": [
+    "letdown"
+   ],
+   "gap_days": 14,
+   "last": {
+    "date": "2026-11-15",
+    "finish": 7,
+    "field": 11,
+    "popularity": 2
+   },
+   "odds": 17.4,
+   "popularity": 5
+  },
+  {
+   "race_id": "202611291106080112",
+   "results_key": "202611291106080112",
+   "venue": "水沢",
+   "race_no": 12,
+   "post_time": "18:05",
    "number": 7,
    "name": "プレシャスアセット",
    "types": [
@@ -2975,8 +2996,8 @@
     "field": 11,
     "popularity": 8
    },
-   "odds": 20.8,
-   "popularity": 8
+   "odds": 20.9,
+   "popularity": 6
   },
   {
    "race_id": "202611293230140506",
