@@ -2,7 +2,172 @@
  "source": "rakuten",
  "date": "20261129",
  "race_id": "202611290304170510",
- "tries": 1,
- "payouts": {},
- "rows": []
+ "tries": 2,
+ "payouts": {
+  "単勝": [
+   {
+    "combo": "9",
+    "yen": 650
+   }
+  ],
+  "馬単": [
+   {
+    "combo": "9-7",
+    "yen": 3920
+   }
+  ],
+  "複勝": [
+   {
+    "combo": "9",
+    "yen": 200
+   },
+   {
+    "combo": "7",
+    "yen": 260
+   },
+   {
+    "combo": "1",
+    "yen": 140
+   }
+  ],
+  "ワイド": [
+   {
+    "combo": "7-9",
+    "yen": 1060
+   },
+   {
+    "combo": "1-9",
+    "yen": 310
+   },
+   {
+    "combo": "1-7",
+    "yen": 450
+   }
+  ],
+  "枠連": [
+   {
+    "combo": "7-8",
+    "yen": 1730
+   }
+  ],
+  "3連複": [
+   {
+    "combo": "1-7-9",
+    "yen": 2560
+   }
+  ],
+  "3連単": [
+   {
+    "combo": "9-7-1",
+    "yen": 19900
+   }
+  ],
+  "馬連": [
+   {
+    "combo": "7-9",
+    "yen": 2970
+   }
+  ]
+ },
+ "rows": [
+  {
+   "finish": "1",
+   "frame": 8,
+   "number": 9,
+   "name": "パワフルクィーン",
+   "time": "1:59.1",
+   "margin": "",
+   "pos4": null,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "2",
+   "frame": 7,
+   "number": 7,
+   "name": "オオゾラタカラ",
+   "time": "2:01.0",
+   "margin": "",
+   "pos4": null,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "3",
+   "frame": 1,
+   "number": 1,
+   "name": "ホクセイタケタカラ",
+   "time": "2:02.9",
+   "margin": "",
+   "pos4": null,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "4",
+   "frame": 2,
+   "number": 2,
+   "name": "ツカサタロウ",
+   "time": "2:04.7",
+   "margin": "",
+   "pos4": null,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "5",
+   "frame": 6,
+   "number": 6,
+   "name": "ハリケーン",
+   "time": "2:05.2",
+   "margin": "",
+   "pos4": null,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "6",
+   "frame": 3,
+   "number": 3,
+   "name": "レッドウンカイ",
+   "time": "2:06.9",
+   "margin": "",
+   "pos4": null,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "7",
+   "frame": 4,
+   "number": 4,
+   "name": "トム",
+   "time": "2:10.5",
+   "margin": "",
+   "pos4": null,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "8",
+   "frame": 8,
+   "number": 8,
+   "name": "コブダイヤ",
+   "time": "2:19.1",
+   "margin": "",
+   "pos4": null,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "9",
+   "frame": 5,
+   "number": 5,
+   "name": "タイガ",
+   "time": "2:24.8",
+   "margin": "",
+   "pos4": null,
+   "last3f": null,
+   "popularity": null
+  }
+ ]
 }
