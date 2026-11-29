@@ -1,11 +1,11 @@
 {
  "date": "20261129",
- "updated": "2026-11-29 14:57",
+ "updated": "2026-11-29 15:08",
  "races_total": 80,
- "races_scored": 31,
- "stake": 2700,
+ "races_scored": 33,
+ "stake": 2800,
  "return": 2000,
- "roi": 74.1,
+ "roi": 71.4,
  "hit_races": 17,
  "honmei_win": 9,
  "honmei_top3": 18,
@@ -48,17 +48,17 @@
    "race_id": "202611290304170503",
    "confidence": "C",
    "honmei": 4,
-   "honmei_finish": null,
+   "honmei_finish": "7",
    "top3": [
-    null,
-    null,
-    null
+    2,
+    10,
+    7
    ],
    "stake": 100,
    "return": 0,
    "roi": 0.0,
    "hits": [],
-   "voided": true
+   "voided": false
   },
   {
    "race_id": "202611290304170504",
@@ -345,7 +345,7 @@
   {
    "race_id": "202611291106080109",
    "confidence": "C",
-   "honmei": 4,
+   "honmei": 2,
    "honmei_finish": null,
    "top3": [
     null,
@@ -568,7 +568,7 @@
    "return": 0,
    "roi": null,
    "hits": [],
-   "voided": true
+   "voided": false
   },
   {
    "race_id": "202611293129110202",
@@ -1080,7 +1080,7 @@
    "race_id": "jra_20261129_京都_10",
    "confidence": "C",
    "honmei": 10,
-   "honmei_finish": null,
+   "honmei_finish": "12",
    "top3": [
     12,
     2,
