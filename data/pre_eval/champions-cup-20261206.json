@@ -1,0 +1,274 @@
+{
+ "slug": "champions-cup",
+ "date": "20261206",
+ "name": "チャンピオンズカップ",
+ "grade": "G1",
+ "venue": "中京",
+ "course": "ダ1800m",
+ "kind": "nominations",
+ "n": 19,
+ "asof": "2026-11-29",
+ "generated": "2026-11-29 14:36",
+ "hash": "2179e1aa7d1ba8d6",
+ "model": "claude-opus-5-5",
+ "summary": "近5走で帝王賞と日本テレビ盃を勝ち、大きいレースで崩れていないミッキーファイトを中心と見る。このレースで2着が続くウィルソンテソーロと、昨年の勝ち馬ダブルハートボンドがそれに続く。3歳のシルバーレシオ、みやこSを勝ったロードクロンヌも上位に食い込める。",
+ "marks": {
+  "◎": "ミッキーファイト",
+  "〇": "ウィルソンテソーロ",
+  "▲": "ダブルハートボンド",
+  "△": [
+   "シルバーレシオ",
+   "ロードクロンヌ",
+   "ルヴァレドクール"
+  ]
+ },
+ "horses": [
+  {
+   "name": "ヴァルツァーシャル",
+   "axes": {
+    "ability": 3,
+    "human": 3,
+    "aptitude": 4,
+    "pace": 3,
+    "condition": 3
+   },
+   "score": 28,
+   "win_pct": null,
+   "comment": "シリウスSを勝ち、平安Sでも2着。1800〜2000mは合うが、大きいレースでは一歩足りない。"
+  },
+  {
+   "name": "ウィルソンテソーロ",
+   "axes": {
+    "ability": 4,
+    "human": 3,
+    "aptitude": 5,
+    "pace": 3,
+    "condition": 3
+   },
+   "score": 33,
+   "win_pct": 13,
+   "comment": "かしわ記念を勝ち、近走も2、3着と安定。このレースは2023年から2025年まで2着が続く。"
+  },
+  {
+   "name": "カズタンジャー",
+   "axes": {
+    "ability": 2,
+    "human": 3,
+    "aptitude": 3,
+    "pace": 3,
+    "condition": 3
+   },
+   "score": 23,
+   "win_pct": null,
+   "comment": "近5走は4〜12着で、帝王賞も7着。上位との差は大きく、立て直しが必要だ。"
+  },
+  {
+   "name": "シルバーレシオ",
+   "axes": {
+    "ability": 4,
+    "human": 3,
+    "aptitude": 4,
+    "pace": 3,
+    "condition": 3
+   },
+   "score": 32,
+   "win_pct": 11,
+   "comment": "3歳でジャパンDCを勝ち、東京ダービーも2着。古馬の強い相手にどこまで通じるかが焦点だ。"
+  },
+  {
+   "name": "ダノンフィーゴ",
+   "axes": {
+    "ability": 3,
+    "human": 3,
+    "aptitude": 2,
+    "pace": 3,
+    "condition": 3
+   },
+   "score": 26,
+   "win_pct": null,
+   "comment": "武蔵野Sで9番人気2着と好走した。ただ近5走は1600m以下が中心で、1800mは課題になる。"
+  },
+  {
+   "name": "ダブルハートボンド",
+   "axes": {
+    "ability": 4,
+    "human": 3,
+    "aptitude": 5,
+    "pace": 3,
+    "condition": 3
+   },
+   "score": 33,
+   "win_pct": 12,
+   "comment": "2025年のこのレースの勝ち馬。前走レディスプレの4着からどこまで戻せるかがカギだ。"
+  },
+  {
+   "name": "テンカジョウ",
+   "axes": {
+    "ability": 2,
+    "human": 3,
+    "aptitude": 3,
+    "pace": 3,
+    "condition": 3
+   },
+   "score": 23,
+   "win_pct": null,
+   "comment": "牝馬同士のレースで上位に来ている。このレースは2025年に7着で、牡馬相手は厳しい。"
+  },
+  {
+   "name": "ドンインザムード",
+   "axes": {
+    "ability": 3,
+    "human": 3,
+    "aptitude": 2,
+    "pace": 3,
+    "condition": 3
+   },
+   "score": 26,
+   "win_pct": null,
+   "comment": "1400〜1600mで勝ち星を重ねたが、前走の武蔵野Sは1番人気で15着。距離延長も課題だ。"
+  },
+  {
+   "name": "パイロマンサー",
+   "axes": {
+    "ability": 3,
+    "human": 3,
+    "aptitude": 4,
+    "pace": 3,
+    "condition": 3
+   },
+   "score": 28,
+   "win_pct": 3,
+   "comment": "全日本2歳優駿を勝ち、レパードSも2着。ジャパンDCの5着からの上積みに期待する。"
+  },
+  {
+   "name": "バトルクライ",
+   "axes": {
+    "ability": 2,
+    "human": 3,
+    "aptitude": 2,
+    "pace": 3,
+    "condition": 3
+   },
+   "score": 22,
+   "win_pct": null,
+   "comment": "根岸Sで2着があるが、近走は5〜9着。近5走は1600m以下ばかりで、条件も合いにくい。"
+  },
+  {
+   "name": "ハピ",
+   "axes": {
+    "ability": 2,
+    "human": 3,
+    "aptitude": 4,
+    "pace": 3,
+    "condition": 3
+   },
+   "score": 24,
+   "win_pct": null,
+   "comment": "近走は3〜4着が多く、大崩れはしない。2022年のこのレースでは6番人気で3着に入った。"
+  },
+  {
+   "name": "ヘニーガイスト",
+   "axes": {
+    "ability": 3,
+    "human": 3,
+    "aptitude": 3,
+    "pace": 3,
+    "condition": 3
+   },
+   "score": 27,
+   "win_pct": null,
+   "comment": "ポプラSを勝ち、武蔵野Sでは2番人気4着。今回は相手が一気に強くなる。"
+  },
+  {
+   "name": "ペリエール",
+   "axes": {
+    "ability": 2,
+    "human": 3,
+    "aptitude": 2,
+    "pace": 3,
+    "condition": 3
+   },
+   "score": 22,
+   "win_pct": null,
+   "comment": "エルムSで2着がある。このレースは2025年に10着で、大きいレースでは苦戦が続く。"
+  },
+  {
+   "name": "ミッキーファイト",
+   "axes": {
+    "ability": 5,
+    "human": 3,
+    "aptitude": 4,
+    "pace": 3,
+    "condition": 3
+   },
+   "score": 36,
+   "win_pct": 26,
+   "comment": "帝王賞、日本テレビ盃と連勝中。近5走はすべて2着以内で、1800mでも勝っている。"
+  },
+  {
+   "name": "ムルソー",
+   "axes": {
+    "ability": 3,
+    "human": 3,
+    "aptitude": 4,
+    "pace": 3,
+    "condition": 3
+   },
+   "score": 28,
+   "win_pct": 3,
+   "comment": "アンタレスSを勝ち、マーキュリCで2着。ただ前走のみやこSは5着で、上積みが欲しい。"
+  },
+  {
+   "name": "ラムジェット",
+   "axes": {
+    "ability": 2,
+    "human": 3,
+    "aptitude": 4,
+    "pace": 3,
+    "condition": 3
+   },
+   "score": 24,
+   "win_pct": null,
+   "comment": "2025年のこのレースは7番人気で3着。ただ前走のみやこSは12着と、近走は不振だ。"
+  },
+  {
+   "name": "リビアングラス",
+   "axes": {
+    "ability": 1,
+    "human": 3,
+    "aptitude": 2,
+    "pace": 3,
+    "condition": 3
+   },
+   "score": 18,
+   "win_pct": null,
+   "comment": "近走は芝を中心に走り、ダートに戻ったシトリンSは7着。G1では厳しい戦いになる。"
+  },
+  {
+   "name": "ルヴァレドクール",
+   "axes": {
+    "ability": 4,
+    "human": 3,
+    "aptitude": 2,
+    "pace": 3,
+    "condition": 3
+   },
+   "score": 30,
+   "win_pct": 6,
+   "comment": "武蔵野Sを勝って勢いがある。近5走はすべて東京1600mで、中京1800mへの対応がカギだ。"
+  },
+  {
+   "name": "ロードクロンヌ",
+   "axes": {
+    "ability": 4,
+    "human": 3,
+    "aptitude": 4,
+    "pace": 3,
+    "condition": 3
+   },
+   "score": 32,
+   "win_pct": 10,
+   "comment": "みやこS、平安Sを勝つ力がある。日本テレビ盃は3着、帝王賞は6着で、一線級相手が課題だ。"
+  }
+ ]
+}
