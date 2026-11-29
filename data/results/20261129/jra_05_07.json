@@ -1,0 +1,248 @@
+{
+ "rows": [
+  {
+   "finish": "1",
+   "number": 10,
+   "name": "タイセイフレッサ",
+   "time": "1:25.0",
+   "margin": "",
+   "corners": "7-6",
+   "last3f": null,
+   "popularity": 1
+  },
+  {
+   "finish": "2",
+   "number": 2,
+   "name": "オテンバプリンセス",
+   "time": "1:25.0",
+   "margin": "ハナ",
+   "corners": "2-2",
+   "last3f": null,
+   "popularity": 4
+  },
+  {
+   "finish": "3",
+   "number": 12,
+   "name": "ゴールドドレッサ",
+   "time": "1:25.2",
+   "margin": "１ 1/4",
+   "corners": "7-6",
+   "last3f": null,
+   "popularity": 9
+  },
+  {
+   "finish": "4",
+   "number": 11,
+   "name": "マーガレットクレア",
+   "time": "1:25.3",
+   "margin": "クビ",
+   "corners": "9-9",
+   "last3f": null,
+   "popularity": 3
+  },
+  {
+   "finish": "5",
+   "number": 1,
+   "name": "ザローズハーツ",
+   "time": "1:25.3",
+   "margin": "クビ",
+   "corners": "1-1",
+   "last3f": null,
+   "popularity": 7
+  },
+  {
+   "finish": "6",
+   "number": 8,
+   "name": "エスシーレイジュ",
+   "time": "1:25.4",
+   "margin": "１／２",
+   "corners": "4-3",
+   "last3f": null,
+   "popularity": 8
+  },
+  {
+   "finish": "7",
+   "number": 16,
+   "name": "プレザントトーン",
+   "time": "1:26.0",
+   "margin": "３ 1/2",
+   "corners": "14-12",
+   "last3f": null,
+   "popularity": 13
+  },
+  {
+   "finish": "8",
+   "number": 15,
+   "name": "レヴェランジェ",
+   "time": "1:26.0",
+   "margin": "クビ",
+   "corners": "5-5",
+   "last3f": null,
+   "popularity": 5
+  },
+  {
+   "finish": "9",
+   "number": 6,
+   "name": "オーシャンステラ",
+   "time": "1:26.1",
+   "margin": "クビ",
+   "corners": "9-9",
+   "last3f": null,
+   "popularity": 6
+  },
+  {
+   "finish": "10",
+   "number": 14,
+   "name": "アシャカルッカ",
+   "time": "1:26.1",
+   "margin": "アタマ",
+   "corners": "12-14",
+   "last3f": null,
+   "popularity": 14
+  },
+  {
+   "finish": "11",
+   "number": 9,
+   "name": "ルージュナリッシュ",
+   "time": "1:26.4",
+   "margin": "１ 3/4",
+   "corners": "12-12",
+   "last3f": null,
+   "popularity": 2
+  },
+  {
+   "finish": "12",
+   "number": 13,
+   "name": "アリアス",
+   "time": "1:26.9",
+   "margin": "３",
+   "corners": "9-9",
+   "last3f": null,
+   "popularity": 11
+  },
+  {
+   "finish": "13",
+   "number": 3,
+   "name": "ヒサエノオモカゲ",
+   "time": "1:27.0",
+   "margin": "１／２",
+   "corners": "3-3",
+   "last3f": null,
+   "popularity": 10
+  },
+  {
+   "finish": "14",
+   "number": 5,
+   "name": "ヤスヒロゴーエン",
+   "time": "1:28.9",
+   "margin": "大差",
+   "corners": "16-16",
+   "last3f": null,
+   "popularity": 12
+  },
+  {
+   "finish": "15",
+   "number": 4,
+   "name": "ペルヴォルム",
+   "time": "1:29.0",
+   "margin": "３／４",
+   "corners": "15-15",
+   "last3f": null,
+   "popularity": 16
+  },
+  {
+   "finish": "16",
+   "number": 7,
+   "name": "フローレスカラーズ",
+   "time": "1:29.6",
+   "margin": "３ 1/2",
+   "corners": "5-8",
+   "last3f": null,
+   "popularity": 15
+  }
+ ],
+ "payouts": {
+  "単勝": [
+   {
+    "combo": "10",
+    "yen": 170,
+    "pop": 1
+   }
+  ],
+  "複勝": [
+   {
+    "combo": "10",
+    "yen": 110,
+    "pop": 1
+   },
+   {
+    "combo": "2",
+    "yen": 220,
+    "pop": 4
+   },
+   {
+    "combo": "12",
+    "yen": 880,
+    "pop": 9
+   }
+  ],
+  "枠連": [
+   {
+    "combo": "1-5",
+    "yen": 570,
+    "pop": 3
+   }
+  ],
+  "ワイド": [
+   {
+    "combo": "2-10",
+    "yen": 440,
+    "pop": 4
+   },
+   {
+    "combo": "10-12",
+    "yen": 1190,
+    "pop": 13
+   },
+   {
+    "combo": "2-12",
+    "yen": 7960,
+    "pop": 41
+   }
+  ],
+  "馬連": [
+   {
+    "combo": "2-10",
+    "yen": 1040,
+    "pop": 3
+   }
+  ],
+  "馬単": [
+   {
+    "combo": "10-2",
+    "yen": 1460,
+    "pop": 5
+   }
+  ],
+  "3連複": [
+   {
+    "combo": "2-10-12",
+    "yen": 11070,
+    "pop": 30
+   }
+  ],
+  "3連単": [
+   {
+    "combo": "10-2-12",
+    "yen": 26300,
+    "pop": 75
+   }
+  ]
+ },
+ "source": "jra",
+ "date": "20261129",
+ "venue_code": "05",
+ "race_no": 7,
+ "url": "/JRADB/accessS.html?CNAME=pw01sde0105202605080720261129/30",
+ "title": "レース結果 JRA"
+}
