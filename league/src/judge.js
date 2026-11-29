@@ -3,6 +3,7 @@ export function judge(number, res) {
   const fin = res.fin || {}, win = res.win || [];
   const mine = fin[String(number)];
   if (res.state === "void") return { counted: false, finish: "取止" };
+  if (res.state === "pending") return { counted: false, pending: true, finish: mine == null ? "未取得" : String(mine) };
   const position = value => /^[1-9]\d*$/.test(String(value)) ? Number(value)
     : /^(競走)?中止$|^失格$/.test(String(value)) ? Infinity : null;
   const a = fin[String(res.ai)], me = position(mine), ai = position(a);

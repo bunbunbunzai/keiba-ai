@@ -21,6 +21,7 @@ export const VS_SCHEMA = [
   `CREATE INDEX IF NOT EXISTS vs_picks_date ON vs_picks (date)`,
   // 確定したレース。fin：{馬番: 着順の文字}、win：[[馬番, 100円あたりの払戻], ...]（同着は複数）
   `CREATE TABLE IF NOT EXISTS vs_results (path TEXT PRIMARY KEY, date TEXT NOT NULL, ai INTEGER, fin TEXT NOT NULL, win TEXT NOT NULL, label TEXT NOT NULL DEFAULT '')`,
+  `CREATE TABLE IF NOT EXISTS vs_result_versions (path TEXT PRIMARY KEY, state TEXT NOT NULL, revision TEXT NOT NULL)`,
   `CREATE INDEX IF NOT EXISTS vs_results_date ON vs_results (date)`,
   `CREATE TABLE IF NOT EXISTS vs_fetch (date TEXT PRIMARY KEY, at INTEGER NOT NULL)`,
 ];
@@ -103,7 +104,7 @@ export class Versus {
   /** 発走を過ぎたのに結果がまだ無い◎がある日のデータを読み直す（同じ日は1分に1回まで）。 */
   async settle() {
     const now = this.nowKey(), sec = Math.floor(this.now() / 1000);
-    const days = this.all("SELECT DISTINCT p.date AS date FROM vs_picks p LEFT JOIN vs_results r ON r.path = p.path WHERE r.path IS NULL AND p.post <= ? ORDER BY p.date", now);
+    const days = this.all("SELECT DISTINCT p.date AS date FROM vs_picks p LEFT JOIN vs_results r ON r.path=p.path LEFT JOIN vs_result_versions v ON v.path=p.path WHERE p.post<=? AND (p.date>=? OR r.path IS NULL OR v.path IS NULL OR v.state='pending') ORDER BY p.date", now, now.slice(0,6)+"01");
     for (const { date } of days) {
       const f = this.one("SELECT at FROM vs_fetch WHERE date = ?", date);
       if (f && sec - f.at < 60) continue;
@@ -112,10 +113,20 @@ export class Versus {
       try { day = await this.load(date); } catch { day = null; }
       if (!day) continue;
       for (const [path, rc] of Object.entries(day)) {
-        if (!rc || !rc.fin) continue;  // まだ確定していない
+        if (!rc || (!rc.fin && rc.state !== "void")) continue;
+        const state = rc.state === "void" ? "void" : rc.state === "pending" || !rc.win?.length ? "pending" : "final";
+        const revision = rc.revision || JSON.stringify([state, rc.fin, rc.win, rc.ai]);
+        const old = this.one("SELECT state,revision FROM vs_result_versions WHERE path=?", path);
+        // 公開データが一時的に欠けても、取り込み済みの確定成績は残す。
+        if (old?.revision === revision || (state === "pending" && old && old.state !== "pending")) continue;
+        this.run("INSERT INTO vs_result_versions VALUES(?,?,?) ON CONFLICT(path) DO UPDATE SET state=excluded.state, revision=excluded.revision",path,state,revision);
+        if (state === "pending") {
+          this.run("DELETE FROM vs_results WHERE path=?", path);  // 旧版で着順だけを確定とした行
+          continue;
+        }
         this.run("INSERT INTO vs_results (path, date, ai, fin, win, label) VALUES (?, ?, ?, ?, ?, ?) "
           + "ON CONFLICT(path) DO UPDATE SET ai = excluded.ai, fin = excluded.fin, win = excluded.win, label = excluded.label",
-          path, date, rc.ai ?? null, JSON.stringify(rc.fin), JSON.stringify(rc.win || []), String(rc.label || "").slice(0, 60));
+          path, date, rc.ai ?? null, JSON.stringify(rc.fin || {}), JSON.stringify(rc.win || []), String(rc.label || "").slice(0, 60));
       }
     }
   }
@@ -124,10 +135,10 @@ export class Versus {
   /** その月（"YYYY-MM"）の利用者ごとの成績。確定したレースだけ。 */
   stats(ym) {
     const pre = ym.replace("-", "");
-    const rows = this.all("SELECT p.user_id, p.path, p.number, r.ai, r.fin, r.win FROM vs_picks p JOIN vs_results r ON r.path = p.path WHERE p.date LIKE ? ORDER BY p.date, p.path", pre + "%");
+    const rows = this.all("SELECT p.user_id, p.path, p.number, r.ai, r.fin, r.win, v.state FROM vs_picks p JOIN vs_results r ON r.path = p.path LEFT JOIN vs_result_versions v ON v.path=p.path WHERE p.date LIKE ? ORDER BY p.date, p.path", pre + "%");
     const by = new Map();
     for (const x of rows) {
-      const j = judge(x.number, { ai: x.ai, fin: JSON.parse(x.fin), win: JSON.parse(x.win) });
+      const j = judge(x.number, { state: x.state, ai: x.ai, fin: JSON.parse(x.fin), win: JSON.parse(x.win) });
       if (!j.counted) continue;
       const s = by.get(x.user_id) || { user_id: x.user_id, n: 0, hits: 0, ret: 0, win: 0, lose: 0, draw: 0 };
       s.n++; s.ret += j.ret; if (j.hit) s.hits++;
@@ -159,10 +170,10 @@ export class Versus {
   }
   /** 自分の最近の◎（結果つき） */
   history(uid, limit = 30) {
-    const rows = this.all("SELECT p.path, p.number, p.label, p.post, r.ai, r.fin, r.win FROM vs_picks p LEFT JOIN vs_results r ON r.path = p.path WHERE p.user_id = ? ORDER BY p.post DESC LIMIT ?", uid, limit);
+    const rows = this.all("SELECT p.path, p.number, p.label, p.post, r.ai, r.fin, r.win, v.state FROM vs_picks p LEFT JOIN vs_results r ON r.path = p.path LEFT JOIN vs_result_versions v ON v.path=p.path WHERE p.user_id = ? ORDER BY p.post DESC LIMIT ?", uid, limit);
     return rows.map((x) => {
       const o = { path: x.path, label: x.label, post: x.post, number: x.number, settled: !!x.fin };
-      if (x.fin) Object.assign(o, judge(x.number, { ai: x.ai, fin: JSON.parse(x.fin), win: JSON.parse(x.win) }));
+      if (x.fin) Object.assign(o, judge(x.number, { state: x.state, ai: x.ai, fin: JSON.parse(x.fin), win: JSON.parse(x.win) }));
       return o;
     });
   }

@@ -10,6 +10,7 @@ LEAGUE_URL（API のURL）が設定されているときだけ作る。一般公
 from __future__ import annotations
 
 import re
+import hashlib
 import json
 
 MIN_PICKS = 1  # ランキングに載る最少レース数（表示用。実際の判定は API 側：league/wrangler.toml の VS_MIN_PICKS）。いまは下限なし
@@ -244,7 +245,18 @@ def race_result(res: dict, nums) -> dict:
             win.append([int(str(w.get("combo")).strip()), int(w.get("yen"))])
         except (TypeError, ValueError):
             continue
-    state = "void" if void else "final" if win and fin else "pending"
+    # 着順と払戻は別々に届く。同着時は1着の全頭分がそろうまで待つ。
+    known = {"中止", "競走中止", "失格", "取消", "出走取消", "除外", "競走除外"}
+    def settled(number):
+        value = fin.get(str(number), "")
+        return value in known or bool(re.fullmatch(r"[1-9][0-9]*", value))
+
+    first = {n for n, f in fin.items() if f == "1"}
+    paid = {str(n) for n, _ in win}
+    complete = (bool(nums) and all(settled(n) for n in nums) and
+                bool(first) and first == paid and len(win) == len(paid) and
+                all(yen > 0 for _, yen in win))
+    state = "void" if void else "final" if complete else "pending"
     return {"state": state, "fin": fin, "win": win}
 
 
@@ -273,6 +285,8 @@ def game_data(by_date: dict, race_path, race_label, post_of, horses_of) -> tuple
                 pay = next((y for n, y in rc["win"] if str(n) == str(hon) and finish == "1"), 0)
                 m["ret"] += pay
                 m["hits"] += 1 if pay else 0
+            grading = [rc["state"], rc.get("fin"), rc.get("win"), rc["ai"]]
+            rc["revision"] = hashlib.sha256(json.dumps(grading, sort_keys=True).encode()).hexdigest()
             day[race_path(d, p)] = rc
         days[d] = day
     for m in ai.values():

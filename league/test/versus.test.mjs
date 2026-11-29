@@ -21,6 +21,13 @@ const race = (post, ai = 1, n = 8) => ({ post, nums: Array.from({ length: n }, (
 const result = (rc, order, pay, extra = {}) => ({ ...rc, fin: { ...Object.fromEntries(order.map((num, i) => [String(num), String(i + 1)])), ...extra }, win: pay ? [[order[0], pay]] : [] });
 const rejects = (fn, status) => assert.rejects(fn, (e) => e instanceof LeagueError && e.status === status);
 
+test("一部の払戻が届いても未確定の版は採点しない", () => {
+  for (const fin of [{1:"1",2:"1"}, {1:"1",2:"2",3:"-"}]) {
+    const result = judge(1, {state:"pending", fin, win:[[1,150]], ai:2});
+    assert.deepEqual(result, {counted:false, pending:true, finish:"1"});
+  }
+});
+
 test("名前：長さ・使えない名前・重複", async () => {
   const { vs, user } = make("2026-12-01T10:00");
   const a = await user(), b = await user();
@@ -128,4 +135,15 @@ test("出走後の中止・失格は双方100円の外れ、取消と未取得�
   assert.equal(judge(4,rc).counted,false); assert.equal(judge(1,{...rc,ai:4}).vs,null);
   assert.equal(judge(7,rc).pending,true);
   assert.equal(judge(2,{...rc,state:"void"}).counted,false);
+});
+
+test("全投票確定後の訂正と、着順後に届く払戻を再照合する",async()=>{
+ const {vs,days,at,user}=make("2026-12-05T09:00"); const path=P("05",1), uid=await user("読者名");
+ const rc=race("202612051100",1); days["20261205"]={[path]:rc}; await vs.pick(uid,path,1);
+ at("2026-12-05T11:10"); Object.assign(rc,{fin:{1:"1",2:"2"},win:[],state:"pending"});
+ await vs.settle(); assert.equal(vs.history(uid)[0].settled,false);
+ at("2026-12-05T11:20"); Object.assign(rc,{state:"final",win:[[1,340]],revision:"v1"});
+ await vs.settle(); assert.equal(vs.history(uid)[0].ret,340);
+ at("2026-12-05T11:31"); Object.assign(rc,{win:[[1,380]],revision:"v2"});
+ await vs.settle(); assert.equal(vs.history(uid)[0].ret,380);
 });
