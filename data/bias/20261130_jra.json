@@ -1,6 +1,6 @@
 {
  "date": "20261130",
- "updated": "2026-11-30 10:36",
+ "updated": "2026-11-30 10:41",
  "bias": {
   "東京ダ": {
    "judgement": "フラット・外",
@@ -11,6 +11,17 @@
    "front_share": 0.5,
    "inner_share": 0.0,
    "outer_share": 0.5,
+   "horses": 2
+  },
+  "東京芝": {
+   "judgement": "フラット・内",
+   "confidence": "弱",
+   "races": [
+    2
+   ],
+   "front_share": 0.5,
+   "inner_share": 0.5,
+   "outer_share": 0.0,
    "horses": 2
   }
  }
