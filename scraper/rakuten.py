@@ -39,7 +39,8 @@ def venue_lists(sess: PoliteSession, target: str) -> list[str]:
         ids |= {m for m in RACEID_RE.findall(html) if m.startswith(target)}
         if ids:
             break
-    return sorted({i[:16] + "00" for i in ids})
+    # 日付指定の一覧そのもの（<日付>0000000000）へのリンクは開催場ではないので除く（2026-11-30、トップに載り「レースIDが0件」で失敗扱いになった）
+    return sorted({i[:16] + "00" for i in ids if i[8:16] != "00000000"})
 
 
 def race_ids(sess: PoliteSession, target: str, venue_rid: str) -> list[str]:
