@@ -1,0 +1,138 @@
+{
+ "rows": [
+  {
+   "finish": "1",
+   "number": 5,
+   "name": "パイシャオピン",
+   "time": "1:36.3",
+   "margin": "",
+   "corners": "",
+   "last3f": null,
+   "popularity": 3
+  },
+  {
+   "finish": "2",
+   "number": 14,
+   "name": "ハクシンブライアン",
+   "time": "",
+   "margin": "クビ",
+   "corners": "",
+   "last3f": null,
+   "popularity": 2
+  },
+  {
+   "finish": "3",
+   "number": 6,
+   "name": "セントラルヴァレー",
+   "time": "",
+   "margin": "３ 1/2",
+   "corners": "",
+   "last3f": null,
+   "popularity": 14
+  },
+  {
+   "finish": "4",
+   "number": 3,
+   "name": "テイクオンミー",
+   "time": "",
+   "margin": "１／２",
+   "corners": "",
+   "last3f": null,
+   "popularity": 6
+  },
+  {
+   "finish": "5",
+   "number": 10,
+   "name": "ファンタイムギフト",
+   "time": "",
+   "margin": "クビ",
+   "corners": "",
+   "last3f": null,
+   "popularity": 13
+  }
+ ],
+ "payouts": {
+  "単勝": [
+   {
+    "combo": "5",
+    "yen": 620,
+    "pop": 3
+   }
+  ],
+  "複勝": [
+   {
+    "combo": "5",
+    "yen": 200,
+    "pop": 3
+   },
+   {
+    "combo": "14",
+    "yen": 170,
+    "pop": 2
+   },
+   {
+    "combo": "6",
+    "yen": 1130,
+    "pop": 14
+   }
+  ],
+  "枠連": [
+   {
+    "combo": "3-8",
+    "yen": 990,
+    "pop": 3
+   }
+  ],
+  "ワイド": [
+   {
+    "combo": "5-14",
+    "yen": 520,
+    "pop": 3
+   },
+   {
+    "combo": "5-6",
+    "yen": 3830,
+    "pop": 49
+   },
+   {
+    "combo": "6-14",
+    "yen": 4470,
+    "pop": 54
+   }
+  ],
+  "馬連": [
+   {
+    "combo": "5-14",
+    "yen": 1430,
+    "pop": 3
+   }
+  ],
+  "馬単": [
+   {
+    "combo": "5-14",
+    "yen": 3130,
+    "pop": 8
+   }
+  ],
+  "3連複": [
+   {
+    "combo": "5-6-14",
+    "yen": 23440,
+    "pop": 82
+   }
+  ],
+  "3連単": [
+   {
+    "combo": "5-14-6",
+    "yen": 115160,
+    "pop": 382
+   }
+  ]
+ },
+ "source": "jra",
+ "date": "20261130",
+ "venue_code": "05",
+ "race_no": 10,
+ "url": "/JRADB/accessS.html?CNAME=pw01sde0105202605091020261130/B7",
+ "title": "レース結果 JRA"
+}
