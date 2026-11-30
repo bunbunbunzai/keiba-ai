@@ -1,11 +1,1929 @@
 {
  "date": "20261202",
- "updated": "2026-12-01 08:18",
+ "updated": "2026-12-01 08:57",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
   "letdown": "前走で人気を裏切った人気薄",
   "aitop": "AIの評価点1位（◎ではない馬）"
  },
- "horses": []
+ "horses": [
+  {
+   "race_id": "202612022726190401",
+   "results_key": "202612022726190401",
+   "venue": "園田",
+   "race_no": 1,
+   "post_time": "10:40",
+   "number": 5,
+   "name": "リビングラヴ",
+   "types": [
+    "rebound"
+   ],
+   "gap_days": 27,
+   "last": {
+    "date": "2026-11-05",
+    "finish": 10,
+    "field": 10,
+    "popularity": 6
+   },
+   "odds": null,
+   "popularity": null
+  },
+  {
+   "race_id": "202612022726190401",
+   "results_key": "202612022726190401",
+   "venue": "園田",
+   "race_no": 1,
+   "post_time": "10:40",
+   "number": 6,
+   "name": "アストリット",
+   "types": [
+    "rebound"
+   ],
+   "gap_days": 20,
+   "last": {
+    "date": "2026-11-12",
+    "finish": 9,
+    "field": 10,
+    "popularity": 9
+   },
+   "odds": null,
+   "popularity": null
+  },
+  {
+   "race_id": "202612022726190401",
+   "results_key": "202612022726190401",
+   "venue": "園田",
+   "race_no": 1,
+   "post_time": "10:40",
+   "number": 7,
+   "name": "フィフスドア",
+   "types": [
+    "rebound"
+   ],
+   "gap_days": 12,
+   "last": {
+    "date": "2026-11-20",
+    "finish": 6,
+    "field": 8,
+    "popularity": 3
+   },
+   "odds": null,
+   "popularity": null
+  },
+  {
+   "race_id": "202612022726190401",
+   "results_key": "202612022726190401",
+   "venue": "園田",
+   "race_no": 1,
+   "post_time": "10:40",
+   "number": 8,
+   "name": "ラブユーサクラ",
+   "types": [
+    "rebound"
+   ],
+   "gap_days": 20,
+   "last": {
+    "date": "2026-11-12",
+    "finish": 7,
+    "field": 10,
+    "popularity": 4
+   },
+   "odds": null,
+   "popularity": null
+  },
+  {
+   "race_id": "202612022726190402",
+   "results_key": "202612022726190402",
+   "venue": "園田",
+   "race_no": 2,
+   "post_time": "11:10",
+   "number": 7,
+   "name": "ヴィヴラガレット",
+   "types": [
+    "layoff"
+   ],
+   "gap_days": 145,
+   "last": {
+    "date": "2026-07-10",
+    "finish": 4,
+    "field": 10,
+    "popularity": 1
+   },
+   "odds": null,
+   "popularity": null
+  },
+  {
+   "race_id": "202612022320130403",
+   "results_key": "202612022320130403",
+   "venue": "笠松",
+   "race_no": 3,
+   "post_time": "11:30",
+   "number": 5,
+   "name": "シャトーベスト",
+   "types": [
+    "layoff"
+   ],
+   "gap_days": 113,
+   "last": {
+    "date": "2026-08-11",
+    "finish": 6,
+    "field": 9,
+    "popularity": 6
+   },
+   "odds": null,
+   "popularity": null
+  },
+  {
+   "race_id": "202612022320130403",
+   "results_key": "202612022320130403",
+   "venue": "笠松",
+   "race_no": 3,
+   "post_time": "11:30",
+   "number": 6,
+   "name": "コスモリコリス",
+   "types": [
+    "layoff"
+   ],
+   "gap_days": 409,
+   "last": {
+    "date": "2025-10-19",
+    "finish": 7,
+    "field": 16,
+    "popularity": 15
+   },
+   "odds": null,
+   "popularity": null
+  },
+  {
+   "race_id": "202612022320130403",
+   "results_key": "202612022320130403",
+   "venue": "笠松",
+   "race_no": 3,
+   "post_time": "11:30",
+   "number": 9,
+   "name": "ハッピースーニャ",
+   "types": [
+    "layoff"
+   ],
+   "gap_days": 150,
+   "last": {
+    "date": "2026-07-05",
+    "finish": 8,
+    "field": 15,
+    "popularity": 4
+   },
+   "odds": null,
+   "popularity": null
+  },
+  {
+   "race_id": "202612022320130403",
+   "results_key": "202612022320130403",
+   "venue": "笠松",
+   "race_no": 3,
+   "post_time": "11:30",
+   "number": 12,
+   "name": "ニッパーズ",
+   "types": [
+    "layoff"
+   ],
+   "gap_days": 479,
+   "last": {
+    "date": "2025-08-10",
+    "finish": 8,
+    "field": 15,
+    "popularity": 5
+   },
+   "odds": null,
+   "popularity": null
+  },
+  {
+   "race_id": "202612022726190403",
+   "results_key": "202612022726190403",
+   "venue": "園田",
+   "race_no": 3,
+   "post_time": "11:40",
+   "number": 9,
+   "name": "シンガタマコト",
+   "types": [
+    "layoff"
+   ],
+   "gap_days": 93,
+   "last": {
+    "date": "2026-08-31",
+    "finish": 6,
+    "field": 6,
+    "popularity": null
+   },
+   "odds": null,
+   "popularity": null
+  },
+  {
+   "race_id": "202612022726190403",
+   "results_key": "202612022726190403",
+   "venue": "園田",
+   "race_no": 3,
+   "post_time": "11:40",
+   "number": 12,
+   "name": "モーニングファイト",
+   "types": [
+    "layoff"
+   ],
+   "gap_days": 110,
+   "last": {
+    "date": "2026-08-14",
+    "finish": 6,
+    "field": 7,
+    "popularity": 7
+   },
+   "odds": null,
+   "popularity": null
+  },
+  {
+   "race_id": "202612022320130404",
+   "results_key": "202612022320130404",
+   "venue": "笠松",
+   "race_no": 4,
+   "post_time": "12:00",
+   "number": 4,
+   "name": "プリンセスリッカ",
+   "types": [
+    "rebound"
+   ],
+   "gap_days": 14,
+   "last": {
+    "date": "2026-11-18",
+    "finish": 7,
+    "field": 10,
+    "popularity": 7
+   },
+   "odds": null,
+   "popularity": null
+  },
+  {
+   "race_id": "202612022726190404",
+   "results_key": "202612022726190404",
+   "venue": "園田",
+   "race_no": 4,
+   "post_time": "12:10",
+   "number": 1,
+   "name": "アルカイック",
+   "types": [
+    "layoff"
+   ],
+   "gap_days": 104,
+   "last": {
+    "date": "2026-08-20",
+    "finish": 6,
+    "field": 10,
+    "popularity": 5
+   },
+   "odds": null,
+   "popularity": null
+  },
+  {
+   "race_id": "202612022726190404",
+   "results_key": "202612022726190404",
+   "venue": "園田",
+   "race_no": 4,
+   "post_time": "12:10",
+   "number": 3,
+   "name": "ヴィクトリーアイ",
+   "types": [
+    "rebound"
+   ],
+   "gap_days": 41,
+   "last": {
+    "date": "2026-10-22",
+    "finish": 8,
+    "field": 11,
+    "popularity": 10
+   },
+   "odds": null,
+   "popularity": null
+  },
+  {
+   "race_id": "202612022726190404",
+   "results_key": "202612022726190404",
+   "venue": "園田",
+   "race_no": 4,
+   "post_time": "12:10",
+   "number": 8,
+   "name": "マジェンカ",
+   "types": [
+    "layoff"
+   ],
+   "gap_days": 139,
+   "last": {
+    "date": "2026-07-16",
+    "finish": 4,
+    "field": 10,
+    "popularity": 9
+   },
+   "odds": null,
+   "popularity": null
+  },
+  {
+   "race_id": "202612022320130405",
+   "results_key": "202612022320130405",
+   "venue": "笠松",
+   "race_no": 5,
+   "post_time": "12:30",
+   "number": 1,
+   "name": "スペシャライト",
+   "types": [
+    "rebound"
+   ],
+   "gap_days": 30,
+   "last": {
+    "date": "2026-11-02",
+    "finish": 11,
+    "field": 12,
+    "popularity": 7
+   },
+   "odds": null,
+   "popularity": null
+  },
+  {
+   "race_id": "202612022320130405",
+   "results_key": "202612022320130405",
+   "venue": "笠松",
+   "race_no": 5,
+   "post_time": "12:30",
+   "number": 5,
+   "name": "ブルーチース",
+   "types": [
+    "layoff",
+    "rebound"
+   ],
+   "gap_days": 159,
+   "last": {
+    "date": "2026-06-26",
+    "finish": 8,
+    "field": 8,
+    "popularity": 1
+   },
+   "odds": null,
+   "popularity": null
+  },
+  {
+   "race_id": "202612022726190405",
+   "results_key": "202612022726190405",
+   "venue": "園田",
+   "race_no": 5,
+   "post_time": "12:40",
+   "number": 1,
+   "name": "ハイラブエナン",
+   "types": [
+    "rebound"
+   ],
+   "gap_days": 14,
+   "last": {
+    "date": "2026-11-18",
+    "finish": 10,
+    "field": 10,
+    "popularity": 9
+   },
+   "odds": null,
+   "popularity": null
+  },
+  {
+   "race_id": "202612022726190405",
+   "results_key": "202612022726190405",
+   "venue": "園田",
+   "race_no": 5,
+   "post_time": "12:40",
+   "number": 2,
+   "name": "ルクスディグニティ",
+   "types": [
+    "rebound"
+   ],
+   "gap_days": 19,
+   "last": {
+    "date": "2026-11-13",
+    "finish": 9,
+    "field": 11,
+    "popularity": 4
+   },
+   "odds": null,
+   "popularity": null
+  },
+  {
+   "race_id": "202612022726190405",
+   "results_key": "202612022726190405",
+   "venue": "園田",
+   "race_no": 5,
+   "post_time": "12:40",
+   "number": 6,
+   "name": "パトロールラン",
+   "types": [
+    "rebound"
+   ],
+   "gap_days": 19,
+   "last": {
+    "date": "2026-11-13",
+    "finish": 8,
+    "field": 9,
+    "popularity": 7
+   },
+   "odds": null,
+   "popularity": null
+  },
+  {
+   "race_id": "202612022726190405",
+   "results_key": "202612022726190405",
+   "venue": "園田",
+   "race_no": 5,
+   "post_time": "12:40",
+   "number": 8,
+   "name": "パフオブウインド",
+   "types": [
+    "rebound"
+   ],
+   "gap_days": 20,
+   "last": {
+    "date": "2026-11-12",
+    "finish": 7,
+    "field": 10,
+    "popularity": 7
+   },
+   "odds": null,
+   "popularity": null
+  },
+  {
+   "race_id": "202612022320130406",
+   "results_key": "202612022320130406",
+   "venue": "笠松",
+   "race_no": 6,
+   "post_time": "13:00",
+   "number": 7,
+   "name": "チュッカ",
+   "types": [
+    "rebound"
+   ],
+   "gap_days": 14,
+   "last": {
+    "date": "2026-11-18",
+    "finish": 8,
+    "field": 10,
+    "popularity": 10
+   },
+   "odds": null,
+   "popularity": null
+  },
+  {
+   "race_id": "202612022726190406",
+   "results_key": "202612022726190406",
+   "venue": "園田",
+   "race_no": 6,
+   "post_time": "13:10",
+   "number": 4,
+   "name": "ウエルカムキリシマ",
+   "types": [
+    "layoff"
+   ],
+   "gap_days": 104,
+   "last": {
+    "date": "2026-08-20",
+    "finish": 2,
+    "field": 10,
+    "popularity": 1
+   },
+   "odds": null,
+   "popularity": null
+  },
+  {
+   "race_id": "202612022726190406",
+   "results_key": "202612022726190406",
+   "venue": "園田",
+   "race_no": 6,
+   "post_time": "13:10",
+   "number": 5,
+   "name": "イトハマー",
+   "types": [
+    "layoff"
+   ],
+   "gap_days": 224,
+   "last": {
+    "date": "2026-04-22",
+    "finish": 4,
+    "field": 12,
+    "popularity": 4
+   },
+   "odds": null,
+   "popularity": null
+  },
+  {
+   "race_id": "202612022726190406",
+   "results_key": "202612022726190406",
+   "venue": "園田",
+   "race_no": 6,
+   "post_time": "13:10",
+   "number": 9,
+   "name": "シャンディエン",
+   "types": [
+    "rebound"
+   ],
+   "gap_days": 27,
+   "last": {
+    "date": "2026-11-05",
+    "finish": 11,
+    "field": 12,
+    "popularity": 6
+   },
+   "odds": null,
+   "popularity": null
+  },
+  {
+   "race_id": "202612022726190406",
+   "results_key": "202612022726190406",
+   "venue": "園田",
+   "race_no": 6,
+   "post_time": "13:10",
+   "number": 11,
+   "name": "カムバルアタ",
+   "types": [
+    "layoff"
+   ],
+   "gap_days": 278,
+   "last": {
+    "date": "2026-02-27",
+    "finish": null,
+    "field": 11,
+    "popularity": null
+   },
+   "odds": null,
+   "popularity": null
+  },
+  {
+   "race_id": "202612022320130407",
+   "results_key": "202612022320130407",
+   "venue": "笠松",
+   "race_no": 7,
+   "post_time": "13:30",
+   "number": 5,
+   "name": "リオハリソンメリー",
+   "types": [
+    "layoff"
+   ],
+   "gap_days": 130,
+   "last": {
+    "date": "2026-07-25",
+    "finish": 5,
+    "field": 18,
+    "popularity": 6
+   },
+   "odds": null,
+   "popularity": null
+  },
+  {
+   "race_id": "202612022320130407",
+   "results_key": "202612022320130407",
+   "venue": "笠松",
+   "race_no": 7,
+   "post_time": "13:30",
+   "number": 8,
+   "name": "タマモシルエット",
+   "types": [
+    "layoff"
+   ],
+   "gap_days": 93,
+   "last": {
+    "date": "2026-08-31",
+    "finish": 6,
+    "field": 11,
+    "popularity": 6
+   },
+   "odds": null,
+   "popularity": null
+  },
+  {
+   "race_id": "202612022726190407",
+   "results_key": "202612022726190407",
+   "venue": "園田",
+   "race_no": 7,
+   "post_time": "13:40",
+   "number": 2,
+   "name": "クールブリエ",
+   "types": [
+    "rebound"
+   ],
+   "gap_days": 21,
+   "last": {
+    "date": "2026-11-11",
+    "finish": 7,
+    "field": 9,
+    "popularity": 9
+   },
+   "odds": null,
+   "popularity": null
+  },
+  {
+   "race_id": "202612022726190407",
+   "results_key": "202612022726190407",
+   "venue": "園田",
+   "race_no": 7,
+   "post_time": "13:40",
+   "number": 5,
+   "name": "ギャラン",
+   "types": [
+    "rebound"
+   ],
+   "gap_days": 14,
+   "last": {
+    "date": "2026-11-18",
+    "finish": 7,
+    "field": 10,
+    "popularity": 5
+   },
+   "odds": null,
+   "popularity": null
+  },
+  {
+   "race_id": "202612022726190407",
+   "results_key": "202612022726190407",
+   "venue": "園田",
+   "race_no": 7,
+   "post_time": "13:40",
+   "number": 8,
+   "name": "ブルヴェール",
+   "types": [
+    "rebound"
+   ],
+   "gap_days": 19,
+   "last": {
+    "date": "2026-11-13",
+    "finish": 10,
+    "field": 11,
+    "popularity": 11
+   },
+   "odds": null,
+   "popularity": null
+  },
+  {
+   "race_id": "202612022320130408",
+   "results_key": "202612022320130408",
+   "venue": "笠松",
+   "race_no": 8,
+   "post_time": "14:00",
+   "number": 6,
+   "name": "ヤングジャガー",
+   "types": [
+    "rebound"
+   ],
+   "gap_days": 83,
+   "last": {
+    "date": "2026-09-10",
+    "finish": 5,
+    "field": 7,
+    "popularity": 3
+   },
+   "odds": null,
+   "popularity": null
+  },
+  {
+   "race_id": "202612022320130408",
+   "results_key": "202612022320130408",
+   "venue": "笠松",
+   "race_no": 8,
+   "post_time": "14:00",
+   "number": 7,
+   "name": "オーケーサイン",
+   "types": [
+    "rebound"
+   ],
+   "gap_days": 14,
+   "last": {
+    "date": "2026-11-18",
+    "finish": 9,
+    "field": 12,
+    "popularity": 12
+   },
+   "odds": null,
+   "popularity": null
+  },
+  {
+   "race_id": "202612022320130408",
+   "results_key": "202612022320130408",
+   "venue": "笠松",
+   "race_no": 8,
+   "post_time": "14:00",
+   "number": 8,
+   "name": "エイシンイーネン",
+   "types": [
+    "rebound"
+   ],
+   "gap_days": 14,
+   "last": {
+    "date": "2026-11-18",
+    "finish": 12,
+    "field": 12,
+    "popularity": 6
+   },
+   "odds": null,
+   "popularity": null
+  },
+  {
+   "race_id": "202612022726190408",
+   "results_key": "202612022726190408",
+   "venue": "園田",
+   "race_no": 8,
+   "post_time": "14:10",
+   "number": 3,
+   "name": "ウィリデシルバ",
+   "types": [
+    "rebound"
+   ],
+   "gap_days": 19,
+   "last": {
+    "date": "2026-11-13",
+    "finish": 11,
+    "field": 11,
+    "popularity": 9
+   },
+   "odds": null,
+   "popularity": null
+  },
+  {
+   "race_id": "202612022726190408",
+   "results_key": "202612022726190408",
+   "venue": "園田",
+   "race_no": 8,
+   "post_time": "14:10",
+   "number": 4,
+   "name": "エイシンニンバス",
+   "types": [
+    "rebound"
+   ],
+   "gap_days": 14,
+   "last": {
+    "date": "2026-11-18",
+    "finish": 9,
+    "field": 10,
+    "popularity": 10
+   },
+   "odds": null,
+   "popularity": null
+  },
+  {
+   "race_id": "202612022726190408",
+   "results_key": "202612022726190408",
+   "venue": "園田",
+   "race_no": 8,
+   "post_time": "14:10",
+   "number": 8,
+   "name": "モノノケ",
+   "types": [
+    "layoff",
+    "rebound"
+   ],
+   "gap_days": 94,
+   "last": {
+    "date": "2026-08-30",
+    "finish": 13,
+    "field": 14,
+    "popularity": 11
+   },
+   "odds": null,
+   "popularity": null
+  },
+  {
+   "race_id": "202612022015130301",
+   "results_key": "202612022015130301",
+   "venue": "大井",
+   "race_no": 1,
+   "post_time": "14:30",
+   "number": 4,
+   "name": "ラグーンドリーム",
+   "types": [
+    "layoff"
+   ],
+   "gap_days": 108,
+   "last": {
+    "date": "2026-08-16",
+    "finish": 2,
+    "field": 10,
+    "popularity": null
+   },
+   "odds": null,
+   "popularity": null
+  },
+  {
+   "race_id": "202612022320130409",
+   "results_key": "202612022320130409",
+   "venue": "笠松",
+   "race_no": 9,
+   "post_time": "14:35",
+   "number": 1,
+   "name": "ウィステリアベル",
+   "types": [
+    "rebound"
+   ],
+   "gap_days": 30,
+   "last": {
+    "date": "2026-11-02",
+    "finish": 11,
+    "field": 12,
+    "popularity": 4
+   },
+   "odds": null,
+   "popularity": null
+  },
+  {
+   "race_id": "202612022320130409",
+   "results_key": "202612022320130409",
+   "venue": "笠松",
+   "race_no": 9,
+   "post_time": "14:35",
+   "number": 6,
+   "name": "エイシンディアマン",
+   "types": [
+    "layoff"
+   ],
+   "gap_days": 150,
+   "last": {
+    "date": "2026-07-05",
+    "finish": null,
+    "field": 11,
+    "popularity": null
+   },
+   "odds": null,
+   "popularity": null
+  },
+  {
+   "race_id": "202612022320130409",
+   "results_key": "202612022320130409",
+   "venue": "笠松",
+   "race_no": 9,
+   "post_time": "14:35",
+   "number": 10,
+   "name": "チュウワノキセキ",
+   "types": [
+    "layoff"
+   ],
+   "gap_days": 159,
+   "last": {
+    "date": "2026-06-26",
+    "finish": 6,
+    "field": 8,
+    "popularity": 3
+   },
+   "odds": null,
+   "popularity": null
+  },
+  {
+   "race_id": "202612022320130409",
+   "results_key": "202612022320130409",
+   "venue": "笠松",
+   "race_no": 9,
+   "post_time": "14:35",
+   "number": 12,
+   "name": "ユイノオトシアナ",
+   "types": [
+    "rebound"
+   ],
+   "gap_days": 14,
+   "last": {
+    "date": "2026-11-18",
+    "finish": 9,
+    "field": 10,
+    "popularity": 9
+   },
+   "odds": null,
+   "popularity": null
+  },
+  {
+   "race_id": "202612022726190409",
+   "results_key": "202612022726190409",
+   "venue": "園田",
+   "race_no": 9,
+   "post_time": "14:45",
+   "number": 5,
+   "name": "クインズノヴァ",
+   "types": [
+    "layoff"
+   ],
+   "gap_days": 147,
+   "last": {
+    "date": "2026-07-08",
+    "finish": 1,
+    "field": 10,
+    "popularity": 1
+   },
+   "odds": null,
+   "popularity": null
+  },
+  {
+   "race_id": "202612022726190409",
+   "results_key": "202612022726190409",
+   "venue": "園田",
+   "race_no": 9,
+   "post_time": "14:45",
+   "number": 6,
+   "name": "クリノクーチャン",
+   "types": [
+    "layoff"
+   ],
+   "gap_days": 104,
+   "last": {
+    "date": "2026-08-20",
+    "finish": 2,
+    "field": 12,
+    "popularity": 8
+   },
+   "odds": null,
+   "popularity": null
+  },
+  {
+   "race_id": "202612022726190409",
+   "results_key": "202612022726190409",
+   "venue": "園田",
+   "race_no": 9,
+   "post_time": "14:45",
+   "number": 8,
+   "name": "タイムレスラブ",
+   "types": [
+    "rebound"
+   ],
+   "gap_days": 21,
+   "last": {
+    "date": "2026-11-11",
+    "finish": 7,
+    "field": 8,
+    "popularity": 5
+   },
+   "odds": null,
+   "popularity": null
+  },
+  {
+   "race_id": "202612022015130302",
+   "results_key": "202612022015130302",
+   "venue": "大井",
+   "race_no": 2,
+   "post_time": "15:02",
+   "number": 6,
+   "name": "レモンサワー",
+   "types": [
+    "layoff",
+    "rebound"
+   ],
+   "gap_days": 97,
+   "last": {
+    "date": "2026-08-27",
+    "finish": 6,
+    "field": 8,
+    "popularity": null
+   },
+   "odds": null,
+   "popularity": null
+  },
+  {
+   "race_id": "202612022320130410",
+   "results_key": "202612022320130410",
+   "venue": "笠松",
+   "race_no": 10,
+   "post_time": "15:10",
+   "number": 2,
+   "name": "キングオブワールド",
+   "types": [
+    "rebound"
+   ],
+   "gap_days": 14,
+   "last": {
+    "date": "2026-11-18",
+    "finish": 7,
+    "field": 10,
+    "popularity": 1
+   },
+   "odds": null,
+   "popularity": null
+  },
+  {
+   "race_id": "202612022320130410",
+   "results_key": "202612022320130410",
+   "venue": "笠松",
+   "race_no": 10,
+   "post_time": "15:10",
+   "number": 9,
+   "name": "ヨーコマイラヴ",
+   "types": [
+    "rebound"
+   ],
+   "gap_days": 30,
+   "last": {
+    "date": "2026-11-02",
+    "finish": 9,
+    "field": 12,
+    "popularity": 5
+   },
+   "odds": null,
+   "popularity": null
+  },
+  {
+   "race_id": "202612022726190410",
+   "results_key": "202612022726190410",
+   "venue": "園田",
+   "race_no": 10,
+   "post_time": "15:20",
+   "number": 1,
+   "name": "チェリカ",
+   "types": [
+    "layoff"
+   ],
+   "gap_days": 110,
+   "last": {
+    "date": "2026-08-14",
+    "finish": 3,
+    "field": 12,
+    "popularity": 6
+   },
+   "odds": null,
+   "popularity": null
+  },
+  {
+   "race_id": "202612022726190410",
+   "results_key": "202612022726190410",
+   "venue": "園田",
+   "race_no": 10,
+   "post_time": "15:20",
+   "number": 7,
+   "name": "レヴァントリ",
+   "types": [
+    "rebound"
+   ],
+   "gap_days": 14,
+   "last": {
+    "date": "2026-11-18",
+    "finish": 8,
+    "field": 11,
+    "popularity": 6
+   },
+   "odds": null,
+   "popularity": null
+  },
+  {
+   "race_id": "202612022726190410",
+   "results_key": "202612022726190410",
+   "venue": "園田",
+   "race_no": 10,
+   "post_time": "15:20",
+   "number": 9,
+   "name": "メリーセンス",
+   "types": [
+    "rebound"
+   ],
+   "gap_days": 26,
+   "last": {
+    "date": "2026-11-06",
+    "finish": 10,
+    "field": 11,
+    "popularity": 10
+   },
+   "odds": null,
+   "popularity": null
+  },
+  {
+   "race_id": "202612022015130303",
+   "results_key": "202612022015130303",
+   "venue": "大井",
+   "race_no": 3,
+   "post_time": "15:35",
+   "number": 2,
+   "name": "ダイワカレンシチー",
+   "types": [
+    "rebound"
+   ],
+   "gap_days": 12,
+   "last": {
+    "date": "2026-11-20",
+    "finish": 10,
+    "field": 11,
+    "popularity": null
+   },
+   "odds": null,
+   "popularity": null
+  },
+  {
+   "race_id": "202612022015130303",
+   "results_key": "202612022015130303",
+   "venue": "大井",
+   "race_no": 3,
+   "post_time": "15:35",
+   "number": 4,
+   "name": "レディオガール",
+   "types": [
+    "rebound"
+   ],
+   "gap_days": 12,
+   "last": {
+    "date": "2026-11-20",
+    "finish": 8,
+    "field": 11,
+    "popularity": null
+   },
+   "odds": null,
+   "popularity": null
+  },
+  {
+   "race_id": "202612022320130411",
+   "results_key": "202612022320130411",
+   "venue": "笠松",
+   "race_no": 11,
+   "post_time": "15:45",
+   "number": 1,
+   "name": "ファセット",
+   "types": [
+    "rebound"
+   ],
+   "gap_days": 14,
+   "last": {
+    "date": "2026-11-18",
+    "finish": 9,
+    "field": 10,
+    "popularity": 3
+   },
+   "odds": null,
+   "popularity": null
+  },
+  {
+   "race_id": "202612022320130411",
+   "results_key": "202612022320130411",
+   "venue": "笠松",
+   "race_no": 11,
+   "post_time": "15:45",
+   "number": 2,
+   "name": "シャトーペリオット",
+   "types": [
+    "rebound"
+   ],
+   "gap_days": 30,
+   "last": {
+    "date": "2026-11-02",
+    "finish": 8,
+    "field": 11,
+    "popularity": 7
+   },
+   "odds": null,
+   "popularity": null
+  },
+  {
+   "race_id": "202612022320130411",
+   "results_key": "202612022320130411",
+   "venue": "笠松",
+   "race_no": 11,
+   "post_time": "15:45",
+   "number": 3,
+   "name": "エンブレイスメント",
+   "types": [
+    "rebound"
+   ],
+   "gap_days": 14,
+   "last": {
+    "date": "2026-11-18",
+    "finish": 8,
+    "field": 10,
+    "popularity": 8
+   },
+   "odds": null,
+   "popularity": null
+  },
+  {
+   "race_id": "202612022320130411",
+   "results_key": "202612022320130411",
+   "venue": "笠松",
+   "race_no": 11,
+   "post_time": "15:45",
+   "number": 9,
+   "name": "バレオリア",
+   "types": [
+    "layoff"
+   ],
+   "gap_days": 111,
+   "last": {
+    "date": "2026-08-13",
+    "finish": 1,
+    "field": 7,
+    "popularity": 4
+   },
+   "odds": null,
+   "popularity": null
+  },
+  {
+   "race_id": "202612022015130304",
+   "results_key": "202612022015130304",
+   "venue": "大井",
+   "race_no": 4,
+   "post_time": "16:07",
+   "number": 5,
+   "name": "クォンタムビット",
+   "types": [
+    "layoff"
+   ],
+   "gap_days": 92,
+   "last": {
+    "date": "2026-09-01",
+    "finish": 1,
+    "field": 12,
+    "popularity": null
+   },
+   "odds": null,
+   "popularity": null
+  },
+  {
+   "race_id": "202612022015130304",
+   "results_key": "202612022015130304",
+   "venue": "大井",
+   "race_no": 4,
+   "post_time": "16:07",
+   "number": 12,
+   "name": "ブラックレッド",
+   "types": [
+    "rebound"
+   ],
+   "gap_days": 14,
+   "last": {
+    "date": "2026-11-18",
+    "finish": 10,
+    "field": 11,
+    "popularity": null
+   },
+   "odds": null,
+   "popularity": null
+  },
+  {
+   "race_id": "202612022320130412",
+   "results_key": "202612022320130412",
+   "venue": "笠松",
+   "race_no": 12,
+   "post_time": "16:15",
+   "number": 2,
+   "name": "スマートテンペスト",
+   "types": [
+    "rebound"
+   ],
+   "gap_days": 14,
+   "last": {
+    "date": "2026-11-18",
+    "finish": 11,
+    "field": 12,
+    "popularity": 9
+   },
+   "odds": null,
+   "popularity": null
+  },
+  {
+   "race_id": "202612022320130412",
+   "results_key": "202612022320130412",
+   "venue": "笠松",
+   "race_no": 12,
+   "post_time": "16:15",
+   "number": 8,
+   "name": "リュクスウォリアー",
+   "types": [
+    "rebound"
+   ],
+   "gap_days": 14,
+   "last": {
+    "date": "2026-11-18",
+    "finish": 12,
+    "field": 12,
+    "popularity": 1
+   },
+   "odds": null,
+   "popularity": null
+  },
+  {
+   "race_id": "202612022320130412",
+   "results_key": "202612022320130412",
+   "venue": "笠松",
+   "race_no": 12,
+   "post_time": "16:15",
+   "number": 9,
+   "name": "ホーリーホック",
+   "types": [
+    "rebound"
+   ],
+   "gap_days": 14,
+   "last": {
+    "date": "2026-11-18",
+    "finish": 9,
+    "field": 12,
+    "popularity": 10
+   },
+   "odds": null,
+   "popularity": null
+  },
+  {
+   "race_id": "202612022320130412",
+   "results_key": "202612022320130412",
+   "venue": "笠松",
+   "race_no": 12,
+   "post_time": "16:15",
+   "number": 10,
+   "name": "ホームランバッター",
+   "types": [
+    "rebound"
+   ],
+   "gap_days": 14,
+   "last": {
+    "date": "2026-11-18",
+    "finish": 10,
+    "field": 12,
+    "popularity": 3
+   },
+   "odds": null,
+   "popularity": null
+  },
+  {
+   "race_id": "202612022320130412",
+   "results_key": "202612022320130412",
+   "venue": "笠松",
+   "race_no": 12,
+   "post_time": "16:15",
+   "number": 11,
+   "name": "モズパシュート",
+   "types": [
+    "rebound"
+   ],
+   "gap_days": 71,
+   "last": {
+    "date": "2026-09-22",
+    "finish": 12,
+    "field": 12,
+    "popularity": 4
+   },
+   "odds": null,
+   "popularity": null
+  },
+  {
+   "race_id": "202612022015130305",
+   "results_key": "202612022015130305",
+   "venue": "大井",
+   "race_no": 5,
+   "post_time": "16:40",
+   "number": 6,
+   "name": "レディヴィクトリア",
+   "types": [
+    "layoff"
+   ],
+   "gap_days": 91,
+   "last": {
+    "date": "2026-09-02",
+    "finish": 12,
+    "field": 15,
+    "popularity": null
+   },
+   "odds": null,
+   "popularity": null
+  },
+  {
+   "race_id": "202612022015130305",
+   "results_key": "202612022015130305",
+   "venue": "大井",
+   "race_no": 5,
+   "post_time": "16:40",
+   "number": 7,
+   "name": "ピューナー",
+   "types": [
+    "layoff",
+    "rebound"
+   ],
+   "gap_days": 132,
+   "last": {
+    "date": "2026-07-23",
+    "finish": 9,
+    "field": 9,
+    "popularity": null
+   },
+   "odds": null,
+   "popularity": null
+  },
+  {
+   "race_id": "202612022015130305",
+   "results_key": "202612022015130305",
+   "venue": "大井",
+   "race_no": 5,
+   "post_time": "16:40",
+   "number": 9,
+   "name": "エスクラス",
+   "types": [
+    "rebound"
+   ],
+   "gap_days": 75,
+   "last": {
+    "date": "2026-09-18",
+    "finish": 9,
+    "field": 12,
+    "popularity": null
+   },
+   "odds": null,
+   "popularity": null
+  },
+  {
+   "race_id": "202612022015130306",
+   "results_key": "202612022015130306",
+   "venue": "大井",
+   "race_no": 6,
+   "post_time": "17:12",
+   "number": 1,
+   "name": "ニシノモリミチ",
+   "types": [
+    "rebound"
+   ],
+   "gap_days": 87,
+   "last": {
+    "date": "2026-09-06",
+    "finish": 14,
+    "field": 14,
+    "popularity": 10
+   },
+   "odds": null,
+   "popularity": null
+  },
+  {
+   "race_id": "202612022015130306",
+   "results_key": "202612022015130306",
+   "venue": "大井",
+   "race_no": 6,
+   "post_time": "17:12",
+   "number": 5,
+   "name": "リアンフォール",
+   "types": [
+    "rebound"
+   ],
+   "gap_days": 14,
+   "last": {
+    "date": "2026-11-18",
+    "finish": 11,
+    "field": 12,
+    "popularity": null
+   },
+   "odds": null,
+   "popularity": null
+  },
+  {
+   "race_id": "202612022015130306",
+   "results_key": "202612022015130306",
+   "venue": "大井",
+   "race_no": 6,
+   "post_time": "17:12",
+   "number": 9,
+   "name": "ルセルマンダムール",
+   "types": [
+    "rebound"
+   ],
+   "gap_days": 14,
+   "last": {
+    "date": "2026-11-18",
+    "finish": 10,
+    "field": 12,
+    "popularity": null
+   },
+   "odds": null,
+   "popularity": null
+  },
+  {
+   "race_id": "202612022015130306",
+   "results_key": "202612022015130306",
+   "venue": "大井",
+   "race_no": 6,
+   "post_time": "17:12",
+   "number": 10,
+   "name": "ワインダークシー",
+   "types": [
+    "rebound"
+   ],
+   "gap_days": 12,
+   "last": {
+    "date": "2026-11-20",
+    "finish": 11,
+    "field": 11,
+    "popularity": null
+   },
+   "odds": null,
+   "popularity": null
+  },
+  {
+   "race_id": "202612022015130307",
+   "results_key": "202612022015130307",
+   "venue": "大井",
+   "race_no": 7,
+   "post_time": "17:45",
+   "number": 2,
+   "name": "サクハル",
+   "types": [
+    "layoff"
+   ],
+   "gap_days": 156,
+   "last": {
+    "date": "2026-06-29",
+    "finish": 5,
+    "field": 11,
+    "popularity": null
+   },
+   "odds": null,
+   "popularity": null
+  },
+  {
+   "race_id": "202612022015130307",
+   "results_key": "202612022015130307",
+   "venue": "大井",
+   "race_no": 7,
+   "post_time": "17:45",
+   "number": 5,
+   "name": "シャドウキャッスル",
+   "types": [
+    "rebound"
+   ],
+   "gap_days": 12,
+   "last": {
+    "date": "2026-11-20",
+    "finish": 11,
+    "field": 14,
+    "popularity": null
+   },
+   "odds": null,
+   "popularity": null
+  },
+  {
+   "race_id": "202612022015130307",
+   "results_key": "202612022015130307",
+   "venue": "大井",
+   "race_no": 7,
+   "post_time": "17:45",
+   "number": 8,
+   "name": "ラーナローザ",
+   "types": [
+    "layoff",
+    "rebound"
+   ],
+   "gap_days": 143,
+   "last": {
+    "date": "2026-07-12",
+    "finish": 11,
+    "field": 16,
+    "popularity": 6
+   },
+   "odds": null,
+   "popularity": null
+  },
+  {
+   "race_id": "202612022015130307",
+   "results_key": "202612022015130307",
+   "venue": "大井",
+   "race_no": 7,
+   "post_time": "17:45",
+   "number": 9,
+   "name": "アジアジェニファー",
+   "types": [
+    "rebound"
+   ],
+   "gap_days": 12,
+   "last": {
+    "date": "2026-11-20",
+    "finish": 12,
+    "field": 14,
+    "popularity": null
+   },
+   "odds": null,
+   "popularity": null
+  },
+  {
+   "race_id": "202612022015130308",
+   "results_key": "202612022015130308",
+   "venue": "大井",
+   "race_no": 8,
+   "post_time": "18:20",
+   "number": 1,
+   "name": "ホーナー",
+   "types": [
+    "rebound"
+   ],
+   "gap_days": 71,
+   "last": {
+    "date": "2026-09-22",
+    "finish": 12,
+    "field": 14,
+    "popularity": 8
+   },
+   "odds": null,
+   "popularity": null
+  },
+  {
+   "race_id": "202612022015130308",
+   "results_key": "202612022015130308",
+   "venue": "大井",
+   "race_no": 8,
+   "post_time": "18:20",
+   "number": 3,
+   "name": "ニジノカナタニ",
+   "types": [
+    "layoff",
+    "rebound"
+   ],
+   "gap_days": 91,
+   "last": {
+    "date": "2026-09-02",
+    "finish": 12,
+    "field": 13,
+    "popularity": null
+   },
+   "odds": null,
+   "popularity": null
+  },
+  {
+   "race_id": "202612022015130308",
+   "results_key": "202612022015130308",
+   "venue": "大井",
+   "race_no": 8,
+   "post_time": "18:20",
+   "number": 8,
+   "name": "ボラボラフレイバー",
+   "types": [
+    "rebound"
+   ],
+   "gap_days": 12,
+   "last": {
+    "date": "2026-11-20",
+    "finish": 10,
+    "field": 13,
+    "popularity": null
+   },
+   "odds": null,
+   "popularity": null
+  },
+  {
+   "race_id": "202612022015130309",
+   "results_key": "202612022015130309",
+   "venue": "大井",
+   "race_no": 9,
+   "post_time": "18:55",
+   "number": 2,
+   "name": "クラウンシューター",
+   "types": [
+    "rebound"
+   ],
+   "gap_days": 12,
+   "last": {
+    "date": "2026-11-20",
+    "finish": 12,
+    "field": 15,
+    "popularity": null
+   },
+   "odds": null,
+   "popularity": null
+  },
+  {
+   "race_id": "202612022015130309",
+   "results_key": "202612022015130309",
+   "venue": "大井",
+   "race_no": 9,
+   "post_time": "18:55",
+   "number": 3,
+   "name": "プレストアーサー",
+   "types": [
+    "rebound"
+   ],
+   "gap_days": 12,
+   "last": {
+    "date": "2026-11-20",
+    "finish": 15,
+    "field": 15,
+    "popularity": null
+   },
+   "odds": null,
+   "popularity": null
+  },
+  {
+   "race_id": "202612022015130309",
+   "results_key": "202612022015130309",
+   "venue": "大井",
+   "race_no": 9,
+   "post_time": "18:55",
+   "number": 7,
+   "name": "シャドウルパン",
+   "types": [
+    "layoff"
+   ],
+   "gap_days": 107,
+   "last": {
+    "date": "2026-08-17",
+    "finish": 4,
+    "field": 9,
+    "popularity": null
+   },
+   "odds": null,
+   "popularity": null
+  },
+  {
+   "race_id": "202612022015130310",
+   "results_key": "202612022015130310",
+   "venue": "大井",
+   "race_no": 10,
+   "post_time": "19:30",
+   "number": 1,
+   "name": "ナンセイコウタロー",
+   "types": [
+    "layoff"
+   ],
+   "gap_days": 173,
+   "last": {
+    "date": "2026-06-12",
+    "finish": 4,
+    "field": 14,
+    "popularity": null
+   },
+   "odds": null,
+   "popularity": null
+  },
+  {
+   "race_id": "202612022015130310",
+   "results_key": "202612022015130310",
+   "venue": "大井",
+   "race_no": 10,
+   "post_time": "19:30",
+   "number": 2,
+   "name": "アストラルゲート",
+   "types": [
+    "layoff"
+   ],
+   "gap_days": 134,
+   "last": {
+    "date": "2026-07-21",
+    "finish": 5,
+    "field": 11,
+    "popularity": null
+   },
+   "odds": null,
+   "popularity": null
+  },
+  {
+   "race_id": "202612022015130310",
+   "results_key": "202612022015130310",
+   "venue": "大井",
+   "race_no": 10,
+   "post_time": "19:30",
+   "number": 9,
+   "name": "サフィールシェール",
+   "types": [
+    "layoff"
+   ],
+   "gap_days": 112,
+   "last": {
+    "date": "2026-08-12",
+    "finish": 2,
+    "field": 13,
+    "popularity": null
+   },
+   "odds": null,
+   "popularity": null
+  },
+  {
+   "race_id": "202612022015130310",
+   "results_key": "202612022015130310",
+   "venue": "大井",
+   "race_no": 10,
+   "post_time": "19:30",
+   "number": 10,
+   "name": "ペコリ",
+   "types": [
+    "layoff"
+   ],
+   "gap_days": 614,
+   "last": {
+    "date": "2025-03-28",
+    "finish": 3,
+    "field": 7,
+    "popularity": null
+   },
+   "odds": null,
+   "popularity": null
+  },
+  {
+   "race_id": "202612022015130310",
+   "results_key": "202612022015130310",
+   "venue": "大井",
+   "race_no": 10,
+   "post_time": "19:30",
+   "number": 13,
+   "name": "ブライトドリーム",
+   "types": [
+    "rebound"
+   ],
+   "gap_days": 13,
+   "last": {
+    "date": "2026-11-19",
+    "finish": 10,
+    "field": 12,
+    "popularity": null
+   },
+   "odds": null,
+   "popularity": null
+  },
+  {
+   "race_id": "202612022015130311",
+   "results_key": "202612022015130311",
+   "venue": "大井",
+   "race_no": 11,
+   "post_time": "20:10",
+   "number": 8,
+   "name": "ハデスキーパー",
+   "types": [
+    "rebound"
+   ],
+   "gap_days": 35,
+   "last": {
+    "date": "2026-10-28",
+    "finish": 9,
+    "field": 13,
+    "popularity": null
+   },
+   "odds": null,
+   "popularity": null
+  },
+  {
+   "race_id": "202612022015130311",
+   "results_key": "202612022015130311",
+   "venue": "大井",
+   "race_no": 11,
+   "post_time": "20:10",
+   "number": 12,
+   "name": "パラレルヴィジョン",
+   "types": [
+    "layoff"
+   ],
+   "gap_days": 307,
+   "last": {
+    "date": "2026-01-29",
+    "finish": 6,
+    "field": 12,
+    "popularity": 4
+   },
+   "odds": null,
+   "popularity": null
+  },
+  {
+   "race_id": "202612022015130312",
+   "results_key": "202612022015130312",
+   "venue": "大井",
+   "race_no": 12,
+   "post_time": "20:50",
+   "number": 2,
+   "name": "ハッピーゲート",
+   "types": [
+    "layoff"
+   ],
+   "gap_days": 175,
+   "last": {
+    "date": "2026-06-10",
+    "finish": 6,
+    "field": 14,
+    "popularity": null
+   },
+   "odds": null,
+   "popularity": null
+  },
+  {
+   "race_id": "202612022015130312",
+   "results_key": "202612022015130312",
+   "venue": "大井",
+   "race_no": 12,
+   "post_time": "20:50",
+   "number": 11,
+   "name": "ティーズアペックス",
+   "types": [
+    "rebound"
+   ],
+   "gap_days": 16,
+   "last": {
+    "date": "2026-11-16",
+    "finish": 10,
+    "field": 14,
+    "popularity": null
+   },
+   "odds": null,
+   "popularity": null
+  },
+  {
+   "race_id": "202612022015130312",
+   "results_key": "202612022015130312",
+   "venue": "大井",
+   "race_no": 12,
+   "post_time": "20:50",
+   "number": 13,
+   "name": "リュウワンカノア",
+   "types": [
+    "rebound"
+   ],
+   "gap_days": 16,
+   "last": {
+    "date": "2026-11-16",
+    "finish": 14,
+    "field": 14,
+    "popularity": null
+   },
+   "odds": null,
+   "popularity": null
+  }
+ ]
 }
