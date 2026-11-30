@@ -2,7 +2,7 @@
  "source": "rakuten",
  "date": "20261130",
  "race_id": "202611302218150410",
- "tries": 4,
+ "tries": 5,
  "payouts": {
   "単勝": [
    {
@@ -69,5 +69,127 @@
    }
   ]
  },
- "rows": []
+ "rows": [
+  {
+   "finish": "1",
+   "frame": 8,
+   "number": 10,
+   "name": "エスティメート",
+   "time": "1:36.1",
+   "margin": "",
+   "pos4": null,
+   "last3f": 38.1,
+   "popularity": null
+  },
+  {
+   "finish": "2",
+   "frame": 5,
+   "number": 5,
+   "name": "ハングローズ",
+   "time": "1:36.2",
+   "margin": "クビ",
+   "pos4": null,
+   "last3f": 38.1,
+   "popularity": null
+  },
+  {
+   "finish": "3",
+   "frame": 3,
+   "number": 3,
+   "name": "フラッシュフリーズ",
+   "time": "1:38.0",
+   "margin": "９",
+   "pos4": null,
+   "last3f": 39.6,
+   "popularity": null
+  },
+  {
+   "finish": "4",
+   "frame": 6,
+   "number": 7,
+   "name": "イフリーティア",
+   "time": "1:38.2",
+   "margin": "１",
+   "pos4": null,
+   "last3f": 40.0,
+   "popularity": null
+  },
+  {
+   "finish": "5",
+   "frame": 4,
+   "number": 4,
+   "name": "ドンリュウスター",
+   "time": "1:38.5",
+   "margin": "１ １／２",
+   "pos4": null,
+   "last3f": 39.6,
+   "popularity": null
+  },
+  {
+   "finish": "6",
+   "frame": 7,
+   "number": 9,
+   "name": "プレストバローズ",
+   "time": "1:38.8",
+   "margin": "１ １／２",
+   "pos4": null,
+   "last3f": 40.4,
+   "popularity": null
+  },
+  {
+   "finish": "7",
+   "frame": 6,
+   "number": 6,
+   "name": "ドリームスパート",
+   "time": "1:39.5",
+   "margin": "３",
+   "pos4": null,
+   "last3f": 40.6,
+   "popularity": null
+  },
+  {
+   "finish": "8",
+   "frame": 1,
+   "number": 1,
+   "name": "マイラブジャック",
+   "time": "1:39.5",
+   "margin": "クビ",
+   "pos4": null,
+   "last3f": 40.2,
+   "popularity": null
+  },
+  {
+   "finish": "9",
+   "frame": 8,
+   "number": 11,
+   "name": "アギト",
+   "time": "1:40.0",
+   "margin": "２ １／２",
+   "pos4": null,
+   "last3f": 40.0,
+   "popularity": null
+  },
+  {
+   "finish": "10",
+   "frame": 2,
+   "number": 2,
+   "name": "アンクローシュ",
+   "time": "1:40.6",
+   "margin": "３",
+   "pos4": null,
+   "last3f": 41.6,
+   "popularity": null
+  },
+  {
+   "finish": "11",
+   "frame": 7,
+   "number": 8,
+   "name": "ダンテズセヴン",
+   "time": "1:42.3",
+   "margin": "８",
+   "pos4": null,
+   "last3f": 44.0,
+   "popularity": null
+  }
+ ]
 }
