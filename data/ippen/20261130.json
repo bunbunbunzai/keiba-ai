@@ -1,6 +1,6 @@
 {
  "date": "20261130",
- "updated": "2026-11-30 14:26",
+ "updated": "2026-11-30 14:30",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -1501,6 +1501,20 @@
    "venue": "大井",
    "race_no": 4,
    "post_time": "15:57",
+   "number": 5,
+   "name": "ココミサイル",
+   "types": [
+    "aitop"
+   ],
+   "odds": 7.8,
+   "popularity": 4
+  },
+  {
+   "race_id": "202611302015130104",
+   "results_key": "202611302015130104",
+   "venue": "大井",
+   "race_no": 4,
+   "post_time": "15:57",
    "number": 10,
    "name": "トップダイヤ",
    "types": [
@@ -1513,8 +1527,8 @@
     "field": 12,
     "popularity": null
    },
-   "odds": 7.1,
-   "popularity": 4
+   "odds": 6.1,
+   "popularity": 3
   },
   {
    "race_id": "jra_20261130_東京_12",
