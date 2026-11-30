@@ -1,11 +1,11 @@
 {
  "date": "20261130",
- "updated": "2026-11-30 13:02",
+ "updated": "2026-11-30 13:27",
  "races_total": 59,
- "races_scored": 8,
- "stake": 600,
+ "races_scored": 9,
+ "stake": 700,
  "return": 710,
- "roi": 118.3,
+ "roi": 101.4,
  "hit_races": 6,
  "honmei_win": 2,
  "honmei_top3": 6,
@@ -1008,7 +1008,36 @@
   },
   {
    "race_id": "jra_20261130_東京_07",
-   "status": "結果未取得"
+   "confidence": "C",
+   "honmei": 11,
+   "honmei_finish": null,
+   "top3": [
+    14,
+    7,
+    3
+   ],
+   "stake": 100,
+   "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     14
+    ],
+    [
+     2,
+     7
+    ],
+    [
+     3,
+     3
+    ]
+   ],
+   "roi": 0.0,
+   "hits": [],
+   "voided": false
   },
   {
    "race_id": "jra_20261130_東京_08",
