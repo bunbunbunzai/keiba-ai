@@ -1,0 +1,138 @@
+{
+ "rows": [
+  {
+   "finish": "1",
+   "number": 16,
+   "name": "シーアンドパールズ",
+   "time": "1:49.7",
+   "margin": "",
+   "corners": "",
+   "last3f": null,
+   "popularity": 3
+  },
+  {
+   "finish": "2",
+   "number": 2,
+   "name": "ブルーマーブル",
+   "time": "",
+   "margin": "１ 1/2",
+   "corners": "",
+   "last3f": null,
+   "popularity": 4
+  },
+  {
+   "finish": "3",
+   "number": 11,
+   "name": "ニジイロバタフライ",
+   "time": "",
+   "margin": "１ 1/2",
+   "corners": "",
+   "last3f": null,
+   "popularity": 9
+  },
+  {
+   "finish": "4",
+   "number": 3,
+   "name": "リテラルヴァース",
+   "time": "",
+   "margin": "クビ",
+   "corners": "",
+   "last3f": null,
+   "popularity": 6
+  },
+  {
+   "finish": "5",
+   "number": 6,
+   "name": "アルコデラルーナ",
+   "time": "",
+   "margin": "クビ",
+   "corners": "",
+   "last3f": null,
+   "popularity": 1
+  }
+ ],
+ "payouts": {
+  "単勝": [
+   {
+    "combo": "16",
+    "yen": 810,
+    "pop": 3
+   }
+  ],
+  "複勝": [
+   {
+    "combo": "16",
+    "yen": 220,
+    "pop": 3
+   },
+   {
+    "combo": "2",
+    "yen": 370,
+    "pop": 4
+   },
+   {
+    "combo": "11",
+    "yen": 780,
+    "pop": 9
+   }
+  ],
+  "枠連": [
+   {
+    "combo": "1-8",
+    "yen": 4050,
+    "pop": 16
+   }
+  ],
+  "ワイド": [
+   {
+    "combo": "2-16",
+    "yen": 1300,
+    "pop": 13
+   },
+   {
+    "combo": "11-16",
+    "yen": 2260,
+    "pop": 23
+   },
+   {
+    "combo": "2-11",
+    "yen": 4310,
+    "pop": 40
+   }
+  ],
+  "馬連": [
+   {
+    "combo": "2-16",
+    "yen": 5110,
+    "pop": 16
+   }
+  ],
+  "馬単": [
+   {
+    "combo": "16-2",
+    "yen": 10130,
+    "pop": 26
+   }
+  ],
+  "3連複": [
+   {
+    "combo": "2-11-16",
+    "yen": 36200,
+    "pop": 92
+   }
+  ],
+  "3連単": [
+   {
+    "combo": "16-2-11",
+    "yen": 157430,
+    "pop": 384
+   }
+  ]
+ },
+ "source": "jra",
+ "date": "20261130",
+ "venue_code": "05",
+ "race_no": 5,
+ "url": "/JRADB/accessS.html?CNAME=pw01sde0105202605090520261130/EE",
+ "title": "レース結果 JRA"
+}
