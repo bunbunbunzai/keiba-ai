@@ -1,0 +1,248 @@
+{
+ "rows": [
+  {
+   "finish": "1",
+   "number": 8,
+   "name": "サトノフルーク",
+   "time": "1:38.9",
+   "margin": "",
+   "corners": "1-1",
+   "last3f": null,
+   "popularity": 1
+  },
+  {
+   "finish": "2",
+   "number": 10,
+   "name": "ポッドコーディア",
+   "time": "1:38.9",
+   "margin": "クビ",
+   "corners": "5-7",
+   "last3f": null,
+   "popularity": 2
+  },
+  {
+   "finish": "3",
+   "number": 11,
+   "name": "アイアムスグレモノ",
+   "time": "1:38.9",
+   "margin": "アタマ",
+   "corners": "5-4",
+   "last3f": null,
+   "popularity": 3
+  },
+  {
+   "finish": "4",
+   "number": 6,
+   "name": "ヴィラン",
+   "time": "1:39.2",
+   "margin": "１ 1/2",
+   "corners": "8-9",
+   "last3f": null,
+   "popularity": 8
+  },
+  {
+   "finish": "5",
+   "number": 12,
+   "name": "ナムラダックス",
+   "time": "1:39.7",
+   "margin": "３",
+   "corners": "15-15",
+   "last3f": null,
+   "popularity": 10
+  },
+  {
+   "finish": "6",
+   "number": 7,
+   "name": "シャインフォード",
+   "time": "1:40.0",
+   "margin": "１ 1/2",
+   "corners": "3-4",
+   "last3f": null,
+   "popularity": 4
+  },
+  {
+   "finish": "7",
+   "number": 1,
+   "name": "ラマナス",
+   "time": "1:40.0",
+   "margin": "ハナ",
+   "corners": "14-13",
+   "last3f": null,
+   "popularity": 9
+  },
+  {
+   "finish": "8",
+   "number": 14,
+   "name": "オウケンマックス",
+   "time": "1:40.0",
+   "margin": "アタマ",
+   "corners": "11-11",
+   "last3f": null,
+   "popularity": 15
+  },
+  {
+   "finish": "9",
+   "number": 15,
+   "name": "オメガダフネ",
+   "time": "1:40.3",
+   "margin": "２",
+   "corners": "3-3",
+   "last3f": null,
+   "popularity": 12
+  },
+  {
+   "finish": "10",
+   "number": 13,
+   "name": "ハリケンライズ",
+   "time": "1:40.4",
+   "margin": "クビ",
+   "corners": "11-11",
+   "last3f": null,
+   "popularity": 11
+  },
+  {
+   "finish": "11",
+   "number": 2,
+   "name": "タイセイアドーレ",
+   "time": "1:40.6",
+   "margin": "１ 1/4",
+   "corners": "8-10",
+   "last3f": null,
+   "popularity": 7
+  },
+  {
+   "finish": "12",
+   "number": 3,
+   "name": "エンドクレジット",
+   "time": "1:40.7",
+   "margin": "１",
+   "corners": "10-7",
+   "last3f": null,
+   "popularity": 13
+  },
+  {
+   "finish": "13",
+   "number": 4,
+   "name": "スノーキャップ",
+   "time": "1:41.4",
+   "margin": "４",
+   "corners": "13-13",
+   "last3f": null,
+   "popularity": 14
+  },
+  {
+   "finish": "14",
+   "number": 9,
+   "name": "クリアストライク",
+   "time": "1:41.8",
+   "margin": "２ 1/2",
+   "corners": "2-2",
+   "last3f": null,
+   "popularity": 6
+  },
+  {
+   "finish": "15",
+   "number": 5,
+   "name": "アオイノリプー",
+   "time": "1:43.8",
+   "margin": "大差",
+   "corners": "5-4",
+   "last3f": null,
+   "popularity": 5
+  },
+  {
+   "finish": "除外",
+   "number": 16,
+   "name": "メテオテソーロ",
+   "time": "",
+   "margin": "",
+   "corners": "",
+   "last3f": null,
+   "popularity": null
+  }
+ ],
+ "payouts": {
+  "単勝": [
+   {
+    "combo": "8",
+    "yen": 130,
+    "pop": 1
+   }
+  ],
+  "複勝": [
+   {
+    "combo": "8",
+    "yen": 110,
+    "pop": 1
+   },
+   {
+    "combo": "10",
+    "yen": 150,
+    "pop": 2
+   },
+   {
+    "combo": "11",
+    "yen": 250,
+    "pop": 4
+   }
+  ],
+  "枠連": [
+   {
+    "combo": "4-5",
+    "yen": 250,
+    "pop": 1
+   }
+  ],
+  "ワイド": [
+   {
+    "combo": "8-10",
+    "yen": 210,
+    "pop": 1
+   },
+   {
+    "combo": "8-11",
+    "yen": 410,
+    "pop": 5
+   },
+   {
+    "combo": "10-11",
+    "yen": 1120,
+    "pop": 13
+   }
+  ],
+  "馬連": [
+   {
+    "combo": "8-10",
+    "yen": 330,
+    "pop": 1
+   }
+  ],
+  "馬単": [
+   {
+    "combo": "8-10",
+    "yen": 400,
+    "pop": 1
+   }
+  ],
+  "3連複": [
+   {
+    "combo": "8-10-11",
+    "yen": 1410,
+    "pop": 3
+   }
+  ],
+  "3連単": [
+   {
+    "combo": "8-10-11",
+    "yen": 3140,
+    "pop": 4
+   }
+  ]
+ },
+ "source": "jra",
+ "date": "20261130",
+ "venue_code": "05",
+ "race_no": 3,
+ "url": "/JRADB/accessS.html?CNAME=pw01sde0105202605090320261130/84",
+ "title": "レース結果 JRA"
+}
