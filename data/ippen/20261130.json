@@ -1,6 +1,6 @@
 {
  "date": "20261130",
- "updated": "2026-11-30 12:03",
+ "updated": "2026-11-30 12:37",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -364,8 +364,8 @@
     "field": 10,
     "popularity": 4
    },
-   "odds": 38.4,
-   "popularity": 5
+   "odds": 23.0,
+   "popularity": 8
   },
   {
    "race_id": "jra_20261130_東京_07",
@@ -485,7 +485,7 @@
     "field": 9,
     "popularity": 4
    },
-   "odds": 10.8,
+   "odds": 13.9,
    "popularity": 4
   },
   {
@@ -507,7 +507,7 @@
     "field": 11,
     "popularity": 3
    },
-   "odds": 20.0,
+   "odds": 122.9,
    "popularity": 6
   },
   {
@@ -635,8 +635,8 @@
     "field": 10,
     "popularity": 9
    },
-   "odds": null,
-   "popularity": null
+   "odds": 14.0,
+   "popularity": 4
   },
   {
    "race_id": "202611300304170601",
@@ -656,8 +656,8 @@
     "field": 7,
     "popularity": 7
    },
-   "odds": null,
-   "popularity": null
+   "odds": 24.6,
+   "popularity": 5
   },
   {
    "race_id": "202611300304170601",
@@ -677,8 +677,22 @@
     "field": 10,
     "popularity": 5
    },
-   "odds": null,
-   "popularity": null
+   "odds": 28.1,
+   "popularity": 6
+  },
+  {
+   "race_id": "202611302218150403",
+   "results_key": "202611302218150403",
+   "venue": "金沢",
+   "race_no": 3,
+   "post_time": "13:55",
+   "number": 5,
+   "name": "サバイバルトゥルー",
+   "types": [
+    "aitop"
+   ],
+   "odds": 3.6,
+   "popularity": 2
   },
   {
    "race_id": "202611301106080205",
@@ -1367,6 +1381,20 @@
    },
    "odds": 30.4,
    "popularity": 5
+  },
+  {
+   "race_id": "202611302218150406",
+   "results_key": "202611302218150406",
+   "venue": "金沢",
+   "race_no": 6,
+   "post_time": "15:40",
+   "number": 5,
+   "name": "ハナイロマヒナ",
+   "types": [
+    "aitop"
+   ],
+   "odds": 4.6,
+   "popularity": 2
   },
   {
    "race_id": "202611301106080208",
