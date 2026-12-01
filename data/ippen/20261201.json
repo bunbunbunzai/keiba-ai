@@ -1,6 +1,6 @@
 {
  "date": "20261201",
- "updated": "2026-12-01 10:50",
+ "updated": "2026-12-01 10:55",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -77,6 +77,20 @@
    "venue": "水沢",
    "race_no": 2,
    "post_time": "12:20",
+   "number": 2,
+   "name": "ラウターユーベル",
+   "types": [
+    "aitop"
+   ],
+   "odds": 8.7,
+   "popularity": 3
+  },
+  {
+   "race_id": "202612011106080302",
+   "results_key": "202612011106080302",
+   "venue": "水沢",
+   "race_no": 2,
+   "post_time": "12:20",
    "number": 4,
    "name": "エールヴァーゲ",
    "types": [
@@ -89,8 +103,8 @@
     "field": 10,
     "popularity": 7
    },
-   "odds": null,
-   "popularity": null
+   "odds": 64.0,
+   "popularity": 9
   },
   {
    "race_id": "202612011106080302",
@@ -110,8 +124,8 @@
     "field": 10,
     "popularity": 8
    },
-   "odds": null,
-   "popularity": null
+   "odds": 96.0,
+   "popularity": 11
   },
   {
    "race_id": "202612011106080303",
