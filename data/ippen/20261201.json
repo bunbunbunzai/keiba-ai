@@ -1,6 +1,6 @@
 {
  "date": "20261201",
- "updated": "2026-12-01 14:23",
+ "updated": "2026-12-01 14:27",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -427,8 +427,8 @@
     "field": 14,
     "popularity": null
    },
-   "odds": 45.3,
-   "popularity": 6
+   "odds": 49.0,
+   "popularity": 7
   },
   {
    "race_id": "202612012015130202",
@@ -449,7 +449,7 @@
     "field": 16,
     "popularity": null
    },
-   "odds": 8.1,
+   "odds": 9.9,
    "popularity": 2
   },
   {
@@ -470,8 +470,8 @@
     "field": 16,
     "popularity": null
    },
-   "odds": 52.2,
-   "popularity": 7
+   "odds": 56.2,
+   "popularity": 8
   },
   {
    "race_id": "202612011106080307",
@@ -580,7 +580,8 @@
    "number": 1,
    "name": "スズランクイーン",
    "types": [
-    "rebound"
+    "rebound",
+    "letdown"
    ],
    "gap_days": 14,
    "last": {
@@ -589,8 +590,22 @@
     "field": 8,
     "popularity": 2
    },
-   "odds": null,
-   "popularity": null
+   "odds": 47.3,
+   "popularity": 6
+  },
+  {
+   "race_id": "202612012218150504",
+   "results_key": "202612012218150504",
+   "venue": "金沢",
+   "race_no": 4,
+   "post_time": "15:55",
+   "number": 4,
+   "name": "グランデマーレ",
+   "types": [
+    "aitop"
+   ],
+   "odds": 15.2,
+   "popularity": 3
   },
   {
    "race_id": "202612012218150504",
@@ -610,8 +625,8 @@
     "field": 8,
     "popularity": 1
    },
-   "odds": null,
-   "popularity": null
+   "odds": 1.9,
+   "popularity": 2
   },
   {
    "race_id": "202612012015130204",
