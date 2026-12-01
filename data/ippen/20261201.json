@@ -1,6 +1,6 @@
 {
  "date": "20261201",
- "updated": "2026-12-01 12:50",
+ "updated": "2026-12-01 13:38",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -223,8 +223,8 @@
     "field": 7,
     "popularity": 2
    },
-   "odds": 182.5,
-   "popularity": 10
+   "odds": 45.0,
+   "popularity": 8
   },
   {
    "race_id": "202612011106080305",
@@ -237,8 +237,8 @@
    "types": [
     "aitop"
    ],
-   "odds": 21.9,
-   "popularity": 3
+   "odds": 26.9,
+   "popularity": 6
   },
   {
    "race_id": "202612011106080305",
@@ -259,7 +259,7 @@
     "field": 11,
     "popularity": 10
    },
-   "odds": 7.2,
+   "odds": 5.5,
    "popularity": 2
   },
   {
@@ -280,7 +280,7 @@
     "field": 5,
     "popularity": 3
    },
-   "odds": 84.2,
+   "odds": 31.5,
    "popularity": 7
   },
   {
@@ -322,8 +322,8 @@
     "field": 15,
     "popularity": null
    },
-   "odds": null,
-   "popularity": null
+   "odds": 63.0,
+   "popularity": 12
   },
   {
    "race_id": "202612012015130201",
@@ -343,8 +343,8 @@
     "field": 14,
     "popularity": null
    },
-   "odds": null,
-   "popularity": null
+   "odds": 28.3,
+   "popularity": 9
   },
   {
    "race_id": "202612012015130201",
@@ -364,8 +364,8 @@
     "field": 12,
     "popularity": null
    },
-   "odds": null,
-   "popularity": null
+   "odds": 2.9,
+   "popularity": 1
   },
   {
    "race_id": "202612012015130201",
@@ -385,8 +385,29 @@
     "field": 15,
     "popularity": null
    },
-   "odds": null,
-   "popularity": null
+   "odds": 37.0,
+   "popularity": 11
+  },
+  {
+   "race_id": "202612011106080306",
+   "results_key": "202612011106080306",
+   "venue": "水沢",
+   "race_no": 6,
+   "post_time": "14:40",
+   "number": 6,
+   "name": "ポップストリート",
+   "types": [
+    "letdown"
+   ],
+   "gap_days": 14,
+   "last": {
+    "date": "2026-11-17",
+    "finish": 7,
+    "field": 10,
+    "popularity": 3
+   },
+   "odds": 12.7,
+   "popularity": 4
   },
   {
    "race_id": "202612012015130202",
@@ -406,8 +427,8 @@
     "field": 14,
     "popularity": null
    },
-   "odds": null,
-   "popularity": null
+   "odds": 58.9,
+   "popularity": 7
   },
   {
    "race_id": "202612012015130202",
@@ -428,8 +449,8 @@
     "field": 16,
     "popularity": null
    },
-   "odds": null,
-   "popularity": null
+   "odds": 8.6,
+   "popularity": 2
   },
   {
    "race_id": "202612012015130202",
@@ -449,8 +470,8 @@
     "field": 16,
     "popularity": null
    },
-   "odds": null,
-   "popularity": null
+   "odds": 58.9,
+   "popularity": 7
   },
   {
    "race_id": "202612011106080307",
