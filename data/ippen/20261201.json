@@ -1,6 +1,6 @@
 {
  "date": "20261201",
- "updated": "2026-12-01 12:20",
+ "updated": "2026-12-01 12:25",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -192,7 +192,8 @@
    "number": 12,
    "name": "ニシノトマラナイ",
    "types": [
-    "rebound"
+    "rebound",
+    "letdown"
    ],
    "gap_days": 14,
    "last": {
@@ -201,8 +202,8 @@
     "field": 12,
     "popularity": 3
    },
-   "odds": 4.8,
-   "popularity": 1
+   "odds": 8.0,
+   "popularity": 4
   },
   {
    "race_id": "202612011106080305",
