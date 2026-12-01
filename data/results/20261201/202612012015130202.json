@@ -2,7 +2,227 @@
  "source": "rakuten",
  "date": "20261201",
  "race_id": "202612012015130202",
- "tries": 1,
- "payouts": {},
- "rows": []
+ "tries": 2,
+ "payouts": {
+  "単勝": [
+   {
+    "combo": "9",
+    "yen": 2740
+   }
+  ],
+  "馬単": [
+   {
+    "combo": "9-5",
+    "yen": 3930
+   }
+  ],
+  "複勝": [
+   {
+    "combo": "9",
+    "yen": 380
+   },
+   {
+    "combo": "5",
+    "yen": 110
+   },
+   {
+    "combo": "2",
+    "yen": 180
+   }
+  ],
+  "ワイド": [
+   {
+    "combo": "5-9",
+    "yen": 530
+   },
+   {
+    "combo": "2-9",
+    "yen": 2070
+   },
+   {
+    "combo": "2-5",
+    "yen": 230
+   }
+  ],
+  "枠連": [
+   {
+    "combo": "4-6",
+    "yen": 560
+   }
+  ],
+  "3連複": [
+   {
+    "combo": "2-5-9",
+    "yen": 2110
+   }
+  ],
+  "3連単": [
+   {
+    "combo": "9-5-2",
+    "yen": 16830
+   }
+  ],
+  "馬連": [
+   {
+    "combo": "5-9",
+    "yen": 920
+   }
+  ]
+ },
+ "rows": [
+  {
+   "finish": "1",
+   "frame": 6,
+   "number": 9,
+   "name": "ヴァレンシアスノー",
+   "time": "1:15.4",
+   "margin": "",
+   "pos4": 2,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "2",
+   "frame": 4,
+   "number": 5,
+   "name": "ローゼンナイツ",
+   "time": "1:15.5",
+   "margin": "３／４",
+   "pos4": 5,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "3",
+   "frame": 2,
+   "number": 2,
+   "name": "ダーカザンブラック",
+   "time": "1:15.8",
+   "margin": "１ ３／４",
+   "pos4": 5,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "4",
+   "frame": 6,
+   "number": 10,
+   "name": "インヘリタンスエス",
+   "time": "1:15.9",
+   "margin": "クビ",
+   "pos4": 8,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "5",
+   "frame": 7,
+   "number": 11,
+   "name": "イッツバッド",
+   "time": "1:16.0",
+   "margin": "クビ",
+   "pos4": 12,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "6",
+   "frame": 3,
+   "number": 3,
+   "name": "ベッティーナ",
+   "time": "1:16.6",
+   "margin": "３",
+   "pos4": 9,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "7",
+   "frame": 8,
+   "number": 14,
+   "name": "コトブキエース",
+   "time": "1:16.7",
+   "margin": "３／４",
+   "pos4": 5,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "8",
+   "frame": 3,
+   "number": 4,
+   "name": "ブライトフォース",
+   "time": "1:16.8",
+   "margin": "１／２",
+   "pos4": 9,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "9",
+   "frame": 8,
+   "number": 13,
+   "name": "フェアリーマイア",
+   "time": "1:16.9",
+   "margin": "３／４",
+   "pos4": 12,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "10",
+   "frame": 1,
+   "number": 1,
+   "name": "ハナヒラク",
+   "time": "1:16.9",
+   "margin": "クビ",
+   "pos4": 2,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "11",
+   "frame": 5,
+   "number": 8,
+   "name": "ユーヴイカット",
+   "time": "1:17.2",
+   "margin": "１ １／２",
+   "pos4": 1,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "12",
+   "frame": 4,
+   "number": 6,
+   "name": "アネラカイカマヒネ",
+   "time": "1:17.2",
+   "margin": "ハナ",
+   "pos4": 2,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "13",
+   "frame": 5,
+   "number": 7,
+   "name": "シャークコパ",
+   "time": "1:17.4",
+   "margin": "３／４",
+   "pos4": 9,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "14",
+   "frame": 7,
+   "number": 12,
+   "name": "ショウナンマナ",
+   "time": "1:17.8",
+   "margin": "２",
+   "pos4": 12,
+   "last3f": null,
+   "popularity": null
+  }
+ ]
 }
