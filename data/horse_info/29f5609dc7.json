@@ -22,12 +22,23 @@
   "収得賞金（障害）": "0 円"
  },
  "record": {
-  "starts": 20,
+  "starts": 21,
   "wins": 1,
   "second": 2,
   "third": 4
  },
  "runs": [
+  {
+   "date": "2026年11月22日",
+   "venue": "京都",
+   "race_name": "3歳上1勝クラス",
+   "surface": "ダ",
+   "distance": 1200,
+   "field": 16,
+   "popularity": 10,
+   "finish": "6",
+   "jockey": "浜中 俊"
+  },
   {
    "date": "2026年10月25日",
    "venue": "新潟",
@@ -251,6 +262,6 @@
  ],
  "name": "ペンテリコン",
  "url": "/JRADB/accessU.html?CNAME=pw01dud002022104644/C4",
- "last_card": "20261025",
- "fetched": "2026-11-20 05:50"
+ "last_card": "20261122",
+ "fetched": "2026-12-01 18:39"
 }

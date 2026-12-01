@@ -22,12 +22,23 @@
   "収得賞金（障害）": "0 円"
  },
  "record": {
-  "starts": 10,
+  "starts": 11,
   "wins": 0,
   "second": 1,
   "third": 2
  },
  "runs": [
+  {
+   "date": "2026年11月22日",
+   "venue": "東京",
+   "race_name": "3歳上1勝クラス",
+   "surface": "ダ",
+   "distance": 2100,
+   "field": 16,
+   "popularity": 10,
+   "finish": "16",
+   "jockey": "石田 拓郎"
+  },
   {
    "date": "2026年10月31日",
    "venue": "京都",
@@ -152,6 +163,6 @@
  ],
  "name": "ゴールデンダガー",
  "url": "/JRADB/accessU.html?CNAME=pw01dud002023105726/36",
- "last_card": "20261031",
- "fetched": "2026-11-20 05:34"
+ "last_card": "20261122",
+ "fetched": "2026-12-01 18:46"
 }

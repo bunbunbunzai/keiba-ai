@@ -22,12 +22,23 @@
   "収得賞金（障害）": "0 円"
  },
  "record": {
-  "starts": 60,
+  "starts": 61,
   "wins": 3,
   "second": 2,
   "third": 4
  },
  "runs": [
+  {
+   "date": "2026年11月28日",
+   "venue": "京都",
+   "race_name": "東山S",
+   "surface": "芝",
+   "distance": 1400,
+   "field": 15,
+   "popularity": 15,
+   "finish": "13",
+   "jockey": "秋山 稔樹"
+  },
   {
    "date": "2026年11月15日",
    "venue": "東京",
@@ -713,6 +724,6 @@
  ],
  "name": "ウナギノボリ",
  "url": "/JRADB/accessU.html?CNAME=pw01dud002019107016/8A",
- "last_card": "20261115",
- "fetched": "2026-11-20 03:38"
+ "last_card": "20261128",
+ "fetched": "2026-12-01 18:08"
 }

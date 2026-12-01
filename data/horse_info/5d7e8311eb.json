@@ -22,12 +22,23 @@
   "収得賞金（障害）": "0 円"
  },
  "record": {
-  "starts": 20,
+  "starts": 21,
   "wins": 3,
   "second": 3,
   "third": 1
  },
  "runs": [
+  {
+   "date": "2026年11月23日",
+   "venue": "福島",
+   "race_name": "奥羽S",
+   "surface": "ダ",
+   "distance": 1700,
+   "field": 15,
+   "popularity": 4,
+   "finish": "6",
+   "jockey": "荻野 極"
+  },
   {
    "date": "2026年11月8日",
    "venue": "福島",
@@ -251,6 +262,6 @@
  ],
  "name": "ハイクオリティ",
  "url": "/JRADB/accessU.html?CNAME=pw01dud002022106924/15",
- "last_card": "20261108",
- "fetched": "2026-11-20 04:52"
+ "last_card": "20261123",
+ "fetched": "2026-12-01 18:22"
 }

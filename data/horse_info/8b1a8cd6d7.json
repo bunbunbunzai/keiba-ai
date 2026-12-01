@@ -22,12 +22,23 @@
   "収得賞金（障害）": "0 円"
  },
  "record": {
-  "starts": 25,
+  "starts": 26,
   "wins": 2,
   "second": 1,
   "third": 4
  },
  "runs": [
+  {
+   "date": "2026年11月21日",
+   "venue": "福島",
+   "race_name": "福島放送賞",
+   "surface": "ダ",
+   "distance": 1150,
+   "field": 16,
+   "popularity": 8,
+   "finish": "14",
+   "jockey": "戸崎 圭太"
+  },
   {
    "date": "2026年10月25日",
    "venue": "新潟",
@@ -306,6 +317,6 @@
  ],
  "name": "ビーグラッド",
  "url": "/JRADB/accessU.html?CNAME=pw01dud002021100683/49",
- "last_card": "20261025",
- "fetched": "2026-11-20 05:55"
+ "last_card": "20261121",
+ "fetched": "2026-12-01 19:06"
 }

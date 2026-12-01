@@ -22,12 +22,23 @@
   "収得賞金（障害）": "0 円"
  },
  "record": {
-  "starts": 7,
+  "starts": 8,
   "wins": 2,
   "second": 0,
   "third": 2
  },
  "runs": [
+  {
+   "date": "2026年11月21日",
+   "venue": "福島",
+   "race_name": "福島放送賞",
+   "surface": "ダ",
+   "distance": 1150,
+   "field": 16,
+   "popularity": 2,
+   "finish": "7",
+   "jockey": "河原田 菜々"
+  },
   {
    "date": "2026年10月25日",
    "venue": "新潟",
@@ -108,6 +119,6 @@
  ],
  "name": "ペルセポネ",
  "url": "/JRADB/accessU.html?CNAME=pw01dud002023104596/55",
- "last_card": "20261025",
- "fetched": "2026-11-20 05:49"
+ "last_card": "20261121",
+ "fetched": "2026-12-01 19:06"
 }

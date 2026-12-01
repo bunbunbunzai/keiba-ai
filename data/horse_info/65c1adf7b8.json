@@ -22,12 +22,23 @@
   "収得賞金（障害）": "0 円"
  },
  "record": {
-  "starts": 24,
+  "starts": 25,
   "wins": 3,
   "second": 5,
   "third": 2
  },
  "runs": [
+  {
+   "date": "2026年11月29日",
+   "venue": "東京",
+   "race_name": "ウェルカムS",
+   "surface": "芝",
+   "distance": 2000,
+   "field": 13,
+   "popularity": 11,
+   "finish": "12",
+   "jockey": "A.プーシャン"
+  },
   {
    "date": "2026年11月15日",
    "venue": "京都",
@@ -295,6 +306,6 @@
  ],
  "name": "スパークリシャール",
  "url": "/JRADB/accessU.html?CNAME=pw01dud002021105609/26",
- "last_card": "20261115",
- "fetched": "2026-11-20 03:53"
+ "last_card": "20261129",
+ "fetched": "2026-12-01 17:55"
 }

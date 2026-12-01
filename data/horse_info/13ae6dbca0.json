@@ -21,12 +21,23 @@
   "収得賞金（障害）": "0 円"
  },
  "record": {
-  "starts": 22,
+  "starts": 23,
   "wins": 3,
   "second": 2,
   "third": 4
  },
  "runs": [
+  {
+   "date": "2026年11月29日",
+   "venue": "京都",
+   "race_name": "AリーフS",
+   "surface": "ダ",
+   "distance": 1400,
+   "field": 12,
+   "popularity": 3,
+   "finish": "7",
+   "jockey": "菅原 明良"
+  },
   {
    "date": "2026年10月25日",
    "venue": "東京",
@@ -272,6 +283,6 @@
  ],
  "name": "ノーブルロジャー",
  "url": "/JRADB/accessU.html?CNAME=pw01dud002021110148/21",
- "last_card": "20261025",
- "fetched": "2026-11-20 06:00"
+ "last_card": "20261129",
+ "fetched": "2026-12-01 17:59"
 }
