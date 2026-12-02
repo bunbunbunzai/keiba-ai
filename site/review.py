@@ -66,7 +66,7 @@ def build_pages(B, by_date: dict, today: str) -> dict[str, str]:
                        f"結果 {esc(top)}　◎は{esc(hf)}着　{'的中' if sc['return'] else '不的中'}　購入{sc['stake']:,}円→払戻{sc['return']:,}円（回収率{B.roi_txt(sc['stake'], sc['return'])}）</p>")
                 # 勝ち馬にどの印を打っていたか
                 mm = B.mark_map(p)
-                w = sc.get("top3", [None])[0]
+                w = (sc.get("top3") or [None])[0]
                 wm = mm.get(w)
                 look = (f"勝った{esc(B.horse_name(p, w))}には{'印を打っていなかった' if not wm else f'{wm}を打っていた'}。" if w is not None else "")
             else:
