@@ -1,0 +1,156 @@
+{
+ "source": "rakuten",
+ "date": "20261202",
+ "race_id": "202612022015130303",
+ "tries": 3,
+ "payouts": {
+  "単勝": [
+   {
+    "combo": "8",
+    "yen": 180
+   }
+  ],
+  "馬単": [
+   {
+    "combo": "8-7",
+    "yen": 1020
+   }
+  ],
+  "複勝": [
+   {
+    "combo": "8",
+    "yen": 120
+   },
+   {
+    "combo": "7",
+    "yen": 180
+   },
+   {
+    "combo": "1",
+    "yen": 160
+   }
+  ],
+  "ワイド": [
+   {
+    "combo": "7-8",
+    "yen": 350
+   },
+   {
+    "combo": "1-8",
+    "yen": 280
+   },
+   {
+    "combo": "1-7",
+    "yen": 550
+   }
+  ],
+  "3連複": [
+   {
+    "combo": "1-7-8",
+    "yen": 1300
+   }
+  ],
+  "3連単": [
+   {
+    "combo": "8-7-1",
+    "yen": 4440
+   }
+  ],
+  "馬連": [
+   {
+    "combo": "7-8",
+    "yen": 770
+   }
+  ]
+ },
+ "rows": [
+  {
+   "finish": "1",
+   "frame": 8,
+   "number": 8,
+   "name": "ハイラブクイーン",
+   "time": "1:44.1",
+   "margin": "",
+   "pos4": 3,
+   "last3f": 39.3,
+   "popularity": null
+  },
+  {
+   "finish": "2",
+   "frame": 7,
+   "number": 7,
+   "name": "マインドエンジェル",
+   "time": "1:44.7",
+   "margin": "３",
+   "pos4": 3,
+   "last3f": 40.1,
+   "popularity": null
+  },
+  {
+   "finish": "3",
+   "frame": 1,
+   "number": 1,
+   "name": "ディアローラ",
+   "time": "1:44.9",
+   "margin": "１ １／４",
+   "pos4": 1,
+   "last3f": 40.4,
+   "popularity": null
+  },
+  {
+   "finish": "4",
+   "frame": 6,
+   "number": 6,
+   "name": "タンボラーダ",
+   "time": "1:44.9",
+   "margin": "クビ",
+   "pos4": 5,
+   "last3f": 39.9,
+   "popularity": null
+  },
+  {
+   "finish": "5",
+   "frame": 3,
+   "number": 3,
+   "name": "カストール",
+   "time": "1:44.9",
+   "margin": "クビ",
+   "pos4": 5,
+   "last3f": 39.8,
+   "popularity": null
+  },
+  {
+   "finish": "6",
+   "frame": 5,
+   "number": 5,
+   "name": "ソーラウィンド",
+   "time": "1:45.2",
+   "margin": "１ １／２",
+   "pos4": 1,
+   "last3f": 40.7,
+   "popularity": null
+  },
+  {
+   "finish": "7",
+   "frame": 4,
+   "number": 4,
+   "name": "レディオガール",
+   "time": "1:45.7",
+   "margin": "２ １／２",
+   "pos4": 5,
+   "last3f": 40.9,
+   "popularity": null
+  },
+  {
+   "finish": "8",
+   "frame": 2,
+   "number": 2,
+   "name": "ダイワカレンシチー",
+   "time": "1:46.1",
+   "margin": "２",
+   "pos4": 8,
+   "last3f": 40.8,
+   "popularity": null
+  }
+ ]
+}
