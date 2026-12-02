@@ -1,6 +1,6 @@
 {
  "date": "20261202",
- "updated": "2026-12-02 11:51",
+ "updated": "2026-12-02 12:00",
  "bias": {
   "笠松ダ": {
    "judgement": "フラット・内",
@@ -16,16 +16,17 @@
    "horses": 2
   },
   "園田ダ": {
-   "judgement": "先行有利・外",
-   "confidence": "弱",
+   "judgement": "先行有利",
+   "confidence": "中",
    "races": [
     1,
-    2
+    2,
+    3
    ],
    "front_share": 1.0,
-   "inner_share": 0.0,
-   "outer_share": 0.5,
-   "horses": 2
+   "inner_share": 0.25,
+   "outer_share": 0.25,
+   "horses": 4
   }
  }
 }
