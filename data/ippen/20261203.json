@@ -1,6 +1,6 @@
 {
  "date": "20261203",
- "updated": "2026-12-03 14:11",
+ "updated": "2026-12-03 14:22",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -1005,6 +1005,20 @@
    "venue": "園田",
    "race_no": 10,
    "post_time": "15:20",
+   "number": 1,
+   "name": "スマルト",
+   "types": [
+    "aitop"
+   ],
+   "odds": 9.5,
+   "popularity": 5
+  },
+  {
+   "race_id": "202612032726190510",
+   "results_key": "202612032726190510",
+   "venue": "園田",
+   "race_no": 10,
+   "post_time": "15:20",
    "number": 9,
    "name": "オーバーランダー",
    "types": [
@@ -1018,8 +1032,8 @@
     "field": 8,
     "popularity": 3
    },
-   "odds": 8.7,
-   "popularity": 5
+   "odds": 12.7,
+   "popularity": 6
   },
   {
    "race_id": "202612032726190510",
@@ -1039,22 +1053,8 @@
     "field": 10,
     "popularity": 7
    },
-   "odds": 30.8,
+   "odds": 41.8,
    "popularity": 10
-  },
-  {
-   "race_id": "202612032320130511",
-   "results_key": "202612032320130511",
-   "venue": "笠松",
-   "race_no": 11,
-   "post_time": "15:45",
-   "number": 5,
-   "name": "テーオーベリー",
-   "types": [
-    "aitop"
-   ],
-   "odds": null,
-   "popularity": null
   },
   {
    "race_id": "202612032320130511",
@@ -1074,8 +1074,8 @@
     "field": 10,
     "popularity": 6
    },
-   "odds": 5.3,
-   "popularity": 3
+   "odds": 21.1,
+   "popularity": 5
   },
   {
    "race_id": "202612032726190511",
