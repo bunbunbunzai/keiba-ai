@@ -2544,6 +2544,9 @@ def limits_page(t: dict, worst_venue: tuple[str, str] | None) -> str:
 
 
 SITE_CHANGES = [
+    ("2026-12-04", "馬ごとのページを、重賞に出た馬・これからの重賞に登録した馬と、よく読まれているページに絞った（中身の少ないページを約1万1千整理した）。"
+                   "ページが無くなった馬は、サイト内の検索に馬名を入れると、その馬が走ったレースのAI予想を見られる。"
+                   "騎手ごとのページは、騎手別の一覧1ページにまとめた。"),
     ("2026-11-29", "競馬場ごとのページを、次の開催日の全レースのAI予想を見られる形にした（予想がまだのレースには、公開の目安を書いている）。"
                    "G1は、枠順が出る前の登録馬の段階から「AIの事前評価」を重賞のページに載せるようにした（確定版の予想とは別で、成績には数えない）。"
                    "WIN5の対象5レースについて、AIの◎をまとめたページを作り、対象レースの予想を前日の夜に出すようにした（WIN5としての買い目は出さず、成績にも数えない）。"
@@ -3093,33 +3096,23 @@ def build() -> None:
     MARK_STATS = build_mark_stats(by_date)
     global HIST_STATS
     HIST_STATS = build_hist_stats()
-    # 内部リンク用：馬別・騎手別・コース別ページが作られる対象を先に数える
-    _hc, _jc, _cc = defaultdict(int), defaultdict(int), defaultdict(int)
-    _gr: set = set()  # 重賞で評価した馬（評価が1回でも馬のページを作る。重賞の週は馬名で調べる人が多い）
+    # 内部リンク用：コース別ページが作られる対象を先に数える
+    _cc = defaultdict(int)
     for d, ps in by_date.items():
         for p in ps:
-            _g = extra.grade_of(p["_race"], p.get("race_name") or p["_race"].get("race_name") or p["_race"].get("title_text") or "")
-            for e in p.get("horses", []):
-                nm = extra.nfkc(e.get("name") or "").replace(" ", "")
-                if nm:
-                    _hc[nm] += 1
-                    if _g:
-                        _gr.add(nm)
             if d >= STATS_FROM:
                 sc_ = scored(p)
-                hon_ = p.get("marks", {}).get("◎")
-                hh_ = next((x for x in p["_race"].get("horses", []) if x.get("number") == hon_), None) if sc_ and hon_ is not None else None
-                if hh_ and hh_.get("jockey"):
-                    _jc[extra.nfkc(hh_["jockey"]).replace(" ", "")] += 1
                 r_ = p["_race"]
                 if sc_ and sc_["stake"] and r_.get("distance"):
                     surf = "turf" if r_.get("surface") == "芝" else "jump" if r_.get("surface") == "障" else "dirt"
                     _cc[f"{VENUE_SLUG.get(venue_of(p), 'venue')}-{surf}-{int(r_['distance'])}"] += 1
-    _noted = {f.stem for f in (ROOT / "data" / "horse_notes").glob("*.json")}
-    LINK_HORSES.clear(); LINK_HORSES.update(k for k, n in _hc.items() if n >= 2 or extra.short_id(k) in _noted or k in _gr)
+    # 馬のページを作る馬（2026-12-04〜）：重賞に関わる馬と、読者が入ってきたページの馬だけ（horses.page_names）。
+    # それまでは「2回以上評価・AIの寸評あり・重賞で評価」で約1万2千ページあり、サイトの約8割がほぼ同じ作りの薄いページだった
+    LINK_HORSES.clear(); LINK_HORSES.update(horses.page_names(by_date, horses.hist_runners(ROOT), horses.visited_ids(ROOT)))
     import sys as _sys
     horses.prepare(_sys.modules[__name__])  # JRAの馬ページの情報（毛色・馬名の意味など）
-    LINK_JOCKEYS.clear(); LINK_JOCKEYS.update(k for k, n in _jc.items() if n >= 5)
+    # 騎手ごとのページは作らない（2026-12-04〜。中身は本文600字ほどで、30日間に入口になった回数は0）。成績は /jockey/ の一覧1ページにまとめる
+    LINK_JOCKEYS.clear()
     LINK_COURSES.clear(); LINK_COURSES.update(k for k, n in _cc.items() if n >= 5)
     for d in dates:
         ps = by_date[d]

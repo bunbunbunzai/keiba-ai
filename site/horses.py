@@ -1,13 +1,19 @@
 """馬ごとのページ（/horse/<id>/）：このサイトでの評価点・印・想定勝率と、実際の着順の履歴。
 
-作る馬：2回以上評価した馬、1回でもAIの寸評（data/horse_notes）がある馬、重賞で評価した馬、
+作る馬（2026-12-04〜。page_names）：このサイトが予想した重賞（中央の重賞・ダートグレード）に出た馬、JRAの重賞の成績（過去20年）に
+名前がある馬、読者が実際に入ってきたページの馬（data/horse_keep.json）と、
 JRA発表のG1出走予定馬と重賞の特別登録馬で、JRAの馬ページの情報（data/horse_info）がある馬（AIの評価がまだでも作る。重賞の週は馬名で調べる人が多い）。
 JRAの馬ページの情報がある馬は、毛色・馬名の意味・セリ・生産牧場・獲得賞金・これまでの成績も載せる。IDは馬名のハッシュ。
 """
 from __future__ import annotations
 
+import contextlib
+import io
+import json
 import re
+import sys
 from collections import defaultdict
+from pathlib import Path
 
 from extra import nfkc, pct, short_id
 
@@ -141,12 +147,61 @@ def _major_graded(p: dict) -> bool:
 def _hist_runners() -> set[str]:
     """JRAの重賞の成績（data/graded_hist。過去20年）に名前がある馬。"""
     import weekly  # noqa: PLC0415
+    return _names_in(weekly._K or {})
+
+
+def _names_in(keyed: dict) -> set[str]:
     out: set[str] = set()
-    for ys in (weekly._K or {}).values():
+    for ys in keyed.values():
         for r in ys.values():
             for x in r.get("rows") or []:
                 if x.get("name"):
                     out.add(nfkc(x["name"]).replace(" ", ""))
+    return out
+
+
+def hist_runners(root) -> set[str]:
+    """_hist_runners と同じ。weekly.prepare より前（どの馬にリンクを張るか決めるとき）にも使えるよう、自分で読み込む。"""
+    import weekly  # noqa: PLC0415
+    if weekly._K:
+        return _names_in(weekly._K)
+    try:
+        sys.path.insert(0, str(Path(root) / "scraper"))
+        import graded_cols as G  # noqa: PLC0415
+        with contextlib.redirect_stdout(io.StringIO()):
+            return _names_in(G.keyed(G.load_all()))
+    except Exception:  # noqa: BLE001
+        return set()
+
+
+def visited_ids(root) -> set[str]:
+    """読者が実際に入ってきた馬のページ（GA4のランディングページ。data/horse_keep.json）。中身が薄くても残す。"""
+    try:
+        d = json.loads((Path(root) / "data" / "horse_keep.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return set()
+    return {str(k) for k in (d.get("ids") or {})}
+
+
+def page_names(by_date: dict, hist: set[str], visited: set[str]) -> set[str]:
+    """馬のページを作る（サイト内からリンクする）馬。2026-12-04〜。
+
+    このサイトが予想した重賞（中央の重賞・ダートグレード）に出た馬／JRAの重賞の成績（過去20年）に名前がある馬／
+    読者が入ってきたページの馬（visited。馬IDの集合）。JRA発表のG1出走予定馬・特別登録馬は、build.py が weekly.prepare のあとで足す。
+    それまでの「2回以上評価した馬・AIの寸評がある馬・地方だけの重賞に出た馬」はやめた。サイトの約8割が、ほぼ同じ作りの薄い馬のページ
+    （本文は1ページ1,100字ほど）になっていて、AdSense の審査で「有用性の低いコンテンツ」と判定されたため（2026-12-01）。
+    ページを作らない馬の名前は、リンクの無い文字になる（build.link_horse）。名前の決め方はページを作る側（build_pages）と同じ。"""
+    out: set[str] = set()
+    for ps in by_date.values():
+        for p in ps:
+            major = _major_graded(p)
+            race_h = {h.get("number"): h for h in (p.get("_race") or {}).get("horses", []) or []}
+            for e in p.get("horses", []):
+                nm = nfkc(e.get("name") or race_h.get(e.get("number"), {}).get("name") or "").replace(" ", "")
+                if len(nm) < 2:
+                    continue
+                if major or nm in hist or short_id(nm) in visited:
+                    out.add(nm)
     return out
 
 
@@ -243,9 +298,13 @@ def build_pages(B, by_date: dict, today: str) -> dict[str, str]:
             next_html = (f"<p class='notice'>次走：<a href='{B.race_path(x['d'], x['p'])}'>{esc(B.md(x['d']))} {esc(B.race_label(x['p']))}</a>"
                          f"（AIの印：{esc(x['mark'] or '無印')}{'・想定勝率' + str(x['win_pct']) + '%' if x['win_pct'] is not None else ''}）→ 全頭の評価と買い目を見る</p>")
         # 馬名で調べた人の次の1クリック：次走があればそのレースの予想と対戦、G1の出走予定馬ならその一覧、無ければ今週末のまとめ
-        if ent:
+        if ent and weekly._has_graded(ent["slug"]):
             next_html = (f"<p class='notice'>次走予定：<a href='/graded/{ent['slug']}/#entries'>{esc(weekly.day_jp(ent['date']))} {esc(ent['name'])}</a>"
                          f"{'（JRAの特別登録馬に掲載）' if ent.get('kind') == 'nom' else '（JRA発表の出走予定馬に掲載）'}→ ほかの登録馬と、直近の出走・成績の一覧を見る</p>")
+        elif ent:  # その重賞のページが無い（予想もレースガイドもまだ無いG2・G3など）：リンクを付けずに予定だけ書く（2026-12-04。鳴尾記念でリンク切れ）
+            next_html = (f"<p class='notice'>次走予定：{esc(weekly.day_jp(ent['date']))} {esc(ent['name'])}"
+                         f"{'（JRAの特別登録馬に掲載）' if ent.get('kind') == 'nom' else '（JRA発表の出走予定馬に掲載）'}。AI予想は枠順が出たあとに公開する。</p>")
+        if ent:
             nstep = weekly.next_card("horse", slug=ent["slug"])
         else:
             nstep = weekly.next_card("horse", race=(nxt[0]["d"], nxt[0]["p"]) if nxt else ((items[0]["d"], items[0]["p"]) if items and items[0]["d"] >= B.TODAY else None))
@@ -325,7 +384,8 @@ def build_pages(B, by_date: dict, today: str) -> dict[str, str]:
                   for r in index_rows[:300])
     write("/horse/", page(f"馬別 AI評価の履歴一覧｜{B.SITE_NAME}",
                           "<p class='crumb'><a href='/'>トップ</a> › 馬別</p><h1>馬別のAI評価履歴</h1>" + B.banner("horses") +
-                          f"<p class='answer'>このサイトで評価した馬と、これからの重賞に登録した馬の{len(index_rows):,}頭の、印・想定勝率・着順の履歴。最近出走した順。</p>"
+                          f"<p class='answer'>重賞に出た馬と、これからの重賞に登録した馬など{len(index_rows):,}頭の、AIの印・想定勝率・着順の履歴。最近出走した順。"
+                          "ほかの馬は、上の検索欄に馬名を入れると、その馬が走ったレースのAI予想を見られる。</p>"
                           f"<ul class='days'>{lis}</ul>" + ("<p class='meta'>300頭まで表示。</p>" if len(index_rows) > 300 else ""),
                           "/horse/", desc="AI予想で評価した馬とG1の出走予定馬の、印・評価点・想定勝率と実際の着順の履歴。", noindex=not index_rows))
     if index_rows:
