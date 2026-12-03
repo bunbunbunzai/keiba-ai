@@ -238,7 +238,8 @@ def test_hub_info_before_entries():
     assert info["name"] == "ジャパンカップ" and info["jra"] is True and info["today"] == "20261126"
     assert info["post"] == "15:40" and info["post_fixed"] is False, "記事の予定時刻は「予定」として扱う"
     assert info["phase"] is None and info["pred_path"] == ""
-    assert "11月27日（金）" in info["publish"] and info["graded_page"] is True
+    # ジャパンカップは木曜の14時すぎに馬番つきで発表されるので、予想は木曜の夕方から（2026-12-03に変更。それまでは金曜の昼から）
+    assert info["publish"] == "11月26日（木）の夕方〜11月28日（土）の夜に公開予定" and info["graded_page"] is True
     assert len(hubfaq.faq_items(info)) == 6, "hub_info の形のまま、よくある質問を作れる"
 
 

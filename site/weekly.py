@@ -177,7 +177,7 @@ def nominations_section(slug: str) -> str:
         rows += (f"<tr><td class='nm'>{B.link_horse(h['name'])}</td><td class='nw'>{esc(sa)}</td>"
                  f"<td>{esc(re.sub(r'（.*?）', '', ip.get('調教師名', '')).strip())}</td><td>{last}</td>"
                  f"<td class='nw'>{esc(str(rec.get('starts', '')) + '戦' + str(rec.get('wins', '')) + '勝') if rec else '-'}</td></tr>")
-    when = f"このサイトのAI予想は{esc(publish_when(d['date']))}（枠順の確定後）。"
+    when = f"このサイトのAI予想は{esc(publish_when(d['date'], slug))}（枠順の確定後）。"
     return (f"<section class='card' id='entries'><h2>{esc(d['name'])}{d['date'][:4]}の特別登録馬（{len(d['horses'])}頭）</h2>"
             f"<p>{esc(day_jp(d['date']))}の{esc(d['name'])}に特別登録した馬の一覧（JRA発表）。実際に出走する馬は、出馬投票と枠順の確定で決まる。{when}</p>"
             "<div class='scroll'><table class='ent'><thead><tr><th>馬名</th><th>性齢</th><th>調教師</th><th>直近の出走</th><th>通算</th></tr></thead>"
@@ -277,7 +277,7 @@ def entries_section(slug: str) -> str:
     mx = f"出走できるのは最大{d['max_runners']}頭で、" if d.get("max_runners") else ""
     pred = next((p for dd, p, *_ in PREDS.get(slug) or [] if dd == d["date"]), None)
     when = ("AI予想を公開中：<a href='" + B.race_path(d["date"], pred) + "'>全頭の評価と買い目を見る</a>" if pred
-            else f"このサイトのAI予想は{esc(publish_when(d['date']))}（枠順の確定後）。")
+            else f"このサイトのAI予想は{esc(publish_when(d['date'], slug))}（枠順の確定後）。")
     return (f"<section class='card' id='entries'><h2>{esc(d['name'])}{d['date'][:4]}の出走予定馬（{esc(reg)}）</h2>"
             f"<p>{esc(day_jp(d['date']))}の{esc(d['name'])}に登録した馬の一覧（JRAが{esc(pub_t)}に発表した、出走予定馬のプレレーティング）。"
             f"{esc(mx)}登録がそれより多いときは、JRAの決まりで出走できる馬が決まる。下の表はレーティングの高い順。{when}</p>"
@@ -307,22 +307,69 @@ def _iso(d: str) -> str:
     return f"{d[:4]}-{d[4:6]}-{d[6:8]}"
 
 
+# JRAの出馬表の発表の型（https://www.jra.go.jp/faq/pop02/2_2.html。2026-12-03に確認）。レースの名前は重賞ページの名前（slug）。
+# (1) 木曜の14時すぎに、馬番・枠番つきで発表するG1
+WAKU_THU = frozenset({"oka-sho", "satsuki-sho", "tenno-sho-spring", "oaks", "derby", "takarazuka-kinen", "kikka-sho",
+                      "tenno-sho-autumn", "japan-cup", "champions-cup"})
+# (1)と同じ扱いを、JRAがその年だけ案内しているレース：(重賞ページの名前, 年)
+WAKU_THU_ONCE = frozenset({("hopeful-stakes", "2026")})
+# (2) 木曜の14時すぎに馬番なしで発表し、金曜の9時すぎに馬番・枠番を付けるG1（前日発売あり）
+WAKU_FRI9 = frozenset({"february-stakes", "takamatsunomiya-kinen", "osaka-hai", "nhk-mile-cup", "victoria-mile", "yasuda-kinen",
+                       "sprinters-stakes", "shuka-sho", "queen-elizabeth-cup", "mile-championship", "hanshin-juvenile-fillies",
+                       "asahi-hai-fs"})
+# 有馬記念の公開枠順抽選の時刻（JRAが年ごとに案内する。2026年は「12月24日（木）18時30分ごろ 枠順（馬番）公開抽選」。
+# 開始か終了かは書かれていないので、JRAの書き方のまま使う）。案内が無い年は時刻を書かない
+ARIMA_DRAW = {"2026": "18時30分ごろ"}
+
+
+def _thu(d: str) -> str:
+    """レースの週の木曜（JRAが出走馬を発表する日）。"""
+    x = _dt(d)
+    return (x - timedelta(days=(x.weekday() - 3) % 7)).strftime("%Y%m%d")
+
+
 def _waku_day(d: str) -> str:
-    """枠順（馬番）が出る日。JRA：G1など前日発売のある重賞は、その週の金曜の朝（G1の週は9時すぎ）。
-    出走馬（馬番なし）はその前の木曜の16時すぎ。有馬記念は木曜の夕方の公開抽選で決まる（https://www.jra.go.jp/faq/pop02/2_2.html）。"""
+    """レースの週の金曜。(2)のG1と、ほかの土日のG1・J・G1（前日発売あり）の枠順が出る日（9時すぎか10時すぎ）。"""
     x = _dt(d)
     return (x - timedelta(days=(x.weekday() - 4) % 7)).strftime("%Y%m%d")
 
 
-def _waku_when(slug: str, d: str) -> str:
-    """出走馬が決まってから枠順が出るまでの「いつ」。はっきり分かるのは土日のG1（金曜の朝）と有馬記念（木曜の夕方の公開抽選）だけ。
-    ほかの重賞（前日発売の無いレース・月曜の祝日のレースなど）は日が変わるので空（「枠順の確定で決まる」とだけ書く）。"""
-    x = _dt(d)
+def _waku_kind(slug: str, d: str, g1: bool | None = None) -> str:
+    """枠順の出方。arima＝木曜の公開抽選、thu＝木曜の14時すぎに馬番つき、fri9＝木曜の14時すぎに馬番なし→金曜の朝、
+    fri＝木曜の16時すぎに馬番なし→金曜の朝（土日のG1・J・G1）、空＝日が言えない（前日発売の無い重賞・平日や祝日のレースなど）。
+    g1 を渡さなければ、日程（SCHED_BY_SLUG）の格を見る。"""
     if slug == "arima-kinen":
-        return f"{day_jp((x - timedelta(days=(x.weekday() - 3) % 7)).strftime('%Y%m%d'))}の夕方の公開抽選"
-    if _sched_of(slug, d).get("grade") in ("G1", "J・G1") and x.weekday() in (5, 6):
+        return "arima"
+    if _dt(d).weekday() not in (5, 6):
+        return ""
+    if slug in WAKU_THU or (slug, d[:4]) in WAKU_THU_ONCE:
+        return "thu"
+    if slug in WAKU_FRI9:
+        return "fri9"
+    if g1 is None:
+        g1 = _sched_of(slug, d).get("grade") in ("G1", "J・G1")
+    return "fri" if g1 else ""
+
+
+def _waku_when(slug: str, d: str) -> str:
+    """枠順（馬番）が出る「いつ」。言い切れるのは、JRAの案内にあるレース（_waku_kind）だけ。ほかは空（「枠順の確定で決まる」とだけ書く）。"""
+    k = _waku_kind(slug, d)
+    if k == "arima":
+        tm = ARIMA_DRAW.get(d[:4])
+        return f"{day_jp(_thu(d))}の{tm + 'の' if tm else ''}公開抽選"
+    if k == "thu":
+        return f"{day_jp(_thu(d))}の14時すぎ"
+    if k in ("fri9", "fri"):
         return f"{day_jp(_waku_day(d))}の朝"
     return ""
+
+
+def _waku_by(slug: str, d: str) -> str:
+    """「馬番と枠番は〇〇決まる」の〇〇（助詞つき）。"""
+    w = _waku_when(slug, d)
+    if not w:
+        return "枠順の確定で"
+    return w + ("で" if w.endswith("抽選") else "に")
 
 
 def _kg(w) -> str:
@@ -374,7 +421,7 @@ def _pre(slug: str) -> dict | None:
                     + f"。{len(hs)}頭の騎手・斤量つき。AI予想は{prev}の夜までに公開。")
             return {"phase": "waku", "date": d, "head": f"{name}{y}の枠順確定・出走馬{len(hs)}頭", "desc": desc, "since": w["since"]}
         desc = (f"{day_jp(d)}に{where}で行われる{name}{y}の出走馬{len(hs)}頭が決まった。{'、'.join(top)}など、騎手・斤量つき。"
-                f"馬番と枠番は{_waku_when(slug, d) or '枠順の確定'}で決まり、AI予想は{prev}の夜までに公開。")
+                f"馬番と枠番は{_waku_by(slug, d)}決まり、AI予想は{prev}の夜までに公開。")
         return {"phase": "runners", "date": d, "head": f"{name}{y}の出走馬確定（{len(hs)}頭）", "desc": desc, "since": w["since"]}
     e = ENTRIES.get(slug)
     if e and e["date"] == d:
@@ -469,15 +516,15 @@ def pre_eval_section(slug: str) -> str:
             f"<tbody>{trs}</tbody></table></div>"
             f"<p class='meta'>枠順・騎手・オッズが出る前の評価で、成績には数えない。出走しない馬が含まれることがある"
             + ("（出走馬の確定後は「出走せず」と表示）" if runners is not None else "") +
-            f"。確定版のAI予想（印と買い目）は{esc(publish_when(d))}。"
+            f"。確定版のAI予想（印と買い目）は{esc(publish_when(d, slug))}。"
             "評価点は、能力（×4）・騎手や厩舎などの人的要素（×2）・条件適性（×1）・展開利（×1）・状態（×1）の45点満点"
             "（<a href='/about/'>予想の方法</a>）。まだ決まっていない騎手・枠順にかかわる軸は、平均の3点にしている。"
             f"評価に使ったのは、JRAが発表した{kind}と、各馬の成績（JRAの競走馬情報の通算成績・直近5走と、このレースの過去の結果）だけ。</p></section>")
 
 
 def _load_waku(B) -> None:
-    """出走馬・枠順（JRA発表）。予想の元データの出馬表（data/races。近走つき。金曜の昼と前日の夕方に取る）と、
-    scraper/jra_waku.py が木曜の夕方（出走馬。馬番なし）と金曜の朝（枠順）に取る data/waku を見て、馬番の入っている方を使う。"""
+    """出走馬・枠順（JRA発表）。予想の元データの出馬表（data/races。近走つき。枠順が出た日の早出し予想と前日の夕方に取る）と、
+    scraper/jra_waku.py が毎日の昼・午後・夕方・夜と木曜の14:27に取る data/waku を見て、馬番の入っている方を使う。"""
     import extra  # noqa: PLC0415
     WAKU.clear()
     hi = (_dt(TODAY) + timedelta(days=5)).strftime("%Y%m%d")
@@ -527,11 +574,11 @@ def waku_section(slug: str) -> str:
                  f"<a href='{B.race_path(d, pred)}'>全頭の評価点・短評と買い目を見る</a>")
     elif num:
         head = f"{name}{d[:4]}の枠順（{len(hs)}頭）"
-        intro = f"{esc(when)}の{esc(name)}の枠順が確定した（JRA発表）。このサイトのAI予想は{esc(publish_when(d))}。"
+        intro = f"{esc(when)}の{esc(name)}の枠順が確定した（JRA発表）。このサイトのAI予想は{esc(publish_when(d, slug))}。"
     else:
         head = f"{name}{d[:4]}の出走馬（{len(hs)}頭）"
-        intro = (f"{esc(day_jp(d))}の{esc(name)}に出走する{len(hs)}頭が決まった（JRA発表）。馬番と枠番は、{esc(_waku_when(slug, d) + 'の') if _waku_when(slug, d) else ''}枠順の確定で決まる。"
-                 f"このサイトのAI予想は{esc(publish_when(d))}（枠順の確定後）。")
+        intro = (f"{esc(day_jp(d))}の{esc(name)}に出走する{len(hs)}頭が決まった（JRA発表）。馬番と枠番は、{esc(_waku_by(slug, d))}決まる。"
+                 f"このサイトのAI予想は{esc(publish_when(d, slug))}（枠順の確定後）。")
     at = (w.get("fetched") or "")[:16]
     return (f"<section class='card' id='entries'><h2>{esc(head)}</h2><p>{intro}</p>"
             f"<div class='scroll'><table class='ent nfix'><thead><tr>{th}</tr></thead><tbody>{rows}</tbody></table></div>"
@@ -633,7 +680,7 @@ def _pred_since(p: dict, d: str) -> str:
 
 def hub_phase(slug: str, year: str) -> dict | None:
     """特集まとめ（〇〇2026-guide）の題名・説明文を、レースの進み具合で変える（検索で使われる言葉が「出走予定馬」→「枠順」→「予想」→「結果」と移るため）。
-    出走予定馬（月曜のプレレーティング）→ 出走馬（木曜の夕方）→ 枠順（金曜の朝）→ AI予想（金曜の昼）→ 結果。
+    出走予定馬（月曜のプレレーティング）→ 出走馬（木曜）→ 枠順（木曜か金曜。_waku_kind）→ AI予想（枠順が出た日から）→ 結果。
     どれでもないとき（登録の前）は None（記事に書いた題名のまま）。{phase, title, desc, since(YYYY-MM-DD)}"""
     if _B is None:
         return None
@@ -713,23 +760,39 @@ def _next_hub(after: str, auto: bool = False) -> tuple | None:
 
 
 def _hub_days(slug: str, d: str, g1: bool) -> dict:
-    """発表の日どり：{出走馬・枠順・AI予想: (日付, 時間帯)}。日が言えないものは入れない。
-    言えるのは土日のレース（出走馬は木曜の夕方）で、枠順は土日のG1（金曜の朝）と有馬記念（木曜の夕方の公開抽選）だけ（_waku_when と同じ決まり）。"""
+    """発表の日どり：{出走馬・枠順・AI予想: (日付, 時間帯)}。日が言えないものは入れない（_waku_kind と同じ決まり）。
+    言えるのは土日のレース（出走馬は木曜）と有馬記念。枠順は、JRAの案内にあるレースと土日のG1・J・G1だけ。
+    AI予想は、木曜に枠順が出るレースは木曜（15:18・20:18・22:18の回）、ほかは金・土の10:38の回から。"""
     x = _dt(d)
     wk = x.weekday() in (5, 6)
-    thu = (x - timedelta(days=(x.weekday() - 3) % 7)).strftime("%Y%m%d")
-    first = x - timedelta(days=2 if x.weekday() in (6, 0) else 1)
-    first = min(max(first, _dt(TODAY)), x) if TODAY else first  # 予定の日を過ぎても予想がまだなら、今日
+    k = _waku_kind(slug, d, g1)
+    thu = _thu(d)
     out = {}
-    if slug == "arima-kinen":
-        out["出走馬"], out["枠順"] = (thu, "午後"), (thu, "夕方の抽選")
+    if k == "arima":
+        out["出走馬"], out["枠順"] = (thu, "午後"), (thu, f"{ARIMA_DRAW[d[:4]]}の抽選" if d[:4] in ARIMA_DRAW else "抽選")
+    elif k == "thu":
+        out["出走馬"] = out["枠順"] = (thu, "14時すぎ")
     elif wk:
-        out["出走馬"] = (thu, "夕方")
-        if g1:
+        out["出走馬"] = (thu, "午後" if k == "fri9" else "夕方")
+        if k:
             out["枠順"] = (_waku_day(d), "朝")
-    if wk or slug == "arima-kinen":
-        out["AI予想"] = (first.strftime("%Y%m%d"), "昼から")
+    if wk or k == "arima":
+        first, tm = _pred_first(d, k)
+        out["AI予想"] = (first.strftime("%Y%m%d"), tm + "から")
     return out
+
+
+def _pred_first(d: str, kind: str) -> tuple[datetime, str]:
+    """AI予想を最初に出す予定の (日, 時間帯)。木曜に枠順が出るレース（kind が thu・arima）は木曜の夕方（有馬記念は夜）、
+    ほかは土曜のレースが金曜の昼、日曜・月曜（祝日）のレースが2日前の昼。予定の日を過ぎても予想がまだなら、今日の昼（レースの日より後にはしない）。"""
+    x = _dt(d)
+    if kind in ("thu", "arima"):
+        first, tm = _dt(_thu(d)), ("夜" if kind == "arima" else "夕方")
+    else:
+        first, tm = x - timedelta(days=2 if x.weekday() in (6, 0) else 1), "昼"
+    if TODAY and _dt(TODAY) > first:
+        first, tm = min(_dt(TODAY), x), "昼"
+    return first, tm
 
 
 def _hub_facts(slug: str, year: str, meta: dict | None = None) -> dict | None:
@@ -770,7 +833,7 @@ def hub_info(slug: str, year: str, meta: dict | None = None, post_hint: str = ""
     phase = "result" if f["res"] else "pred" if pred else (hub_phase(slug, year) or {}).get("phase")
     return {"slug": slug, "name": f["name"], "year": str(year), "date": d, "venue": f["venue"], "course": f["course"], "grade": f["grade"],
             "jra": f["jra"], "post": post or post_hint, "post_fixed": bool(post), "phase": phase,
-            "pred_path": _B.race_path(d, pred) if pred else "", "publish": publish_when(d) if f["jra"] else "",
+            "pred_path": _B.race_path(d, pred) if pred else "", "publish": publish_when(d, slug) if f["jra"] else "",
             "today": TODAY, "graded_page": _has_graded(slug), "pre_eval": bool(_has_graded(slug) and pre_eval_live(slug, d))}
 
 
@@ -812,7 +875,7 @@ def hub_top(slug: str, year: str, anchors: dict | None = None, post_hint: str = 
     prev = (_dt(d) - timedelta(days=1)).strftime("%Y%m%d")
     # 地方のレースは、ふだんの全レースと同じく前日の夜に予想を出す（出走馬・枠順の日どりは主催者しだいなので書かない）
     days_of = _hub_days(slug, d, grade in ("G1", "J・G1")) if jra else {"AI予想": (prev, "夜")}
-    pub = publish_when(d) if jra else f"{day_jp(prev)}の夜に公開予定"
+    pub = publish_when(d, slug) if jra else f"{day_jp(prev)}の夜に公開予定"
     for i, label in enumerate(("出走馬", "枠順", "AI予想", "レース")):
         cls = "done" if done[i] else ("now" if i == cur else "")
         mark = "<i aria-hidden='true'>✓</i>" if done[i] else ""
@@ -823,7 +886,6 @@ def hub_top(slug: str, year: str, anchors: dict | None = None, post_hint: str = 
                   f"<b>{mark}{esc(label)}</b>{when}</li>")
 
     # --- いまの段階をひとことで ---
-    wk_when = _waku_when(slug, d)
     run_when = f"{day_jp(days_of['出走馬'][0])}の{days_of['出走馬'][1]}" if "出走馬" in days_of else ""
     hl = _hon_line(res) if res else ""
     if res:
@@ -842,8 +904,7 @@ def hub_top(slug: str, year: str, anchors: dict | None = None, post_hint: str = 
     elif w and w["numbered"]:
         now = f"枠順が決まりました（{len(w['horses'])}頭）。AI予想は{pub}です。"
     elif w:
-        now = (f"出走馬{len(w['horses'])}頭が決まりました。馬番と枠番は"
-               + (f"{wk_when}{'に' if wk_when.endswith('朝') else 'で'}" if wk_when else "枠順の確定で") + "決まります。")
+        now = f"出走馬{len(w['horses'])}頭が決まりました。馬番と枠番は{_waku_by(slug, d)}決まります。"
     elif e:
         now = (f"JRAが出走予定馬{len(e['horses'])}頭を発表しました。" + (f"出走馬は{run_when}に確定します。" if run_when else "出走馬の確定はこれからです。"))
     elif nom:
@@ -911,16 +972,15 @@ def day_jp(d: str) -> str:
     return f"{x.month}月{x.day}日（{WD[x.weekday()]}）"
 
 
-def publish_when(d: str) -> str:
-    """予想の公開予定。重賞は枠順が出ていれば金・土の10:38の回（明日と明後日の分）で先に出し、遅くとも前日夜（20:41の回）に出す。
-    だから土曜のレースは金曜、日曜・月曜（祝日）のレースは2日前の昼から前日の夜までに出る。"""
-    x = _dt(d)
-    prev = x - timedelta(days=1)
-    first = x - timedelta(days=2 if x.weekday() in (6, 0) else 1)
-    first = max(first, _dt(TODAY)) if TODAY else first
+def publish_when(d: str, slug: str = "") -> str:
+    """予想の公開予定。重賞は枠順が出ていれば先に出し、遅くとも前日夜（20:41の回）に出す。
+    木曜に枠順が出るレース（slug を渡したときだけ分かる。_waku_kind の thu・arima）は木曜の夕方（有馬記念は夜）から、
+    ほかは金・土の10:38の回（明日と明後日の分）から。だから土曜のレースは金曜、日曜・月曜（祝日）のレースは2日前の昼から前日の夜までに出る。"""
+    prev = _dt(d) - timedelta(days=1)
+    first, tm = _pred_first(d, _waku_kind(slug, d) if slug else "")
     if first.date() >= prev.date():
         return f"{day_jp(prev.strftime('%Y%m%d'))}の昼〜夜に公開予定"
-    return f"{day_jp(first.strftime('%Y%m%d'))}の昼〜{day_jp(prev.strftime('%Y%m%d'))}の夜に公開予定"
+    return f"{day_jp(first.strftime('%Y%m%d'))}の{tm}〜{day_jp(prev.strftime('%Y%m%d'))}の夜に公開予定"
 
 
 # ---------- どのレースへ案内するか ----------
@@ -987,7 +1047,7 @@ def remind(slug: str, d: str, name: str, where: str) -> str:
     url = f"{B.BASE_URL}/column/{_hub_col(slug, year)}/" if _hub_col(slug, year) else f"{B.BASE_URL}/weekend/"
     end = (_dt(d) + timedelta(days=1)).strftime("%Y%m%d")
     title = f"{name}{year}｜AI予想を見る（{B.SITE_NAME}）"
-    note = f"AI予想は{publish_when(d)}（枠順の確定後）。全頭の評価と買い目： {url}"
+    note = f"AI予想は{publish_when(d, slug)}（枠順の確定後）。全頭の評価と買い目： {url}"
     ics_path = f"/cal/{slug}-{year}.ics"
     def fold(x):  # .ics の決まり：, ; \ と改行を逃がす
         return x.replace("\\", "\\\\").replace(",", "\\,").replace(";", "\\;").replace("\n", "\\n")
@@ -1063,7 +1123,7 @@ def next_card(where: str, slug: str | None = None, race: tuple | None = None, he
             btns = (_a(B.race_path(d, obj), f"{day_jp(d)} {name}の結果とAIの予想", "AIの◎は何着だったか・回顧", where, "race", main=True)
                     + _weekend_btn(where))
         else:
-            note = f"<p class='meta'>{esc(day_jp(d))}の{esc(name)}のAI予想は、{esc(publish_when(d))}（枠順の確定後）。公開したら下のまとめページにも載ります。</p>"
+            note = f"<p class='meta'>{esc(day_jp(d))}の{esc(name)}のAI予想は、{esc(publish_when(d, slug))}（枠順の確定後）。公開したら下のまとめページにも載ります。</p>"
             btns = ""
             if slug in ENTRIES and ENTRIES[slug]["date"] == d:
                 btns = _a(f"/graded/{slug}/#entries", f"{name}の出走予定馬{len(ENTRIES[slug]['horses'])}頭", "JRA発表の登録馬。直近の出走・今年の重賞成績つき", where, "entries", True)
@@ -1095,8 +1155,8 @@ def next_mini(where: str, slug: str) -> str:
         e = ENTRIES[slug]
         return (f"<p class='notice nmini'><b>{esc(name)}の出走予定馬{len(e['horses'])}頭</b>（JRA発表）："
                 f"<a href='/graded/{slug}/#entries' data-ns='{esc(where)}-top' data-ns-to='entries'>直近の出走・今年の成績つきの一覧を見る</a>"
-                f"　AI予想は{esc(publish_when(d))}</p>")
-    return (f"<p class='notice nmini'>{esc(name)}（{esc(day_jp(d))}）のAI予想は{esc(publish_when(d))}。"
+                f"　AI予想は{esc(publish_when(d, slug))}</p>")
+    return (f"<p class='notice nmini'>{esc(name)}（{esc(day_jp(d))}）のAI予想は{esc(publish_when(d, slug))}。"
             f"<a href='/weekend/' data-ns='{esc(where)}-top' data-ns-to='weekend'>今週末の競馬まとめ（毎週更新）</a></p>")
 
 
@@ -1144,7 +1204,7 @@ def _race_card(r: dict) -> str:
                       f"<div class='nbtns'>{_a(path, '全頭の評価と買い目', '評価点・印・想定勝率', 'weekend', 'race', True)}"
                       + (_a(path + '#vs', 'AIと単勝勝負', '◎を1頭選ぶだけ', 'weekend', 'vs') if _vs_ok() and B.before_post(d, p) else "") + "</div>")
     else:
-        status = f"<p class='wk-st'>AI予想は{esc(publish_when(d))}（枠順の確定後）</p>"
+        status = f"<p class='wk-st'>AI予想は{esc(publish_when(d, slug))}（枠順の確定後）</p>"
     links = []
     if slug in ENTRIES and ENTRIES[slug]["date"] == d:
         links.append(f"<a href='/graded/{slug}/#entries'><b>出走予定馬{len(ENTRIES[slug]['horses'])}頭</b></a>")
