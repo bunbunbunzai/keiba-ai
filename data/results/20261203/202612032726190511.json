@@ -2,7 +2,7 @@
  "source": "rakuten",
  "date": "20261203",
  "race_id": "202612032726190511",
- "tries": 2,
+ "tries": 3,
  "payouts": {
   "単勝": [
    {
@@ -69,5 +69,138 @@
    }
   ]
  },
- "rows": []
+ "rows": [
+  {
+   "finish": "1",
+   "frame": 3,
+   "number": 3,
+   "name": "クレスコユウシャ",
+   "time": "1:29.7",
+   "margin": "",
+   "pos4": 3,
+   "last3f": 37.8,
+   "popularity": null
+  },
+  {
+   "finish": "2",
+   "frame": 5,
+   "number": 5,
+   "name": "アシャカデュメ",
+   "time": "1:29.9",
+   "margin": "１",
+   "pos4": 2,
+   "last3f": 38.5,
+   "popularity": null
+  },
+  {
+   "finish": "3",
+   "frame": 7,
+   "number": 9,
+   "name": "スコーピオンイメル",
+   "time": "1:30.4",
+   "margin": "３",
+   "pos4": 6,
+   "last3f": 38.0,
+   "popularity": null
+  },
+  {
+   "finish": "4",
+   "frame": 6,
+   "number": 8,
+   "name": "エコロヴァイス",
+   "time": "1:30.7",
+   "margin": "２",
+   "pos4": 1,
+   "last3f": 40.4,
+   "popularity": null
+  },
+  {
+   "finish": "5",
+   "frame": 2,
+   "number": 2,
+   "name": "アンブロジアーナ",
+   "time": "1:31.3",
+   "margin": "３ １／２",
+   "pos4": 4,
+   "last3f": 40.0,
+   "popularity": null
+  },
+  {
+   "finish": "6",
+   "frame": 1,
+   "number": 1,
+   "name": "タンバブショウ",
+   "time": "1:31.5",
+   "margin": "１",
+   "pos4": 6,
+   "last3f": 39.8,
+   "popularity": null
+  },
+  {
+   "finish": "7",
+   "frame": 5,
+   "number": 6,
+   "name": "トリニティノット",
+   "time": "1:31.5",
+   "margin": "クビ",
+   "pos4": 5,
+   "last3f": 40.0,
+   "popularity": null
+  },
+  {
+   "finish": "8",
+   "frame": 8,
+   "number": 11,
+   "name": "ショートストップ",
+   "time": "1:31.5",
+   "margin": "ハナ",
+   "pos4": 9,
+   "last3f": 38.9,
+   "popularity": null
+  },
+  {
+   "finish": "9",
+   "frame": 6,
+   "number": 7,
+   "name": "カッパギ",
+   "time": "1:32.0",
+   "margin": "３",
+   "pos4": 9,
+   "last3f": 40.0,
+   "popularity": null
+  },
+  {
+   "finish": "10",
+   "frame": 7,
+   "number": 10,
+   "name": "ニシノヴィヴィ",
+   "time": "1:32.0",
+   "margin": "アタマ",
+   "pos4": 6,
+   "last3f": 40.9,
+   "popularity": null
+  },
+  {
+   "finish": "11",
+   "frame": 8,
+   "number": 12,
+   "name": "デイドリームビーチ",
+   "time": "1:32.4",
+   "margin": "２ １／２",
+   "pos4": 11,
+   "last3f": 39.9,
+   "popularity": null
+  },
+  {
+   "finish": "-",
+   "frame": 4,
+   "number": 4,
+   "name": "ケンジーフェイス",
+   "time": "-",
+   "margin": "中止",
+   "pos4": null,
+   "last3f": null,
+   "popularity": null
+  }
+ ]
 }

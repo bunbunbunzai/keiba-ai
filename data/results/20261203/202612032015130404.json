@@ -1,0 +1,119 @@
+{
+ "source": "rakuten",
+ "date": "20261203",
+ "race_id": "202612032015130404",
+ "tries": 1,
+ "payouts": {
+  "単勝": [
+   {
+    "combo": "2",
+    "yen": 100
+   }
+  ],
+  "馬単": [
+   {
+    "combo": "2-1",
+    "yen": 210
+   }
+  ],
+  "複勝": [
+   {
+    "combo": "2",
+    "yen": 100
+   },
+   {
+    "combo": "1",
+    "yen": 130
+   }
+  ],
+  "ワイド": [
+   {
+    "combo": "1-2",
+    "yen": 130
+   },
+   {
+    "combo": "2-4",
+    "yen": 240
+   },
+   {
+    "combo": "1-4",
+    "yen": 410
+   }
+  ],
+  "3連複": [
+   {
+    "combo": "1-2-4",
+    "yen": 440
+   }
+  ],
+  "3連単": [
+   {
+    "combo": "2-1-4",
+    "yen": 550
+   }
+  ],
+  "馬連": [
+   {
+    "combo": "1-2",
+    "yen": 170
+   }
+  ]
+ },
+ "rows": [
+  {
+   "finish": "1",
+   "frame": 2,
+   "number": 2,
+   "name": "パッショングレース",
+   "time": "1:15.7",
+   "margin": "",
+   "pos4": 1,
+   "last3f": 38.2,
+   "popularity": null
+  },
+  {
+   "finish": "2",
+   "frame": 1,
+   "number": 1,
+   "name": "ジャスミンフルール",
+   "time": "1:16.2",
+   "margin": "２ １／２",
+   "pos4": 1,
+   "last3f": 38.7,
+   "popularity": null
+  },
+  {
+   "finish": "3",
+   "frame": 4,
+   "number": 4,
+   "name": "ブランシュガルド",
+   "time": "1:18.0",
+   "margin": "９",
+   "pos4": 3,
+   "last3f": 40.1,
+   "popularity": null
+  },
+  {
+   "finish": "4",
+   "frame": 5,
+   "number": 5,
+   "name": "デンショウバローズ",
+   "time": "1:20.5",
+   "margin": "大差",
+   "pos4": 4,
+   "last3f": 42.6,
+   "popularity": null
+  },
+  {
+   "finish": "5",
+   "frame": 3,
+   "number": 3,
+   "name": "カズノタカトラ",
+   "time": "1:21.0",
+   "margin": "２ １／２",
+   "pos4": 4,
+   "last3f": 43.0,
+   "popularity": null
+  }
+ ]
+}
