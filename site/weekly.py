@@ -319,7 +319,8 @@ WAKU_FRI9 = frozenset({"february-stakes", "takamatsunomiya-kinen", "osaka-hai", 
                        "asahi-hai-fs"})
 # 有馬記念の公開枠順抽選の時刻（JRAが年ごとに案内する。2026年は「12月24日（木）18時30分ごろ 枠順（馬番）公開抽選」。
 # 開始か終了かは書かれていないので、JRAの書き方のまま使う）。案内が無い年は時刻を書かない
-ARIMA_DRAW = {"2026": "18時30分ごろ"}
+# 値は (文に書く時刻, 特集まとめの冒頭の箱に書く短い言い方)
+ARIMA_DRAW = {"2026": ("18時30分ごろ", "夜の抽選")}
 
 
 def _thu(d: str) -> str:
@@ -355,7 +356,7 @@ def _waku_when(slug: str, d: str) -> str:
     """枠順（馬番）が出る「いつ」。言い切れるのは、JRAの案内にあるレース（_waku_kind）だけ。ほかは空（「枠順の確定で決まる」とだけ書く）。"""
     k = _waku_kind(slug, d)
     if k == "arima":
-        tm = ARIMA_DRAW.get(d[:4])
+        tm = ARIMA_DRAW.get(d[:4], ("", ""))[0]
         return f"{day_jp(_thu(d))}の{tm + 'の' if tm else ''}公開抽選"
     if k == "thu":
         return f"{day_jp(_thu(d))}の14時すぎ"
@@ -769,7 +770,7 @@ def _hub_days(slug: str, d: str, g1: bool) -> dict:
     thu = _thu(d)
     out = {}
     if k == "arima":
-        out["出走馬"], out["枠順"] = (thu, "午後"), (thu, f"{ARIMA_DRAW[d[:4]]}の抽選" if d[:4] in ARIMA_DRAW else "抽選")
+        out["出走馬"], out["枠順"] = (thu, "午後"), (thu, ARIMA_DRAW.get(d[:4], ("", "抽選"))[1])
     elif k == "thu":
         out["出走馬"] = out["枠順"] = (thu, "14時すぎ")
     elif wk:
