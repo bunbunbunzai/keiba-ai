@@ -45,6 +45,7 @@ JRAは2027年度の開催を1月4日（月）から12月28日（火）までと�
 
 - [有馬記念2026の特集まとめ](/column/arima2026-guide/)
 - [東京大賞典2026の特集まとめ](/column/tokyo-daishoten2026-guide/)
+- [東京大賞典 過去10年の結果と配当](/column/tokyo-daishoten-kako-kekka/)
 - [JRA（中央競馬）の馬券の買い方](/column/guide-jra-baken-kaikata/)
 - [地方競馬の馬券の買い方](/column/guide-chiho-baken-kaikata/)
 - [馬券の予算の決め方と相談窓口](/column/guide-yosan-kimekata/)

@@ -115,3 +115,44 @@ def test_result_box_empty_before_the_race():
 if __name__ == "__main__":
     import pytest
     sys.exit(pytest.main([__file__, "-q"]))
+
+
+# ---------- 特集の中に手で書いた「過去の結果」の記事（地方のレースなど。2026-12-03〜） ----------
+TDT = {"series": "tdt2026", "kind": "kako-kekka", "race": "tokyo-daishoten", "year": "2026", "race_date": "20261229"}
+MD_HAND = ("## 配当\n\n表。\n\n## 2026年に向けて\n\n"
+           "2026年の東京大賞典（GI）は12月29日（火）、大井競馬場のダート2000mで行われる（3歳以上）。出走馬の発表とAI予想は次のページにまとめている。\n\n"
+           "- [特集まとめ](/column/tokyo-daishoten2026-guide/)\n\n## 出典\n\n- 主催者\n")
+
+
+def test_is_kekka_feature_article():
+    with weekly_state():
+        assert weekly.FEATURE_RACE.get("tdt2026") == "tokyo-daishoten"
+        assert column.is_kekka(TDT)  # 特集の中の記事でも、その特集のレースの「過去の結果」なら同じ並べ方にする
+        assert column.is_kekka({"series": "gdata", "kind": "kako-kekka", "race": "japan-cup"})
+        assert not column.is_kekka(dict(TDT, race="arima-kinen"))  # 特集のレースと違う（書きまちがい）
+        assert not column.is_kekka(dict(TDT, race=""))
+        assert not column.is_kekka(dict(TDT, kind=""))  # 特集のふつうの記事
+        assert not column.is_kekka({"series": "", "kind": "kako-kekka", "race": "tokyo-daishoten"})  # 特集にもデータ記事にも入っていない
+
+
+def test_kekka_after_handwritten_section():
+    out = column.kekka_after(MD_HAND, "2026")
+    assert "## 2026年のレース\n" in out and "## 2026年に向けて" not in out
+    assert ("大井競馬場のダート2000mで行われた（3歳以上）。結果と払戻は、このページの冒頭に載せている。"
+            "出走馬の発表とAI予想は次のページにまとめている。") in out
+    assert out.count("このページの冒頭に載せている") == 1
+    assert out.startswith("## 配当\n\n表。\n\n") and out.endswith("## 出典\n\n- 主催者\n")
+
+
+def test_kekka_after_same_output_for_gdata():
+    out = column.kekka_after(MD, "2026")  # JRAの重賞データ記事の出力は、今までと1文字も変えない
+    assert out == ("## 配当\n\n2025年は波乱だった。\n\n## 2026年のレース\n\n"
+                   "2026年のジャパンカップ（G1）は11月29日（日）、東京競馬場の芝2400mで行われた（3歳以上）。"
+                   "結果と払戻は、このページの冒頭に載せている。人気や枠、年齢ごとの成績は次の記事にまとめている。\n\n"
+                   "- [人気・枠順](/column/japan-cup-ninki-waku/)\n\n## 出典\n\n- JRA\n")
+
+
+def test_kekka_after_without_the_usual_sentence():
+    md = "## 2026年に向けて\n\n今年は12月29日。\n\n## 出典\n"  # 「で行われる（」の文が無い節：見出しだけ直し、文は足さない
+    out = column.kekka_after(md, "2026")
+    assert out == "## 2026年のレース\n\n今年は12月29日。\n\n## 出典\n"

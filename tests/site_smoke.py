@@ -310,6 +310,16 @@ def check_kekka_pages(site: Path) -> list[str]:
             out.append(f"{f.parent.name}: 今年の結果の箱が、最初の見出しより後ろにある")
         if r >= 0 and "に向けて</h2>" in art:
             out.append(f"{f.parent.name}: 結果が出ているのに「〜に向けて」の見出しが残っている")
+    tdt = site / "column" / "tokyo-daishoten-kako-kekka" / "index.html"  # 特集の中に手で書いた記事（地方のレース。2026-12-03〜）
+    if not tdt.exists():
+        out.append("東京大賞典の過去の結果の記事が無い")
+    else:
+        g = site / "column" / "tokyo-daishoten2026-guide" / "index.html"
+        if g.exists() and "/column/tokyo-daishoten-kako-kekka/" not in g.read_text(encoding="utf-8"):
+            out.append("東京大賞典の特集まとめから、過去の結果の記事に届かない")
+        r = site / "graded" / "tokyo-daishoten" / "index.html"
+        if r.exists() and "tokyo-daishoten-kako-kekka" in r.read_text(encoding="utf-8").split("過去20年のデータ")[-1][:3000] and "過去20年のデータ" in r.read_text(encoding="utf-8"):
+            out.append("東京大賞典の記事が「過去20年のデータ」（JRA公式）の箱に入っている")
     return out if pages else ["「過去の結果」の記事が1本も無い"]
 
 
