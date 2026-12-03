@@ -652,7 +652,19 @@ def vote_top(body_md: str) -> dict | None:
     return {"label": m.group(1).strip(), "top": top} if all(top) else None
 
 
-# ---------- 重賞の「過去の結果」の記事（series: gdata・kind: kako-kekka）：レースが終わったあとの言い方 ----------
+# ---------- 重賞の「過去の結果」の記事（kind: kako-kekka）：表を先に出す並べ方と、レースが終わったあとの言い方 ----------
+def is_kekka(c: dict) -> bool:
+    """重賞の「過去の結果」の記事か。JRAの重賞データ記事（series: gdata）と、特集の中に手で書いた記事（その特集のレースの分だけ。
+    地方のレースは data/graded_hist に無いので、手で書いて特集に入れる。例：東京大賞典）。どちらも頭書きに kind: kako-kekka と race: を書く。
+    特集のレースと race: が違う記事（書きまちがい）は、ふつうの記事として扱う（別のレースの結果を出さないため）。"""
+    if c.get("kind") != "kako-kekka" or not c.get("race"):
+        return False
+    if c.get("series") == "gdata":
+        return True
+    import weekly  # noqa: PLC0415
+    return weekly.FEATURE_RACE.get(c.get("series") or "") == c["race"]
+
+
 def kekka_after(body_md: str, year: str) -> str:
     """レースの前に書いた「〇年に向けて」の節（「〜で行われる」）を、レースのあとの言い方に直す。節が無い・形が違えば元のまま。
     記事は scraper/graded_cols.py がレースの前にだけ作るので、終わったあとは組み立てのときに読み替える。"""
@@ -662,8 +674,12 @@ def kekka_after(body_md: str, year: str) -> str:
     j = body_md.find("\n## ", m.end())
     j = len(body_md) if j < 0 else j
     sec = f"## {year}年のレース" + body_md[m.end():j]
-    sec = sec.replace("で行われる（", "で行われた（", 1)
-    sec = sec.replace("人気や枠、年齢ごとの成績は", "結果と払戻は、このページの冒頭に載せている。人気や枠、年齢ごとの成績は", 1)
+    i = sec.find("で行われる（")
+    if i >= 0:  # 「〜で行われる（3歳以上）。」の文を過去の言い方にし、そのすぐあとに、結果の場所の案内を1文足す
+        sec = sec[:i] + "で行われた（" + sec[i + len("で行われる（"):]
+        k = sec.find("。", i)
+        if k >= 0:
+            sec = sec[:k + 1] + "結果と払戻は、このページの冒頭に載せている。" + sec[k + 1:]
     return body_md[:m.start()] + sec + body_md[j:]
 
 
@@ -715,7 +731,7 @@ def build(write, page, jsonld, base_url: str, site_name: str, stats_from: str, t
     # 重賞の「過去の結果」の記事：レースが終わったら、題名・説明文に今年の結果を書く（本文の冒頭にも結果の箱を出す。下の _kekka）。
     # 結果は、その記事のレースの日（race_date）のものだけを使う（別の年の結果を出さない）
     for c in cols:
-        if c.get("series") == "gdata" and c.get("kind") == "kako-kekka" and c.get("race") and str(c.get("year") or "").isdigit():
+        if is_kekka(c) and str(c.get("year") or "").isdigit():
             res = weekly._result_of(c["race"], str(c["year"]))
             if res and res["date"] == str(c.get("race_date") or ""):
                 t, d = kekka_head(c.get("title", ""), c.get("description", ""), res, str(c["year"]))
@@ -769,7 +785,7 @@ def build(write, page, jsonld, base_url: str, site_name: str, stats_from: str, t
         desc = subst(c.get("description", ""), v)
         body_md, faq_ld = _with_faq(c, tables)  # 特集まとめには、レースの前だけ「よくある質問」を差し込む
         # 「過去の結果」の記事は、最初の節（勝ち馬の表）をスマホの最初の画面に出す：目次と見出し画像は、その節のあとに置く
-        kekka = c.get("series") == "gdata" and c.get("kind") == "kako-kekka"
+        kekka = is_kekka(c)
         if c.get("_kekka"):
             body_md = kekka_after(body_md, str(c["year"]))
         body_html = add_toc(render(subst(body_md, v), tables), after=1 if kekka else 0)
