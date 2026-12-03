@@ -1,6 +1,6 @@
 {
  "date": "20261203",
- "updated": "2026-12-03 12:04",
+ "updated": "2026-12-03 12:33",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -455,8 +455,8 @@
     "field": 10,
     "popularity": 10
    },
-   "odds": 20.4,
-   "popularity": 8
+   "odds": 41.1,
+   "popularity": 9
   },
   {
    "race_id": "202612032726190506",
@@ -476,8 +476,8 @@
     "field": 12,
     "popularity": 12
    },
-   "odds": 13.6,
-   "popularity": 6
+   "odds": 36.8,
+   "popularity": 8
   },
   {
    "race_id": "202612032320130507",
@@ -497,8 +497,8 @@
     "field": 10,
     "popularity": 6
    },
-   "odds": 5.3,
-   "popularity": 2
+   "odds": 210.2,
+   "popularity": 7
   },
   {
    "race_id": "202612032726190507",
@@ -518,8 +518,8 @@
     "field": 12,
     "popularity": 8
    },
-   "odds": 33.6,
-   "popularity": 6
+   "odds": 8.0,
+   "popularity": 5
   },
   {
    "race_id": "202612032726190507",
@@ -539,8 +539,8 @@
     "field": 7,
     "popularity": 2
    },
-   "odds": 3.0,
-   "popularity": 2
+   "odds": 5.3,
+   "popularity": 3
   },
   {
    "race_id": "202612032726190507",
@@ -560,8 +560,8 @@
     "field": 12,
     "popularity": null
    },
-   "odds": 33.6,
-   "popularity": 6
+   "odds": 17.3,
+   "popularity": 8
   },
   {
    "race_id": "202612032320130508",
@@ -606,6 +606,20 @@
    "popularity": 3
   },
   {
+   "race_id": "202612032320130508",
+   "results_key": "202612032320130508",
+   "venue": "笠松",
+   "race_no": 8,
+   "post_time": "14:00",
+   "number": 10,
+   "name": "サイモンカーチス",
+   "types": [
+    "aitop"
+   ],
+   "odds": null,
+   "popularity": null
+  },
+  {
    "race_id": "202612032726190508",
    "results_key": "202612032726190508",
    "venue": "園田",
@@ -626,6 +640,20 @@
    },
    "odds": 6.4,
    "popularity": 4
+  },
+  {
+   "race_id": "202612032726190508",
+   "results_key": "202612032726190508",
+   "venue": "園田",
+   "race_no": 8,
+   "post_time": "14:10",
+   "number": 9,
+   "name": "アングラー",
+   "types": [
+    "aitop"
+   ],
+   "odds": 3.5,
+   "popularity": 3
   },
   {
    "race_id": "202612032015130401",
@@ -985,6 +1013,34 @@
    "popularity": null
   },
   {
+   "race_id": "202612032320130510",
+   "results_key": "202612032320130510",
+   "venue": "笠松",
+   "race_no": 10,
+   "post_time": "15:10",
+   "number": 9,
+   "name": "ニホンピロペリー",
+   "types": [
+    "aitop"
+   ],
+   "odds": 10.4,
+   "popularity": 5
+  },
+  {
+   "race_id": "202612032726190510",
+   "results_key": "202612032726190510",
+   "venue": "園田",
+   "race_no": 10,
+   "post_time": "15:20",
+   "number": 1,
+   "name": "スマルト",
+   "types": [
+    "aitop"
+   ],
+   "odds": 30.0,
+   "popularity": 6
+  },
+  {
    "race_id": "202612032726190510",
    "results_key": "202612032726190510",
    "venue": "園田",
@@ -1032,6 +1088,20 @@
    "venue": "笠松",
    "race_no": 11,
    "post_time": "15:45",
+   "number": 5,
+   "name": "テーオーベリー",
+   "types": [
+    "aitop"
+   ],
+   "odds": null,
+   "popularity": null
+  },
+  {
+   "race_id": "202612032320130511",
+   "results_key": "202612032320130511",
+   "venue": "笠松",
+   "race_no": 11,
+   "post_time": "15:45",
    "number": 7,
    "name": "エムティルージュ",
    "types": [
@@ -1068,6 +1138,20 @@
    },
    "odds": 76.0,
    "popularity": 11
+  },
+  {
+   "race_id": "202612032726190511",
+   "results_key": "202612032726190511",
+   "venue": "園田",
+   "race_no": 11,
+   "post_time": "15:55",
+   "number": 8,
+   "name": "エコロヴァイス",
+   "types": [
+    "aitop"
+   ],
+   "odds": 6.6,
+   "popularity": 3
   },
   {
    "race_id": "202612032726190512",
