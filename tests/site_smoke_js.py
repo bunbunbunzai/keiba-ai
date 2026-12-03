@@ -161,7 +161,98 @@ def check_rollover(browser, base: str, site: Path) -> list[str]:
     return out
 
 
-CHECKS = [check_race_toc, check_stale_notice, check_rollover]
+def check_survey(browser, base: str, site: Path) -> list[str]:
+    """1問アンケート：開いて10秒後に画面の下へ出る。答え（か閉じる）は1回だけで、そのあとは二度と出ない。出さないページがある。"""
+    cols = sorted(site.glob("column/*-kako-kekka/index.html"))
+    if not cols:
+        return ["確かめるコラムのページが無い"]
+    rel = "/" + str(cols[0].parent.relative_to(site)) + "/?survey=1"  # 自動操作のブラウザには出さないので、確認用の印を付けて開く
+    out = []
+
+    def open_(ctx, path):
+        pg = ctx.new_page()
+        pg.route("**/*", lambda r: r.continue_() if r.request.url.startswith("http://127.0.0.1") else r.abort())
+        errs: list[str] = []
+        pg.on("pageerror", lambda e: errs.append(str(e)))
+        pg.clock.install()
+        pg.goto(base + path, wait_until="load")
+        pg.evaluate("window._ev = []; window.gtag = function(){ window._ev.push([].slice.call(arguments)); }")
+        return pg, errs
+
+    names = "window._ev.filter(e => e[0] === 'event').map(e => e[1])"
+    # 1. 出る・答える・もう出ない
+    ctx = browser.new_context(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
+    pg, errs = open_(ctx, rel)
+    pg.clock.fast_forward(5000)
+    if pg.locator(".zksv").count():
+        out.append("開いて5秒で、もう出ている（10秒後のはず）")
+    pg.clock.fast_forward(6000)
+    if pg.locator(".zksv").count() != 1 or pg.locator(".zksv .as button").count() != 5:
+        out.append(f"10秒たっても出ない／答えが5つではない：{pg.locator('.zksv').count()}・{pg.locator('.zksv .as button').count()}")
+    else:
+        box = pg.locator(".zksv").bounding_box()
+        # 高さは画面（844px）の2割まで。押す所は34px以上を保つ（小さくして詰めない）
+        if box["height"] > 150 or box["y"] + box["height"] > 844 or box["x"] < 0 or box["x"] + box["width"] > 390:
+            out.append(f"スマホ幅で大きすぎる・はみ出している：{box}")
+        pg.locator(".zksv .as button[data-a='kekka']").click()
+        ev = pg.evaluate(names)
+        if ev != ["survey_shown", "survey_kekka"]:
+            out.append(f"送ったイベントが違う：{ev}")
+        if pg.evaluate("localStorage.getItem('zksurvey')") != "kekka":
+            out.append("答えを覚えていない")
+        if "ありがとう" not in pg.locator(".zksv").inner_text() or pg.locator(".zksv a").get_attribute("href") != "/weekend/":
+            out.append(f"答えたあとのお礼とリンクが違う：{pg.locator('.zksv').inner_text()!r}")
+        pg.clock.fast_forward(9000)
+        if pg.locator(".zksv").count():
+            out.append("答えたあと8秒たっても消えない")
+    pg2, errs2 = open_(ctx, rel)
+    pg2.clock.fast_forward(11000)
+    if pg2.locator(".zksv").count():
+        out.append("答えた人に、もう一度出ている")
+    if errs or errs2:
+        out.append(f"スクリプトのエラー：{(errs + errs2)[:2]}")
+    ctx.close()
+    # 2. 閉じた人にも、もう出ない
+    ctx = browser.new_context(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
+    pg, _ = open_(ctx, rel)
+    pg.clock.fast_forward(11000)
+    if pg.locator(".zksv .x").count() == 1:
+        pg.locator(".zksv .x").click()
+        if pg.evaluate(names) != ["survey_shown", "survey_close"] or pg.evaluate("localStorage.getItem('zksurvey')") != "closed":
+            out.append(f"閉じたときの記録が違う：{pg.evaluate(names)}")
+    pg2, _ = open_(ctx, rel)
+    pg2.clock.fast_forward(11000)
+    if pg2.locator(".zksv").count():
+        out.append("閉じた人に、もう一度出ている")
+    ctx.close()
+    # 3. 答えないまま2回見た人には、3回めは出さない。出さないページ（AI vs あなた など）では出ない
+    ctx = browser.new_context(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
+    seen = []
+    for _ in range(3):
+        pg, _ = open_(ctx, rel)
+        pg.clock.fast_forward(11000)
+        seen.append(pg.locator(".zksv").count())
+        pg.close()
+    if seen != [1, 1, 0]:
+        out.append(f"答えない人に出す回数が違う（2回まで）：{seen}")
+    ctx.close()
+    ctx = browser.new_context(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
+    for path in ("/vs/?survey=1", "/contact/?survey=1"):
+        if (site / path.strip("/").split("?")[0] / "index.html").exists():
+            pg, _ = open_(ctx, path)
+            pg.clock.fast_forward(11000)
+            if pg.locator(".zksv").count():
+                out.append(f"{path} に出ている")
+    # 自動操作のブラウザ（印なし）には出さない
+    pg, _ = open_(ctx, rel.split("?")[0])
+    pg.clock.fast_forward(11000)
+    if pg.locator(".zksv").count():
+        out.append("確認用の印が無いのに、自動操作のブラウザに出ている")
+    ctx.close()
+    return out
+
+
+CHECKS = [check_race_toc, check_stale_notice, check_rollover, check_survey]
 
 
 def main() -> int:
