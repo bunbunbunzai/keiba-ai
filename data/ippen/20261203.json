@@ -1,6 +1,6 @@
 {
  "date": "20261203",
- "updated": "2026-12-03 10:52",
+ "updated": "2026-12-03 10:53",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -203,6 +203,20 @@
    "venue": "園田",
    "race_no": 3,
    "post_time": "11:40",
+   "number": 2,
+   "name": "ハッピーコールズ",
+   "types": [
+    "aitop"
+   ],
+   "odds": 4.1,
+   "popularity": 2
+  },
+  {
+   "race_id": "202612032726190503",
+   "results_key": "202612032726190503",
+   "venue": "園田",
+   "race_no": 3,
+   "post_time": "11:40",
    "number": 7,
    "name": "ワキノアリエス",
    "types": [
@@ -281,6 +295,20 @@
    },
    "odds": 56.8,
    "popularity": 8
+  },
+  {
+   "race_id": "202612032726190504",
+   "results_key": "202612032726190504",
+   "venue": "園田",
+   "race_no": 4,
+   "post_time": "12:10",
+   "number": 6,
+   "name": "ゴールデンドラゴン",
+   "types": [
+    "aitop"
+   ],
+   "odds": 6.0,
+   "popularity": 4
   },
   {
    "race_id": "202612032320130505",
