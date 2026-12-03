@@ -1,6 +1,6 @@
 {
  "date": "20261203",
- "updated": "2026-12-03 13:45",
+ "updated": "2026-12-03 13:56",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -659,7 +659,7 @@
     "field": 11,
     "popularity": null
    },
-   "odds": 106.7,
+   "odds": 145.6,
    "popularity": 11
   },
   {
@@ -680,7 +680,7 @@
     "field": 13,
     "popularity": 6
    },
-   "odds": 4.9,
+   "odds": 5.5,
    "popularity": 3
   },
   {
@@ -701,7 +701,7 @@
     "field": 11,
     "popularity": null
    },
-   "odds": 22.2,
+   "odds": 36.7,
    "popularity": 8
   },
   {
@@ -722,7 +722,7 @@
     "field": 16,
     "popularity": 6
    },
-   "odds": 3.5,
+   "odds": 3.3,
    "popularity": 2
   },
   {
@@ -1004,24 +1004,11 @@
    "venue": "園田",
    "race_no": 10,
    "post_time": "15:20",
-   "number": 1,
-   "name": "スマルト",
-   "types": [
-    "aitop"
-   ],
-   "odds": 30.0,
-   "popularity": 6
-  },
-  {
-   "race_id": "202612032726190510",
-   "results_key": "202612032726190510",
-   "venue": "園田",
-   "race_no": 10,
-   "post_time": "15:20",
    "number": 9,
    "name": "オーバーランダー",
    "types": [
-    "rebound"
+    "rebound",
+    "letdown"
    ],
    "gap_days": 27,
    "last": {
@@ -1030,8 +1017,8 @@
     "field": 8,
     "popularity": 3
    },
-   "odds": 2.5,
-   "popularity": 2
+   "odds": 8.7,
+   "popularity": 5
   },
   {
    "race_id": "202612032726190510",
@@ -1051,7 +1038,7 @@
     "field": 10,
     "popularity": 7
    },
-   "odds": 60.0,
+   "odds": 30.8,
    "popularity": 10
   },
   {
