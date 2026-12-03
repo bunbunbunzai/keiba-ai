@@ -641,8 +641,9 @@ def _hon_line(res: dict) -> str:
     return f"AIの◎{_B.horse_name(p, hon)}は" + (f"{me['fin']}着" if me else "着順なし（取消・除外・中止など）")
 
 
-def result_box(slug: str, year: str) -> str:
-    """終わったG1の特集まとめの冒頭に出す結果の箱：上位5頭（人気・騎手）、主な払戻、AIの◎の着順と予想ページへのリンク。"""
+def result_box(slug: str, year: str, full: bool = False) -> str:
+    """終わったレースの結果の箱：上位5頭（人気・騎手）、払戻、AIの◎の着順と予想ページへのリンク。
+    特集まとめの冒頭には主な払戻（単勝・馬連・3連複・3連単）、「過去の結果」の記事の冒頭（full）には全部の種類を出す。"""
     res = _result_of(slug, year)
     if not res or _B is None:
         return ""
@@ -654,7 +655,8 @@ def result_box(slug: str, year: str) -> str:
         + (f"<b class='fr f{esc(x['frame'])}'>{esc(x['num'])}</b>" if x.get("frame") else esc(x.get("num") or ""))
         + f"</td><td class='nm'>{B.link_horse(x['name'])}</td><td class='nw'>{esc(str(x['pop']) + '番人気') if x.get('pop') else '-'}</td>"
         f"<td>{esc(x.get('jockey') or '')}</td></tr>" for x in rows[:5])
-    pays = "、".join(f"{k} {_yen(res['pay'], k, pop=k == '3連単')}" for k in ("単勝", "馬連", "3連複", "3連単") if _yen(res["pay"], k))
+    kinds = ("単勝", "複勝", "枠連", "馬連", "ワイド", "馬単", "3連複", "3連単") if full else ("単勝", "馬連", "3連複", "3連単")
+    pays = "、".join(f"{k} {_yen(res['pay'], k, pop=k == '3連単')}" for k in kinds if _yen(res["pay"], k))
     ai = ""
     p = res.get("p")
     hl = _hon_line(res)

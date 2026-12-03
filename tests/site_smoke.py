@@ -286,9 +286,36 @@ def check_win5(site: Path) -> list[str]:
     return out[:10]
 
 
+def check_kekka_pages(site: Path) -> list[str]:
+    """past-results：重賞の「過去の結果」の記事は、表が前文・目次・見出し画像より前にあり、今年の結果の箱があれば一番上にある。"""
+    out = []
+    pages = sorted(site.glob("column/*-kako-kekka/index.html"))
+    for f in pages:
+        s = f.read_text(encoding="utf-8")
+        art = s[s.find("<article"):]
+        t = art.find("<table")
+        if t < 0:
+            out.append(f"{f.parent.name}: 表が無い")
+            continue
+        # 前文と「AI予想は〜」の1行も、最初の表のあと（スマホの最初の画面に表を出すため。2026-12-03）
+        for what, mark in (("目次", "class='toc'"), ("見出し画像", "class='hero'"), ("前文", "class='answer'"), ("案内の1行", "class='notice nmini'")):
+            i = art.find(mark)
+            if 0 <= i < t:
+                out.append(f"{f.parent.name}: {what}が最初の表より前にある")
+        if r_ := re.search(r"<p class='answer'>[^<]*で行われる（", art):
+            if "id='result'" in art:
+                out.append(f"{f.parent.name}: 結果が出ているのに、前文が「〜で行われる」のまま")
+        r, h = art.find("id='result'"), art.find("<h2 id='s1'>")
+        if r >= 0 and h >= 0 and r > h:
+            out.append(f"{f.parent.name}: 今年の結果の箱が、最初の見出しより後ろにある")
+        if r >= 0 and "に向けて</h2>" in art:
+            out.append(f"{f.parent.name}: 結果が出ているのに「〜に向けて」の見出しが残っている")
+    return out if pages else ["「過去の結果」の記事が1本も無い"]
+
+
 CHECKS = [check_footer_helpline, check_no_webfont, check_race_names, check_gensen_zero_day, check_noindex_sitemap,
           check_sitemap_pages_are_indexable, check_feed, check_build_stats, check_even_badge, check_strategy_baseline,
-          check_buy_guide_link, check_win5]
+          check_buy_guide_link, check_win5, check_kekka_pages]
 
 
 def main() -> int:
