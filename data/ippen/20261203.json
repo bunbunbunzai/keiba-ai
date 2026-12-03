@@ -1,6 +1,6 @@
 {
  "date": "20261203",
- "updated": "2026-12-03 14:29",
+ "updated": "2026-12-03 14:36",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -975,8 +975,8 @@
     "field": 8,
     "popularity": 4
    },
-   "odds": 15.0,
-   "popularity": 8
+   "odds": 17.6,
+   "popularity": 9
   },
   {
    "race_id": "202612032320130510",
@@ -996,8 +996,22 @@
     "field": 10,
     "popularity": 7
    },
-   "odds": 90.4,
+   "odds": 79.5,
    "popularity": 10
+  },
+  {
+   "race_id": "202612032320130510",
+   "results_key": "202612032320130510",
+   "venue": "笠松",
+   "race_no": 10,
+   "post_time": "15:10",
+   "number": 9,
+   "name": "ニホンピロペリー",
+   "types": [
+    "aitop"
+   ],
+   "odds": 6.5,
+   "popularity": 4
   },
   {
    "race_id": "202612032726190510",
