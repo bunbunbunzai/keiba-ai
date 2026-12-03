@@ -313,9 +313,33 @@ def check_kekka_pages(site: Path) -> list[str]:
     return out if pages else ["「過去の結果」の記事が1本も無い"]
 
 
+def check_hub_order(site: Path) -> list[str]:
+    """hub-order：特集まとめは、冒頭の箱のすぐ下に前文があり、見出し画像とカレンダー登録などの案内はそのあとにある。"""
+    out, n = [], 0
+    for f in sorted(site.glob("column/*-guide/index.html")):
+        s = f.read_text(encoding="utf-8")
+        art = s[s.find("<article"):]
+        top, ans = art.find("class='hubtop'"), art.find("class='answer'")
+        if top < 0:
+            continue
+        n += 1
+        end = art.find("</section>", top)
+        if "hubremind" in art[top:end] or "今週末の競馬まとめ" in art[top:end]:
+            out.append(f"{f.parent.name}: 冒頭の箱の中に、カレンダー登録・今週末のまとめの案内が残っている")
+        if ans < 0:
+            continue  # 結果が出たあとは前文を出さない
+        for what, mark in (("見出し画像", "class='hero'"), ("カレンダー登録の案内", "class='hubremind'")):
+            i = art.find(mark)
+            if 0 <= i < ans:
+                out.append(f"{f.parent.name}: {what}が前文より前にある")
+        if "<!--hero-->" in s:
+            out.append(f"{f.parent.name}: 画像の置き場所の印が残っている")
+    return out if n else ["冒頭の箱のある特集まとめが1本も無い"]
+
+
 CHECKS = [check_footer_helpline, check_no_webfont, check_race_names, check_gensen_zero_day, check_noindex_sitemap,
           check_sitemap_pages_are_indexable, check_feed, check_build_stats, check_even_badge, check_strategy_baseline,
-          check_buy_guide_link, check_win5, check_kekka_pages]
+          check_buy_guide_link, check_win5, check_kekka_pages, check_hub_order]
 
 
 def main() -> int:

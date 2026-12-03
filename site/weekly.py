@@ -16,7 +16,7 @@ import contextlib
 import io
 import re
 import sys
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 
 
 def _is_hit(sc: dict) -> bool:
@@ -954,15 +954,29 @@ def hub_top(slug: str, year: str, anchors: dict | None = None, post_hint: str = 
         if pe:  # 枠順が出る前のAIの事前評価（重賞ページにある）
             btns += _a(f"/graded/{slug}/#pre-eval", "AIの事前評価を見る",
                        f"暫定の上位は{'、'.join(pe['top'])}。{pe['kind']}{pe['n']}頭を採点（枠順が出る前）", W, "preeval")
-        btns += (f"<div class='nbtn wait'><b>AI予想は{esc(pub)}</b><small>枠順が決まってから公開します。公開後はここから見られます</small>"
-                 f"{remind(slug, d, name, W)}</div>")
+        vt = (meta or {}).get("vote") or {}
+        if vt.get("href") and len(vt.get("top") or []) >= 3:  # ファン投票の最新の順位（有馬記念。記事の頭書き vote: で指した記事から）
+            btns += _a(vt["href"], "ファン投票の最新の順位",
+                       f"{vt.get('label') or ''}：" + "、".join(f"{i}位{x}" for i, x in enumerate(vt["top"][:3], 1)), W, "vote")
+        btns += f"<div class='nbtn wait'><b>AI予想は{esc(pub)}</b><small>枠順が決まってから公開します。公開後はここから見られます</small></div>"
         if live and trend:
             btns += tr_btn(False)
-        # 予想の公開前に来た人にも、いま見られるものを出す（特集まとめは検索の入口で、ここで帰る人が多い）
-        btns += _weekend_btn(W) + _today_btn(W)
+        # カレンダー登録・X・「今週末の競馬まとめ」「今日のAI予想」は、前文のあとに出す（hub_after）。
+        # 箱に入れていたら、前文がスマホの2画面めの後半（約1340px）まで下がっていた（2026-12-03）
     return (f"<section class='hubtop' aria-label='{esc(name)}{year}の日程といまの段階'><dl class='hubfacts'>{facts}</dl>"
             + ("" if res else f"<ol class='hubsteps'>{steps}</ol>")  # 終わったレースは順番の表示を出さない（全部「済み」になるだけ）
             + f"<p class='hubnow'>{esc(now)}</p><div class='nbtns'>{btns}</div></section>")
+
+
+def hub_after(slug: str, year: str, meta: dict | None = None) -> str:
+    """特集まとめの前文のあとに置く案内：予想の公開を待つ人のためのカレンダー登録・Xと、いま見られるページ（今週末のまとめ・今日の予想）。
+    出すのは予想の公開前だけ（公開したあとは、冒頭の箱が予想への入口になる）。特集まとめは検索の入口で、ここで帰る人が多いため。"""
+    f = _hub_facts(slug, year, meta)
+    if not f or f["res"] or any(dd == f["date"] for dd, *_ in PREDS.get(slug) or []):
+        return ""
+    W = "hubafter"
+    return (f"<div class='hubafter'>{remind(slug, f['date'], f['name'], W)}"
+            f"<div class='nbtns'>{_weekend_btn(W)}{_today_btn(W)}</div></div>")
 
 
 # ---------- 日付の言い方 ----------
@@ -1056,7 +1070,7 @@ def remind(slug: str, d: str, name: str, where: str) -> str:
         return x.replace("\\", "\\\\").replace(",", "\\,").replace(";", "\\;").replace("\n", "\\n")
     B.write(ics_path, "\r\n".join([
         "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//ai-keiba-log.com//zentou-log//JA", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
-        "BEGIN:VEVENT", f"UID:{slug}-{year}@ai-keiba-log.com", f"DTSTAMP:{datetime.utcnow().strftime('%Y%m%dT%H%M%SZ')}",
+        "BEGIN:VEVENT", f"UID:{slug}-{year}@ai-keiba-log.com", f"DTSTAMP:{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}",
         f"DTSTART;VALUE=DATE:{d}", f"DTEND;VALUE=DATE:{end}", f"SUMMARY:{fold(title)}", f"DESCRIPTION:{fold(note)}", f"URL:{url}",
         "TRANSP:TRANSPARENT", "BEGIN:VALARM", "ACTION:DISPLAY", f"DESCRIPTION:{fold(name + 'のAI予想を公開中')}", "TRIGGER:-PT15H", "END:VALARM",
         "END:VEVENT", "END:VCALENDAR", ""]))
@@ -1344,6 +1358,7 @@ CSS = """
 .hubsteps li.done{border-top-color:var(--acc)}.hubsteps li.done b{color:var(--mut);font-weight:400}
 .hubsteps li.now{border-top-color:var(--fg)}.hubsteps li.now span{color:var(--fg);font-weight:700}
 .hubnow{margin:0 0 4px;font-size:15px;line-height:1.7}.hubtop .nbtns{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.hubafter{margin:14px 0 18px}.hubafter .hubremind{margin:0 0 8px}.hubafter .nbtns{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin:0}
 .wk{list-style:none;padding:0;margin:0}.wk-r{padding:12px 0;border-bottom:1px solid var(--line)}.wk-r:last-child{border-bottom:0}
 .wk-r h3{margin:0 0 2px;font-size:17px}.wk-g{display:inline-block;font-size:12px;padding:1px 6px;margin-right:6px;border:1px solid var(--line);vertical-align:2px}
 .wk-g.gG1,.wk-g.gJG1{background:var(--acc);color:var(--bg);border-color:var(--acc)}
