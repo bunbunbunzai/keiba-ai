@@ -118,7 +118,50 @@ def check_stale_notice(browser, base: str, site: Path) -> list[str]:
     return out
 
 
-CHECKS = [check_race_toc, check_stale_notice]
+def check_rollover(browser, base: str, site: Path) -> list[str]:
+    """トップの「今日の予想」は、端末の日付がちょうど翌日になったら、翌日の一覧に替わる（翌日の予想を公開済みのときだけ）。"""
+    s = (site / "index.html").read_text(encoding="utf-8")
+    m = re.search(r"<template id='today-next' data-date='(\d{8})' data-label='([^']*)'", s)
+    if not m:
+        print("      （対象なし：翌日の予想がまだ無い。KEIBA_NOW=<前の晩の時刻> を付けて組み立てると確かめられる）")
+        return []
+    nxt, label = m.group(1), m.group(2)
+    cur = re.search(r"<section class='today' id='today' data-date='(\d{8})'", s).group(1)
+    day = datetime.strptime(nxt, "%Y%m%d").replace(tzinfo=JST)
+    out = []
+
+    def state(when: datetime) -> dict:
+        ctx, pg, errs = open_at(browser, base + "/", when)
+        v = pg.evaluate("""(() => { const t = document.querySelectorAll('#today'), h = document.querySelector('#top-h1 small'),
+            y = document.getElementById('past-prev'), z = document.getElementById('past-next'), tl = document.querySelector(".tiles a[data-ns-to='today'] small");
+            return {n: t.length, date: t[0] ? t[0].dataset.date : '', races: t[0] ? new Set([].map.call(t[0].querySelectorAll('.races li[data-post] > a'), e => e.getAttribute('href'))).size : 0,
+                    label: h ? h.textContent : '', tile: tl ? tl.textContent : '', prev: !!y && !y.hidden, next: !!z && !z.hidden,
+                    rolled: document.body.dataset.rolled || '', gone: t[0] ? t[0].querySelectorAll('.races li.gone').length : 0,
+                    visible: t[0] ? t[0].getBoundingClientRect().height > 100 : false}; })()""")
+        if errs:
+            out.append(f"スクリプトのエラー（{when:%m/%d %H:%M}）：{errs[:2]}")
+        ctx.close()
+        return v
+
+    a = state(day + timedelta(minutes=10))  # 翌日の 0:10
+    if not (a["n"] == 1 and a["date"] == nxt and a["label"] == label and a["rolled"] == "1" and a["races"] > 0 and a["visible"]):
+        out.append(f"翌日の0:10に、今日の一覧が {nxt} に替わっていない：{a}")
+    if not a["prev"] or a["next"]:
+        out.append(f"翌日の0:10に、「過去の予想」の先頭が直っていない（前の日を出し、今日になった日を隠す）：{a}")
+    if a["gone"]:
+        out.append(f"翌日の0:10なのに、発走済みの印が付いたレースがある：{a}")
+    if f"全{a['races']}レース" not in a["tile"]:
+        out.append(f"翌日の0:10に、入口のレース数が替わっていない：{a}")
+    b = state(day - timedelta(minutes=10))  # 前の日の 23:50
+    if not (b["n"] == 1 and b["date"] == cur and b["rolled"] == "" and not b["prev"] and b["visible"]):
+        out.append(f"前の日の23:50なのに、今日の一覧が替わっている：{b}")
+    c = state(day + timedelta(days=1, minutes=10))  # 2日後（用意した日より先）
+    if c["date"] != cur or c["rolled"]:
+        out.append(f"2日後なのに、今日の一覧を替えている：{c}")
+    return out
+
+
+CHECKS = [check_race_toc, check_stale_notice, check_rollover]
 
 
 def main() -> int:

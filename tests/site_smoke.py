@@ -337,9 +337,37 @@ def check_hub_order(site: Path) -> list[str]:
     return out if n else ["冒頭の箱のある特集まとめが1本も無い"]
 
 
+def check_top_rollover(site: Path) -> list[str]:
+    """top-rollover：トップには今日の一覧の日付があり、翌日に差し替える分があるときは、ちょうど翌日の一覧が入っている。"""
+    s = read(site, "index.html")
+    out = []
+    cur = re.search(r"<section class='today' id='today' data-date='(\d{8})'", s)
+    if not cur or "<h1 id='top-h1'>" not in s:
+        return ["トップに、今日の一覧の日付（data-date）か見出し（top-h1）が無い"]
+    m = re.search(r"<template id='today-next' data-date='(\d{8})' data-label='[^']+' data-n='(\d+)'>(.*?)</template>", s, re.S)
+    if not m:
+        return out  # 翌日の予想がまだ無い時間帯
+    want = (datetime.strptime(cur.group(1), "%Y%m%d") + timedelta(days=1)).strftime("%Y%m%d")
+    if m.group(1) != want:
+        out.append(f"差し替える分の日付が翌日ではない：今日 {cur.group(1)}・差し替え {m.group(1)}")
+    inner = m.group(3)
+    if f"<section class='today' id='today' data-date='{m.group(1)}'>" not in inner:
+        out.append("差し替える分に、その日の一覧の枠が無い")
+    posts = re.findall(r"data-post='(\d{8})\d{4}'", inner)
+    if not posts or set(posts) != {m.group(1)}:
+        out.append(f"差し替える分のレースの日付がそろっていない：{sorted(set(posts))[:3]}")
+    # 同じレースが「厳選レース」などと一覧の両方に出るので、リンク先の数で数える
+    races = set(re.findall(r"<li[^>]*data-post='\d{12}'[^>]*><a href='([^']+)'", inner))
+    if len(races) != int(m.group(2)):
+        out.append(f"差し替える分のレース数が合わない：data-n {m.group(2)}・一覧 {len(races)}")
+    if "<li id='past-prev' hidden>" not in s:
+        out.append("「過去の予想」に、差し替えたあとに出す前の日の行が無い")
+    return out
+
+
 CHECKS = [check_footer_helpline, check_no_webfont, check_race_names, check_gensen_zero_day, check_noindex_sitemap,
           check_sitemap_pages_are_indexable, check_feed, check_build_stats, check_even_badge, check_strategy_baseline,
-          check_buy_guide_link, check_win5, check_kekka_pages, check_hub_order]
+          check_buy_guide_link, check_win5, check_kekka_pages, check_hub_order, check_top_rollover]
 
 
 def main() -> int:

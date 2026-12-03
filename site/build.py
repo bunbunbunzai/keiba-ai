@@ -12,6 +12,7 @@ URL 構成
 """
 from __future__ import annotations
 
+import contextlib
 import csv
 import os
 import html
@@ -225,7 +226,7 @@ def fmt_date(d: str) -> str:
 def short_date(d: str) -> str:
     """一覧用の短い日付：11月9日（日）。今年以外は年も付ける。"""
     dt = datetime.strptime(d, "%Y%m%d")
-    y = "" if d[:4] == datetime.now(JST).strftime("%Y") else f"{d[:4]}年"
+    y = "" if d[:4] == now_jst().strftime("%Y") else f"{d[:4]}年"
     return f"{y}{dt.month}月{dt.day}日（{'月火水木金土日'[dt.weekday()]}）"
 
 
@@ -504,6 +505,36 @@ def all_dates() -> list[str]:
 
 
 TODAY = ""
+
+
+def now_jst() -> datetime:
+    """いまの日本時間。環境変数 KEIBA_NOW（ISO形式。時差が無ければ日本時間として読む）があれば、その時刻として組み立てる。
+    手元の確認とテスト用（日付が変わる前後のトップの表示を確かめる）。公開の手順では使わない。"""
+    v = os.environ.get("KEIBA_NOW", "").strip()
+    if v:
+        t = datetime.fromisoformat(v)
+        return t if t.tzinfo else t.replace(tzinfo=JST)
+    return datetime.now(JST)
+
+
+@contextlib.contextmanager
+def as_today(d: str):
+    """with の間だけ、d を「今日」として一覧を作る（トップに入れておく、日付が変わったあとに差し替える分）。"""
+    global TODAY
+    saved, TODAY = TODAY, d
+    try:
+        yield
+    finally:
+        TODAY = saved
+
+
+def rollover_template(nxt: str, n: int, inner: str) -> str:
+    """トップに入れておく、翌日の「今日の予想」の一覧（<template> の中は、差し替えるまで画面にも検索にも出ない）。
+    0時を過ぎても、サイトの作り直しまで前の日が「今日」と出ていた（作り直しは2〜6時になる。2026-12-03）。
+    翌日の予想は前の晩に公開済みなので、開いた端末の日付が nxt なら、スクリプト（ROLL_JS）がこの中身に差し替える。"""
+    return (f"<template id='today-next' data-date='{nxt}' data-label='{esc(fmt_date(nxt))}' data-n='{n}'>"
+            f"<section class='today' id='today' data-date='{nxt}'>{inner}</section></template>")
+
 BUILT_ISO = ""
 SCORE_UPDATED: dict[str, str] = {}
 
@@ -1009,7 +1040,7 @@ def race_page(date: str, p: dict, prev_next: tuple) -> str:
     ask_html = ""
     # 全頭くんへの質問：発走前に加えて、結果が出たあと7日間は「なぜ外れた？」などの振り返りも聞ける（結果を渡す）
     _res_rows = (p.get("_result") or {}).get("rows") or []
-    ask_done = bool(_res_rows) and date >= (datetime.now(JST) - timedelta(days=7)).strftime("%Y%m%d")
+    ask_done = bool(_res_rows) and date >= (now_jst() - timedelta(days=7)).strftime("%Y%m%d")
     if ASK_URL and p.get("confidence") != "見送り" and (date >= TODAY or ask_done) and horses:
         post_ = f"{date}{(r.get('post_time') or '23:59').replace(':', '')}"
         try:
@@ -1182,7 +1213,7 @@ def pre_odds_notice(date: str, p: dict) -> str:
 
 def race_og(date: str, p: dict) -> str:
     """直近 OG_DAYS 日のレースは専用の共有画像を作る。"""
-    cutoff = (datetime.now(JST) - timedelta(days=OG_DAYS)).strftime("%Y%m%d")
+    cutoff = (now_jst() - timedelta(days=OG_DAYS)).strftime("%Y%m%d")
     if date < cutoff:
         return "/og/default.jpg"
     r = p["_race"]
@@ -2220,7 +2251,7 @@ def social_page() -> None:
     sdir = ROOT / "social"
     if not sdir.exists():
         return
-    keep = (datetime.now(JST) - timedelta(days=14)).strftime("%Y%m%d")  # 公開サイトに置くSNS画像は直近14日分だけ（サイト容量を抑える）
+    keep = (now_jst() - timedelta(days=14)).strftime("%Y%m%d")  # 公開サイトに置くSNS画像は直近14日分だけ（サイト容量を抑える）
     for sd in sdir.iterdir():
         if sd.is_dir() and sd.name.isdigit() and sd.name >= keep:
             shutil.copytree(sd, OUT / "social" / sd.name, dirs_exist_ok=True, ignore=shutil.ignore_patterns("*.json"))
@@ -2817,7 +2848,18 @@ nav.toc{display:block;margin:16px 0 20px;padding:10px 16px 12px;background:var(-
 @media (max-width:720px){.cols .tx span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.cols .tx b{font-size:15px;line-height:1.55}.cols .th{width:84px;height:56px}}
 """
 
-JS = """(function(){document.querySelectorAll('.ptabs').forEach(function(t){var bs=t.querySelectorAll('button');function show(k){bs.forEach(function(b){var on=b.dataset.p===k;b.classList.toggle('on',on);b.setAttribute('aria-selected',on?'true':'false')});document.querySelectorAll('.period').forEach(function(d){d.hidden=d.dataset.p!==k});}bs.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.p);try{localStorage.setItem('period',b.dataset.p)}catch(e){}})});var k=t.dataset.def;try{var v=localStorage.getItem('period');if(v)k=v}catch(e){}if(!t.querySelector("[data-p='"+k+"']"))k=t.dataset.def;show(k);});})();
+# トップ：日付が変わったら、作り直しを待たずに「今日の予想」を翌日の分（<template id='today-next'>）に差し替える。
+# 一覧を差し替えてから、発走済みの印・「次の発走へ」・自動の読み直しなどの初期化が走るように、スクリプトの先頭に置く。
+# 差し替えるのは、開いた端末の日本時間の日付が、用意した翌日とちょうど同じときだけ（それより先の日・前の日では何もしない）
+ROLL_JS = """(function(){var tp=document.getElementById('today-next'),t=document.getElementById('today');if(!tp||!t||!tp.content)return;
+var d=new Date(Date.now()+9*3600e3).toISOString().slice(0,10).replace(/-/g,'');if(d!==tp.dataset.date)return;
+t.replaceWith(tp.content);
+var h=document.querySelector('#top-h1 small');if(h)h.textContent=tp.dataset.label;
+var s=document.querySelector(".tiles a[data-ns-to='today'] small");if(s)s.textContent='全'+tp.dataset.n+'レースの印と買い目';
+var y=document.getElementById('past-prev');if(y)y.hidden=false;var z=document.getElementById('past-next');if(z)z.hidden=true;
+document.body.dataset.rolled='1';try{if(window.gtag)gtag('event','top_rollover',{date:tp.dataset.date})}catch(e){}})();
+"""
+JS = ROLL_JS + """(function(){document.querySelectorAll('.ptabs').forEach(function(t){var bs=t.querySelectorAll('button');function show(k){bs.forEach(function(b){var on=b.dataset.p===k;b.classList.toggle('on',on);b.setAttribute('aria-selected',on?'true':'false')});document.querySelectorAll('.period').forEach(function(d){d.hidden=d.dataset.p!==k});}bs.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.p);try{localStorage.setItem('period',b.dataset.p)}catch(e){}})});var k=t.dataset.def;try{var v=localStorage.getItem('period');if(v)k=v}catch(e){}if(!t.querySelector("[data-p='"+k+"']"))k=t.dataset.def;show(k);});})();
 (function(){var s=document.querySelector('.ask');if(!s)return;var inp=s.querySelector('input'),btn=s.querySelector('.go'),log=s.querySelector('.alog'),busy=false,conversation=null,turn=0,chips=s.querySelectorAll('.zkchip');
 function key(day){return 'askn:'+day;}
 function add(cls,t){var d=document.createElement('div');d.className='qa';var q=document.createElement('p');q.className=cls;q.textContent=t;d.appendChild(q);log.appendChild(d);return d;}
@@ -2998,7 +3040,7 @@ def build() -> None:
     (OUT / ".nojekyll").write_text("", encoding="utf-8")
     global HEADER_ROI
     led0 = ledger()
-    mon = datetime.now(JST).strftime("%Y%m")
+    mon = now_jst().strftime("%Y%m")
     mrows = [r for r in led0 if r["date"].startswith(mon)] or [r for r in led0 if r["date"][:6] == max((x["date"][:6] for x in led0), default="")]
     nrows = [r for r in led0 if r["date"] >= RULE_FROM]
     if len(nrows) >= RULE_MIN:  # 今のルールの成績がたまったら、見出しはそちらを出す
@@ -3013,7 +3055,7 @@ def build() -> None:
         shutil.copytree(ASSETS, OUT / "assets", ignore=shutil.ignore_patterns("og-base.png", "src", "sns-*"))
     og.site_image(OUT / "og" / "default.jpg", "全レースAI予想と回収率の記録",
                   ["中央競馬・地方競馬の全レースを毎日予想", "外れも含めた全成績を公開"])
-    now = datetime.now(JST)
+    now = now_jst()
     today = now.strftime("%Y%m%d")
     global TODAY, ALL_DATES, BUILT_ISO, NOW_KEY
     NOINDEX_PAGES.clear()
@@ -3086,7 +3128,7 @@ def build() -> None:
         day_rows.append((d, len(ps), roi_txt(st, rt)))
         day_money[d] = (st, rt)
         dog = "/og/default.jpg"
-        if d >= (datetime.now(JST) - timedelta(days=OG_DAYS)).strftime("%Y%m%d"):
+        if d >= (now_jst() - timedelta(days=OG_DAYS)).strftime("%Y%m%d"):
             dog = f"/og/{d}/day.jpg"
             _done = [scored(p) for p in ps if scored(p) and scored(p)["stake"]]
             og.site_image(OUT / dog.lstrip("/"), f"{fmt_date(d)}の予想　{len({venue_of(p) for p in ps})}場・{len(ps)}レース",
@@ -3105,23 +3147,36 @@ def build() -> None:
     t = totals(led)
     tn_ = totals([r for r in led if r["date"] >= RULE_FROM])
     main_d = today if today in by_date else (dates[0] if dates else None)
+    roll_d = ""  # 日付が変わったあとに差し替える日（翌日）。無ければ空
     if main_d:
         head = "今日の予想" if main_d == today else f"{fmt_date(main_d)}の予想"
-        _mid = (recent_hits(by_date, main_d) + feature_banner()
-                + "<p class='notice'><a href='/weekend/' data-ns='top' data-ns-to='weekend'><b>今週末の競馬まとめ</b></a>　重賞のAI予想の公開状況・特集・先週の結果を毎週入れ替えています（ブックマーク推奨）。</p>"
-                + win5_notice("top")
-                + (furusato_line("top") if TODAY[4:6] in ("11", "12") else ""))
-        if main_d == today and any(not str(p["race_id"]).startswith("jra_") for p in by_date[main_d]):
-            _mid += aff_rakuten("top")  # 地方の開催がある日だけ（全体の3割が見るページに、収益の出口が無かった）
-        top_list = f"<section class='today' id='today'>{day_list(main_d, by_date[main_d], mid=_mid)}</section>"
+        def _mid_of(d: str) -> str:
+            """一覧の途中に入れる案内（直近の的中・特集・今週末のまとめ・WIN5 など）。d は一覧の日。"""
+            m_ = (recent_hits(by_date, main_d) + feature_banner()
+                  + "<p class='notice'><a href='/weekend/' data-ns='top' data-ns-to='weekend'><b>今週末の競馬まとめ</b></a>　重賞のAI予想の公開状況・特集・先週の結果を毎週入れ替えています（ブックマーク推奨）。</p>"
+                  + win5_notice("top")
+                  + (furusato_line("top") if TODAY[4:6] in ("11", "12") else ""))
+            if d == TODAY and any(not str(p["race_id"]).startswith("jra_") for p in by_date[d]):
+                m_ += aff_rakuten("top")  # 地方の開催がある日だけ（全体の3割が見るページに、収益の出口が無かった）
+            return m_
+        top_list = f"<section class='today' id='today' data-date='{main_d}'>{day_list(main_d, by_date[main_d], mid=_mid_of(main_d))}</section>"
+        # 日付が変わったあと、作り直しを待たずに「今日」を切り替えるための材料（翌日の予想を公開済みのときだけ）
+        nxt_d = (datetime.strptime(main_d, "%Y%m%d") + timedelta(days=1)).strftime("%Y%m%d")
+        if main_d == today and nxt_d in by_date:
+            with as_today(nxt_d):
+                roll_d = nxt_d
+                top_list += rollover_template(nxt_d, len(by_date[nxt_d]), day_list(nxt_d, by_date[nxt_d], mid=_mid_of(nxt_d)))
     else:
         head, top_list = "今日の予想", "<p>予想はまだありません。</p>"
     past_rows = [x for x in day_rows if x[0] != main_d]
-    past = "".join(f"<li><a href='{day_path(d)}'><span>{short_date(d)}　{n}レース</span><span>回収率 {roi}</span></a></li>"
+    past = "".join(f"<li{' id=' + chr(39) + 'past-next' + chr(39) if roll_d and d == roll_d else ''}><a href='{day_path(d)}'><span>{short_date(d)}　{n}レース</span><span>回収率 {roi}</span></a></li>"
                    for d, n, roi in past_rows[:PAST_ON_TOP])
+    if roll_d:  # 差し替えたあとは、今日だった日を「過去の予想」の先頭に出し、今日になった日の行を隠す（ROLL_JS）
+        past = "".join(f"<li id='past-prev' hidden><a href='{day_path(d)}'><span>{short_date(d)}　{n}レース</span><span>回収率 {roi}</span></a></li>"
+                       for d, n, roi in day_rows if d == main_d) + past
     if len(past_rows) > PAST_ON_TOP:  # トップには直近だけ。全部の日付は /days/ に月ごとにまとめる
         past += f"<li><a href='/days/'><span>すべての日付（{len(day_rows)}日分）</span><span>月ごとに見る →</span></a></li>"
-    body = (f"<h1>{head}<small>{fmt_date(main_d) if main_d else ''}</small></h1>"
+    body = (f"<h1 id='top-h1'>{head}<small>{fmt_date(main_d) if main_d else ''}</small></h1>"
             f"<p class='answer'>AIが中央・地方の全レースを毎日予想し、外れたレースも含めた成績を公開している。"
             + (f"今のルール（{rule_label()}）の回収率は{tn_['roi']}（{tn_['n']}レース）。" if tn_["n"] >= RULE_MIN else f"累計回収率は{t['roi']}（{t['n']}レース）。")
             + f"<a href='/results/'>成績の詳細</a>　<span class='meta'>最終更新 {now.strftime('%m/%d %H:%M')}</span></p>"
