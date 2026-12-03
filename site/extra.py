@@ -344,13 +344,13 @@ def _graded_phase(B, slug: str, name: str, g: str, et, has_gdata: bool) -> dict 
         return {"phase": "pre", "date": d,
                 "title": f"{name}{y} AI予想｜{pe['kind']}{pe['n']}頭の事前評価と{span}の傾向", "h1": f"{name}{y} AI予想・事前評価と傾向（{g}）",
                 "desc": f"{name}{y}（{weekly.day_jp(d)}・{where}）のAIの事前評価。暫定の上位は{'、'.join(pe['top'])}。"
-                        f"{pe['kind']}{pe['n']}頭を枠順が出る前に採点した。確定版のAI予想は{weekly.publish_when(d)}。"}
+                        f"{pe['kind']}{pe['n']}頭を枠順が出る前に採点した。確定版のAI予想は{weekly.publish_when(d, slug)}。"}
     if et:  # 出走予定馬（JRA発表）が出ていて、予想はまだ
         return {"phase": "pre", "date": d, "title": f"{et[0]}とAI予想・{span}の傾向", "h1": f"{et[0]}とAI予想（{g}）", "desc": et[1]}
     md = f"{int(d[4:6])}月{int(d[6:8])}日"
     return {"phase": "pre", "date": d,
             "title": f"{name}{y}のAI予想と{span}の傾向（{md}）", "h1": f"{name}{y}のAI予想と傾向（{g}・{md}）",
-            "desc": f"{name}{y}は{weekly.day_jp(d)}に{where}で行われる。このサイトのAI予想は{weekly.publish_when(d)}。"
+            "desc": f"{name}{y}は{weekly.day_jp(d)}に{where}で行われる。このサイトのAI予想は{weekly.publish_when(d, slug)}。"
                     f"{span}の人気・枠・前走のデータとレースの特徴をまとめている。"}
 
 
