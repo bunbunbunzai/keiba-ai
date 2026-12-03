@@ -30,10 +30,12 @@ MAX_PER_POST = 10000  # IndexNow の上限
 
 
 def changed_paths(cur: dict, prev: dict | None) -> list[str]:
-    """新しいページと、状態が変わったページ。prev が None（知らせた記録が無い）なら全部。消えたページは送らない。"""
+    """新しいページと、状態が変わったページと、消えたページ。prev が None（知らせた記録が無い）なら、いまのページ全部。
+    消えたページも送る（IndexNow は削除したURLも知らせてよい。Bing が早く索引から外す。2026-12-04〜。中身の薄い馬のページを約1万消したとき）。
+    消えたページは次の「知らせた状態」に残らないので、送るのは1回だけ。"""
     if prev is None:
         return list(cur)
-    return [u for u, t in cur.items() if prev.get(u) != t]
+    return [u for u, t in cur.items() if prev.get(u) != t] + [u for u in prev if u not in cur]
 
 
 def load_sent() -> dict | None:

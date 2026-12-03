@@ -3,7 +3,7 @@
 - /graded/              今週・最近の重賞一覧（中央・地方）
 - /graded/<slug>/       重賞ごとの固定ページ（年をまたいで同じURL。「天皇賞秋 AI予想」の受け皿）
 - /course/<slug>/       競馬場×芝ダ×距離ごとの、AI予想の成績と当日バイアスの傾向
-- /jockey/<id>/         騎手ごとの、AIの◎に乗ったときの成績
+- /jockey/               騎手ごとの、AIの◎に乗ったときの成績の一覧（騎手ごとのページは 2026-12-04 にやめた）
 データが少ないページ（薄いページ）は作らない。
 """
 from __future__ import annotations
@@ -535,32 +535,22 @@ def build_pages(B, by_date: dict, today: str) -> dict[str, str]:
             h = next((x for x in p["_race"].get("horses", []) if x.get("number") == hon), None)
             if h and h.get("jockey"):
                 jk[nfkc(h["jockey"]).replace(" ", "")].append((d, p, sc))
+    # 騎手ごとのページ（/jockey/<id>/）は作らない（2026-12-04〜）。中身が少なく（本文の中央値は約600字）、30日間に入口になった回数も0だった。
+    # 成績は、この一覧の1ページにまとめる
     jlist = []
     for name, items in jk.items():
         if len(items) < 5:
             continue
-        path = f"/jockey/{short_id(name)}/"
         win = sum(1 for *_, s in items if str(s.get("honmei_finish")) == "1")
         top3 = sum(1 for *_, s in items if str(s.get("honmei_finish")) in ("1", "2", "3"))
         venues = sorted({B.VENUE_NAME.get(B.venue_of(p), B.venue_of(p)) for _, p, _ in items})
-        lead = (f"{name}騎手がAI予想の◎に乗ったのは{len(items)}回で、1着{win}回（勝率{pct(win, len(items))}）、"
-                f"3着以内{top3}回（{pct(top3, len(items))}）。主な騎乗場：{'・'.join(venues[:5])}。")
-        lis = "".join(B.race_item(d, p) for d, p, _ in sorted(items, key=lambda x: x[0], reverse=True)[:20])
-        body = (f"<p class='crumb'><a href='/'>トップ</a> › <a href='/jockey/'>騎手別</a> › {esc(name)}</p>"
-                f"<h1>{esc(name)}騎手 × AI予想◎の成績</h1>{B.banner('jockey')}<p class='answer'>{esc(lead)}</p>"
-                f"<div class='kpis'><div><b>{len(items)}</b><span>◎の騎乗</span></div><div><b>{pct(win, len(items))}</b><span>勝率</span></div>"
-                f"<div><b>{pct(top3, len(items))}</b><span>3着内率</span></div></div>"
-                f"<section class='card'><h2>◎で騎乗した最近のレース</h2><ul class='races'>{lis}</ul></section>")
-        # 騎手ごとのページは中身が少なく（本文の中央値は約600字）、検索でもほとんど出ていなかったので、Googleには載せない（2026-11-20〜）。
-        # 一覧の /jockey/ は載せたまま
-        write(path, page(f"{name}騎手 AI予想◎の成績（勝率・複勝率）｜{B.SITE_NAME}", body, path, desc=lead[:120], noindex="google"))
-        jlist.append((name, path, len(items), pct(win, len(items)), pct(top3, len(items))))
+        jlist.append((name, "・".join(venues[:3]), len(items), pct(win, len(items)), pct(top3, len(items))))
     jlist.sort(key=lambda x: -x[2])
     write("/jockey/", page(f"騎手別 AI予想◎の成績｜{B.SITE_NAME}",
                            "<p class='crumb'><a href='/'>トップ</a> › 騎手別</p><h1>騎手別：AI予想の◎に乗ったときの成績</h1>" + B.banner("jockey") +
                            "<p class='answer'>AIが◎（本命）にした馬の騎手ごとに、勝率・3着内率をまとめている（5回以上の騎手のみ）。</p>"
-                           "<div class='scroll'><table><thead><tr><th>騎手</th><th>◎騎乗</th><th>勝率</th><th>3着内率</th></tr></thead><tbody>"
-                           + "".join(f"<tr><td><a href='{j[1]}'>{esc(j[0])}</a></td><td>{j[2]}</td><td>{j[3]}</td><td>{j[4]}</td></tr>" for j in jlist)
+                           "<div class='scroll'><table><thead><tr><th>騎手</th><th>主な騎乗場</th><th>◎騎乗</th><th>勝率</th><th>3着内率</th></tr></thead><tbody>"
+                           + "".join(f"<tr><td>{esc(j[0])}</td><td>{esc(j[1])}</td><td>{j[2]}</td><td>{j[3]}</td><td>{j[4]}</td></tr>" for j in jlist)
                            + "</tbody></table></div>", "/jockey/", desc="AI予想の◎に乗った騎手ごとの勝率・複勝率。", noindex=not jlist))
     if jlist:
         lastmod["/jockey/"] = iso(today)

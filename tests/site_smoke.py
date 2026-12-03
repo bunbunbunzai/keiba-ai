@@ -394,9 +394,31 @@ def check_survey_replaces_bar(site: Path) -> list[str]:
     return out
 
 
+_HREF = re.compile(r"""href=(?:'(/[^'#?]*)|"(/[^"#?]*))""")
+
+
+def check_internal_links(site: Path) -> list[str]:
+    """サイト内のリンク先が全部ある（リンク切れが無い）。"""
+    exists: dict[str, bool] = {}
+    missing: dict[str, list[str]] = {}
+    for f in site.rglob("*.html"):
+        rel = "/" + f.relative_to(site).as_posix()
+        for a, b in _HREF.findall(f.read_text(encoding="utf-8", errors="ignore")):
+            u = a or b
+            if u.startswith("//"):
+                continue
+            if u not in exists:
+                t = site / u.lstrip("/")
+                exists[u] = (t / "index.html").exists() if u.endswith("/") else (t.exists() or (t / "index.html").exists())
+            if not exists[u]:
+                missing.setdefault(u, []).append(rel)
+    return [f"リンク先が無い：{u}（{len(v)}ページから。例 {v[0]}）" for u, v in sorted(missing.items(), key=lambda kv: -len(kv[1]))][:15]
+
+
 CHECKS = [check_footer_helpline, check_no_webfont, check_race_names, check_gensen_zero_day, check_noindex_sitemap,
           check_sitemap_pages_are_indexable, check_feed, check_build_stats, check_even_badge, check_strategy_baseline,
-          check_buy_guide_link, check_win5, check_kekka_pages, check_hub_order, check_top_rollover, check_survey_replaces_bar]
+          check_buy_guide_link, check_win5, check_kekka_pages, check_hub_order, check_top_rollover, check_survey_replaces_bar,
+          check_internal_links]
 
 
 def main() -> int:

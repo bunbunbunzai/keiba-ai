@@ -84,6 +84,11 @@ def main() -> None:
         return
     OUT.mkdir(parents=True, exist_ok=True)
     horses = collect()
+    # 寸評はページを作る馬だけ（2026-12-04〜。重賞に関わる馬と、読者が入ってきたページの馬。site/horses.py の page_names）。
+    # それまでは評価した全部の馬に書いていた（11/30の週で約4,700回）が、その馬の多くはページを作らなくなった
+    import horses as HP  # noqa: PLC0415
+    keep = HP.page_names({d: B.predictions(d) for d in B.all_dates()}, HP.hist_runners(ROOT), HP.visited_ids(ROOT))
+    horses = {n: v for n, v in horses.items() if n in keep}
     todo = []
     for name, items in horses.items():
         hid = short_id(name)
