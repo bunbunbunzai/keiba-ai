@@ -118,7 +118,141 @@ def check_stale_notice(browser, base: str, site: Path) -> list[str]:
     return out
 
 
-CHECKS = [check_race_toc, check_stale_notice]
+def check_rollover(browser, base: str, site: Path) -> list[str]:
+    """トップの「今日の予想」は、端末の日付がちょうど翌日になったら、翌日の一覧に替わる（翌日の予想を公開済みのときだけ）。"""
+    s = (site / "index.html").read_text(encoding="utf-8")
+    m = re.search(r"<template id='today-next' data-date='(\d{8})' data-label='([^']*)'", s)
+    if not m:
+        print("      （対象なし：翌日の予想がまだ無い。KEIBA_NOW=<前の晩の時刻> を付けて組み立てると確かめられる）")
+        return []
+    nxt, label = m.group(1), m.group(2)
+    cur = re.search(r"<section class='today' id='today' data-date='(\d{8})'", s).group(1)
+    day = datetime.strptime(nxt, "%Y%m%d").replace(tzinfo=JST)
+    out = []
+
+    def state(when: datetime) -> dict:
+        ctx, pg, errs = open_at(browser, base + "/", when)
+        v = pg.evaluate("""(() => { const t = document.querySelectorAll('#today'), h = document.querySelector('#top-h1 small'),
+            y = document.getElementById('past-prev'), z = document.getElementById('past-next'), tl = document.querySelector(".tiles a[data-ns-to='today'] small");
+            return {n: t.length, date: t[0] ? t[0].dataset.date : '', races: t[0] ? new Set([].map.call(t[0].querySelectorAll('.races li[data-post] > a'), e => e.getAttribute('href'))).size : 0,
+                    label: h ? h.textContent : '', tile: tl ? tl.textContent : '', prev: !!y && !y.hidden, next: !!z && !z.hidden,
+                    rolled: document.body.dataset.rolled || '', gone: t[0] ? t[0].querySelectorAll('.races li.gone').length : 0,
+                    visible: t[0] ? t[0].getBoundingClientRect().height > 100 : false}; })()""")
+        if errs:
+            out.append(f"スクリプトのエラー（{when:%m/%d %H:%M}）：{errs[:2]}")
+        ctx.close()
+        return v
+
+    a = state(day + timedelta(minutes=10))  # 翌日の 0:10
+    if not (a["n"] == 1 and a["date"] == nxt and a["label"] == label and a["rolled"] == "1" and a["races"] > 0 and a["visible"]):
+        out.append(f"翌日の0:10に、今日の一覧が {nxt} に替わっていない：{a}")
+    if not a["prev"] or a["next"]:
+        out.append(f"翌日の0:10に、「過去の予想」の先頭が直っていない（前の日を出し、今日になった日を隠す）：{a}")
+    if a["gone"]:
+        out.append(f"翌日の0:10なのに、発走済みの印が付いたレースがある：{a}")
+    if f"全{a['races']}レース" not in a["tile"]:
+        out.append(f"翌日の0:10に、入口のレース数が替わっていない：{a}")
+    b = state(day - timedelta(minutes=10))  # 前の日の 23:50
+    if not (b["n"] == 1 and b["date"] == cur and b["rolled"] == "" and not b["prev"] and b["visible"]):
+        out.append(f"前の日の23:50なのに、今日の一覧が替わっている：{b}")
+    c = state(day + timedelta(days=1, minutes=10))  # 2日後（用意した日より先）
+    if c["date"] != cur or c["rolled"]:
+        out.append(f"2日後なのに、今日の一覧を替えている：{c}")
+    return out
+
+
+def check_survey(browser, base: str, site: Path) -> list[str]:
+    """1問アンケート：開いて10秒後に画面の下へ出る。答え（か閉じる）は1回だけで、そのあとは二度と出ない。出さないページがある。"""
+    cols = sorted(site.glob("column/*-kako-kekka/index.html"))
+    if not cols:
+        return ["確かめるコラムのページが無い"]
+    rel = "/" + str(cols[0].parent.relative_to(site)) + "/?survey=1"  # 自動操作のブラウザには出さないので、確認用の印を付けて開く
+    out = []
+
+    def open_(ctx, path):
+        pg = ctx.new_page()
+        pg.route("**/*", lambda r: r.continue_() if r.request.url.startswith("http://127.0.0.1") else r.abort())
+        errs: list[str] = []
+        pg.on("pageerror", lambda e: errs.append(str(e)))
+        pg.clock.install()
+        pg.goto(base + path, wait_until="load")
+        pg.evaluate("window._ev = []; window.gtag = function(){ window._ev.push([].slice.call(arguments)); }")
+        return pg, errs
+
+    names = "window._ev.filter(e => e[0] === 'event').map(e => e[1])"
+    # 1. 出る・答える・もう出ない
+    ctx = browser.new_context(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
+    pg, errs = open_(ctx, rel)
+    pg.clock.fast_forward(5000)
+    if pg.locator(".zksv").count():
+        out.append("開いて5秒で、もう出ている（10秒後のはず）")
+    pg.clock.fast_forward(6000)
+    if pg.locator(".zksv").count() != 1 or pg.locator(".zksv .as button").count() != 5:
+        out.append(f"10秒たっても出ない／答えが5つではない：{pg.locator('.zksv').count()}・{pg.locator('.zksv .as button').count()}")
+    else:
+        box = pg.locator(".zksv").bounding_box()
+        # 高さは画面（844px）の2割まで。押す所は34px以上を保つ（小さくして詰めない）
+        if box["height"] > 150 or box["y"] + box["height"] > 844 or box["x"] < 0 or box["x"] + box["width"] > 390:
+            out.append(f"スマホ幅で大きすぎる・はみ出している：{box}")
+        pg.locator(".zksv .as button[data-a='kekka']").click()
+        ev = pg.evaluate(names)
+        if ev != ["survey_shown", "survey_kekka"]:
+            out.append(f"送ったイベントが違う：{ev}")
+        if pg.evaluate("localStorage.getItem('zksurvey')") != "kekka":
+            out.append("答えを覚えていない")
+        if "ありがとう" not in pg.locator(".zksv").inner_text() or pg.locator(".zksv a").get_attribute("href") != "/weekend/":
+            out.append(f"答えたあとのお礼とリンクが違う：{pg.locator('.zksv').inner_text()!r}")
+        pg.clock.fast_forward(9000)
+        if pg.locator(".zksv").count():
+            out.append("答えたあと8秒たっても消えない")
+    pg2, errs2 = open_(ctx, rel)
+    pg2.clock.fast_forward(11000)
+    if pg2.locator(".zksv").count():
+        out.append("答えた人に、もう一度出ている")
+    if errs or errs2:
+        out.append(f"スクリプトのエラー：{(errs + errs2)[:2]}")
+    ctx.close()
+    # 2. 閉じた人にも、もう出ない
+    ctx = browser.new_context(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
+    pg, _ = open_(ctx, rel)
+    pg.clock.fast_forward(11000)
+    if pg.locator(".zksv .x").count() == 1:
+        pg.locator(".zksv .x").click()
+        if pg.evaluate(names) != ["survey_shown", "survey_close"] or pg.evaluate("localStorage.getItem('zksurvey')") != "closed":
+            out.append(f"閉じたときの記録が違う：{pg.evaluate(names)}")
+    pg2, _ = open_(ctx, rel)
+    pg2.clock.fast_forward(11000)
+    if pg2.locator(".zksv").count():
+        out.append("閉じた人に、もう一度出ている")
+    ctx.close()
+    # 3. 答えないまま2回見た人には、3回めは出さない。出さないページ（AI vs あなた など）では出ない
+    ctx = browser.new_context(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
+    seen = []
+    for _ in range(3):
+        pg, _ = open_(ctx, rel)
+        pg.clock.fast_forward(11000)
+        seen.append(pg.locator(".zksv").count())
+        pg.close()
+    if seen != [1, 1, 0]:
+        out.append(f"答えない人に出す回数が違う（2回まで）：{seen}")
+    ctx.close()
+    ctx = browser.new_context(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
+    for path in ("/vs/?survey=1", "/contact/?survey=1"):
+        if (site / path.strip("/").split("?")[0] / "index.html").exists():
+            pg, _ = open_(ctx, path)
+            pg.clock.fast_forward(11000)
+            if pg.locator(".zksv").count():
+                out.append(f"{path} に出ている")
+    # 自動操作のブラウザ（印なし）には出さない
+    pg, _ = open_(ctx, rel.split("?")[0])
+    pg.clock.fast_forward(11000)
+    if pg.locator(".zksv").count():
+        out.append("確認用の印が無いのに、自動操作のブラウザに出ている")
+    ctx.close()
+    return out
+
+
+CHECKS = [check_race_toc, check_stale_notice, check_rollover, check_survey]
 
 
 def main() -> int:

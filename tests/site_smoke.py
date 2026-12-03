@@ -286,9 +286,107 @@ def check_win5(site: Path) -> list[str]:
     return out[:10]
 
 
+def check_kekka_pages(site: Path) -> list[str]:
+    """past-results：重賞の「過去の結果」の記事は、表が前文・目次・見出し画像より前にあり、今年の結果の箱があれば一番上にある。"""
+    out = []
+    pages = sorted(site.glob("column/*-kako-kekka/index.html"))
+    for f in pages:
+        s = f.read_text(encoding="utf-8")
+        art = s[s.find("<article"):]
+        t = art.find("<table")
+        if t < 0:
+            out.append(f"{f.parent.name}: 表が無い")
+            continue
+        # 前文と「AI予想は〜」の1行も、最初の表のあと（スマホの最初の画面に表を出すため。2026-12-03）
+        for what, mark in (("目次", "class='toc'"), ("見出し画像", "class='hero'"), ("前文", "class='answer'"), ("案内の1行", "class='notice nmini'")):
+            i = art.find(mark)
+            if 0 <= i < t:
+                out.append(f"{f.parent.name}: {what}が最初の表より前にある")
+        if r_ := re.search(r"<p class='answer'>[^<]*で行われる（", art):
+            if "id='result'" in art:
+                out.append(f"{f.parent.name}: 結果が出ているのに、前文が「〜で行われる」のまま")
+        r, h = art.find("id='result'"), art.find("<h2 id='s1'>")
+        if r >= 0 and h >= 0 and r > h:
+            out.append(f"{f.parent.name}: 今年の結果の箱が、最初の見出しより後ろにある")
+        if r >= 0 and "に向けて</h2>" in art:
+            out.append(f"{f.parent.name}: 結果が出ているのに「〜に向けて」の見出しが残っている")
+    return out if pages else ["「過去の結果」の記事が1本も無い"]
+
+
+def check_hub_order(site: Path) -> list[str]:
+    """hub-order：特集まとめは、冒頭の箱のすぐ下に前文があり、見出し画像とカレンダー登録などの案内はそのあとにある。"""
+    out, n = [], 0
+    for f in sorted(site.glob("column/*-guide/index.html")):
+        s = f.read_text(encoding="utf-8")
+        art = s[s.find("<article"):]
+        top, ans = art.find("class='hubtop'"), art.find("class='answer'")
+        if top < 0:
+            continue
+        n += 1
+        end = art.find("</section>", top)
+        if "hubremind" in art[top:end] or "今週末の競馬まとめ" in art[top:end]:
+            out.append(f"{f.parent.name}: 冒頭の箱の中に、カレンダー登録・今週末のまとめの案内が残っている")
+        if ans < 0:
+            continue  # 結果が出たあとは前文を出さない
+        for what, mark in (("見出し画像", "class='hero'"), ("カレンダー登録の案内", "class='hubremind'")):
+            i = art.find(mark)
+            if 0 <= i < ans:
+                out.append(f"{f.parent.name}: {what}が前文より前にある")
+        if "<!--hero-->" in s:
+            out.append(f"{f.parent.name}: 画像の置き場所の印が残っている")
+    return out if n else ["冒頭の箱のある特集まとめが1本も無い"]
+
+
+def check_top_rollover(site: Path) -> list[str]:
+    """top-rollover：トップには今日の一覧の日付があり、翌日に差し替える分があるときは、ちょうど翌日の一覧が入っている。"""
+    s = read(site, "index.html")
+    out = []
+    cur = re.search(r"<section class='today' id='today' data-date='(\d{8})'", s)
+    if not cur or "<h1 id='top-h1'>" not in s:
+        return ["トップに、今日の一覧の日付（data-date）か見出し（top-h1）が無い"]
+    m = re.search(r"<template id='today-next' data-date='(\d{8})' data-label='[^']+' data-n='(\d+)'>(.*?)</template>", s, re.S)
+    if not m:
+        return out  # 翌日の予想がまだ無い時間帯
+    want = (datetime.strptime(cur.group(1), "%Y%m%d") + timedelta(days=1)).strftime("%Y%m%d")
+    if m.group(1) != want:
+        out.append(f"差し替える分の日付が翌日ではない：今日 {cur.group(1)}・差し替え {m.group(1)}")
+    inner = m.group(3)
+    if f"<section class='today' id='today' data-date='{m.group(1)}'>" not in inner:
+        out.append("差し替える分に、その日の一覧の枠が無い")
+    posts = re.findall(r"data-post='(\d{8})\d{4}'", inner)
+    if not posts or set(posts) != {m.group(1)}:
+        out.append(f"差し替える分のレースの日付がそろっていない：{sorted(set(posts))[:3]}")
+    # 同じレースが「厳選レース」などと一覧の両方に出るので、リンク先の数で数える
+    races = set(re.findall(r"<li[^>]*data-post='\d{12}'[^>]*><a href='([^']+)'", inner))
+    if len(races) != int(m.group(2)):
+        out.append(f"差し替える分のレース数が合わない：data-n {m.group(2)}・一覧 {len(races)}")
+    if "<li id='past-prev' hidden>" not in s:
+        out.append("「過去の予想」に、差し替えたあとに出す前の日の行が無い")
+    return out
+
+
+def check_survey_replaces_bar(site: Path) -> list[str]:
+    """survey：「はじめての方へ」の帯は無く（ページ下の案内のボタンは残す）、1問アンケートが入っている。"""
+    js, css = read(site, "app.js"), read(site, "style.css")
+    out = []
+    if "サイトの見方を1分で案内します" in js or ".zkbar" in css:
+        out.append("「はじめての方へ」の帯（.zkbar）が残っている")
+    if "全頭くんのサイト案内" not in js or "welcome_reopen" not in js:
+        out.append("ページ下の「全頭くんのサイト案内」のボタンが無くなっている")
+    if "何を調べに来ましたか" not in js or ".zksv" not in css:
+        out.append("1問アンケート（.zksv）が入っていない")
+    for key in ("yosou", "kekka", "nittei", "data", "other"):
+        if f"['{key}'," not in js:
+            out.append(f"アンケートの答え {key} が無い")
+    for href in re.findall(r"""\['(/[^']*)','[^']+を見る'\]""", js):  # 答えたあとに出すリンク先が、実際にある
+        if not page_file(site, BASE + href.split("#")[0]).exists():
+            out.append(f"アンケートのリンク先が無い：{href}")
+    return out
+
+
 CHECKS = [check_footer_helpline, check_no_webfont, check_race_names, check_gensen_zero_day, check_noindex_sitemap,
           check_sitemap_pages_are_indexable, check_feed, check_build_stats, check_even_badge, check_strategy_baseline,
-          check_buy_guide_link, check_win5]
+          check_buy_guide_link, check_win5, check_kekka_pages, check_hub_order, check_top_rollover, check_survey_replaces_bar]
 
 
 def main() -> int:

@@ -7,6 +7,7 @@ updated: 2026-11-20
 draft: false
 order: 1
 series: arima2026
+vote: arima2026-fan-vote
 hero: g-turf-winter
 ---
 ## レースの基本情報

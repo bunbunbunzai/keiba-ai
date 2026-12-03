@@ -612,8 +612,9 @@ TOC_MIN = 4  # 見出し（##）がこの数以上ある記事には目次を付
 _TOC_H2 = re.compile(r"^<h2>(.*?)</h2>$", re.M)
 
 
-def add_toc(body_html: str) -> str:
-    """本文の ## 見出しに番号のidを振り、最初の見出しの前に目次を差し込む。"""
+def add_toc(body_html: str, after: int = 0) -> str:
+    """本文の ## 見出しに番号のidを振り、目次を差し込む。ふつうは最初の見出しの前。
+    after を渡すと、その数の節のあと（after+1 番めの見出しの前）に置く（最初の節の表を、スマホの最初の画面に出したい記事用）。"""
     heads = _TOC_H2.findall(body_html)
     if len(heads) < TOC_MIN:
         return body_html
@@ -621,7 +622,64 @@ def add_toc(body_html: str) -> str:
     body_html = _TOC_H2.sub(lambda m: f"<h2 id='s{next(n)}'>{m.group(1)}</h2>", body_html)
     toc = ("<nav class='toc' aria-label='目次'><p>目次</p><ol>"
            + "".join(f"<li><a href='#s{i}'>{re.sub(r'<[^>]+>', '', h)}</a></li>" for i, h in enumerate(heads, 1)) + "</ol></nav>")
-    return body_html.replace("<h2 id='s1'>", toc + "<h2 id='s1'>", 1)
+    k = after + 1 if 0 < after < len(heads) else 1
+    return body_html.replace(f"<h2 id='s{k}'>", toc + f"<h2 id='s{k}'>", 1)
+
+
+# ---------- ファン投票の記事から、最新の順位（特集まとめの冒頭の箱に出す） ----------
+_VOTE_HEAD = re.compile(r"(?m)^## (.*(?:中間発表|最終結果).*)$")
+
+
+def vote_top(body_md: str) -> dict | None:
+    """ファン投票の記事の本文から、いちばん上にある発表（新しい回を上に足していく決まり）の {label: 見出し, top: 上位3頭の馬名}。
+    見出し（「中間発表」か「最終結果」を含む ## ）の節の中の、「| 順位 | 馬名 |…」の表を読む。3頭読めなければ None（箱に入口を出さない）。"""
+    m = _VOTE_HEAD.search(body_md or "")
+    if not m:
+        return None
+    rest = body_md[m.end():]
+    j = rest.find("\n## ")
+    names, on = {}, False
+    for line in (rest if j < 0 else rest[:j]).splitlines():
+        cells = [x.strip() for x in line.strip().strip("|").split("|")] if line.strip().startswith("|") else []
+        if len(cells) >= 2 and cells[0] == "順位" and cells[1] == "馬名":
+            on = True
+        elif on and len(cells) >= 2 and cells[0].isdigit():
+            nm = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", cells[1]).replace("*", "").strip()
+            names.setdefault(int(cells[0]), nm)
+        elif on and not cells:
+            break
+    top = [names.get(i) for i in (1, 2, 3)]
+    return {"label": m.group(1).strip(), "top": top} if all(top) else None
+
+
+# ---------- 重賞の「過去の結果」の記事（series: gdata・kind: kako-kekka）：レースが終わったあとの言い方 ----------
+def kekka_after(body_md: str, year: str) -> str:
+    """レースの前に書いた「〇年に向けて」の節（「〜で行われる」）を、レースのあとの言い方に直す。節が無い・形が違えば元のまま。
+    記事は scraper/graded_cols.py がレースの前にだけ作るので、終わったあとは組み立てのときに読み替える。"""
+    m = re.search(rf"(?m)^## {re.escape(year)}年に向けて$", body_md)
+    if not m:
+        return body_md
+    j = body_md.find("\n## ", m.end())
+    j = len(body_md) if j < 0 else j
+    sec = f"## {year}年のレース" + body_md[m.end():j]
+    sec = sec.replace("で行われる（", "で行われた（", 1)
+    sec = sec.replace("人気や枠、年齢ごとの成績は", "結果と払戻は、このページの冒頭に載せている。人気や枠、年齢ごとの成績は", 1)
+    return body_md[:m.start()] + sec + body_md[j:]
+
+
+def kekka_head(title: str, desc: str, res: dict | None, year: str) -> tuple[str, str]:
+    """レースが終わったあとの (題名, 説明文)。検索で探されるのは「結果・払戻」なので、今年の結果を先に書く。
+    res は weekly._result_of の形（上位3頭が無ければ元のまま）。説明文の後ろには、元の説明文の最初の1文（何の一覧か）を残す。"""
+    rows = (res or {}).get("rows") or []
+    if len(rows) < 3:
+        return title, desc
+    import weekly  # noqa: PLC0415
+    who = lambda x: x["name"] + (f"（{x['pop']}番人気）" if x.get("pop") else "")
+    pay = "、".join(f"{k}{weekly._yen(res.get('pay') or {}, k)}" for k in ("単勝", "3連単") if weekly._yen(res.get("pay") or {}, k))
+    first = desc.split("。")[0] + "。" if "。" in desc else desc
+    d = (f"{res['name']}{year}は{who(rows[0])}が勝った。{rows[1]['fin']}着{who(rows[1])}、{rows[2]['fin']}着{who(rows[2])}。"
+         + (pay + "。" if pay else "") + first)
+    return f"{res['name']}{year}の結果と払戻｜{title.split('｜')[0]}", d
 
 
 _GRAM_DROP = re.compile(r"[\s　、。・,，.．:：「」『』（）()【】［］\[\]｜|!?！？〜~\-－—%％0-9０-９]")
@@ -654,6 +712,14 @@ def build(write, page, jsonld, base_url: str, site_name: str, stats_from: str, t
             ph = weekly.hub_phase(weekly.FEATURE_RACE[c["series"]], c["series"][-4:])
             if ph:
                 c.update(title=ph["title"], description=ph["desc"], _since=ph["since"], _phase=ph["phase"])
+    # 重賞の「過去の結果」の記事：レースが終わったら、題名・説明文に今年の結果を書く（本文の冒頭にも結果の箱を出す。下の _kekka）。
+    # 結果は、その記事のレースの日（race_date）のものだけを使う（別の年の結果を出さない）
+    for c in cols:
+        if c.get("series") == "gdata" and c.get("kind") == "kako-kekka" and c.get("race") and str(c.get("year") or "").isdigit():
+            res = weekly._result_of(c["race"], str(c["year"]))
+            if res and res["date"] == str(c.get("race_date") or ""):
+                t, d = kekka_head(c.get("title", ""), c.get("description", ""), res, str(c["year"]))
+                c.update(title=t, description=d, _since=weekly._iso(res["date"]), _kekka=True)
     pub = [c for c in cols if not c["draft"]]
     lastmod = {}
     autos_new =sorted((o for o in pub if o.get("auto") == "true"), key=lambda o: o.get("date", ""), reverse=True)
@@ -702,8 +768,14 @@ def build(write, page, jsonld, base_url: str, site_name: str, stats_from: str, t
         title, lead = subst(c.get("title", ""), v), subst(c.get("lead", ""), v)
         desc = subst(c.get("description", ""), v)
         body_md, faq_ld = _with_faq(c, tables)  # 特集まとめには、レースの前だけ「よくある質問」を差し込む
-        body_html = add_toc(render(subst(body_md, v), tables))
+        # 「過去の結果」の記事は、最初の節（勝ち馬の表）をスマホの最初の画面に出す：目次と見出し画像は、その節のあとに置く
+        kekka = c.get("series") == "gdata" and c.get("kind") == "kako-kekka"
+        if c.get("_kekka"):
+            body_md = kekka_after(body_md, str(c["year"]))
+        body_html = add_toc(render(subst(body_md, v), tables), after=1 if kekka else 0)
         body_html = link_horses(body_html, HORSE_NAMES, lambda nm: f"/horse/{_B.extra.short_id(nm)}/")
+        if c.get("_kekka"):  # レースが終わったら、今年の着順と払戻を冒頭に（検索で探されるのは「結果・配当」）
+            body_html = weekly.result_box(c["race"], str(c["year"]), full=True) + body_html
         auto_c = c.get("auto") == "true"
         # 記事の下の関連リスト：以前は全記事の題名を並べていた（80本近く）。読む人が選びやすいように絞る
         if auto_c:
@@ -737,7 +809,7 @@ def build(write, page, jsonld, base_url: str, site_name: str, stats_from: str, t
         rslug = weekly.FEATURE_RACE.get(c.get("series")) or (c.get("race") if c.get("series") == "gdata" else None)
         ns_where = "feature" if c.get("series") in FEATURE_IDS else "gdata" if c.get("series") == "gdata" else "column"
         ns_top = weekly.next_mini(ns_where, rslug) if rslug else ("" if auto_c or c["draft"] else weekly.today_mini(ns_where))
-        hub_top = ""
+        hub_top = hub_after = ""
         ns_box = "" if auto_c else weekly.next_card(ns_where, slug=rslug)
         # 特集まとめ（〇〇2026-guide）には、JRA発表の馬の表（枠順・出走馬・出走予定馬・特別登録馬のうち新しいもの）を自動で差し込む。
         # 位置は「レースの基本情報」のすぐ後（2つ目の見出しの前）。登録の発表前は何も出さない。
@@ -750,10 +822,15 @@ def build(write, page, jsonld, base_url: str, site_name: str, stats_from: str, t
             anc = {"trend": f"#{am.group(1)}" if am else ""}
             if am and "傾向" not in am.group(2) and "データ" not in am.group(2):  # 「過去10年の勝ち馬」など、見出しどおりの名前で案内する
                 anc.update(trend_head=am.group(2).strip(), trend_sub="このページの下にあります")
-            hub_top = weekly.hub_top(rslug, yr, anc, pm.group(1) if pm else "",
-                                     {"date": c.get("race_date"), "venue": c.get("race_venue"), "course": c.get("race_course"), "grade": c.get("race_grade")})
+            hmeta = {"date": c.get("race_date"), "venue": c.get("race_venue"), "course": c.get("race_course"), "grade": c.get("race_grade")}
+            vcol = next((o for o in pub if o["slug"] == c.get("vote")), None) if c.get("vote") else None
+            vt = vote_top(vcol["body"]) if vcol else None
+            if vt:  # 頭書きの vote: で指したファン投票の記事の、いちばん新しい順位（箱に入口を出す）
+                hmeta["vote"] = dict(vt, href=f"/column/{vcol['slug']}/")
+            hub_top = weekly.hub_top(rslug, yr, anc, pm.group(1) if pm else "", hmeta)
             if hub_top:
                 ns_top = ""  # 箱に同じ案内が入るので、1行の案内は出さない
+                hub_after = weekly.hub_after(rslug, yr, hmeta)
                 if c.get("_phase") == "result":
                     lead = ""  # レース前に書いた前文（「〜で行われる」）は、結果が出たら出さない（すぐ下に結果の箱がある）
             box = "" if re.search(rf"{yr}年の結果</h2>", body_html) else weekly.result_box(rslug, yr)
@@ -774,11 +851,22 @@ def build(write, page, jsonld, base_url: str, site_name: str, stats_from: str, t
         if ns_box and sm:
             body_html = body_html[:sm.start()] + ns_box + body_html[sm.start():]
             ns_box = ""
+        if c.get("_kekka"):  # レースの前に書いた前文の最後の文（「〜で行われる」）を、終わったあとの言い方に
+            lead = lead.replace("で行われる（", "で行われた（", 1)
+        lead_html = (f"<p class='answer'>{inline(lead)}</p>" if lead else "") + ns_top
+        if hub_top and lead:
+            # 特集まとめ：冒頭の箱のすぐ下に前文を出し、見出し画像と、公開を待つ人への案内（カレンダー登録など）はそのあとに置く
+            lead_html += "<!--hero-->" + hub_after
+        elif hub_after:
+            lead_html += hub_after
+        # 「過去の結果」の記事は、最初の節（今年の結果の箱と、勝ち馬の表）を前文より先に出す。探されているのは表そのものなので
+        cut = next((body_html.find(x) for x in ("<nav class='toc'", "<h2 id='s2'>") if kekka and x in body_html), -1)
+        main_html = body_html[:cut] + lead_html + body_html[cut:] if cut > 0 else lead_html + body_html
         html_ = (("<p class='draft'>下書き（検索エンジンには出ず、一覧にも載らない）</p>" if c["draft"] else "")
                  + f"<p class='crumb'><a href='/'>トップ</a> › <a href='/column/'>コラム</a></p><article class='col'>"
                  f"<h1>{esc(title)}</h1>{hub_top}<p class='meta'>公開 {esc(c.get('date'))}"
                  + (f"・データは{esc(v['asof'])}までの記録で自動更新" if dyn else (f"・更新 {esc(mod_iso)}" if mod_iso > (_iso(c.get('date')) or mod_iso) else "")) + "</p>"
-                 + (f"<p class='answer'>{inline(lead)}</p>" if lead else "") + ns_top + body_html + "</article>" + ns_box
+                 + main_html + "</article>" + ns_box
                  + "<section class='card'><h2>このサイトについて</h2>"
                  + ("<div class='zkfoot'><img class='zk' src='/assets/zk-normal.png' alt='全頭くん' width='64' height='64' loading='lazy'><p>" if (ROOT / "site" / "assets" / "zk-normal.png").exists() else "<p>")
                  + "AIが中央・地方の全レースを毎日予想し、外れも含めた全成績を公開している。案内役は公式キャラの全頭くん。"
@@ -796,9 +884,16 @@ def build(write, page, jsonld, base_url: str, site_name: str, stats_from: str, t
             vs = webp_variants(ROOT / "site" / "assets" / f"{hero}.jpg", ROOT / "_site" / "assets", widths=(720, 1200))
             src = (f"<source type='image/webp' srcset='{', '.join(f'/assets/{n} {w}w' for w, n in vs)}' sizes='(max-width: 760px) 100vw, 720px'>"
                    if vs else "")
-            html_ = html_.replace(
-                "<p class='meta'>公開", f"<picture>{src}<img class='hero' src='/assets/{hero}.jpg' alt='' width='1200' height='800' fetchpriority='high'></picture><p class='meta'>公開", 1)
+            late = next((x for x in ("<nav class='toc'", "<h2 id='s2'>") if kekka and x in html_), "")
+            if late:  # 「過去の結果」の記事：画像は最初の節（表）のあと。最初の画面には入らないので、急いで読み込まない
+                html_ = html_.replace(late, f"<picture>{src}<img class='hero' src='/assets/{hero}.jpg' alt='' width='1200' height='800' loading='lazy'></picture>{late}", 1)
+            elif "<!--hero-->" in html_:  # 特集まとめ：画像は前文のあと
+                html_ = html_.replace("<!--hero-->", f"<picture>{src}<img class='hero' src='/assets/{hero}.jpg' alt='' width='1200' height='800'></picture>", 1)
+            else:
+                html_ = html_.replace(
+                    "<p class='meta'>公開", f"<picture>{src}<img class='hero' src='/assets/{hero}.jpg' alt='' width='1200' height='800' fetchpriority='high'></picture><p class='meta'>公開", 1)
             ld["image"] = base_url + og_img
+        html_ = html_.replace("<!--hero-->", "")  # 見出し画像が無い記事
         hide = c["draft"] or _hidden_gdata(c) or _hidden_hub(c)
         if hide and not c["draft"]:
             BING_EXTRA[path] = mod_iso  # Googleにだけ載せないが、Bingなどには更新を知らせる
