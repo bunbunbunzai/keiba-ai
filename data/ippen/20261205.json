@@ -1,6 +1,6 @@
 {
  "date": "20261205",
- "updated": "2026-12-04 17:55",
+ "updated": "2026-12-05 00:51",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -8,6 +8,27 @@
   "aitop": "AIの評価点1位（◎ではない馬）"
  },
  "horses": [
+  {
+   "race_id": "jra_20261205_中京_01",
+   "results_key": "jra_07_01",
+   "venue": "中京",
+   "race_no": 1,
+   "post_time": "09:40",
+   "number": 1,
+   "name": "クリコキアナ",
+   "types": [
+    "letdown"
+   ],
+   "gap_days": 28,
+   "last": {
+    "date": "2026年11月7日",
+    "finish": 8,
+    "field": 15,
+    "popularity": 3
+   },
+   "odds": 19.1,
+   "popularity": 6
+  },
   {
    "race_id": "jra_20261205_中京_01",
    "results_key": "jra_07_01",
@@ -26,8 +47,8 @@
     "field": 9,
     "popularity": 2
    },
-   "odds": null,
-   "popularity": null
+   "odds": 3.6,
+   "popularity": 2
   },
   {
    "race_id": "jra_20261205_阪神_01",
@@ -47,8 +68,8 @@
     "field": 12,
     "popularity": 11
    },
-   "odds": null,
-   "popularity": null
+   "odds": 184.0,
+   "popularity": 10
   },
   {
    "race_id": "jra_20261205_阪神_01",
@@ -68,8 +89,8 @@
     "field": 13,
     "popularity": 1
    },
-   "odds": null,
-   "popularity": null
+   "odds": 5.6,
+   "popularity": 2
   },
   {
    "race_id": "jra_20261205_阪神_01",
@@ -80,7 +101,8 @@
    "number": 9,
    "name": "パンジャケリー",
    "types": [
-    "layoff"
+    "layoff",
+    "letdown"
    ],
    "gap_days": 132,
    "last": {
@@ -89,8 +111,8 @@
     "field": 12,
     "popularity": 3
    },
-   "odds": null,
-   "popularity": null
+   "odds": 54.4,
+   "popularity": 9
   },
   {
    "race_id": "jra_20261205_中山_01",
@@ -110,8 +132,8 @@
     "field": 15,
     "popularity": 5
    },
-   "odds": null,
-   "popularity": null
+   "odds": 16.3,
+   "popularity": 5
   },
   {
    "race_id": "jra_20261205_中山_01",
@@ -131,8 +153,8 @@
     "field": 16,
     "popularity": 4
    },
-   "odds": null,
-   "popularity": null
+   "odds": 6.6,
+   "popularity": 2
   },
   {
    "race_id": "jra_20261205_中京_02",
@@ -152,8 +174,8 @@
     "field": 15,
     "popularity": 8
    },
-   "odds": null,
-   "popularity": null
+   "odds": 25.8,
+   "popularity": 8
   },
   {
    "race_id": "jra_20261205_中京_02",
@@ -174,8 +196,8 @@
     "field": 14,
     "popularity": 8
    },
-   "odds": null,
-   "popularity": null
+   "odds": 41.6,
+   "popularity": 12
   },
   {
    "race_id": "jra_20261205_中京_02",
@@ -196,8 +218,29 @@
     "field": 15,
     "popularity": 6
    },
-   "odds": null,
-   "popularity": null
+   "odds": 13.2,
+   "popularity": 6
+  },
+  {
+   "race_id": "jra_20261205_中京_02",
+   "results_key": "jra_07_02",
+   "venue": "中京",
+   "race_no": 2,
+   "post_time": "10:10",
+   "number": 11,
+   "name": "サイモンセレーノ",
+   "types": [
+    "letdown"
+   ],
+   "gap_days": 42,
+   "last": {
+    "date": "2026年10月24日",
+    "finish": 7,
+    "field": 12,
+    "popularity": 3
+   },
+   "odds": 9.7,
+   "popularity": 4
   },
   {
    "race_id": "jra_20261205_阪神_02",
@@ -208,7 +251,8 @@
    "number": 1,
    "name": "ジョリーエピキュア",
    "types": [
-    "rebound"
+    "rebound",
+    "letdown"
    ],
    "gap_days": 56,
    "last": {
@@ -217,8 +261,50 @@
     "field": 9,
     "popularity": 2
    },
-   "odds": null,
-   "popularity": null
+   "odds": 10.8,
+   "popularity": 6
+  },
+  {
+   "race_id": "jra_20261205_阪神_02",
+   "results_key": "jra_09_02",
+   "venue": "阪神",
+   "race_no": 2,
+   "post_time": "10:20",
+   "number": 6,
+   "name": "トロフィーズ",
+   "types": [
+    "letdown"
+   ],
+   "gap_days": 48,
+   "last": {
+    "date": "2026年10月18日",
+    "finish": 12,
+    "field": 13,
+    "popularity": 2
+   },
+   "odds": 20.2,
+   "popularity": 8
+  },
+  {
+   "race_id": "jra_20261205_阪神_02",
+   "results_key": "jra_09_02",
+   "venue": "阪神",
+   "race_no": 2,
+   "post_time": "10:20",
+   "number": 9,
+   "name": "ミネットドール",
+   "types": [
+    "letdown"
+   ],
+   "gap_days": 41,
+   "last": {
+    "date": "2026年10月25日",
+    "finish": 6,
+    "field": 18,
+    "popularity": 3
+   },
+   "odds": 23.3,
+   "popularity": 9
   },
   {
    "race_id": "jra_20261205_阪神_02",
@@ -238,8 +324,8 @@
     "field": 11,
     "popularity": 1
    },
-   "odds": null,
-   "popularity": null
+   "odds": 5.0,
+   "popularity": 2
   },
   {
    "race_id": "jra_20261205_中山_02",
@@ -259,8 +345,29 @@
     "field": 10,
     "popularity": 8
    },
-   "odds": null,
-   "popularity": null
+   "odds": 27.1,
+   "popularity": 8
+  },
+  {
+   "race_id": "jra_20261205_中山_02",
+   "results_key": "jra_06_02",
+   "venue": "中山",
+   "race_no": 2,
+   "post_time": "10:30",
+   "number": 2,
+   "name": "リアンフィル",
+   "types": [
+    "letdown"
+   ],
+   "gap_days": 20,
+   "last": {
+    "date": "2026年11月15日",
+    "finish": 8,
+    "field": 12,
+    "popularity": 2
+   },
+   "odds": 33.1,
+   "popularity": 9
   },
   {
    "race_id": "jra_20261205_中山_02",
@@ -280,8 +387,8 @@
     "field": 14,
     "popularity": 12
    },
-   "odds": null,
-   "popularity": null
+   "odds": 70.1,
+   "popularity": 10
   },
   {
    "race_id": "jra_20261205_中山_02",
@@ -301,8 +408,8 @@
     "field": 15,
     "popularity": 5
    },
-   "odds": null,
-   "popularity": null
+   "odds": 5.4,
+   "popularity": 3
   },
   {
    "race_id": "jra_20261205_中京_03",
@@ -322,8 +429,8 @@
     "field": 16,
     "popularity": 5
    },
-   "odds": null,
-   "popularity": null
+   "odds": 9.1,
+   "popularity": 4
   },
   {
    "race_id": "jra_20261205_中京_03",
@@ -343,8 +450,8 @@
     "field": 14,
     "popularity": 12
    },
-   "odds": null,
-   "popularity": null
+   "odds": 65.6,
+   "popularity": 15
   },
   {
    "race_id": "jra_20261205_中京_03",
@@ -365,8 +472,8 @@
     "field": 15,
     "popularity": 10
    },
-   "odds": null,
-   "popularity": null
+   "odds": 23.3,
+   "popularity": 11
   },
   {
    "race_id": "jra_20261205_中京_03",
@@ -386,8 +493,8 @@
     "field": 12,
     "popularity": null
    },
-   "odds": null,
-   "popularity": null
+   "odds": 30.9,
+   "popularity": 13
   },
   {
    "race_id": "jra_20261205_中山_03",
@@ -407,8 +514,8 @@
     "field": 13,
     "popularity": 8
    },
-   "odds": null,
-   "popularity": null
+   "odds": 41.7,
+   "popularity": 12
   },
   {
    "race_id": "jra_20261205_中山_03",
@@ -428,8 +535,29 @@
     "field": 18,
     "popularity": 11
    },
-   "odds": null,
-   "popularity": null
+   "odds": 22.9,
+   "popularity": 9
+  },
+  {
+   "race_id": "jra_20261205_中京_04",
+   "results_key": "jra_07_04",
+   "venue": "中京",
+   "race_no": 4,
+   "post_time": "11:10",
+   "number": 1,
+   "name": "ホウキフジ",
+   "types": [
+    "letdown"
+   ],
+   "gap_days": 48,
+   "last": {
+    "date": "2026年10月18日",
+    "finish": 15,
+    "field": 18,
+    "popularity": 2
+   },
+   "odds": 16.1,
+   "popularity": 8
   },
   {
    "race_id": "jra_20261205_中京_04",
@@ -449,8 +577,8 @@
     "field": 13,
     "popularity": 3
    },
-   "odds": null,
-   "popularity": null
+   "odds": 10.9,
+   "popularity": 6
   },
   {
    "race_id": "jra_20261205_中京_04",
@@ -470,8 +598,29 @@
     "field": 12,
     "popularity": 3
    },
-   "odds": null,
-   "popularity": null
+   "odds": 5.3,
+   "popularity": 2
+  },
+  {
+   "race_id": "jra_20261205_阪神_04",
+   "results_key": "jra_09_04",
+   "venue": "阪神",
+   "race_no": 4,
+   "post_time": "11:20",
+   "number": 8,
+   "name": "レガリアフォリア",
+   "types": [
+    "letdown"
+   ],
+   "gap_days": 70,
+   "last": {
+    "date": "2026年9月26日",
+    "finish": 9,
+    "field": 14,
+    "popularity": 2
+   },
+   "odds": 26.2,
+   "popularity": 5
   },
   {
    "race_id": "jra_20261205_中山_04",
@@ -491,8 +640,8 @@
     "field": 10,
     "popularity": 5
    },
-   "odds": null,
-   "popularity": null
+   "odds": 22.2,
+   "popularity": 6
   },
   {
    "race_id": "jra_20261205_中京_05",
@@ -512,8 +661,8 @@
     "field": 18,
     "popularity": 2
    },
-   "odds": null,
-   "popularity": null
+   "odds": 5.7,
+   "popularity": 2
   },
   {
    "race_id": "jra_20261205_中京_05",
@@ -524,7 +673,8 @@
    "number": 2,
    "name": "ブラッグス",
    "types": [
-    "layoff"
+    "layoff",
+    "letdown"
    ],
    "gap_days": 126,
    "last": {
@@ -533,8 +683,29 @@
     "field": 9,
     "popularity": 1
    },
-   "odds": null,
-   "popularity": null
+   "odds": 9.6,
+   "popularity": 4
+  },
+  {
+   "race_id": "jra_20261205_中京_05",
+   "results_key": "jra_07_05",
+   "venue": "中京",
+   "race_no": 5,
+   "post_time": "12:00",
+   "number": 6,
+   "name": "フェリシタル",
+   "types": [
+    "letdown"
+   ],
+   "gap_days": 28,
+   "last": {
+    "date": "2026年11月7日",
+    "finish": 6,
+    "field": 9,
+    "popularity": 2
+   },
+   "odds": 10.3,
+   "popularity": 6
   },
   {
    "race_id": "jra_20261205_中京_05",
@@ -554,8 +725,8 @@
     "field": 14,
     "popularity": 6
    },
-   "odds": null,
-   "popularity": null
+   "odds": 10.2,
+   "popularity": 5
   },
   {
    "race_id": "jra_20261205_中京_05",
@@ -575,8 +746,8 @@
     "field": 16,
     "popularity": 7
    },
-   "odds": null,
-   "popularity": null
+   "odds": 24.2,
+   "popularity": 10
   },
   {
    "race_id": "jra_20261205_中京_06",
@@ -596,8 +767,8 @@
     "field": 14,
     "popularity": 4
    },
-   "odds": null,
-   "popularity": null
+   "odds": 17.5,
+   "popularity": 9
   },
   {
    "race_id": "jra_20261205_中京_06",
@@ -617,8 +788,8 @@
     "field": 16,
     "popularity": 12
    },
-   "odds": null,
-   "popularity": null
+   "odds": 9.8,
+   "popularity": 4
   },
   {
    "race_id": "jra_20261205_中京_06",
@@ -638,8 +809,8 @@
     "field": 16,
     "popularity": 9
    },
-   "odds": null,
-   "popularity": null
+   "odds": 28.3,
+   "popularity": 11
   },
   {
    "race_id": "jra_20261205_中京_06",
@@ -659,8 +830,8 @@
     "field": 16,
     "popularity": 15
    },
-   "odds": null,
-   "popularity": null
+   "odds": 28.8,
+   "popularity": 12
   },
   {
    "race_id": "jra_20261205_中京_06",
@@ -680,8 +851,8 @@
     "field": 16,
     "popularity": 10
    },
-   "odds": null,
-   "popularity": null
+   "odds": 16.7,
+   "popularity": 7
   },
   {
    "race_id": "jra_20261205_中京_06",
@@ -701,8 +872,8 @@
     "field": 10,
     "popularity": 6
    },
-   "odds": null,
-   "popularity": null
+   "odds": 56.6,
+   "popularity": 14
   },
   {
    "race_id": "jra_20261205_中京_07",
@@ -722,8 +893,8 @@
     "field": 16,
     "popularity": 11
    },
-   "odds": null,
-   "popularity": null
+   "odds": 15.4,
+   "popularity": 9
   },
   {
    "race_id": "jra_20261205_中京_07",
@@ -743,8 +914,29 @@
     "field": 15,
     "popularity": 4
    },
-   "odds": null,
-   "popularity": null
+   "odds": 7.1,
+   "popularity": 3
+  },
+  {
+   "race_id": "jra_20261205_阪神_07",
+   "results_key": "jra_09_07",
+   "venue": "阪神",
+   "race_no": 7,
+   "post_time": "13:10",
+   "number": 1,
+   "name": "ゴールドバローズ",
+   "types": [
+    "letdown"
+   ],
+   "gap_days": 20,
+   "last": {
+    "date": "2026年11月15日",
+    "finish": 9,
+    "field": 16,
+    "popularity": 2
+   },
+   "odds": 12.2,
+   "popularity": 5
   },
   {
    "race_id": "jra_20261205_阪神_07",
@@ -764,8 +956,8 @@
     "field": 16,
     "popularity": 13
    },
-   "odds": null,
-   "popularity": null
+   "odds": 69.7,
+   "popularity": 11
   },
   {
    "race_id": "jra_20261205_阪神_07",
@@ -785,8 +977,8 @@
     "field": 13,
     "popularity": 4
    },
-   "odds": null,
-   "popularity": null
+   "odds": 18.2,
+   "popularity": 8
   },
   {
    "race_id": "jra_20261205_中山_07",
@@ -806,8 +998,8 @@
     "field": 16,
     "popularity": 5
    },
-   "odds": null,
-   "popularity": null
+   "odds": 6.8,
+   "popularity": 3
   },
   {
    "race_id": "jra_20261205_中山_07",
@@ -827,8 +1019,8 @@
     "field": 16,
     "popularity": 5
    },
-   "odds": null,
-   "popularity": null
+   "odds": 18.7,
+   "popularity": 9
   },
   {
    "race_id": "jra_20261205_中山_07",
@@ -849,8 +1041,8 @@
     "field": 14,
     "popularity": 13
    },
-   "odds": null,
-   "popularity": null
+   "odds": 41.6,
+   "popularity": 15
   },
   {
    "race_id": "jra_20261205_中山_07",
@@ -861,7 +1053,8 @@
    "number": 14,
    "name": "コウジハラ",
    "types": [
-    "rebound"
+    "rebound",
+    "letdown"
    ],
    "gap_days": 70,
    "last": {
@@ -870,8 +1063,8 @@
     "field": 16,
     "popularity": 2
    },
-   "odds": null,
-   "popularity": null
+   "odds": 9.2,
+   "popularity": 6
   },
   {
    "race_id": "jra_20261205_中京_08",
@@ -891,8 +1084,8 @@
     "field": 11,
     "popularity": 10
    },
-   "odds": null,
-   "popularity": null
+   "odds": 176.1,
+   "popularity": 18
   },
   {
    "race_id": "jra_20261205_中京_08",
@@ -912,8 +1105,8 @@
     "field": 16,
     "popularity": 7
    },
-   "odds": null,
-   "popularity": null
+   "odds": 11.8,
+   "popularity": 6
   },
   {
    "race_id": "jra_20261205_中京_08",
@@ -933,8 +1126,8 @@
     "field": 16,
     "popularity": 5
    },
-   "odds": null,
-   "popularity": null
+   "odds": 19.2,
+   "popularity": 10
   },
   {
    "race_id": "jra_20261205_中京_08",
@@ -954,8 +1147,8 @@
     "field": 16,
     "popularity": 1
    },
-   "odds": null,
-   "popularity": null
+   "odds": 17.0,
+   "popularity": 8
   },
   {
    "race_id": "jra_20261205_中京_08",
@@ -975,8 +1168,8 @@
     "field": 12,
     "popularity": 6
    },
-   "odds": null,
-   "popularity": null
+   "odds": 11.0,
+   "popularity": 5
   },
   {
    "race_id": "jra_20261205_中京_08",
@@ -996,8 +1189,8 @@
     "field": 18,
     "popularity": 9
    },
-   "odds": null,
-   "popularity": null
+   "odds": 43.4,
+   "popularity": 15
   },
   {
    "race_id": "jra_20261205_中京_08",
@@ -1017,8 +1210,8 @@
     "field": 12,
     "popularity": 6
    },
-   "odds": null,
-   "popularity": null
+   "odds": 60.7,
+   "popularity": 16
   },
   {
    "race_id": "jra_20261205_中京_08",
@@ -1038,8 +1231,8 @@
     "field": 12,
     "popularity": 6
    },
-   "odds": null,
-   "popularity": null
+   "odds": 17.2,
+   "popularity": 9
   },
   {
    "race_id": "jra_20261205_中京_08",
@@ -1059,8 +1252,8 @@
     "field": 16,
     "popularity": 3
    },
-   "odds": null,
-   "popularity": null
+   "odds": 6.4,
+   "popularity": 2
   },
   {
    "race_id": "jra_20261205_中山_08",
@@ -1080,8 +1273,8 @@
     "field": 6,
     "popularity": 2
    },
-   "odds": null,
-   "popularity": null
+   "odds": 5.0,
+   "popularity": 3
   },
   {
    "race_id": "jra_20261205_中山_08",
@@ -1092,7 +1285,8 @@
    "number": 3,
    "name": "シャンデルナゴル",
    "types": [
-    "rebound"
+    "rebound",
+    "letdown"
    ],
    "gap_days": 14,
    "last": {
@@ -1101,8 +1295,8 @@
     "field": 13,
     "popularity": 1
    },
-   "odds": null,
-   "popularity": null
+   "odds": 15.9,
+   "popularity": 7
   },
   {
    "race_id": "jra_20261205_中山_08",
@@ -1122,8 +1316,8 @@
     "field": 13,
     "popularity": 11
    },
-   "odds": null,
-   "popularity": null
+   "odds": 72.2,
+   "popularity": 13
   },
   {
    "race_id": "jra_20261205_中山_08",
@@ -1143,8 +1337,8 @@
     "field": 12,
     "popularity": 5
    },
-   "odds": null,
-   "popularity": null
+   "odds": 39.4,
+   "popularity": 9
   },
   {
    "race_id": "202612050304180201",
@@ -1227,8 +1421,8 @@
     "field": 11,
     "popularity": 5
    },
-   "odds": null,
-   "popularity": null
+   "odds": 21.5,
+   "popularity": 6
   },
   {
    "race_id": "jra_20261205_中京_09",
@@ -1248,8 +1442,8 @@
     "field": 8,
     "popularity": 7
    },
-   "odds": null,
-   "popularity": null
+   "odds": 26.5,
+   "popularity": 7
   },
   {
    "race_id": "jra_20261205_阪神_09",
@@ -1269,8 +1463,8 @@
     "field": 16,
     "popularity": 11
    },
-   "odds": null,
-   "popularity": null
+   "odds": 51.1,
+   "popularity": 15
   },
   {
    "race_id": "jra_20261205_阪神_09",
@@ -1290,8 +1484,8 @@
     "field": 14,
     "popularity": 3
    },
-   "odds": null,
-   "popularity": null
+   "odds": 4.7,
+   "popularity": 2
   },
   {
    "race_id": "jra_20261205_阪神_09",
@@ -1311,8 +1505,8 @@
     "field": 14,
     "popularity": 9
    },
-   "odds": null,
-   "popularity": null
+   "odds": 24.5,
+   "popularity": 9
   },
   {
    "race_id": "jra_20261205_阪神_09",
@@ -1332,8 +1526,8 @@
     "field": 16,
     "popularity": 11
    },
-   "odds": null,
-   "popularity": null
+   "odds": 13.1,
+   "popularity": 6
   },
   {
    "race_id": "jra_20261205_阪神_09",
@@ -1354,8 +1548,8 @@
     "field": 14,
     "popularity": 12
    },
-   "odds": null,
-   "popularity": null
+   "odds": 27.8,
+   "popularity": 10
   },
   {
    "race_id": "jra_20261205_阪神_09",
@@ -1375,8 +1569,8 @@
     "field": 14,
     "popularity": 11
    },
-   "odds": null,
-   "popularity": null
+   "odds": 12.3,
+   "popularity": 5
   },
   {
    "race_id": "jra_20261205_阪神_09",
@@ -1396,8 +1590,29 @@
     "field": 14,
     "popularity": 12
    },
-   "odds": null,
-   "popularity": null
+   "odds": 32.1,
+   "popularity": 11
+  },
+  {
+   "race_id": "jra_20261205_阪神_09",
+   "results_key": "jra_09_09",
+   "venue": "阪神",
+   "race_no": 9,
+   "post_time": "14:20",
+   "number": 14,
+   "name": "カーリキュー",
+   "types": [
+    "letdown"
+   ],
+   "gap_days": 20,
+   "last": {
+    "date": "2026年11月15日",
+    "finish": 6,
+    "field": 9,
+    "popularity": 3
+   },
+   "odds": 9.7,
+   "popularity": 4
   },
   {
    "race_id": "jra_20261205_阪神_09",
@@ -1417,8 +1632,8 @@
     "field": 18,
     "popularity": 5
    },
-   "odds": null,
-   "popularity": null
+   "odds": 18.3,
+   "popularity": 7
   },
   {
    "race_id": "jra_20261205_中山_09",
@@ -1438,8 +1653,8 @@
     "field": 11,
     "popularity": 3
    },
-   "odds": null,
-   "popularity": null
+   "odds": 2.8,
+   "popularity": 1
   },
   {
    "race_id": "202612050304180202",
@@ -1564,8 +1779,8 @@
     "field": 16,
     "popularity": 9
    },
-   "odds": null,
-   "popularity": null
+   "odds": 28.4,
+   "popularity": 13
   },
   {
    "race_id": "jra_20261205_中京_10",
@@ -1585,8 +1800,29 @@
     "field": 13,
     "popularity": 3
    },
-   "odds": null,
-   "popularity": null
+   "odds": 11.3,
+   "popularity": 6
+  },
+  {
+   "race_id": "jra_20261205_中京_10",
+   "results_key": "jra_07_10",
+   "venue": "中京",
+   "race_no": 10,
+   "post_time": "14:40",
+   "number": 11,
+   "name": "ベルイストワール",
+   "types": [
+    "letdown"
+   ],
+   "gap_days": 42,
+   "last": {
+    "date": "2026年10月24日",
+    "finish": 6,
+    "field": 15,
+    "popularity": 3
+   },
+   "odds": 16.2,
+   "popularity": 10
   },
   {
    "race_id": "jra_20261205_中京_10",
@@ -1606,8 +1842,8 @@
     "field": 14,
     "popularity": 8
    },
-   "odds": null,
-   "popularity": null
+   "odds": 31.4,
+   "popularity": 14
   },
   {
    "race_id": "jra_20261205_中京_10",
@@ -1627,8 +1863,8 @@
     "field": 16,
     "popularity": 10
    },
-   "odds": null,
-   "popularity": null
+   "odds": 8.9,
+   "popularity": 4
   },
   {
    "race_id": "202612053129110301",
@@ -1678,6 +1914,27 @@
    "venue": "阪神",
    "race_no": 10,
    "post_time": "14:55",
+   "number": 1,
+   "name": "テーオーグレーザー",
+   "types": [
+    "letdown"
+   ],
+   "gap_days": 28,
+   "last": {
+    "date": "2026年11月7日",
+    "finish": 9,
+    "field": 14,
+    "popularity": 3
+   },
+   "odds": 12.1,
+   "popularity": 5
+  },
+  {
+   "race_id": "jra_20261205_阪神_10",
+   "results_key": "jra_09_10",
+   "venue": "阪神",
+   "race_no": 10,
+   "post_time": "14:55",
    "number": 5,
    "name": "クアトロジャック",
    "types": [
@@ -1691,8 +1948,8 @@
     "field": 16,
     "popularity": 13
    },
-   "odds": null,
-   "popularity": null
+   "odds": 95.2,
+   "popularity": 15
   },
   {
    "race_id": "jra_20261205_阪神_10",
@@ -1712,8 +1969,8 @@
     "field": 16,
     "popularity": 4
    },
-   "odds": null,
-   "popularity": null
+   "odds": 11.1,
+   "popularity": 4
   },
   {
    "race_id": "jra_20261205_阪神_10",
@@ -1733,8 +1990,8 @@
     "field": 16,
     "popularity": 7
    },
-   "odds": null,
-   "popularity": null
+   "odds": 12.8,
+   "popularity": 6
   },
   {
    "race_id": "jra_20261205_中山_10",
@@ -1754,8 +2011,8 @@
     "field": 14,
     "popularity": 12
    },
-   "odds": null,
-   "popularity": null
+   "odds": 37.6,
+   "popularity": 9
   },
   {
    "race_id": "jra_20261205_中山_10",
@@ -1775,8 +2032,8 @@
     "field": 11,
     "popularity": 10
    },
-   "odds": null,
-   "popularity": null
+   "odds": 28.5,
+   "popularity": 7
   },
   {
    "race_id": "jra_20261205_中山_10",
@@ -1796,8 +2053,8 @@
     "field": 11,
     "popularity": 3
    },
-   "odds": null,
-   "popularity": null
+   "odds": 10.8,
+   "popularity": 3
   },
   {
    "race_id": "jra_20261205_中山_10",
@@ -1817,8 +2074,8 @@
     "field": 12,
     "popularity": 5
    },
-   "odds": null,
-   "popularity": null
+   "odds": 14.3,
+   "popularity": 4
   },
   {
    "race_id": "202612050304180203",
@@ -1859,8 +2116,8 @@
     "field": 14,
     "popularity": 1
    },
-   "odds": null,
-   "popularity": null
+   "odds": 10.3,
+   "popularity": 7
   },
   {
    "race_id": "jra_20261205_中京_11",
@@ -1871,7 +2128,8 @@
    "number": 4,
    "name": "アンドゥーリル",
    "types": [
-    "layoff"
+    "layoff",
+    "letdown"
    ],
    "gap_days": 126,
    "last": {
@@ -1880,8 +2138,8 @@
     "field": 11,
     "popularity": 1
    },
-   "odds": null,
-   "popularity": null
+   "odds": 8.9,
+   "popularity": 5
   },
   {
    "race_id": "jra_20261205_中京_11",
@@ -1901,8 +2159,8 @@
     "field": 10,
     "popularity": 8
    },
-   "odds": null,
-   "popularity": null
+   "odds": 28.4,
+   "popularity": 10
   },
   {
    "race_id": "jra_20261205_中京_11",
@@ -1922,8 +2180,29 @@
     "field": 15,
     "popularity": 1
    },
-   "odds": null,
-   "popularity": null
+   "odds": 2.8,
+   "popularity": 1
+  },
+  {
+   "race_id": "jra_20261205_中京_11",
+   "results_key": "jra_07_11",
+   "venue": "中京",
+   "race_no": 11,
+   "post_time": "15:15",
+   "number": 11,
+   "name": "リゾートアイランド",
+   "types": [
+    "letdown"
+   ],
+   "gap_days": 20,
+   "last": {
+    "date": "2026年11月15日",
+    "finish": 11,
+    "field": 16,
+    "popularity": 2
+   },
+   "odds": 35.6,
+   "popularity": 11
   },
   {
    "race_id": "jra_20261205_中京_11",
@@ -1943,8 +2222,8 @@
     "field": 14,
     "popularity": 6
    },
-   "odds": null,
-   "popularity": null
+   "odds": 16.1,
+   "popularity": 8
   },
   {
    "race_id": "202612053230150102",
@@ -2070,8 +2349,8 @@
     "field": 17,
     "popularity": 10
    },
-   "odds": null,
-   "popularity": null
+   "odds": 6.8,
+   "popularity": 3
   },
   {
    "race_id": "jra_20261205_阪神_11",
@@ -2091,8 +2370,29 @@
     "field": 17,
     "popularity": 11
    },
-   "odds": null,
-   "popularity": null
+   "odds": 8.8,
+   "popularity": 5
+  },
+  {
+   "race_id": "jra_20261205_阪神_11",
+   "results_key": "jra_09_11",
+   "venue": "阪神",
+   "race_no": 11,
+   "post_time": "15:30",
+   "number": 11,
+   "name": "ガイアメンテ",
+   "types": [
+    "letdown"
+   ],
+   "gap_days": 42,
+   "last": {
+    "date": "2026年10月24日",
+    "finish": 6,
+    "field": 16,
+    "popularity": 2
+   },
+   "odds": 10.2,
+   "popularity": 6
   },
   {
    "race_id": "jra_20261205_阪神_11",
@@ -2112,8 +2412,8 @@
     "field": 11,
     "popularity": 2
    },
-   "odds": null,
-   "popularity": null
+   "odds": 3.6,
+   "popularity": 1
   },
   {
    "race_id": "jra_20261205_阪神_11",
@@ -2124,7 +2424,8 @@
    "number": 14,
    "name": "ロードデルレイ",
    "types": [
-    "layoff"
+    "layoff",
+    "letdown"
    ],
    "gap_days": 538,
    "last": {
@@ -2133,8 +2434,8 @@
     "field": 17,
     "popularity": 3
    },
-   "odds": null,
-   "popularity": null
+   "odds": 7.8,
+   "popularity": 4
   },
   {
    "race_id": "jra_20261205_阪神_11",
@@ -2155,8 +2456,8 @@
     "field": 16,
     "popularity": 16
    },
-   "odds": null,
-   "popularity": null
+   "odds": 165.4,
+   "popularity": 17
   },
   {
    "race_id": "jra_20261205_阪神_11",
@@ -2176,8 +2477,8 @@
     "field": 16,
     "popularity": 10
    },
-   "odds": null,
-   "popularity": null
+   "odds": 39.9,
+   "popularity": 12
   },
   {
    "race_id": "202612050304180204",
@@ -2239,8 +2540,8 @@
     "field": 18,
     "popularity": 18
    },
-   "odds": null,
-   "popularity": null
+   "odds": 29.2,
+   "popularity": 10
   },
   {
    "race_id": "jra_20261205_中山_11",
@@ -2260,8 +2561,8 @@
     "field": 15,
     "popularity": 14
    },
-   "odds": null,
-   "popularity": null
+   "odds": 13.0,
+   "popularity": 7
   },
   {
    "race_id": "jra_20261205_中山_11",
@@ -2281,8 +2582,29 @@
     "field": 16,
     "popularity": 9
    },
-   "odds": null,
-   "popularity": null
+   "odds": 6.7,
+   "popularity": 4
+  },
+  {
+   "race_id": "jra_20261205_中山_11",
+   "results_key": "jra_06_11",
+   "venue": "中山",
+   "race_no": 11,
+   "post_time": "15:45",
+   "number": 14,
+   "name": "ショウナンラプンタ",
+   "types": [
+    "letdown"
+   ],
+   "gap_days": 21,
+   "last": {
+    "date": "2026年11月14日",
+    "finish": 9,
+    "field": 14,
+    "popularity": 1
+   },
+   "odds": 12.3,
+   "popularity": 6
   },
   {
    "race_id": "jra_20261205_中京_12",
@@ -2302,8 +2624,29 @@
     "field": 12,
     "popularity": 10
    },
-   "odds": null,
-   "popularity": null
+   "odds": 64.3,
+   "popularity": 17
+  },
+  {
+   "race_id": "jra_20261205_中京_12",
+   "results_key": "jra_07_12",
+   "venue": "中京",
+   "race_no": 12,
+   "post_time": "16:00",
+   "number": 3,
+   "name": "フルールジェンヌ",
+   "types": [
+    "letdown"
+   ],
+   "gap_days": 49,
+   "last": {
+    "date": "2026年10月17日",
+    "finish": 16,
+    "field": 18,
+    "popularity": 2
+   },
+   "odds": 9.2,
+   "popularity": 5
   },
   {
    "race_id": "jra_20261205_中京_12",
@@ -2323,8 +2666,8 @@
     "field": 18,
     "popularity": 1
    },
-   "odds": null,
-   "popularity": null
+   "odds": 8.6,
+   "popularity": 4
   },
   {
    "race_id": "jra_20261205_中京_12",
@@ -2344,8 +2687,8 @@
     "field": 18,
     "popularity": 16
    },
-   "odds": null,
-   "popularity": null
+   "odds": 20.9,
+   "popularity": 11
   },
   {
    "race_id": "202612053129110303",
@@ -2407,8 +2750,29 @@
     "field": 18,
     "popularity": 15
    },
-   "odds": null,
-   "popularity": null
+   "odds": 40.1,
+   "popularity": 11
+  },
+  {
+   "race_id": "jra_20261205_阪神_12",
+   "results_key": "jra_09_12",
+   "venue": "阪神",
+   "race_no": 12,
+   "post_time": "16:10",
+   "number": 6,
+   "name": "ソングオブザバード",
+   "types": [
+    "letdown"
+   ],
+   "gap_days": 14,
+   "last": {
+    "date": "2026年11月21日",
+    "finish": 10,
+    "field": 16,
+    "popularity": 2
+   },
+   "odds": 10.2,
+   "popularity": 5
   },
   {
    "race_id": "jra_20261205_阪神_12",
@@ -2428,8 +2792,8 @@
     "field": 14,
     "popularity": 14
    },
-   "odds": null,
-   "popularity": null
+   "odds": 23.4,
+   "popularity": 10
   },
   {
    "race_id": "jra_20261205_阪神_12",
@@ -2449,8 +2813,8 @@
     "field": 17,
     "popularity": 12
    },
-   "odds": null,
-   "popularity": null
+   "odds": 61.2,
+   "popularity": 13
   },
   {
    "race_id": "jra_20261205_阪神_12",
@@ -2470,8 +2834,8 @@
     "field": 18,
     "popularity": 10
    },
-   "odds": null,
-   "popularity": null
+   "odds": 86.8,
+   "popularity": 14
   },
   {
    "race_id": "202612050304180205",
@@ -2533,8 +2897,8 @@
     "field": 16,
     "popularity": 14
    },
-   "odds": null,
-   "popularity": null
+   "odds": 12.8,
+   "popularity": 6
   },
   {
    "race_id": "jra_20261205_中山_12",
@@ -2545,7 +2909,8 @@
    "number": 2,
    "name": "マキシマムドライブ",
    "types": [
-    "layoff"
+    "layoff",
+    "letdown"
    ],
    "gap_days": 153,
    "last": {
@@ -2554,8 +2919,8 @@
     "field": 16,
     "popularity": 3
    },
-   "odds": null,
-   "popularity": null
+   "odds": 15.1,
+   "popularity": 7
   },
   {
    "race_id": "jra_20261205_中山_12",
@@ -2575,8 +2940,8 @@
     "field": 15,
     "popularity": 2
    },
-   "odds": null,
-   "popularity": null
+   "odds": 17.1,
+   "popularity": 8
   },
   {
    "race_id": "jra_20261205_中山_12",
@@ -2596,8 +2961,8 @@
     "field": 16,
     "popularity": 9
    },
-   "odds": null,
-   "popularity": null
+   "odds": 28.2,
+   "popularity": 12
   },
   {
    "race_id": "jra_20261205_中山_12",
@@ -2617,8 +2982,8 @@
     "field": 13,
     "popularity": 13
    },
-   "odds": null,
-   "popularity": null
+   "odds": 43.0,
+   "popularity": 14
   },
   {
    "race_id": "jra_20261205_中山_12",
@@ -2639,8 +3004,8 @@
     "field": 16,
     "popularity": 8
    },
-   "odds": null,
-   "popularity": null
+   "odds": 30.5,
+   "popularity": 13
   },
   {
    "race_id": "jra_20261205_中山_12",
@@ -2660,8 +3025,8 @@
     "field": 16,
     "popularity": 13
    },
-   "odds": null,
-   "popularity": null
+   "odds": 81.8,
+   "popularity": 15
   },
   {
    "race_id": "jra_20261205_中山_12",
@@ -2681,8 +3046,8 @@
     "field": 16,
     "popularity": 10
    },
-   "odds": null,
-   "popularity": null
+   "odds": 28.0,
+   "popularity": 11
   },
   {
    "race_id": "202612053230150104",
