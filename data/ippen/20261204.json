@@ -1,6 +1,6 @@
 {
  "date": "20261204",
- "updated": "2026-12-04 12:27",
+ "updated": "2026-12-04 12:28",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -760,8 +760,8 @@
     "field": 10,
     "popularity": 10
    },
-   "odds": null,
-   "popularity": null
+   "odds": 61.3,
+   "popularity": 7
   },
   {
    "race_id": "202612040304180101",
@@ -772,7 +772,8 @@
    "number": 5,
    "name": "シャインサクラ",
    "types": [
-    "rebound"
+    "rebound",
+    "letdown"
    ],
    "gap_days": 12,
    "last": {
@@ -781,8 +782,8 @@
     "field": 9,
     "popularity": 1
    },
-   "odds": null,
-   "popularity": null
+   "odds": 92.0,
+   "popularity": 10
   },
   {
    "race_id": "202612040304180101",
@@ -802,8 +803,8 @@
     "field": 9,
     "popularity": 3
    },
-   "odds": null,
-   "popularity": null
+   "odds": 10.8,
+   "popularity": 3
   },
   {
    "race_id": "202612040304180101",
@@ -823,8 +824,8 @@
     "field": 9,
     "popularity": 8
    },
-   "odds": null,
-   "popularity": null
+   "odds": 2.4,
+   "popularity": 2
   },
   {
    "race_id": "202612040304180101",
@@ -835,7 +836,8 @@
    "number": 10,
    "name": "タカラエビス",
    "types": [
-    "rebound"
+    "rebound",
+    "letdown"
    ],
    "gap_days": 20,
    "last": {
@@ -844,8 +846,8 @@
     "field": 10,
     "popularity": 3
    },
-   "odds": null,
-   "popularity": null
+   "odds": 46.0,
+   "popularity": 5
   },
   {
    "race_id": "202612042320130608",
@@ -1499,6 +1501,20 @@
    },
    "odds": 5.6,
    "popularity": 1
+  },
+  {
+   "race_id": "202612042726190612",
+   "results_key": "202612042726190612",
+   "venue": "園田",
+   "race_no": 12,
+   "post_time": "16:30",
+   "number": 5,
+   "name": "アースインハマー",
+   "types": [
+    "aitop"
+   ],
+   "odds": 17.3,
+   "popularity": 3
   },
   {
    "race_id": "202612042015130505",
