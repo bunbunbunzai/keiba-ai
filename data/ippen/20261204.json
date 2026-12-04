@@ -1,6 +1,6 @@
 {
  "date": "20261204",
- "updated": "2026-12-03 18:07",
+ "updated": "2026-12-04 10:06",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -26,8 +26,8 @@
     "field": 11,
     "popularity": 2
    },
-   "odds": null,
-   "popularity": null
+   "odds": 2.4,
+   "popularity": 2
   },
   {
    "race_id": "202612042726190601",
@@ -38,7 +38,8 @@
    "number": 6,
    "name": "ワンダーエトワール",
    "types": [
-    "rebound"
+    "rebound",
+    "letdown"
    ],
    "gap_days": 72,
    "last": {
@@ -47,8 +48,50 @@
     "field": 9,
     "popularity": 2
    },
-   "odds": null,
-   "popularity": null
+   "odds": 18.2,
+   "popularity": 6
+  },
+  {
+   "race_id": "202612042726190601",
+   "results_key": "202612042726190601",
+   "venue": "園田",
+   "race_no": 1,
+   "post_time": "10:40",
+   "number": 8,
+   "name": "ピロコギガマックス",
+   "types": [
+    "letdown"
+   ],
+   "gap_days": 15,
+   "last": {
+    "date": "2026-11-19",
+    "finish": 6,
+    "field": 9,
+    "popularity": 3
+   },
+   "odds": 15.2,
+   "popularity": 5
+  },
+  {
+   "race_id": "202612042726190601",
+   "results_key": "202612042726190601",
+   "venue": "園田",
+   "race_no": 1,
+   "post_time": "10:40",
+   "number": 10,
+   "name": "シマノダイヤモンド",
+   "types": [
+    "letdown"
+   ],
+   "gap_days": 14,
+   "last": {
+    "date": "2026-11-20",
+    "finish": 6,
+    "field": 9,
+    "popularity": 3
+   },
+   "odds": 91.2,
+   "popularity": 7
   },
   {
    "race_id": "202612042320130602",
@@ -89,8 +132,8 @@
     "field": 12,
     "popularity": 5
    },
-   "odds": null,
-   "popularity": null
+   "odds": 17.6,
+   "popularity": 3
   },
   {
    "race_id": "202612042320130603",
