@@ -1,6 +1,6 @@
 {
  "date": "20261204",
- "updated": "2026-12-04 15:21",
+ "updated": "2026-12-04 15:31",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -1528,7 +1528,7 @@
     "field": 9,
     "popularity": null
    },
-   "odds": 1.9,
+   "odds": 2.2,
    "popularity": 1
   },
   {
@@ -1690,8 +1690,22 @@
     "field": 10,
     "popularity": 9
    },
-   "odds": null,
-   "popularity": null
+   "odds": 14.6,
+   "popularity": 9
+  },
+  {
+   "race_id": "202612040304180106",
+   "results_key": "202612040304180106",
+   "venue": "帯広ば",
+   "race_no": 6,
+   "post_time": "16:55",
+   "number": 4,
+   "name": "ナカサンボルト",
+   "types": [
+    "aitop"
+   ],
+   "odds": 12.2,
+   "popularity": 7
   },
   {
    "race_id": "202612040304180106",
@@ -1702,7 +1716,8 @@
    "number": 8,
    "name": "ツガルイチバン",
    "types": [
-    "rebound"
+    "rebound",
+    "letdown"
    ],
    "gap_days": 6,
    "last": {
@@ -1711,8 +1726,8 @@
     "field": 10,
     "popularity": 2
    },
-   "odds": null,
-   "popularity": null
+   "odds": 8.6,
+   "popularity": 4
   },
   {
    "race_id": "202612042015130506",
