@@ -415,23 +415,41 @@ def check_internal_links(site: Path) -> list[str]:
     return [f"リンク先が無い：{u}（{len(v)}ページから。例 {v[0]}）" for u, v in sorted(missing.items(), key=lambda kv: -len(kv[1]))][:15]
 
 
+KEISAN_TOOLS = (("keisan/tensu/", "tensu-tool"), ("keisan/odds/", "odds-tool"), ("keisan/kitaichi/", "ev-tool"),
+                ("keisan/sim/", "sim-tool"), ("keisan/shushi/", "shushi-tool"), ("keisan/zeikin/", "tax-tool"))
+
+
 def check_keisan_tools(site: Path) -> list[str]:
-    """馬券の計算（点数計算・合成オッズ）のページがあり、計算の部品と keisan.js を読み込み、サイトマップとフッターから行ける。"""
+    """馬券の計算ツールのページがあり、計算の部品と keisan.js を読み込み、入口のページ・サイトマップ・フッターから行ける。"""
     out = []
     if not (site / "keisan.js").exists():
         out.append("keisan.js が無い")
-    top = read(site, "index.html")
-    for rel, tool in (("keisan/tensu/", "tensu-tool"), ("keisan/odds/", "odds-tool")):
+    hub = read(site, "keisan/index.html")
+    sm = read(site, "sitemap.xml")
+    if not hub:
+        out.append("keisan/（計算ツールの入口）が無い")
+    if "/keisan/</loc>" not in sm:
+        out.append("sitemap.xml に /keisan/ が無い")
+    if 'href="/keisan/"' not in read(site, "index.html"):
+        out.append("フッターに /keisan/ へのリンクが無い")
+    for rel, tool in KEISAN_TOOLS:
         s = read(site, rel + "index.html")
         if not s:
             out.append(f"{rel} が無い")
             continue
         if f"id='{tool}'" not in s or "/keisan.js?v=" not in s:
             out.append(f"{rel}：計算の部品（{tool}）か keisan.js の読み込みが無い")
-        if f"/{rel}</loc>" not in read(site, "sitemap.xml"):
+        if f"/{rel}</loc>" not in sm:
             out.append(f"sitemap.xml に /{rel} が無い")
-        if f'href="/{rel}"' not in top:
-            out.append(f"フッターに /{rel} へのリンクが無い")
+        if hub and f"href='/{rel}'" not in hub:
+            out.append(f"keisan/ から /{rel} へのリンクが無い")
+    try:
+        sim = json.loads(read(site, "keisan/sim.json") or "{}")
+    except ValueError:
+        sim = {}
+    rows = sim.get("rows") or []
+    if not rows or any(len(r) != 15 for r in rows[:50]) or not sim.get("venues"):
+        out.append("keisan/sim.json（回収率シミュレーターのデータ）が無いか、形が違う")
     return out
 
 

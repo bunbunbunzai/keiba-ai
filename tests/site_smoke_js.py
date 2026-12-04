@@ -312,7 +312,117 @@ def check_odds_tool(browser, base: str, site: Path) -> list[str]:  # noqa: ARG00
     return out + [f"スクリプトのエラー：{e}" for e in errs]
 
 
-CHECKS = [check_race_toc, check_stale_notice, check_rollover, check_survey, check_tensu_tool, check_odds_tool]
+def check_ev_tool(browser, base: str, site: Path) -> list[str]:  # noqa: ARG001
+    """期待値：単勝5.0倍なら損益分岐20.0%・オッズが示す確率16.0%。25%と見積もると100円あたり125円。このサイトの記録の帯も出る。"""
+    out = []
+    ctx, pg, errs = open_at(browser, base + "/keisan/kitaichi/")
+    t = "ev-tool"
+    pg.select_option(f"#{t} [name=kind]", "単勝")
+    pg.fill(f"#{t} [name=odds]", "5.0")
+    pg.fill(f"#{t} [name=prob]", "")
+    s = _calc_out(pg, t)
+    if "20.0%" not in s or "16.0%" not in s:
+        out.append(f"単勝5.0倍の損益分岐・オッズが示す確率が違う：{s}")
+    if "4.0〜5.9倍" not in s:
+        out.append(f"単勝5.0倍のとき、このサイトの記録（4.0〜5.9倍の帯）が出ない：{s}")
+    pg.fill(f"#{t} [name=prob]", "25")
+    if "125円" not in _calc_out(pg, t):
+        out.append(f"5.0倍・25%の期待値（100円あたり125円）が出ない：{_calc_out(pg, t)}")
+    ctx.close()
+    return out + [f"スクリプトのエラー：{e}" for e in errs]
+
+
+def check_tax_tool(browser, base: str, site: Path) -> list[str]:  # noqa: ARG001
+    """税金：払戻200万円・当たり馬券50万円なら一時所得100万円、足されるのは50万円。会社員・課税所得300万円なら所得税71,470円・住民税50,000円の目安。"""
+    out = []
+    ctx, pg, errs = open_at(browser, base + "/keisan/zeikin/")
+    t = "tax-tool"
+    pg.fill(f"#{t} [name=income]", "2000000")
+    pg.fill(f"#{t} [name=cost]", "500000")
+    pg.fill(f"#{t} [name=base]", "3000000")
+    pg.check(f"#{t} [name=salaried]")
+    s = _calc_out(pg, t)
+    for w in ("1,000,000円", "500,000円", "71,470円", "50,000円", "確定申告が必要"):
+        if w not in s:
+            out.append(f"払戻200万円・当たり馬券50万円の計算に「{w}」が無い：{s}")
+    pg.fill(f"#{t} [name=income]", "900000")
+    pg.fill(f"#{t} [name=cost]", "0")
+    if "住民税の申告" not in _calc_out(pg, t):
+        out.append(f"払戻90万円（会社員）で「住民税の申告」の案内が出ない：{_calc_out(pg, t)}")
+    pg.fill(f"#{t} [name=income]", "600000")
+    pg.fill(f"#{t} [name=cost]", "200000")
+    if "かからない" not in _calc_out(pg, t):
+        out.append(f"利益40万円で「税金はかからない」と出ない：{_calc_out(pg, t)}")
+    ctx.close()
+    return out + [f"スクリプトのエラー：{e}" for e in errs]
+
+
+def check_shushi_tool(browser, base: str, site: Path) -> list[str]:  # noqa: ARG001
+    """収支ノート：記録を足すと合計と回収率が出て、開き直しても残る。1件ずつ消せて、全部消すは2回押す。"""
+    out = []
+    ctx, pg, errs = open_at(browser, base + "/keisan/shushi/")
+    t = "shushi-tool"
+
+    def add(d, m, b, r):
+        pg.fill(f"#{t} [name=d]", d)
+        pg.fill(f"#{t} [name=m]", m)
+        pg.fill(f"#{t} [name=b]", b)
+        pg.fill(f"#{t} [name=r]", r)
+        pg.click(f"#{t} button.add")
+        pg.wait_for_timeout(50)
+
+    add("2026-12-01", "中山", "1000", "2500")
+    s = _calc_out(pg, t)
+    if "250.0%" not in s or "+1,500円" not in s:
+        out.append(f"1,000円で2,500円の記録の回収率・収支が違う：{s}")
+    pg.reload(wait_until="load")
+    pg.wait_for_timeout(200)
+    if pg.locator(f"#{t} tbody.log tr").count() != 1:
+        out.append("開き直したら記録が残っていない")
+    pg.click(f"#{t} tbody.log tr button.del")
+    pg.wait_for_timeout(50)
+    if pg.locator(f"#{t} tbody.log tr").count() != 0:
+        out.append("1件の記録を消せない")
+    add("2026-12-02", "", "500", "0")
+    add("2026-12-03", "", "500", "0")
+    pg.click(f"#{t} button.clear")
+    if pg.locator(f"#{t} tbody.log tr").count() != 2:
+        out.append("全部消すを1回押しただけで消えた（確かめずに消している）")
+    pg.click(f"#{t} button.clear")
+    pg.wait_for_timeout(50)
+    if pg.locator(f"#{t} tbody.log tr").count() != 0:
+        out.append("全部消すを2回押しても消えない")
+    if not pg.locator(f"#{t} button.csv").count():
+        out.append("CSVで保存するボタンが無い")
+    ctx.close()
+    return out + [f"スクリプトのエラー：{e}" for e in errs]
+
+
+def check_sim_tool(browser, base: str, site: Path) -> list[str]:
+    """回収率シミュレーター：最初は今のルールの期間・◎の単勝で、データ（sim.json）から数えた数と同じになる。サイトの買い目に変えても合う。"""
+    import json
+    data = json.loads((site / "keisan" / "sim.json").read_text(encoding="utf-8"))
+    rule = int(re.search(r"data-rule=['\"](\d+)", (site / "keisan" / "sim" / "index.html").read_text(encoding="utf-8")).group(1))
+    rows = [r for r in data["rows"] if r[0] >= rule and r[3] in ("A", "B", "C")]
+    tan = [r for r in rows if not r[13]]
+    site_rows = [r for r in rows if r[9]]
+    out = []
+    ctx, pg, errs = open_at(browser, base + "/keisan/sim/")
+    t = "sim-tool"
+    pg.wait_for_selector(f"#{t} .calc-out b", timeout=10000)
+    s = _calc_out(pg, t)
+    if f"{len(tan):,}レース" not in s or f"払戻 {sum(r[7] for r in tan):,}円" not in s:
+        out.append(f"◎の単勝の数がデータと合わない（{len(tan)}レース・払戻{sum(r[7] for r in tan)}円のはず）：{s}")
+    pg.select_option(f"#{t} [name=mode]", "site")
+    s = _calc_out(pg, t)
+    if f"{len(site_rows):,}レース" not in s or f"払戻 {sum(r[10] for r in site_rows):,}円" not in s:
+        out.append(f"サイトの買い目の数がデータと合わない（{len(site_rows)}レース・払戻{sum(r[10] for r in site_rows)}円のはず）：{s}")
+    ctx.close()
+    return out + [f"スクリプトのエラー：{e}" for e in errs]
+
+
+CHECKS = [check_race_toc, check_stale_notice, check_rollover, check_survey, check_tensu_tool, check_odds_tool,
+          check_ev_tool, check_tax_tool, check_shushi_tool, check_sim_tool]
 
 
 def main() -> int:

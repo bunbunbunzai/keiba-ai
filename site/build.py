@@ -479,7 +479,7 @@ def page(title: str, body: str, path: str, desc: str = "", noindex: bool | str =
 <p>出走表や結果など正式な情報は、各主催者の発表をご確認ください。成績は、すべての買い目を1点100円ずつ買ったとして計算しています。</p>
 <p class="support">このサイトは個人が運営しています。サーバー代やX投稿のAPI代の支援は <a href="{OFUSE_URL}" target="_blank" rel="noopener">OFUSE（投げ銭・ファンレター）</a> から。支援の有無で予想の内容や公開範囲は変わりません。</p>
 <p class="sns">重賞の予想と大きな的中は <a href="{X_URL}" target="_blank" rel="noopener me">X（@zentou_log）</a> でも配信中</p>
-<p class="sitemap-links"><a href="/graded/">重賞</a>　<a href="/review/">重賞回顧</a>　<a href="/monthly/">月次レポート</a>　<a href="/days/">過去の予想</a>　<a href="/furusato/">馬のふるさと納税</a>　{VS_FOOT}<a href="/strategy/">買い方別の回収率</a>　{WIN5_FOOT}<a href="/venue/">競馬場別</a>　<a href="/about/">予想の方法</a>　<a href="/ippen/">実験中の狙い馬</a>　<a href="/course/">コース別</a>　<a href="/jockey/">騎手別</a>　<a href="/horse/">馬別</a>　<a href="/column/">コラム</a>　<a href="/glossary/">用語集</a>　<a href="/keisan/tensu/">馬券の点数計算</a>　<a href="/keisan/odds/">合成オッズの計算</a>　<a href="/limits/">AI予想の限界</a>　<a href="/changelog/">更新履歴</a></p>
+<p class="sitemap-links"><a href="/graded/">重賞</a>　<a href="/review/">重賞回顧</a>　<a href="/monthly/">月次レポート</a>　<a href="/days/">過去の予想</a>　<a href="/furusato/">馬のふるさと納税</a>　{VS_FOOT}<a href="/strategy/">買い方別の回収率</a>　{WIN5_FOOT}<a href="/venue/">競馬場別</a>　<a href="/about/">予想の方法</a>　<a href="/ippen/">実験中の狙い馬</a>　<a href="/course/">コース別</a>　<a href="/jockey/">騎手別</a>　<a href="/horse/">馬別</a>　<a href="/column/">コラム</a>　<a href="/glossary/">用語集</a>　<a href="/keisan/">馬券の計算ツール</a>　<a href="/limits/">AI予想の限界</a>　<a href="/changelog/">更新履歴</a></p>
 <p class="prefs"><button type="button" class="theme" data-mode="auto">表示：自動</button></p>
 <p><a href="/operator/">運営者情報</a>　<a href="/privacy/">プライバシーポリシー</a>　<a href="/contact/">お問い合わせ</a></p>
 </footer>
@@ -2565,6 +2565,8 @@ def limits_page(t: dict, worst_venue: tuple[str, str] | None) -> str:
 
 
 SITE_CHANGES = [
+    ("2026-12-04", "馬券の計算ツールを増やした：期待値の計算（このサイトの記録のオッズ別の勝率つき）、AI予想の回収率シミュレーター（◎を条件別に買い続けたら）、"
+                   "収支ノート（記録はブラウザだけに保存）、競馬の税金（一時所得）の目安。計算ツールの入口のページも作った。"),
     ("2026-12-04", "結果の出たレースのページに、全券種（単勝〜3連単）の払戻金の一覧を載せた。このサイトの買い目で当たった組み合わせには印を付けている。"
                    "馬券の点数計算（ボックス・流し・マルチ・フォーメーション・WIN5）と、合成オッズの計算（払戻をそろえる買い方・トリガミの確認）のページを作った。"),
     ("2026-12-04", "馬ごとのページを、重賞に出た馬・これからの重賞に登録した馬と、よく読まれているページに絞った（中身の少ないページを約1万1千整理した）。"
@@ -3236,6 +3238,7 @@ def build() -> None:
     s_body += baseline_section(by_date)
     write("/strategy/", page(f"買い方別の回収率：◎単勝だけ・自信度別・期待値別で比べる | {SITE_NAME}",
                              f"<p class='crumb'><a href='/'>トップ</a> › <a href='/results/'>成績</a> › 買い方別</p><h1>買い方別の回収率</h1>{banner('strategy')}" + s_body
+                             + "<p class='notice'><a href='/keisan/sim/'>競馬場・自信度・オッズなどの条件を自分で選んで計算する（回収率シミュレーター） →</a></p>"
                              + "<p class='meta'>全体の成績は<a href='/results/'>成績ページ</a>、券種の説明は<a href='/column/baken-shurui/'>コラム</a>へ。</p>",
                              "/strategy/", desc=f"同じAI予想でも買い方で回収率はどう変わるか。◎の単勝だけ、自信度別、期待値別、人気別、券種別の回収率を全レースの実データで比較。{s_best}"))
     lastmod.update(venue_pages(by_date, led, venue_of_race))
@@ -3306,7 +3309,7 @@ def build() -> None:
         print("glossdata: 集計に失敗", repr(e))
         glossdata._B = None
     lastmod.update(glossary_term_pages())
-    lastmod.update(keisan.build_pages(_sys.modules[__name__]))  # 馬券の点数計算・合成オッズ
+    lastmod.update(keisan.build_pages(_sys.modules[__name__], by_date))  # 馬券の計算ツール（点数・合成オッズ・期待値・シミュレーター・収支・税金）
     _vb = defaultdict(lambda: [0, 0, 0])
     for r in led:
         v = venue_of_race.get(r["race_id"], "")
@@ -3416,7 +3419,7 @@ def build() -> None:
     _data = "".join(f"- [{c['title']}]({BASE_URL}/column/{c['slug']}/)\n" for c in _cols if c.get("series") in ("g1kiroku", "year2026", "umadata"))
     _more = (f"\n## 調べもの\n\n- [競馬用語集]({BASE_URL}/glossary/)：馬券・レース・展開の言葉の意味\n- [競馬場ガイド]({BASE_URL}/venue/)：中央・地方の競馬場ごとのAI予想の成績と当日の傾向\n"
              f"- [コース別のデータ]({BASE_URL}/course/)\n- [騎手別のデータ]({BASE_URL}/jockey/)\n- [AI予想の限界と注意点]({BASE_URL}/limits/)\n"
-             f"- [馬券の点数計算]({BASE_URL}/keisan/tensu/)：ボックス・流し・フォーメーション・WIN5の点数と金額\n- [合成オッズの計算]({BASE_URL}/keisan/odds/)：払戻をそろえる買い方とトリガミの確認\n"
+             f"- [馬券の計算ツール]({BASE_URL}/keisan/)：点数計算・合成オッズ・期待値・AI予想の回収率シミュレーター・収支ノート・競馬の税金（一時所得）の目安\n"
              + (f"\n## 特集\n\n{_feat}" if _feat else "") + (f"\n## データ記事\n\n{_data}" if _data else ""))
     (OUT / "llms.txt").write_text(
         f"# {SITE_NAME}\n\n> AI（Claude）が日本の競馬（JRA・地方）の全レースを毎日予想し、外れも含めた全予想の回収率を公開するサイト。\n\n"
