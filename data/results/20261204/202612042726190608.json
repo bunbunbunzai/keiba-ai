@@ -2,7 +2,7 @@
  "source": "rakuten",
  "date": "20261204",
  "race_id": "202612042726190608",
- "tries": 1,
+ "tries": 2,
  "payouts": {
   "単勝": [
    {
@@ -69,5 +69,116 @@
    }
   ]
  },
- "rows": []
+ "rows": [
+  {
+   "finish": "1",
+   "frame": 8,
+   "number": 10,
+   "name": "ヴィオマージュ",
+   "time": "1:31.6",
+   "margin": "",
+   "pos4": 2,
+   "last3f": 39.5,
+   "popularity": null
+  },
+  {
+   "finish": "2",
+   "frame": 3,
+   "number": 3,
+   "name": "リフラ",
+   "time": "1:31.6",
+   "margin": "ハナ",
+   "pos4": 2,
+   "last3f": 39.3,
+   "popularity": null
+  },
+  {
+   "finish": "3",
+   "frame": 7,
+   "number": 8,
+   "name": "コスモサンビタリア",
+   "time": "1:32.0",
+   "margin": "２ １／２",
+   "pos4": 4,
+   "last3f": 39.7,
+   "popularity": null
+  },
+  {
+   "finish": "4",
+   "frame": 8,
+   "number": 9,
+   "name": "キヨタリート",
+   "time": "1:32.0",
+   "margin": "クビ",
+   "pos4": 1,
+   "last3f": 40.0,
+   "popularity": null
+  },
+  {
+   "finish": "5",
+   "frame": 6,
+   "number": 6,
+   "name": "アドフランマム",
+   "time": "1:32.0",
+   "margin": "アタマ",
+   "pos4": 5,
+   "last3f": 39.4,
+   "popularity": null
+  },
+  {
+   "finish": "6",
+   "frame": 4,
+   "number": 4,
+   "name": "ブライトキングダム",
+   "time": "1:33.1",
+   "margin": "７",
+   "pos4": 8,
+   "last3f": 40.2,
+   "popularity": null
+  },
+  {
+   "finish": "7",
+   "frame": 7,
+   "number": 7,
+   "name": "ベスポジ",
+   "time": "1:33.1",
+   "margin": "アタマ",
+   "pos4": 5,
+   "last3f": 40.5,
+   "popularity": null
+  },
+  {
+   "finish": "8",
+   "frame": 5,
+   "number": 5,
+   "name": "ラプスドール",
+   "time": "1:33.2",
+   "margin": "クビ",
+   "pos4": 8,
+   "last3f": 40.1,
+   "popularity": null
+  },
+  {
+   "finish": "9",
+   "frame": 1,
+   "number": 1,
+   "name": "エイシンミスリル",
+   "time": "1:33.5",
+   "margin": "１ １／２",
+   "pos4": 7,
+   "last3f": 40.9,
+   "popularity": null
+  },
+  {
+   "finish": "10",
+   "frame": 2,
+   "number": 2,
+   "name": "キタノセレナード",
+   "time": "1:33.5",
+   "margin": "アタマ",
+   "pos4": 10,
+   "last3f": 40.2,
+   "popularity": null
+  }
+ ]
 }
