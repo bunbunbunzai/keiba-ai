@@ -2,7 +2,7 @@
  "source": "rakuten",
  "date": "20261204",
  "race_id": "202612042015130504",
- "tries": 1,
+ "tries": 2,
  "payouts": {
   "単勝": [
    {
@@ -59,5 +59,83 @@
    }
   ]
  },
- "rows": []
+ "rows": [
+  {
+   "finish": "1",
+   "frame": 6,
+   "number": 6,
+   "name": "アロストーン",
+   "time": "1:16.3",
+   "margin": "",
+   "pos4": 1,
+   "last3f": 39.3,
+   "popularity": null
+  },
+  {
+   "finish": "2",
+   "frame": 5,
+   "number": 5,
+   "name": "パラダイスジョイ",
+   "time": "1:16.7",
+   "margin": "２",
+   "pos4": 1,
+   "last3f": 39.8,
+   "popularity": null
+  },
+  {
+   "finish": "3",
+   "frame": 2,
+   "number": 2,
+   "name": "ルビーカナロア",
+   "time": "1:16.9",
+   "margin": "３／４",
+   "pos4": 4,
+   "last3f": 39.7,
+   "popularity": null
+  },
+  {
+   "finish": "4",
+   "frame": 4,
+   "number": 4,
+   "name": "テンプノサイ",
+   "time": "1:17.0",
+   "margin": "クビ",
+   "pos4": 5,
+   "last3f": 39.7,
+   "popularity": null
+  },
+  {
+   "finish": "5",
+   "frame": 1,
+   "number": 1,
+   "name": "カンカンガクガク",
+   "time": "1:17.3",
+   "margin": "１ ３／４",
+   "pos4": 6,
+   "last3f": 39.9,
+   "popularity": null
+  },
+  {
+   "finish": "6",
+   "frame": 7,
+   "number": 7,
+   "name": "ツキノワルツ",
+   "time": "1:17.8",
+   "margin": "２ １／２",
+   "pos4": 1,
+   "last3f": 41.0,
+   "popularity": null
+  },
+  {
+   "finish": "7",
+   "frame": 3,
+   "number": 3,
+   "name": "テッパンヤンキー",
+   "time": "1:21.9",
+   "margin": "大差",
+   "pos4": 7,
+   "last3f": 44.2,
+   "popularity": null
+  }
+ ]
 }
