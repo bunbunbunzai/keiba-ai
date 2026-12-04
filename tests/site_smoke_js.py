@@ -252,7 +252,67 @@ def check_survey(browser, base: str, site: Path) -> list[str]:
     return out
 
 
-CHECKS = [check_race_toc, check_stale_notice, check_rollover, check_survey]
+def _calc_out(pg, tool: str) -> str:
+    pg.wait_for_timeout(50)
+    return " ".join(pg.locator(f"#{tool} .calc-out").inner_text().split())
+
+
+def check_tensu_tool(browser, base: str, site: Path) -> list[str]:  # noqa: ARG001
+    """点数計算：最初は3連単ボックス5頭＝60点。券種・買い方を変えると点数が変わり、3列目・マルチの欄は券種に合わせて出入りする。"""
+    out = []
+    ctx, pg, errs = open_at(browser, base + "/keisan/tensu/")
+    t = "tensu-tool"
+    if "60点" not in _calc_out(pg, t) or "6,000円" not in _calc_out(pg, t):
+        out.append(f"最初の表示が3連単ボックス5頭（60点・6,000円）になっていない：{_calc_out(pg, t)}")
+    pg.select_option(f"#{t} [name=kind]", "馬連")
+    if "10点" not in _calc_out(pg, t):
+        out.append(f"馬連ボックス5頭が10点にならない：{_calc_out(pg, t)}")
+    pg.select_option(f"#{t} [name=how]", "formation")
+    if pg.locator(f"#{t} [data-col3]").is_visible():
+        out.append("馬連のフォーメーションなのに3列目が出ている")
+    pg.select_option(f"#{t} [name=kind]", "3連単")
+    if not pg.locator(f"#{t} [data-col3]").is_visible():
+        out.append("馬連から3連単に戻しても、フォーメーションの3列目が出ない")
+    if "24点" not in _calc_out(pg, t):
+        out.append(f"3連単フォーメーション（1,2／1〜4／1〜6）が24点にならない：{_calc_out(pg, t)}")
+    pg.select_option(f"#{t} [name=how]", "nagashi")
+    pg.check(f"#{t} [name=multi]")
+    if "60点" not in _calc_out(pg, t):
+        out.append(f"3連単1頭軸マルチ相手5頭が60点にならない：{_calc_out(pg, t)}")
+    pg.select_option(f"#{t} [name=axis]", "2")
+    pg.select_option(f"#{t} [name=kind]", "馬連")
+    if pg.locator(f"#{t} [name=axis]").input_value() != "1" or "5点" not in _calc_out(pg, t):
+        out.append(f"馬連に変えたとき、軸2頭のままになっている（馬連の流しは軸1頭だけ）：{_calc_out(pg, t)}")
+    ctx.close()
+    ctx2, pg2, errs2 = open_at(browser, base + "/keisan/tensu/#win5")
+    if not pg2.locator(f"#{t} [name=w1]").is_visible() or "32点" not in _calc_out(pg2, t):
+        out.append(f"#win5 で開いたとき、WIN5の計算（2頭ずつで32点）になっていない：{_calc_out(pg2, t)}")
+    ctx2.close()
+    return out + [f"スクリプトのエラー：{e}" for e in errs + errs2]
+
+
+def check_odds_tool(browser, base: str, site: Path) -> list[str]:  # noqa: ARG001
+    """合成オッズ：3.0倍と6.0倍なら合成オッズ2.00倍。予算1,000円で700円・300円に分け、トリガミの組み合わせに印が付く。"""
+    out = []
+    ctx, pg, errs = open_at(browser, base + "/keisan/odds/")
+    t = "odds-tool"
+    pg.fill(f"#{t} [name=odds]", "3.0\n6.0")
+    pg.fill(f"#{t} [name=budget]", "1000")
+    s = _calc_out(pg, t)
+    if "合成オッズ 2.00倍" not in s or "700円" not in s or "300円" not in s:
+        out.append(f"3.0倍・6.0倍・予算1,000円の計算が違う：{s}")
+    pg.fill(f"#{t} [name=odds]", "1.2\n1.3")
+    pg.fill(f"#{t} [name=budget]", "200")
+    if pg.locator(f"#{t} tr.tg").count() != 2:
+        out.append(f"1.2倍・1.3倍に200円ではどちらもトリガミなのに、印が2つ付いていない：{_calc_out(pg, t)}")
+    pg.fill(f"#{t} [name=budget]", "99999999")  # 大きすぎる予算でも固まらず、100万円までで計算する
+    if "合計1,000,000円" not in _calc_out(pg, t) or "100万円まで" not in _calc_out(pg, t):
+        out.append(f"予算が100万円を超えたとき、100万円までで計算したと出ない：{_calc_out(pg, t)}")
+    ctx.close()
+    return out + [f"スクリプトのエラー：{e}" for e in errs]
+
+
+CHECKS = [check_race_toc, check_stale_notice, check_rollover, check_survey, check_tensu_tool, check_odds_tool]
 
 
 def main() -> int:
