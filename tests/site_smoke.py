@@ -415,10 +415,53 @@ def check_internal_links(site: Path) -> list[str]:
     return [f"リンク先が無い：{u}（{len(v)}ページから。例 {v[0]}）" for u, v in sorted(missing.items(), key=lambda kv: -len(kv[1]))][:15]
 
 
+def check_keisan_tools(site: Path) -> list[str]:
+    """馬券の計算（点数計算・合成オッズ）のページがあり、計算の部品と keisan.js を読み込み、サイトマップとフッターから行ける。"""
+    out = []
+    if not (site / "keisan.js").exists():
+        out.append("keisan.js が無い")
+    top = read(site, "index.html")
+    for rel, tool in (("keisan/tensu/", "tensu-tool"), ("keisan/odds/", "odds-tool")):
+        s = read(site, rel + "index.html")
+        if not s:
+            out.append(f"{rel} が無い")
+            continue
+        if f"id='{tool}'" not in s or "/keisan.js?v=" not in s:
+            out.append(f"{rel}：計算の部品（{tool}）か keisan.js の読み込みが無い")
+        if f"/{rel}</loc>" not in read(site, "sitemap.xml"):
+            out.append(f"sitemap.xml に /{rel} が無い")
+        if f'href="/{rel}"' not in top:
+            out.append(f"フッターに /{rel} へのリンクが無い")
+    return out
+
+
+def check_payout_table(site: Path) -> list[str]:
+    """結果の出たレースのページに全券種の払戻金の表があり、「このサイトの的中」の印は的中したレースにだけ付く。"""
+    out, with_res, with_pay = [], 0, 0
+    for f in race_pages(site):
+        s = f.read_text(encoding="utf-8")
+        if "<h2>結果</h2>" not in s:
+            continue
+        with_res += 1
+        m = re.search(r"<table class='pay'>(.*?)</table>", s, re.S)
+        if not m:
+            continue
+        with_pay += 1
+        won = m.group(1).count("class='won'")
+        hit = re.search(r"<p class='big (hit|tg)'", s) is not None
+        if won and not hit:
+            out.append(f"的中していないのに払戻の表に的中の印がある：{f.relative_to(site).parent}")
+        if hit and not won:
+            out.append(f"的中したのに払戻の表に的中の印が無い：{f.relative_to(site).parent}")
+    if with_res and with_pay < with_res * 0.95:
+        out.append(f"結果の出たレース{with_res}件のうち、払戻金の表があるのは{with_pay}件だけ")
+    return out[:10]
+
+
 CHECKS = [check_footer_helpline, check_no_webfont, check_race_names, check_gensen_zero_day, check_noindex_sitemap,
           check_sitemap_pages_are_indexable, check_feed, check_build_stats, check_even_badge, check_strategy_baseline,
           check_buy_guide_link, check_win5, check_kekka_pages, check_hub_order, check_top_rollover, check_survey_replaces_bar,
-          check_internal_links]
+          check_internal_links, check_keisan_tools, check_payout_table]
 
 
 def main() -> int:

@@ -38,6 +38,7 @@ import monthly
 import weekly
 import glossdata
 import sitekit
+import keisan
 import ippen as IPPEN  # scraper/（strategy が sys.path に入れる）
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -102,6 +103,8 @@ details.more{margin:6px 0 4px}details.more>summary{cursor:pointer;color:var(--ac
 details.colgrp>summary{cursor:pointer;font-weight:700;padding:10px 0;font-size:17px}details.colgrp{border-top:2px solid var(--rule);margin-top:14px}
 .races li.soon a{cursor:default;color:var(--mut)}.races li.soon a:hover{background:none}.races li.soon .rname{color:var(--fg)}
 .vlinks a{display:inline-block;padding:5px 0;margin-right:14px}
+table.pay{max-width:520px}.scroll table.pay td:first-child,.scroll table.pay th:first-child{position:static;box-shadow:none;min-width:0;max-width:none}table.pay td.num{text-align:right}table.pay th[rowspan]{vertical-align:middle;border-right:1px solid var(--line)}
+table.pay tr.won td{background:var(--hit-soft);color:var(--hit);font-weight:700}table.pay small{display:inline-block;margin-left:8px;padding:0 5px;border:1px solid var(--hit);border-radius:2px;font-size:11px;font-weight:700}
 """
 
 
@@ -476,7 +479,7 @@ def page(title: str, body: str, path: str, desc: str = "", noindex: bool | str =
 <p>出走表や結果など正式な情報は、各主催者の発表をご確認ください。成績は、すべての買い目を1点100円ずつ買ったとして計算しています。</p>
 <p class="support">このサイトは個人が運営しています。サーバー代やX投稿のAPI代の支援は <a href="{OFUSE_URL}" target="_blank" rel="noopener">OFUSE（投げ銭・ファンレター）</a> から。支援の有無で予想の内容や公開範囲は変わりません。</p>
 <p class="sns">重賞の予想と大きな的中は <a href="{X_URL}" target="_blank" rel="noopener me">X（@zentou_log）</a> でも配信中</p>
-<p class="sitemap-links"><a href="/graded/">重賞</a>　<a href="/review/">重賞回顧</a>　<a href="/monthly/">月次レポート</a>　<a href="/days/">過去の予想</a>　<a href="/furusato/">馬のふるさと納税</a>　{VS_FOOT}<a href="/strategy/">買い方別の回収率</a>　{WIN5_FOOT}<a href="/venue/">競馬場別</a>　<a href="/about/">予想の方法</a>　<a href="/ippen/">実験中の狙い馬</a>　<a href="/course/">コース別</a>　<a href="/jockey/">騎手別</a>　<a href="/horse/">馬別</a>　<a href="/column/">コラム</a>　<a href="/glossary/">用語集</a>　<a href="/limits/">AI予想の限界</a>　<a href="/changelog/">更新履歴</a></p>
+<p class="sitemap-links"><a href="/graded/">重賞</a>　<a href="/review/">重賞回顧</a>　<a href="/monthly/">月次レポート</a>　<a href="/days/">過去の予想</a>　<a href="/furusato/">馬のふるさと納税</a>　{VS_FOOT}<a href="/strategy/">買い方別の回収率</a>　{WIN5_FOOT}<a href="/venue/">競馬場別</a>　<a href="/about/">予想の方法</a>　<a href="/ippen/">実験中の狙い馬</a>　<a href="/course/">コース別</a>　<a href="/jockey/">騎手別</a>　<a href="/horse/">馬別</a>　<a href="/column/">コラム</a>　<a href="/glossary/">用語集</a>　<a href="/keisan/tensu/">馬券の点数計算</a>　<a href="/keisan/odds/">合成オッズの計算</a>　<a href="/limits/">AI予想の限界</a>　<a href="/changelog/">更新履歴</a></p>
 <p class="prefs"><button type="button" class="theme" data-mode="auto">表示：自動</button></p>
 <p><a href="/operator/">運営者情報</a>　<a href="/privacy/">プライバシーポリシー</a>　<a href="/contact/">お問い合わせ</a></p>
 </footer>
@@ -985,7 +988,8 @@ def race_page(date: str, p: dict, prev_next: tuple) -> str:
         # 見送り・買い目0点：購入していないので的中・不的中は出さない（◎の着順だけ示す）
         res_html = (f"<section class='card'><h2>結果</h2><p>1〜3着：{esc(top_txt(sc))}"
                     f"／◎は{esc(sc.get('honmei_finish') or '-')}着</p>"
-                    f"<p class='big'>{'見送り' if p.get('confidence') == '見送り' else '買い目なし（印のみ）'}　このレースは購入していない</p></section>")
+                    f"<p class='big'>{'見送り' if p.get('confidence') == '見送り' else '買い目なし（印のみ）'}　このレースは購入していない</p>"
+                    + payout_html(p, []) + "</section>")
     elif sc and "stake" in sc and not sc.get("voided"):
         hit = is_hit(sc)
         tg = hit and sc["return"] < sc["stake"]
@@ -995,6 +999,7 @@ def race_page(date: str, p: dict, prev_next: tuple) -> str:
                     f"<p class='big {'tg' if tg else 'hit' if hit else 'miss'}'>{'的中（トリガミ：払戻が購入額を下回る）' if tg else '的中（元返し：払戻が購入額と同じ）' if even else '的中' if hit else '不的中（取消・除外の返還あり）' if sc['return'] else '不的中'}　購入{sc['stake']:,}円・払戻{sc['return']:,}円・"
                     f"このレースの回収率{roi_txt(sc['stake'], sc['return'])}（収支{sc['return'] - sc['stake']:+,}円）</p>"
                     + "".join(f"<p>{esc(x)}</p>" for x in sc.get("hits", []))
+                    + payout_html(p, sc.get("hits"))
                     + (f"<h3>回顧</h3><div class='kaiko'>{zk('joy' if hit and not tg and not even else 'sorry', 48)}<p><b>全頭くん</b>{esc(rv['text'])}</p></div>" if (rv := load_json(ROOT / "data" / "reviews" / date / f"{p['race_id']}.json")) and rv.get("text") else "")
                     + (f"<p class='meta'>{esc(SCORE_UPDATED.get(date))}時点の結果</p>" if SCORE_UPDATED.get(date) else "") + "</section>")
     gname0 = p.get("race_name") or r.get("race_name") or r.get("title_text") or ""
@@ -1195,6 +1200,20 @@ def feature_banner() -> str:
                         if last[:4] == y and (ROOT / "columns" / (h.strip("/").split("/")[-1] + ".md")).exists()), "")
             return f"<p class='notice feature'><a href='{href}'><b>{esc(title)}</b></a>　{esc(text)}{hub}</p>"
     return ""
+
+
+def payout_html(p: dict, hits) -> str:
+    """終わったレースの全券種の払戻金（100円あたり）。このサイトの買い目で当たった組み合わせに印を付ける（2026-12-04〜）。"""
+    rows = sitekit.payout_rows((p.get("_result") or {}).get("payouts"), hits)
+    if not rows:
+        return ""
+    trs = "".join(
+        ("<tr class='won'>" if x["won"] else "<tr>")
+        + (f"<th scope='row' rowspan='{x['span']}'>{esc(x['type'])}</th>" if x["span"] else "")
+        + f"<td>{esc(x['combo'])}{'<small>このサイトの的中</small>' if x['won'] else ''}</td><td class='num'>{x['yen']:,}円</td></tr>"
+        for x in rows)
+    return ("<h3>払戻金</h3><div class='scroll'><table class='pay'><thead><tr><th>券種</th><th>組み合わせ</th><th>払戻（100円あたり）</th></tr></thead>"
+            f"<tbody>{trs}</tbody></table></div>")
 
 
 def pre_odds(date: str, p: dict) -> bool:
@@ -2224,7 +2243,8 @@ def win5_page(by_date: dict) -> dict[str, str]:
             "<section class='card' id='points'><h2>点数の目安</h2>"
             f"<p>5レースとも◎だけを選ぶと{sitekit.win5_points(1)}点（100円）。◎と〇の2頭ずつなら2×2×2×2×2＝{sitekit.win5_points(2)}点（3,200円）、"
             f"◎〇▲の3頭ずつなら3×3×3×3×3＝{sitekit.win5_points(3)}点（24,300円）になる。1点は100円。"
-            "5レースすべての1着を当てたときだけ的中になり、1レースでも外れると払戻は無い。ここに載せているのは点数の計算だけで、買い方をすすめるものではない。</p></section>"
+            "5レースすべての1着を当てたときだけ的中になり、1レースでも外れると払戻は無い。ここに載せているのは点数の計算だけで、買い方をすすめるものではない。</p>"
+            f"<p>ほかの頭数の組み合わせは<a href='{keisan.TENSU}#win5'>馬券の点数計算</a>で出せる。</p></section>"
             + hist_html + sitekit.faq_html(faq, "WIN5のよくある質問")
             + "<p class='meta'><a href='/glossary/win5/'>用語集：WIN5</a>　<a href='/weekend/'>今週末の競馬まとめ</a></p>" + src)
     ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
@@ -2391,6 +2411,7 @@ def glossary_term_pages() -> dict[str, str]:
                 + (f"<h3>例</h3><p>{esc(x['example'])}</p>" if x.get("example") else "")
                 + (f"<h3>予想やデータを見るときのポイント</h3><p>{esc(x['tip'])}</p>" if x.get("tip") else "") + "</section>"
                 + ("<p class='notice'><a href='/win5/'>WIN5の対象5レースと、AIの◎を見る →</a></p>" if x["slug"] == "win5" and WIN5_DAYS else "")
+                + (f"<p class='notice'><a href='{keisan.GLOSS_LINK[x['slug']][0]}'>{esc(keisan.GLOSS_LINK[x['slug']][1])} →</a></p>" if x["slug"] in keisan.GLOSS_LINK else "")
                 + col_html
                 + (f"<section class='card'><h2>関連する用語</h2><ul>{rel}</ul></section>" if rel else "")
                 + (f"<section class='card'><h2>「{esc(x.get('category', ''))}」のほかの用語</h2><p>" + "　".join(f"<a href='/glossary/{y['slug']}/'>{esc(y['term'])}</a>" for y in same) + "</p></section>" if same else "")
@@ -2544,6 +2565,8 @@ def limits_page(t: dict, worst_venue: tuple[str, str] | None) -> str:
 
 
 SITE_CHANGES = [
+    ("2026-12-04", "結果の出たレースのページに、全券種（単勝〜3連単）の払戻金の一覧を載せた。このサイトの買い目で当たった組み合わせには印を付けている。"
+                   "馬券の点数計算（ボックス・流し・マルチ・フォーメーション・WIN5）と、合成オッズの計算（払戻をそろえる買い方・トリガミの確認）のページを作った。"),
     ("2026-12-04", "馬ごとのページを、重賞に出た馬・これからの重賞に登録した馬と、よく読まれているページに絞った（中身の少ないページを約1万1千整理した）。"
                    "ページが無くなった馬は、サイト内の検索に馬名を入れると、その馬が走ったレースのAI予想を見られる。"
                    "騎手ごとのページは、騎手別の一覧1ページにまとめた。"),
@@ -3023,10 +3046,13 @@ setTimeout(function(){if(get(K)||document.querySelector('.askpop.open,.zkw-bg'))
 
 import hashlib as _hashlib
 CSS += racesim.CSS
+CSS += keisan.CSS
 # 同じ単勝・勝敗判定をブラウザのレース画面と端末履歴にも組み込む。
 JS = JS.replace("/*VS_JUDGE*/", (ROOT / "league/src/judge.js").read_text(encoding="utf-8").replace("export function ", "function "))
 RACESIM_JS = (Path(__file__).resolve().parent / "racesim.js").read_text(encoding="utf-8")  # レースページでだけ読み込む
 RACESIM_V = _hashlib.md5(RACESIM_JS.encode("utf-8")).hexdigest()[:8]
+KEISAN_JS = (Path(__file__).resolve().parent / "keisan.js").read_text(encoding="utf-8")  # 点数計算・合成オッズのページでだけ読み込む
+KEISAN_V = _hashlib.md5(KEISAN_JS.encode("utf-8")).hexdigest()[:8]
 RACESIM3D_JS = (Path(__file__).resolve().parent / "racesim3d.js").read_bytes()  # 重賞の3D表示（site/3d で three.js から作る）
 RACEHORSE_GLB = (Path(__file__).resolve().parent / "3d" / "racehorse.glb").read_bytes()  # 馬と騎手の3Dモデル
 RACESIM3D_V = _hashlib.md5(RACESIM3D_JS + RACEHORSE_GLB).hexdigest()[:8]
@@ -3049,6 +3075,7 @@ def build() -> None:
                 "<div class=\"links\"><a href=\"/vs/guide/\">遊び方</a><a href=\"/vs/\">ランキングを見る</a></div>'},") if LEAGUE_URL and VS_PUBLIC else ""
     (OUT / "app.js").write_text(JS.replace("/*VS_STEP*/", _vs_step) + EXTRA_JS + weekly.JS, encoding="utf-8")
     (OUT / "racesim.js").write_text(RACESIM_JS, encoding="utf-8")
+    (OUT / "keisan.js").write_text(KEISAN_JS, encoding="utf-8")
     (OUT / "racesim3d.js").write_bytes(RACESIM3D_JS)
     (OUT / "racehorse.glb").write_bytes(RACEHORSE_GLB)
     (OUT / ".nojekyll").write_text("", encoding="utf-8")
@@ -3279,6 +3306,7 @@ def build() -> None:
         print("glossdata: 集計に失敗", repr(e))
         glossdata._B = None
     lastmod.update(glossary_term_pages())
+    lastmod.update(keisan.build_pages(_sys.modules[__name__]))  # 馬券の点数計算・合成オッズ
     _vb = defaultdict(lambda: [0, 0, 0])
     for r in led:
         v = venue_of_race.get(r["race_id"], "")
@@ -3388,6 +3416,7 @@ def build() -> None:
     _data = "".join(f"- [{c['title']}]({BASE_URL}/column/{c['slug']}/)\n" for c in _cols if c.get("series") in ("g1kiroku", "year2026", "umadata"))
     _more = (f"\n## 調べもの\n\n- [競馬用語集]({BASE_URL}/glossary/)：馬券・レース・展開の言葉の意味\n- [競馬場ガイド]({BASE_URL}/venue/)：中央・地方の競馬場ごとのAI予想の成績と当日の傾向\n"
              f"- [コース別のデータ]({BASE_URL}/course/)\n- [騎手別のデータ]({BASE_URL}/jockey/)\n- [AI予想の限界と注意点]({BASE_URL}/limits/)\n"
+             f"- [馬券の点数計算]({BASE_URL}/keisan/tensu/)：ボックス・流し・フォーメーション・WIN5の点数と金額\n- [合成オッズの計算]({BASE_URL}/keisan/odds/)：払戻をそろえる買い方とトリガミの確認\n"
              + (f"\n## 特集\n\n{_feat}" if _feat else "") + (f"\n## データ記事\n\n{_data}" if _data else ""))
     (OUT / "llms.txt").write_text(
         f"# {SITE_NAME}\n\n> AI（Claude）が日本の競馬（JRA・地方）の全レースを毎日予想し、外れも含めた全予想の回収率を公開するサイト。\n\n"

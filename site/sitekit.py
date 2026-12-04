@@ -284,3 +284,70 @@ def win5_hits(legs: list[dict | None]) -> tuple[int, int]:
 
 def win5_title(date: str, close: str, site: str) -> str:
     return f"WIN5予想｜{md_wd(date)}の対象5レースをAIが予想【締め切り{close}】｜{site}"
+
+
+# ---------------- 払戻金の一覧・点数計算（テストは tests/test_keisan.py。JavaScript 側は site/keisan.js） ----------------
+PAYOUT_ORDER = ("単勝", "複勝", "枠連", "馬連", "ワイド", "馬単", "3連複", "3連単")
+
+
+def payout_rows(payouts: dict | None, hits: list[str] | None) -> list[dict]:
+    """結果の払戻金（data/results の payouts）→ 表の行。並びは単勝・複勝・枠連・馬連・ワイド・馬単・3連複・3連単（ほかは後ろ）。
+    span は同じ券種の1行目だけ行数（表の券種の欄をまとめる）、ほかは0。won はこのサイトの買い目で当たった組み合わせ
+    （hits は採点の「券種 組み合わせ 金額」の文字列）。"""
+    won = set()
+    for h in hits or []:
+        w = str(h).split()
+        if len(w) >= 3 and "返還" not in w[2]:
+            won.add((w[0], _norm_combo(w[0], w[1])))
+    kinds = [k for k in PAYOUT_ORDER if k in (payouts or {})] + [k for k in (payouts or {}) if k not in PAYOUT_ORDER and not str(k).startswith("_")]
+    out: list[dict] = []
+    for k in kinds:
+        items = [x for x in (payouts or {}).get(k) or [] if isinstance(x, dict) and x.get("combo") is not None and isinstance(x.get("yen"), int)]
+        for i, x in enumerate(items):
+            out.append({"type": k, "combo": str(x["combo"]), "yen": x["yen"], "span": len(items) if i == 0 else 0,
+                        "won": (k, _norm_combo(k, x["combo"])) in won})
+    return out
+
+
+_UNORDERED = {"複勝", "枠連", "ワイド", "馬連", "3連複"}  # scraper/score.py の UNORDERED と同じ
+
+
+def _norm_combo(kind: str, combo) -> str:
+    """組み合わせの書き方をそろえる（scraper/score.py の norm と同じ）。順番の無い券種は小さい番号から並べる。"""
+    try:
+        parts = [str(int(x)) for x in str(combo).replace("－", "-").split("-") if x.strip()]
+    except ValueError:
+        return str(combo)
+    return "-".join(sorted(parts, key=int) if kind in _UNORDERED else parts)
+
+
+def _comb(n: int, r: int) -> int:
+    from math import comb  # noqa: PLC0415
+    return comb(n, r) if 0 <= r <= n else 0
+
+
+def _perm(n: int, r: int) -> int:
+    from math import perm  # noqa: PLC0415
+    return perm(n, r) if 0 <= r <= n else 0
+
+
+def box_points(kind: str, n: int) -> int:
+    """ボックスの点数。馬連・ワイド：nC2、馬単：nP2、3連複：nC3、3連単：nP3。"""
+    return {"馬連": _comb(n, 2), "ワイド": _comb(n, 2), "馬単": _perm(n, 2), "3連複": _comb(n, 3), "3連単": _perm(n, 3)}.get(kind, 0)
+
+
+def nagashi_points(kind: str, axis: int, m: int, multi: bool = False) -> int:
+    """流しの点数（軸 axis 頭、相手 m 頭）。馬単・3連単の multi はマルチ（軸の着順を入れ替えた分も買う）。
+    馬連・ワイド：軸1頭で m。馬単：軸1頭で m（マルチは2m）。3連複：軸1頭で mC2、軸2頭で m。
+    3連単：軸1頭（1着固定）で mP2（マルチは3倍）、軸2頭（1・2着固定）で m（マルチは6倍）。"""
+    table = {("馬連", 1): m, ("ワイド", 1): m, ("馬単", 1): m * (2 if multi else 1),
+             ("3連複", 1): _comb(m, 2), ("3連複", 2): m,
+             ("3連単", 1): _perm(m, 2) * (3 if multi else 1), ("3連単", 2): m * (6 if multi else 1)}
+    return table.get((kind, axis), 0)
+
+
+def synthetic_odds(odds: list[float]) -> float | None:
+    """合成オッズ：1 ÷（1/オッズ の合計）。どれか1つが当たれば、全体の購入額の何倍が戻るか（払戻をそろえて買ったとき）。"""
+    if not odds or any(not isinstance(o, (int, float)) or o <= 0 for o in odds):
+        return None
+    return round(1 / sum(1 / o for o in odds), 2)
