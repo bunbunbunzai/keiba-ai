@@ -1,6 +1,6 @@
 {
  "date": "20261204",
- "updated": "2026-12-04 11:06",
+ "updated": "2026-12-04 11:16",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -190,7 +190,7 @@
    "types": [
     "aitop"
    ],
-   "odds": 3.9,
+   "odds": 3.4,
    "popularity": 2
   },
   {
@@ -211,7 +211,21 @@
     "field": 12,
     "popularity": 4
    },
-   "odds": 3.7,
+   "odds": 8.6,
+   "popularity": 3
+  },
+  {
+   "race_id": "202612042320130604",
+   "results_key": "202612042320130604",
+   "venue": "笠松",
+   "race_no": 4,
+   "post_time": "12:00",
+   "number": 5,
+   "name": "ジョイフルサンデー",
+   "types": [
+    "aitop"
+   ],
+   "odds": 5.7,
    "popularity": 2
   },
   {
@@ -232,7 +246,7 @@
     "field": 12,
     "popularity": 5
    },
-   "odds": 8.8,
+   "odds": 16.4,
    "popularity": 6
   },
   {
@@ -254,8 +268,8 @@
     "field": 9,
     "popularity": 3
    },
-   "odds": 44.4,
-   "popularity": 8
+   "odds": 10.0,
+   "popularity": 4
   },
   {
    "race_id": "202612042320130604",
@@ -275,7 +289,7 @@
     "field": 16,
     "popularity": null
    },
-   "odds": 3.1,
+   "odds": 1.5,
    "popularity": 1
   },
   {
@@ -310,7 +324,7 @@
    "types": [
     "aitop"
    ],
-   "odds": 11.0,
+   "odds": 8.4,
    "popularity": 3
   },
   {
@@ -322,7 +336,8 @@
    "number": 3,
    "name": "ムーンウォーリア",
    "types": [
-    "rebound"
+    "rebound",
+    "aitop"
    ],
    "gap_days": 33,
    "last": {
@@ -331,7 +346,7 @@
     "field": 13,
     "popularity": null
    },
-   "odds": 5.1,
+   "odds": 3.9,
    "popularity": 2
   },
   {
@@ -352,8 +367,8 @@
     "field": 7,
     "popularity": 6
    },
-   "odds": null,
-   "popularity": null
+   "odds": 167.2,
+   "popularity": 10
   },
   {
    "race_id": "202612042320130605",
@@ -373,8 +388,8 @@
     "field": 9,
     "popularity": 9
    },
-   "odds": 13.4,
-   "popularity": 4
+   "odds": 16.7,
+   "popularity": 5
   },
   {
    "race_id": "202612042320130605",
@@ -395,7 +410,7 @@
     "field": 9,
     "popularity": 3
    },
-   "odds": 67.2,
+   "odds": 41.8,
    "popularity": 8
   },
   {
