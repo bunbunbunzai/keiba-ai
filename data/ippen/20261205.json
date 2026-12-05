@@ -1,6 +1,6 @@
 {
  "date": "20261205",
- "updated": "2026-12-05 10:48",
+ "updated": "2026-12-05 12:25",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -1650,6 +1650,20 @@
    "venue": "阪神",
    "race_no": 9,
    "post_time": "14:20",
+   "number": 12,
+   "name": "キャッチアシーフ",
+   "types": [
+    "aitop"
+   ],
+   "odds": 8.0,
+   "popularity": 3
+  },
+  {
+   "race_id": "jra_20261205_阪神_09",
+   "results_key": "jra_09_09",
+   "venue": "阪神",
+   "race_no": 9,
+   "post_time": "14:20",
    "number": 13,
    "name": "ワイノナオミ",
    "types": [
@@ -1706,6 +1720,20 @@
    },
    "odds": 17.1,
    "popularity": 7
+  },
+  {
+   "race_id": "jra_20261205_中山_09",
+   "results_key": "jra_06_09",
+   "venue": "中山",
+   "race_no": 9,
+   "post_time": "14:31",
+   "number": 6,
+   "name": "ノドゥス",
+   "types": [
+    "aitop"
+   ],
+   "odds": 5.1,
+   "popularity": 2
   },
   {
    "race_id": "jra_20261205_中山_09",
@@ -2029,20 +2057,6 @@
    "venue": "阪神",
    "race_no": 10,
    "post_time": "14:55",
-   "number": 9,
-   "name": "ユウトザレン",
-   "types": [
-    "aitop"
-   ],
-   "odds": 4.0,
-   "popularity": 2
-  },
-  {
-   "race_id": "jra_20261205_阪神_10",
-   "results_key": "jra_09_10",
-   "venue": "阪神",
-   "race_no": 10,
-   "post_time": "14:55",
    "number": 13,
    "name": "ライジン",
    "types": [
@@ -2057,6 +2071,20 @@
    },
    "odds": 15.0,
    "popularity": 7
+  },
+  {
+   "race_id": "jra_20261205_中山_10",
+   "results_key": "jra_06_10",
+   "venue": "中山",
+   "race_no": 10,
+   "post_time": "15:05",
+   "number": 1,
+   "name": "ドゥマーヴェリック",
+   "types": [
+    "aitop"
+   ],
+   "odds": 3.9,
+   "popularity": 2
   },
   {
    "race_id": "jra_20261205_中山_10",
@@ -2774,6 +2802,20 @@
    },
    "odds": 4.4,
    "popularity": 1
+  },
+  {
+   "race_id": "202612053129110303",
+   "results_key": "202612053129110303",
+   "venue": "高知",
+   "race_no": 3,
+   "post_time": "16:05",
+   "number": 9,
+   "name": "レヴロード",
+   "types": [
+    "aitop"
+   ],
+   "odds": 8.8,
+   "popularity": 4
   },
   {
    "race_id": "jra_20261205_阪神_12",
