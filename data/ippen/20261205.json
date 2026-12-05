@@ -1,6 +1,6 @@
 {
  "date": "20261205",
- "updated": "2026-12-05 17:07",
+ "updated": "2026-12-05 18:09",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -3801,7 +3801,7 @@
     "field": 10,
     "popularity": 10
    },
-   "odds": 131.2,
+   "odds": 72.1,
    "popularity": 11
   },
   {
@@ -3822,7 +3822,7 @@
     "field": 16,
     "popularity": 16
    },
-   "odds": 2.4,
+   "odds": 2.7,
    "popularity": 1
   },
   {
@@ -3843,8 +3843,8 @@
     "field": 11,
     "popularity": 11
    },
-   "odds": 6.2,
-   "popularity": 4
+   "odds": 4.1,
+   "popularity": 3
   },
   {
    "race_id": "202612050304180210",
@@ -3855,7 +3855,9 @@
    "number": 2,
    "name": "ビックコンボ",
    "types": [
-    "rebound"
+    "rebound",
+    "letdown",
+    "aitop"
    ],
    "gap_days": 12,
    "last": {
@@ -3864,8 +3866,8 @@
     "field": 9,
     "popularity": 3
    },
-   "odds": 5.5,
-   "popularity": 3
+   "odds": 10.2,
+   "popularity": 5
   },
   {
    "race_id": "202612050304180210",
@@ -3885,8 +3887,8 @@
     "field": 9,
     "popularity": 9
    },
-   "odds": 14.4,
-   "popularity": 6
+   "odds": 17.1,
+   "popularity": 8
   },
   {
    "race_id": "202612053230150109",
@@ -3962,21 +3964,7 @@
     "field": 11,
     "popularity": 4
    },
-   "odds": 2.7,
-   "popularity": 1
-  },
-  {
-   "race_id": "202612053129110309",
-   "results_key": "202612053129110309",
-   "venue": "高知",
-   "race_no": 9,
-   "post_time": "19:20",
-   "number": 7,
-   "name": "スリーローズ",
-   "types": [
-    "aitop"
-   ],
-   "odds": 10.7,
+   "odds": 5.4,
    "popularity": 4
   },
   {
@@ -3997,8 +3985,8 @@
     "field": 12,
     "popularity": 3
    },
-   "odds": 6.0,
-   "popularity": 3
+   "odds": 4.6,
+   "popularity": 2
   },
   {
    "race_id": "202612053129110309",
@@ -4019,8 +4007,8 @@
     "field": 12,
     "popularity": 9
    },
-   "odds": 17.2,
-   "popularity": 7
+   "odds": 30.3,
+   "popularity": 9
   },
   {
    "race_id": "202612050304180211",
@@ -4040,8 +4028,8 @@
     "field": 10,
     "popularity": 9
    },
-   "odds": 4.0,
-   "popularity": 2
+   "odds": 7.6,
+   "popularity": 4
   },
   {
    "race_id": "202612050304180211",
@@ -4061,7 +4049,21 @@
     "field": 10,
     "popularity": 6
    },
-   "odds": 7.4,
+   "odds": 5.6,
+   "popularity": 3
+  },
+  {
+   "race_id": "202612050304180211",
+   "results_key": "202612050304180211",
+   "venue": "帯広ば",
+   "race_no": 11,
+   "post_time": "19:30",
+   "number": 9,
+   "name": "ホクセイイワキヤマ",
+   "types": [
+    "aitop"
+   ],
+   "odds": 12.2,
    "popularity": 5
   },
   {
