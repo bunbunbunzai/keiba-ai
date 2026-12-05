@@ -1,0 +1,138 @@
+{
+ "rows": [
+  {
+   "finish": "1",
+   "number": 9,
+   "name": "スターマイン",
+   "time": "1:33.6",
+   "margin": "",
+   "corners": "",
+   "last3f": null,
+   "popularity": 2
+  },
+  {
+   "finish": "2",
+   "number": 10,
+   "name": "フォンターナドーロ",
+   "time": "",
+   "margin": "１ 3/4",
+   "corners": "",
+   "last3f": null,
+   "popularity": 5
+  },
+  {
+   "finish": "3",
+   "number": 3,
+   "name": "ソウカイファンキー",
+   "time": "",
+   "margin": "３／４",
+   "corners": "",
+   "last3f": null,
+   "popularity": 1
+  },
+  {
+   "finish": "4",
+   "number": 5,
+   "name": "プラティナライヴァ",
+   "time": "",
+   "margin": "クビ",
+   "corners": "",
+   "last3f": null,
+   "popularity": 11
+  },
+  {
+   "finish": "5",
+   "number": 2,
+   "name": "チェンジオブペース",
+   "time": "",
+   "margin": "１ 1/4",
+   "corners": "",
+   "last3f": null,
+   "popularity": 3
+  }
+ ],
+ "payouts": {
+  "単勝": [
+   {
+    "combo": "9",
+    "yen": 320,
+    "pop": 2
+   }
+  ],
+  "複勝": [
+   {
+    "combo": "9",
+    "yen": 130,
+    "pop": 1
+   },
+   {
+    "combo": "10",
+    "yen": 170,
+    "pop": 4
+   },
+   {
+    "combo": "3",
+    "yen": 130,
+    "pop": 2
+   }
+  ],
+  "枠連": [
+   {
+    "combo": "5-5",
+    "yen": 1300,
+    "pop": 6
+   }
+  ],
+  "ワイド": [
+   {
+    "combo": "9-10",
+    "yen": 390,
+    "pop": 2
+   },
+   {
+    "combo": "3-9",
+    "yen": 260,
+    "pop": 1
+   },
+   {
+    "combo": "3-10",
+    "yen": 570,
+    "pop": 7
+   }
+  ],
+  "馬連": [
+   {
+    "combo": "9-10",
+    "yen": 1340,
+    "pop": 4
+   }
+  ],
+  "馬単": [
+   {
+    "combo": "9-10",
+    "yen": 1950,
+    "pop": 5
+   }
+  ],
+  "3連複": [
+   {
+    "combo": "3-9-10",
+    "yen": 1630,
+    "pop": 2
+   }
+  ],
+  "3連単": [
+   {
+    "combo": "9-10-3",
+    "yen": 7550,
+    "pop": 9
+   }
+  ]
+ },
+ "source": "jra",
+ "date": "20261205",
+ "venue_code": "06",
+ "race_no": 3,
+ "url": "/JRADB/accessS.html?CNAME=pw01sde0106202605010320261205/54",
+ "title": "レース結果 JRA"
+}
