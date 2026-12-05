@@ -1,6 +1,6 @@
 {
  "date": "20261205",
- "updated": "2026-12-05 10:17",
+ "updated": "2026-12-05 10:48",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -1956,8 +1956,8 @@
     "field": 11,
     "popularity": 3
    },
-   "odds": null,
-   "popularity": null
+   "odds": 3.0,
+   "popularity": 2
   },
   {
    "race_id": "202612053129110301",
@@ -1977,8 +1977,8 @@
     "field": 9,
     "popularity": 5
    },
-   "odds": null,
-   "popularity": null
+   "odds": 10.0,
+   "popularity": 5
   },
   {
    "race_id": "jra_20261205_阪神_10",
@@ -2393,8 +2393,8 @@
     "field": 17,
     "popularity": 11
    },
-   "odds": null,
-   "popularity": null
+   "odds": 6.0,
+   "popularity": 2
   },
   {
    "race_id": "jra_20261205_阪神_11",
@@ -2751,8 +2751,8 @@
     "field": 9,
     "popularity": 7
    },
-   "odds": null,
-   "popularity": null
+   "odds": 8.8,
+   "popularity": 4
   },
   {
    "race_id": "202612053129110303",
@@ -2772,8 +2772,8 @@
     "field": 9,
     "popularity": 4
    },
-   "odds": null,
-   "popularity": null
+   "odds": 4.4,
+   "popularity": 1
   },
   {
    "race_id": "jra_20261205_阪神_12",
@@ -3131,8 +3131,8 @@
     "field": 11,
     "popularity": 9
    },
-   "odds": null,
-   "popularity": null
+   "odds": 4.0,
+   "popularity": 2
   },
   {
    "race_id": "202612053129110304",
@@ -3287,6 +3287,27 @@
    "venue": "高知",
    "race_no": 5,
    "post_time": "17:15",
+   "number": 5,
+   "name": "プレイサーゴールド",
+   "types": [
+    "letdown"
+   ],
+   "gap_days": 27,
+   "last": {
+    "date": "2026-11-08",
+    "finish": 6,
+    "field": 11,
+    "popularity": 2
+   },
+   "odds": 12.8,
+   "popularity": 5
+  },
+  {
+   "race_id": "202612053129110305",
+   "results_key": "202612053129110305",
+   "venue": "高知",
+   "race_no": 5,
+   "post_time": "17:15",
    "number": 6,
    "name": "エスケンドリーム",
    "types": [
@@ -3299,8 +3320,8 @@
     "field": 11,
     "popularity": 6
    },
-   "odds": null,
-   "popularity": null
+   "odds": 8.5,
+   "popularity": 3
   },
   {
    "race_id": "202612053129110305",
@@ -3311,7 +3332,8 @@
    "number": 12,
    "name": "ヴァンケドミンゴ",
    "types": [
-    "rebound"
+    "rebound",
+    "letdown"
    ],
    "gap_days": 27,
    "last": {
@@ -3320,8 +3342,8 @@
     "field": 7,
     "popularity": 3
    },
-   "odds": null,
-   "popularity": null
+   "odds": 25.6,
+   "popularity": 7
   },
   {
    "race_id": "202612050304180208",
@@ -3488,8 +3510,8 @@
     "field": 9,
     "popularity": 8
    },
-   "odds": null,
-   "popularity": null
+   "odds": 7.2,
+   "popularity": 3
   },
   {
    "race_id": "202612053129110307",
@@ -3509,8 +3531,8 @@
     "field": 9,
     "popularity": 4
    },
-   "odds": null,
-   "popularity": null
+   "odds": 7.2,
+   "popularity": 3
   },
   {
    "race_id": "202612050304180209",
@@ -3677,8 +3699,8 @@
     "field": 16,
     "popularity": 16
    },
-   "odds": null,
-   "popularity": null
+   "odds": 2.4,
+   "popularity": 1
   },
   {
    "race_id": "202612053129110308",
@@ -3698,8 +3720,8 @@
     "field": 11,
     "popularity": 11
    },
-   "odds": null,
-   "popularity": null
+   "odds": 4.8,
+   "popularity": 2
   },
   {
    "race_id": "202612050304180210",
@@ -3803,8 +3825,8 @@
     "field": 11,
     "popularity": 4
    },
-   "odds": null,
-   "popularity": null
+   "odds": 4.0,
+   "popularity": 2
   },
   {
    "race_id": "202612053129110309",
@@ -3930,8 +3952,8 @@
     "field": 12,
     "popularity": 6
    },
-   "odds": null,
-   "popularity": null
+   "odds": 8.0,
+   "popularity": 2
   },
   {
    "race_id": "202612053129110310",
@@ -3951,8 +3973,8 @@
     "field": 10,
     "popularity": 1
    },
-   "odds": null,
-   "popularity": null
+   "odds": 1.1,
+   "popularity": 1
   },
   {
    "race_id": "202612050304180212",
@@ -4056,8 +4078,8 @@
     "field": 11,
     "popularity": 11
    },
-   "odds": null,
-   "popularity": null
+   "odds": 29.6,
+   "popularity": 6
   }
  ]
 }
