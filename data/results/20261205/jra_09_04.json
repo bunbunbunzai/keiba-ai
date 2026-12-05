@@ -1,0 +1,161 @@
+{
+ "rows": [
+  {
+   "finish": "1",
+   "number": 1,
+   "name": "エフティヒア",
+   "time": "1:47.2",
+   "margin": "",
+   "corners": "",
+   "last3f": null,
+   "popularity": 2
+  },
+  {
+   "finish": "2",
+   "number": 2,
+   "name": "フィネスブレード",
+   "time": "1:47.2",
+   "margin": "クビ",
+   "corners": "",
+   "last3f": null,
+   "popularity": 1
+  },
+  {
+   "finish": "3",
+   "number": 4,
+   "name": "クリノアペイロン",
+   "time": "1:47.5",
+   "margin": "１ 1/2",
+   "corners": "",
+   "last3f": null,
+   "popularity": 6
+  },
+  {
+   "finish": "4",
+   "number": 8,
+   "name": "レガリアフォリア",
+   "time": "1:47.6",
+   "margin": "３／４",
+   "corners": "",
+   "last3f": null,
+   "popularity": 5
+  },
+  {
+   "finish": "5",
+   "number": 6,
+   "name": "ディアサンライズ",
+   "time": "1:47.7",
+   "margin": "３／４",
+   "corners": "",
+   "last3f": null,
+   "popularity": 4
+  },
+  {
+   "finish": "6",
+   "number": 7,
+   "name": "マイネルブラントン",
+   "time": "1:48.1",
+   "margin": "２ 1/2",
+   "corners": "",
+   "last3f": null,
+   "popularity": 8
+  },
+  {
+   "finish": "7",
+   "number": 5,
+   "name": "ジーティーギャング",
+   "time": "1:48.3",
+   "margin": "１",
+   "corners": "",
+   "last3f": null,
+   "popularity": 3
+  },
+  {
+   "finish": "8",
+   "number": 3,
+   "name": "サイモンジェセル",
+   "time": "1:48.7",
+   "margin": "２ 1/2",
+   "corners": "",
+   "last3f": null,
+   "popularity": 7
+  }
+ ],
+ "payouts": {
+  "単勝": [
+   {
+    "combo": "1",
+    "yen": 400,
+    "pop": 2
+   }
+  ],
+  "複勝": [
+   {
+    "combo": "1",
+    "yen": 120,
+    "pop": 2
+   },
+   {
+    "combo": "2",
+    "yen": 110,
+    "pop": 1
+   },
+   {
+    "combo": "4",
+    "yen": 320,
+    "pop": 5
+   }
+  ],
+  "ワイド": [
+   {
+    "combo": "1-2",
+    "yen": 160,
+    "pop": 1
+   },
+   {
+    "combo": "1-4",
+    "yen": 1060,
+    "pop": 12
+   },
+   {
+    "combo": "2-4",
+    "yen": 620,
+    "pop": 8
+   }
+  ],
+  "馬連": [
+   {
+    "combo": "1-2",
+    "yen": 300,
+    "pop": 1
+   }
+  ],
+  "馬単": [
+   {
+    "combo": "1-2",
+    "yen": 830,
+    "pop": 3
+   }
+  ],
+  "3連複": [
+   {
+    "combo": "1-2-4",
+    "yen": 1740,
+    "pop": 7
+   }
+  ],
+  "3連単": [
+   {
+    "combo": "1-2-4",
+    "yen": 9810,
+    "pop": 34
+   }
+  ]
+ },
+ "source": "jra",
+ "date": "20261205",
+ "venue_code": "09",
+ "race_no": 4,
+ "url": "/JRADB/accessS.html?CNAME=pw01sde0109202605010420261205/E7",
+ "title": "レース結果 JRA"
+}
