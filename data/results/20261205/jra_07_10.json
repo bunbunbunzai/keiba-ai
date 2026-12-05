@@ -1,0 +1,248 @@
+{
+ "rows": [
+  {
+   "finish": "1",
+   "number": 1,
+   "name": "ラヴアンドライク",
+   "time": "1:54.5",
+   "margin": "",
+   "corners": "",
+   "last3f": null,
+   "popularity": 7
+  },
+  {
+   "finish": "2",
+   "number": 8,
+   "name": "アンティスマ",
+   "time": "1:54.8",
+   "margin": "１ 3/4",
+   "corners": "",
+   "last3f": null,
+   "popularity": 1
+  },
+  {
+   "finish": "3",
+   "number": 5,
+   "name": "カルミアクラウン",
+   "time": "1:55.0",
+   "margin": "１",
+   "corners": "",
+   "last3f": null,
+   "popularity": 11
+  },
+  {
+   "finish": "4",
+   "number": 4,
+   "name": "セレーノ",
+   "time": "1:55.0",
+   "margin": "アタマ",
+   "corners": "",
+   "last3f": null,
+   "popularity": 12
+  },
+  {
+   "finish": "5",
+   "number": 11,
+   "name": "ベルイストワール",
+   "time": "1:55.1",
+   "margin": "１／２",
+   "corners": "",
+   "last3f": null,
+   "popularity": 9
+  },
+  {
+   "finish": "6",
+   "number": 3,
+   "name": "ヴァズレーヌ",
+   "time": "1:55.1",
+   "margin": "クビ",
+   "corners": "",
+   "last3f": null,
+   "popularity": 8
+  },
+  {
+   "finish": "7",
+   "number": 10,
+   "name": "コンアフェット",
+   "time": "1:55.4",
+   "margin": "１ 3/4",
+   "corners": "",
+   "last3f": null,
+   "popularity": 13
+  },
+  {
+   "finish": "8",
+   "number": 16,
+   "name": "カロローザ",
+   "time": "1:55.5",
+   "margin": "クビ",
+   "corners": "",
+   "last3f": null,
+   "popularity": 10
+  },
+  {
+   "finish": "9",
+   "number": 15,
+   "name": "ハヤブサオヒメサマ",
+   "time": "1:55.5",
+   "margin": "クビ",
+   "corners": "",
+   "last3f": null,
+   "popularity": 15
+  },
+  {
+   "finish": "10",
+   "number": 2,
+   "name": "プウスカンドゥール",
+   "time": "1:55.6",
+   "margin": "１／２",
+   "corners": "",
+   "last3f": null,
+   "popularity": 16
+  },
+  {
+   "finish": "11",
+   "number": 12,
+   "name": "エリーニック",
+   "time": "1:55.7",
+   "margin": "１／２",
+   "corners": "",
+   "last3f": null,
+   "popularity": 2
+  },
+  {
+   "finish": "12",
+   "number": 14,
+   "name": "エイコーンドリーム",
+   "time": "1:55.7",
+   "margin": "ハナ",
+   "corners": "",
+   "last3f": null,
+   "popularity": 3
+  },
+  {
+   "finish": "13",
+   "number": 13,
+   "name": "マタミカンサン",
+   "time": "1:55.8",
+   "margin": "１／２",
+   "corners": "",
+   "last3f": null,
+   "popularity": 5
+  },
+  {
+   "finish": "14",
+   "number": 9,
+   "name": "シェーラ",
+   "time": "1:55.9",
+   "margin": "１／２",
+   "corners": "",
+   "last3f": null,
+   "popularity": 14
+  },
+  {
+   "finish": "15",
+   "number": 7,
+   "name": "タマモチョコチップ",
+   "time": "1:55.9",
+   "margin": "クビ",
+   "corners": "",
+   "last3f": null,
+   "popularity": 6
+  },
+  {
+   "finish": "中止",
+   "number": 6,
+   "name": "ヴァンアグレアブル",
+   "time": "",
+   "margin": "",
+   "corners": "",
+   "last3f": null,
+   "popularity": 4
+  }
+ ],
+ "payouts": {
+  "単勝": [
+   {
+    "combo": "1",
+    "yen": 1800,
+    "pop": 7
+   }
+  ],
+  "複勝": [
+   {
+    "combo": "1",
+    "yen": 420,
+    "pop": 6
+   },
+   {
+    "combo": "8",
+    "yen": 160,
+    "pop": 1
+   },
+   {
+    "combo": "5",
+    "yen": 760,
+    "pop": 10
+   }
+  ],
+  "枠連": [
+   {
+    "combo": "1-4",
+    "yen": 2010,
+    "pop": 7
+   }
+  ],
+  "ワイド": [
+   {
+    "combo": "1-8",
+    "yen": 1080,
+    "pop": 9
+   },
+   {
+    "combo": "1-5",
+    "yen": 4420,
+    "pop": 49
+   },
+   {
+    "combo": "5-8",
+    "yen": 2610,
+    "pop": 30
+   }
+  ],
+  "馬連": [
+   {
+    "combo": "1-8",
+    "yen": 3040,
+    "pop": 9
+   }
+  ],
+  "馬単": [
+   {
+    "combo": "1-8",
+    "yen": 7660,
+    "pop": 24
+   }
+  ],
+  "3連複": [
+   {
+    "combo": "1-5-8",
+    "yen": 27530,
+    "pop": 89
+   }
+  ],
+  "3連単": [
+   {
+    "combo": "1-8-5",
+    "yen": 190810,
+    "pop": 604
+   }
+  ]
+ },
+ "source": "jra",
+ "date": "20261205",
+ "venue_code": "07",
+ "race_no": 10,
+ "url": "/JRADB/accessS.html?CNAME=pw01sde0107202604011020261205/A0",
+ "title": "レース結果 JRA"
+}
