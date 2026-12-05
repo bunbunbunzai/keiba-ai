@@ -1,0 +1,138 @@
+{
+ "rows": [
+  {
+   "finish": "1",
+   "number": 11,
+   "name": "チュウワメロディー",
+   "time": "1:20.4",
+   "margin": "",
+   "corners": "5-5",
+   "last3f": null,
+   "popularity": 4
+  },
+  {
+   "finish": "2",
+   "number": 1,
+   "name": "フロンティエール",
+   "time": "",
+   "margin": "アタマ",
+   "corners": "10-10",
+   "last3f": null,
+   "popularity": 2
+  },
+  {
+   "finish": "3",
+   "number": 14,
+   "name": "ホーリーステップ",
+   "time": "",
+   "margin": "アタマ",
+   "corners": "1-1",
+   "last3f": null,
+   "popularity": 8
+  },
+  {
+   "finish": "4",
+   "number": 4,
+   "name": "ゴッドアイ",
+   "time": "",
+   "margin": "１ 1/2",
+   "corners": "4-3",
+   "last3f": null,
+   "popularity": 1
+  },
+  {
+   "finish": "5",
+   "number": 10,
+   "name": "エグジスタンス",
+   "time": "",
+   "margin": "クビ",
+   "corners": "8-8",
+   "last3f": null,
+   "popularity": 5
+  }
+ ],
+ "payouts": {
+  "単勝": [
+   {
+    "combo": "11",
+    "yen": 580,
+    "pop": 4
+   }
+  ],
+  "複勝": [
+   {
+    "combo": "11",
+    "yen": 200,
+    "pop": 3
+   },
+   {
+    "combo": "1",
+    "yen": 190,
+    "pop": 2
+   },
+   {
+    "combo": "14",
+    "yen": 700,
+    "pop": 8
+   }
+  ],
+  "枠連": [
+   {
+    "combo": "1-6",
+    "yen": 1650,
+    "pop": 9
+   }
+  ],
+  "ワイド": [
+   {
+    "combo": "1-11",
+    "yen": 630,
+    "pop": 4
+   },
+   {
+    "combo": "11-14",
+    "yen": 3760,
+    "pop": 36
+   },
+   {
+    "combo": "1-14",
+    "yen": 1990,
+    "pop": 22
+   }
+  ],
+  "馬連": [
+   {
+    "combo": "1-11",
+    "yen": 1560,
+    "pop": 4
+   }
+  ],
+  "馬単": [
+   {
+    "combo": "11-1",
+    "yen": 3780,
+    "pop": 14
+   }
+  ],
+  "3連複": [
+   {
+    "combo": "1-11-14",
+    "yen": 14660,
+    "pop": 42
+   }
+  ],
+  "3連単": [
+   {
+    "combo": "11-1-14",
+    "yen": 94810,
+    "pop": 284
+   }
+  ]
+ },
+ "source": "jra",
+ "date": "20261205",
+ "venue_code": "07",
+ "race_no": 12,
+ "url": "/JRADB/accessS.html?CNAME=pw01sde0107202604011220261205/0A",
+ "title": "レース結果 JRA"
+}
