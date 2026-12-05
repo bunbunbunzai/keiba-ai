@@ -1,0 +1,238 @@
+{
+ "rows": [
+  {
+   "finish": "1",
+   "number": 9,
+   "name": "ローシャムパーク",
+   "time": "3:43.2",
+   "margin": "",
+   "corners": "",
+   "last3f": null,
+   "popularity": 4
+  },
+  {
+   "finish": "2",
+   "number": 8,
+   "name": "チャックネイト",
+   "time": "3:43.7",
+   "margin": "３",
+   "corners": "",
+   "last3f": null,
+   "popularity": 6
+  },
+  {
+   "finish": "3",
+   "number": 12,
+   "name": "パンジャ",
+   "time": "3:43.7",
+   "margin": "クビ",
+   "corners": "",
+   "last3f": null,
+   "popularity": 8
+  },
+  {
+   "finish": "4",
+   "number": 13,
+   "name": "ホーエリート",
+   "time": "3:43.8",
+   "margin": "クビ",
+   "corners": "",
+   "last3f": null,
+   "popularity": 1
+  },
+  {
+   "finish": "5",
+   "number": 11,
+   "name": "コーチェラバレー",
+   "time": "3:43.8",
+   "margin": "クビ",
+   "corners": "",
+   "last3f": null,
+   "popularity": 2
+  },
+  {
+   "finish": "6",
+   "number": 2,
+   "name": "シルブロン",
+   "time": "3:44.0",
+   "margin": "１ 1/4",
+   "corners": "",
+   "last3f": null,
+   "popularity": 13
+  },
+  {
+   "finish": "7",
+   "number": 1,
+   "name": "ゴールデンスナップ",
+   "time": "3:44.1",
+   "margin": "クビ",
+   "corners": "",
+   "last3f": null,
+   "popularity": 7
+  },
+  {
+   "finish": "8",
+   "number": 14,
+   "name": "ショウナンラプンタ",
+   "time": "3:44.2",
+   "margin": "１／２",
+   "corners": "",
+   "last3f": null,
+   "popularity": 5
+  },
+  {
+   "finish": "9",
+   "number": 4,
+   "name": "マイネルカンパーナ",
+   "time": "3:44.3",
+   "margin": "１／２",
+   "corners": "",
+   "last3f": null,
+   "popularity": 9
+  },
+  {
+   "finish": "10",
+   "number": 7,
+   "name": "メイショウブレゲ",
+   "time": "3:44.4",
+   "margin": "３／４",
+   "corners": "",
+   "last3f": null,
+   "popularity": 14
+  },
+  {
+   "finish": "11",
+   "number": 6,
+   "name": "ヴェルミセル",
+   "time": "3:44.5",
+   "margin": "３／４",
+   "corners": "",
+   "last3f": null,
+   "popularity": 11
+  },
+  {
+   "finish": "12",
+   "number": 3,
+   "name": "ミラージュナイト",
+   "time": "3:44.5",
+   "margin": "クビ",
+   "corners": "",
+   "last3f": null,
+   "popularity": 3
+  },
+  {
+   "finish": "13",
+   "number": 10,
+   "name": "ブレイヴロッカー",
+   "time": "3:44.6",
+   "margin": "クビ",
+   "corners": "",
+   "last3f": null,
+   "popularity": 10
+  },
+  {
+   "finish": "14",
+   "number": 15,
+   "name": "コスモブッドレア",
+   "time": "3:46.2",
+   "margin": "１０",
+   "corners": "",
+   "last3f": null,
+   "popularity": 15
+  },
+  {
+   "finish": "15",
+   "number": 5,
+   "name": "メリオーレム",
+   "time": "3:46.5",
+   "margin": "１ 3/4",
+   "corners": "",
+   "last3f": null,
+   "popularity": 12
+  }
+ ],
+ "payouts": {
+  "単勝": [
+   {
+    "combo": "9",
+    "yen": 550,
+    "pop": 4
+   }
+  ],
+  "複勝": [
+   {
+    "combo": "9",
+    "yen": 220,
+    "pop": 3
+   },
+   {
+    "combo": "8",
+    "yen": 370,
+    "pop": 6
+   },
+   {
+    "combo": "12",
+    "yen": 470,
+    "pop": 8
+   }
+  ],
+  "枠連": [
+   {
+    "combo": "5-5",
+    "yen": 3080,
+    "pop": 13
+   }
+  ],
+  "ワイド": [
+   {
+    "combo": "8-9",
+    "yen": 1030,
+    "pop": 11
+   },
+   {
+    "combo": "9-12",
+    "yen": 1710,
+    "pop": 22
+   },
+   {
+    "combo": "8-12",
+    "yen": 4130,
+    "pop": 44
+   }
+  ],
+  "馬連": [
+   {
+    "combo": "8-9",
+    "yen": 3600,
+    "pop": 16
+   }
+  ],
+  "馬単": [
+   {
+    "combo": "9-8",
+    "yen": 6540,
+    "pop": 28
+   }
+  ],
+  "3連複": [
+   {
+    "combo": "8-9-12",
+    "yen": 25120,
+    "pop": 86
+   }
+  ],
+  "3連単": [
+   {
+    "combo": "9-8-12",
+    "yen": 111850,
+    "pop": 372
+   }
+  ]
+ },
+ "source": "jra",
+ "date": "20261205",
+ "venue_code": "06",
+ "race_no": 11,
+ "url": "/JRADB/accessS.html?CNAME=pw01sde0106202605011120261205/3C",
+ "title": "レース結果 JRA"
+}
