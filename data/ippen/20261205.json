@@ -1,6 +1,6 @@
 {
  "date": "20261205",
- "updated": "2026-12-05 12:25",
+ "updated": "2026-12-05 12:31",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -1430,8 +1430,8 @@
     "field": 10,
     "popularity": 7
    },
-   "odds": null,
-   "popularity": null
+   "odds": 21.8,
+   "popularity": 4
   },
   {
    "race_id": "202612050304180201",
@@ -1451,8 +1451,8 @@
     "field": 10,
     "popularity": 5
    },
-   "odds": null,
-   "popularity": null
+   "odds": 21.8,
+   "popularity": 4
   },
   {
    "race_id": "202612050304180201",
@@ -1463,7 +1463,8 @@
    "number": 7,
    "name": "フェアリーブラック",
    "types": [
-    "rebound"
+    "rebound",
+    "letdown"
    ],
    "gap_days": 6,
    "last": {
@@ -1472,8 +1473,22 @@
     "field": 10,
     "popularity": 3
    },
-   "odds": null,
-   "popularity": null
+   "odds": 131.2,
+   "popularity": 10
+  },
+  {
+   "race_id": "202612050304180201",
+   "results_key": "202612050304180201",
+   "venue": "帯広ば",
+   "race_no": 1,
+   "post_time": "14:00",
+   "number": 10,
+   "name": "カイセイイオン",
+   "types": [
+    "aitop"
+   ],
+   "odds": 21.8,
+   "popularity": 4
   },
   {
    "race_id": "jra_20261205_中京_09",
