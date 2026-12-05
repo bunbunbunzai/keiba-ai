@@ -1,0 +1,138 @@
+{
+ "rows": [
+  {
+   "finish": "1",
+   "number": 2,
+   "name": "エコロスパーダ",
+   "time": "2:00.1",
+   "margin": "",
+   "corners": "",
+   "last3f": null,
+   "popularity": 1
+  },
+  {
+   "finish": "2",
+   "number": 10,
+   "name": "ブルーメサンライズ",
+   "time": "",
+   "margin": "３ 1/2",
+   "corners": "",
+   "last3f": null,
+   "popularity": 2
+  },
+  {
+   "finish": "3",
+   "number": 14,
+   "name": "スナークシャラク",
+   "time": "",
+   "margin": "２",
+   "corners": "",
+   "last3f": null,
+   "popularity": 3
+  },
+  {
+   "finish": "4",
+   "number": 11,
+   "name": "ゴールデンダガー",
+   "time": "",
+   "margin": "１",
+   "corners": "",
+   "last3f": null,
+   "popularity": 9
+  },
+  {
+   "finish": "5",
+   "number": 12,
+   "name": "カシノスパーク",
+   "time": "",
+   "margin": "１／２",
+   "corners": "",
+   "last3f": null,
+   "popularity": 11
+  }
+ ],
+ "payouts": {
+  "単勝": [
+   {
+    "combo": "2",
+    "yen": 300,
+    "pop": 1
+   }
+  ],
+  "複勝": [
+   {
+    "combo": "2",
+    "yen": 140,
+    "pop": 1
+   },
+   {
+    "combo": "10",
+    "yen": 150,
+    "pop": 3
+   },
+   {
+    "combo": "14",
+    "yen": 180,
+    "pop": 4
+   }
+  ],
+  "枠連": [
+   {
+    "combo": "2-6",
+    "yen": 640,
+    "pop": 3
+   }
+  ],
+  "ワイド": [
+   {
+    "combo": "2-10",
+    "yen": 350,
+    "pop": 3
+   },
+   {
+    "combo": "2-14",
+    "yen": 320,
+    "pop": 1
+   },
+   {
+    "combo": "10-14",
+    "yen": 500,
+    "pop": 6
+   }
+  ],
+  "馬連": [
+   {
+    "combo": "2-10",
+    "yen": 900,
+    "pop": 3
+   }
+  ],
+  "馬単": [
+   {
+    "combo": "2-10",
+    "yen": 1780,
+    "pop": 4
+   }
+  ],
+  "3連複": [
+   {
+    "combo": "2-10-14",
+    "yen": 1260,
+    "pop": 1
+   }
+  ],
+  "3連単": [
+   {
+    "combo": "2-10-14",
+    "yen": 6670,
+    "pop": 8
+   }
+  ]
+ },
+ "source": "jra",
+ "date": "20261205",
+ "venue_code": "07",
+ "race_no": 6,
+ "url": "/JRADB/accessS.html?CNAME=pw01sde0107202604010620261205/8C",
+ "title": "レース結果 JRA"
+}
