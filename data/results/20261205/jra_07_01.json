@@ -1,0 +1,238 @@
+{
+ "rows": [
+  {
+   "finish": "1",
+   "number": 6,
+   "name": "パルフェクシオン",
+   "time": "1:25.5",
+   "margin": "",
+   "corners": "1-1",
+   "last3f": null,
+   "popularity": 2
+  },
+  {
+   "finish": "2",
+   "number": 12,
+   "name": "バトルディーバ",
+   "time": "1:25.8",
+   "margin": "１ 1/2",
+   "corners": "5-5",
+   "last3f": null,
+   "popularity": 8
+  },
+  {
+   "finish": "3",
+   "number": 11,
+   "name": "ライヴバーボン",
+   "time": "1:25.9",
+   "margin": "１",
+   "corners": "3-3",
+   "last3f": null,
+   "popularity": 1
+  },
+  {
+   "finish": "4",
+   "number": 2,
+   "name": "ジューンエアロ",
+   "time": "1:26.0",
+   "margin": "１／２",
+   "corners": "8-8",
+   "last3f": null,
+   "popularity": 5
+  },
+  {
+   "finish": "5",
+   "number": 15,
+   "name": "シャローフォレスト",
+   "time": "1:26.1",
+   "margin": "１／２",
+   "corners": "8-7",
+   "last3f": null,
+   "popularity": 3
+  },
+  {
+   "finish": "6",
+   "number": 14,
+   "name": "プレシャスローズ",
+   "time": "1:26.2",
+   "margin": "１／２",
+   "corners": "14-13",
+   "last3f": null,
+   "popularity": 14
+  },
+  {
+   "finish": "7",
+   "number": 7,
+   "name": "スカイランデヴー",
+   "time": "1:26.2",
+   "margin": "クビ",
+   "corners": "2-2",
+   "last3f": null,
+   "popularity": 4
+  },
+  {
+   "finish": "8",
+   "number": 13,
+   "name": "マヒナリヴァー",
+   "time": "1:26.5",
+   "margin": "２",
+   "corners": "11-11",
+   "last3f": null,
+   "popularity": 12
+  },
+  {
+   "finish": "9",
+   "number": 4,
+   "name": "イヴリーン",
+   "time": "1:27.0",
+   "margin": "３",
+   "corners": "3-3",
+   "last3f": null,
+   "popularity": 7
+  },
+  {
+   "finish": "10",
+   "number": 9,
+   "name": "ヘスティア",
+   "time": "1:27.3",
+   "margin": "１ 3/4",
+   "corners": "11-12",
+   "last3f": null,
+   "popularity": 9
+  },
+  {
+   "finish": "11",
+   "number": 3,
+   "name": "テーオーローズ",
+   "time": "1:27.7",
+   "margin": "２ 1/2",
+   "corners": "15-15",
+   "last3f": null,
+   "popularity": 10
+  },
+  {
+   "finish": "12",
+   "number": 5,
+   "name": "トモジャハナ",
+   "time": "1:27.8",
+   "margin": "１／２",
+   "corners": "13-14",
+   "last3f": null,
+   "popularity": 15
+  },
+  {
+   "finish": "13",
+   "number": 1,
+   "name": "クリコキアナ",
+   "time": "1:28.0",
+   "margin": "１ 1/2",
+   "corners": "10-9",
+   "last3f": null,
+   "popularity": 6
+  },
+  {
+   "finish": "14",
+   "number": 10,
+   "name": "スターペスアサミ",
+   "time": "1:28.1",
+   "margin": "クビ",
+   "corners": "5-5",
+   "last3f": null,
+   "popularity": 11
+  },
+  {
+   "finish": "15",
+   "number": 8,
+   "name": "ホワイトパンサー",
+   "time": "1:30.4",
+   "margin": "大差",
+   "corners": "7-9",
+   "last3f": null,
+   "popularity": 13
+  }
+ ],
+ "payouts": {
+  "単勝": [
+   {
+    "combo": "6",
+    "yen": 300,
+    "pop": 2
+   }
+  ],
+  "複勝": [
+   {
+    "combo": "6",
+    "yen": 150,
+    "pop": 3
+   },
+   {
+    "combo": "12",
+    "yen": 550,
+    "pop": 9
+   },
+   {
+    "combo": "11",
+    "yen": 110,
+    "pop": 1
+   }
+  ],
+  "枠連": [
+   {
+    "combo": "4-7",
+    "yen": 2490,
+    "pop": 9
+   }
+  ],
+  "ワイド": [
+   {
+    "combo": "6-12",
+    "yen": 1520,
+    "pop": 18
+   },
+   {
+    "combo": "6-11",
+    "yen": 260,
+    "pop": 2
+   },
+   {
+    "combo": "11-12",
+    "yen": 1080,
+    "pop": 14
+   }
+  ],
+  "馬連": [
+   {
+    "combo": "6-12",
+    "yen": 4590,
+    "pop": 15
+   }
+  ],
+  "馬単": [
+   {
+    "combo": "6-12",
+    "yen": 6170,
+    "pop": 19
+   }
+  ],
+  "3連複": [
+   {
+    "combo": "6-11-12",
+    "yen": 5690,
+    "pop": 17
+   }
+  ],
+  "3連単": [
+   {
+    "combo": "6-12-11",
+    "yen": 28180,
+    "pop": 82
+   }
+  ]
+ },
+ "source": "jra",
+ "date": "20261205",
+ "venue_code": "07",
+ "race_no": 1,
+ "url": "/JRADB/accessS.html?CNAME=pw01sde0107202604010120261205/03",
+ "title": "レース結果 JRA"
+}
