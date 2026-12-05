@@ -1,6 +1,6 @@
 {
  "date": "20261205",
- "updated": "2026-12-05 15:26",
+ "updated": "2026-12-05 15:32",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -3311,6 +3311,20 @@
    "venue": "佐賀",
    "race_no": 5,
    "post_time": "17:00",
+   "number": 1,
+   "name": "クインテットホープ",
+   "types": [
+    "aitop"
+   ],
+   "odds": 12.1,
+   "popularity": 5
+  },
+  {
+   "race_id": "202612053230150105",
+   "results_key": "202612053230150105",
+   "venue": "佐賀",
+   "race_no": 5,
+   "post_time": "17:00",
    "number": 4,
    "name": "タイムオブリバー",
    "types": [
@@ -3323,8 +3337,8 @@
     "field": 8,
     "popularity": 8
    },
-   "odds": null,
-   "popularity": null
+   "odds": 27.9,
+   "popularity": 7
   },
   {
    "race_id": "202612053230150105",
@@ -3335,7 +3349,8 @@
    "number": 6,
    "name": "シリントーン",
    "types": [
-    "rebound"
+    "rebound",
+    "letdown"
    ],
    "gap_days": 13,
    "last": {
@@ -3344,8 +3359,8 @@
     "field": 8,
     "popularity": 1
    },
-   "odds": null,
-   "popularity": null
+   "odds": 21.3,
+   "popularity": 6
   },
   {
    "race_id": "202612053129110305",
