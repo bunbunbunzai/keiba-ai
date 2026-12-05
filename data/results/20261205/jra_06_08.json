@@ -1,0 +1,218 @@
+{
+ "rows": [
+  {
+   "finish": "1",
+   "number": 8,
+   "name": "ブラックバラード",
+   "time": "3:58.3",
+   "margin": "",
+   "corners": "",
+   "last3f": null,
+   "popularity": 6
+  },
+  {
+   "finish": "2",
+   "number": 10,
+   "name": "ヴェストラン",
+   "time": "3:58.5",
+   "margin": "１ 1/4",
+   "corners": "",
+   "last3f": null,
+   "popularity": 9
+  },
+  {
+   "finish": "3",
+   "number": 2,
+   "name": "メイショウソムリエ",
+   "time": "3:59.3",
+   "margin": "５",
+   "corners": "",
+   "last3f": null,
+   "popularity": 5
+  },
+  {
+   "finish": "4",
+   "number": 5,
+   "name": "ヴェールランス",
+   "time": "3:59.3",
+   "margin": "クビ",
+   "corners": "",
+   "last3f": null,
+   "popularity": 3
+  },
+  {
+   "finish": "5",
+   "number": 1,
+   "name": "ネビーイーム",
+   "time": "3:59.4",
+   "margin": "クビ",
+   "corners": "",
+   "last3f": null,
+   "popularity": 1
+  },
+  {
+   "finish": "6",
+   "number": 6,
+   "name": "アトラクティーボ",
+   "time": "3:59.5",
+   "margin": "１",
+   "corners": "",
+   "last3f": null,
+   "popularity": 7
+  },
+  {
+   "finish": "7",
+   "number": 9,
+   "name": "ヒットアンドロール",
+   "time": "3:59.9",
+   "margin": "２",
+   "corners": "",
+   "last3f": null,
+   "popularity": 12
+  },
+  {
+   "finish": "8",
+   "number": 3,
+   "name": "シャンデルナゴル",
+   "time": "4:00.0",
+   "margin": "１／２",
+   "corners": "",
+   "last3f": null,
+   "popularity": 8
+  },
+  {
+   "finish": "9",
+   "number": 12,
+   "name": "アンクルブラック",
+   "time": "4:00.9",
+   "margin": "５",
+   "corners": "",
+   "last3f": null,
+   "popularity": 2
+  },
+  {
+   "finish": "10",
+   "number": 7,
+   "name": "コンテナワールド",
+   "time": "4:01.0",
+   "margin": "クビ",
+   "corners": "",
+   "last3f": null,
+   "popularity": 4
+  },
+  {
+   "finish": "11",
+   "number": 11,
+   "name": "メイショウソウセキ",
+   "time": "4:01.5",
+   "margin": "３",
+   "corners": "",
+   "last3f": null,
+   "popularity": 10
+  },
+  {
+   "finish": "12",
+   "number": 13,
+   "name": "カルマンフィルター",
+   "time": "4:07.4",
+   "margin": "大差",
+   "corners": "",
+   "last3f": null,
+   "popularity": 11
+  },
+  {
+   "finish": "除外",
+   "number": 4,
+   "name": "アドアプローズ",
+   "time": "",
+   "margin": "",
+   "corners": "",
+   "last3f": null,
+   "popularity": null
+  }
+ ],
+ "payouts": {
+  "単勝": [
+   {
+    "combo": "8",
+    "yen": 1210,
+    "pop": 6
+   }
+  ],
+  "複勝": [
+   {
+    "combo": "8",
+    "yen": 390,
+    "pop": 5
+   },
+   {
+    "combo": "10",
+    "yen": 1920,
+    "pop": 9
+   },
+   {
+    "combo": "2",
+    "yen": 430,
+    "pop": 6
+   }
+  ],
+  "枠連": [
+   {
+    "combo": "6-7",
+    "yen": 11240,
+    "pop": 26
+   }
+  ],
+  "ワイド": [
+   {
+    "combo": "8-10",
+    "yen": 5830,
+    "pop": 34
+   },
+   {
+    "combo": "2-8",
+    "yen": 1680,
+    "pop": 21
+   },
+   {
+    "combo": "2-10",
+    "yen": 7750,
+    "pop": 41
+   }
+  ],
+  "馬連": [
+   {
+    "combo": "8-10",
+    "yen": 26280,
+    "pop": 35
+   }
+  ],
+  "馬単": [
+   {
+    "combo": "8-10",
+    "yen": 40400,
+    "pop": 63
+   }
+  ],
+  "3連複": [
+   {
+    "combo": "2-8-10",
+    "yen": 77710,
+    "pop": 103
+   }
+  ],
+  "3連単": [
+   {
+    "combo": "8-10-2",
+    "yen": 480670,
+    "pop": 578
+   }
+  ]
+ },
+ "source": "jra",
+ "date": "20261205",
+ "venue_code": "06",
+ "race_no": 8,
+ "url": "/JRADB/accessS.html?CNAME=pw01sde0106202605010820261205/DD",
+ "title": "レース結果 JRA"
+}

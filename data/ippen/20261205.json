@@ -1,6 +1,6 @@
 {
  "date": "20261205",
- "updated": "2026-12-05 14:07",
+ "updated": "2026-12-05 14:12",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -2000,8 +2000,8 @@
     "field": 11,
     "popularity": 3
    },
-   "odds": 12.3,
-   "popularity": 4
+   "odds": 13.9,
+   "popularity": 5
   },
   {
    "race_id": "202612053129110301",
@@ -2021,7 +2021,7 @@
     "field": 9,
     "popularity": 5
    },
-   "odds": 24.7,
+   "odds": 27.0,
    "popularity": 8
   },
   {
@@ -2608,10 +2608,25 @@
    "venue": "帯広ば",
    "race_no": 4,
    "post_time": "15:40",
+   "number": 3,
+   "name": "ミライニツヅケ",
+   "types": [
+    "aitop"
+   ],
+   "odds": 12.0,
+   "popularity": 6
+  },
+  {
+   "race_id": "202612050304180204",
+   "results_key": "202612050304180204",
+   "venue": "帯広ば",
+   "race_no": 4,
+   "post_time": "15:40",
    "number": 5,
    "name": "ガッツワン",
    "types": [
-    "rebound"
+    "rebound",
+    "letdown"
    ],
    "gap_days": 12,
    "last": {
@@ -2620,8 +2635,8 @@
     "field": 10,
     "popularity": 3
    },
-   "odds": null,
-   "popularity": null
+   "odds": 9.2,
+   "popularity": 5
   },
   {
    "race_id": "202612050304180204",
@@ -2641,8 +2656,8 @@
     "field": 10,
     "popularity": 8
    },
-   "odds": null,
-   "popularity": null
+   "odds": 17.1,
+   "popularity": 7
   },
   {
    "race_id": "jra_20261205_中山_11",
