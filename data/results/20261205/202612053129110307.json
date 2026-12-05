@@ -2,7 +2,7 @@
  "source": "rakuten",
  "date": "20261205",
  "race_id": "202612053129110307",
- "tries": 2,
+ "tries": 3,
  "payouts": {
   "単勝": [
    {
@@ -63,5 +63,94 @@
    }
   ]
  },
- "rows": []
+ "rows": [
+  {
+   "finish": "1",
+   "frame": 5,
+   "number": 5,
+   "name": "ペイシャプレイ",
+   "time": "1:26.4",
+   "margin": "",
+   "pos4": 4,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "2",
+   "frame": 7,
+   "number": 7,
+   "name": "スクーバー",
+   "time": "1:26.5",
+   "margin": "クビ",
+   "pos4": 1,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "3",
+   "frame": 1,
+   "number": 1,
+   "name": "フランスゴデイナ",
+   "time": "1:26.7",
+   "margin": "１",
+   "pos4": 6,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "4",
+   "frame": 4,
+   "number": 4,
+   "name": "リゼレインボー",
+   "time": "1:26.8",
+   "margin": "３／４",
+   "pos4": 4,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "5",
+   "frame": 6,
+   "number": 6,
+   "name": "シシフンジン",
+   "time": "1:27.4",
+   "margin": "３",
+   "pos4": 1,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "6",
+   "frame": 2,
+   "number": 2,
+   "name": "ホークレア",
+   "time": "1:28.2",
+   "margin": "４",
+   "pos4": 1,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "7",
+   "frame": 3,
+   "number": 3,
+   "name": "ピースドライブ",
+   "time": "1:28.8",
+   "margin": "３",
+   "pos4": 8,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "8",
+   "frame": 8,
+   "number": 8,
+   "name": "オブリマイラブ",
+   "time": "1:29.5",
+   "margin": "３",
+   "pos4": 7,
+   "last3f": null,
+   "popularity": null
+  }
+ ]
 }
