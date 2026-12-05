@@ -2,7 +2,7 @@
  "source": "rakuten",
  "date": "20261205",
  "race_id": "202612053230150104",
- "tries": 2,
+ "tries": 3,
  "payouts": {
   "単勝": [
    {
@@ -69,5 +69,116 @@
    }
   ]
  },
- "rows": []
+ "rows": [
+  {
+   "finish": "1",
+   "frame": 8,
+   "number": 9,
+   "name": "マイネルアース",
+   "time": "1:23.1",
+   "margin": "",
+   "pos4": 1,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "2",
+   "frame": 8,
+   "number": 10,
+   "name": "リーフアクアリウム",
+   "time": "1:23.6",
+   "margin": "２ １／２",
+   "pos4": 2,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "3",
+   "frame": 3,
+   "number": 3,
+   "name": "カイリクイーン",
+   "time": "1:23.9",
+   "margin": "１ １／２",
+   "pos4": 4,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "4",
+   "frame": 7,
+   "number": 8,
+   "name": "バウンドトゥウィン",
+   "time": "1:24.3",
+   "margin": "２",
+   "pos4": 6,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "5",
+   "frame": 5,
+   "number": 5,
+   "name": "アイビーイダテン",
+   "time": "1:24.4",
+   "margin": "クビ",
+   "pos4": 3,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "6",
+   "frame": 1,
+   "number": 1,
+   "name": "サクセスビービー",
+   "time": "1:24.8",
+   "margin": "２",
+   "pos4": 5,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "7",
+   "frame": 6,
+   "number": 6,
+   "name": "ノブトモ",
+   "time": "1:24.9",
+   "margin": "１／２",
+   "pos4": 8,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "8",
+   "frame": 2,
+   "number": 2,
+   "name": "ロベルタインパクト",
+   "time": "1:25.0",
+   "margin": "１／２",
+   "pos4": 7,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "9",
+   "frame": 7,
+   "number": 7,
+   "name": "タケノライコウ",
+   "time": "1:25.6",
+   "margin": "３",
+   "pos4": 9,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "10",
+   "frame": 4,
+   "number": 4,
+   "name": "プリンセスダイヤ",
+   "time": "1:25.7",
+   "margin": "クビ",
+   "pos4": 10,
+   "last3f": null,
+   "popularity": null
+  }
+ ]
 }
