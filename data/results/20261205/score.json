@@ -1,11 +1,11 @@
 {
  "date": "20261205",
- "updated": "2026-12-05 11:15",
+ "updated": "2026-12-05 11:25",
  "races_total": 23,
- "races_scored": 9,
- "stake": 900,
+ "races_scored": 10,
+ "stake": 1000,
  "return": 720,
- "roi": 80.0,
+ "roi": 72.0,
  "hit_races": 6,
  "honmei_win": 2,
  "honmei_top3": 6,
@@ -113,7 +113,36 @@
   },
   {
    "race_id": "jra_20261205_中京_04",
-   "status": "結果未取得"
+   "confidence": "C",
+   "honmei": 12,
+   "honmei_finish": "8",
+   "top3": [
+    1,
+    10,
+    11
+   ],
+   "stake": 100,
+   "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     10
+    ],
+    [
+     3,
+     11
+    ]
+   ],
+   "roi": 0.0,
+   "hits": [],
+   "voided": false
   },
   {
    "race_id": "jra_20261205_中京_05",

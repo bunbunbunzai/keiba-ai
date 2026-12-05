@@ -1,0 +1,208 @@
+{
+ "rows": [
+  {
+   "finish": "1",
+   "number": 1,
+   "name": "ホウキフジ",
+   "time": "1:34.5",
+   "margin": "",
+   "corners": "3-4-3",
+   "last3f": 34.9,
+   "popularity": 5
+  },
+  {
+   "finish": "2",
+   "number": 10,
+   "name": "サウンドミュー",
+   "time": "1:34.5",
+   "margin": "アタマ",
+   "corners": "10-10-10",
+   "last3f": 34.2,
+   "popularity": 9
+  },
+  {
+   "finish": "3",
+   "number": 11,
+   "name": "ジャンゴッド",
+   "time": "1:34.6",
+   "margin": "１／２",
+   "corners": "2-2-2",
+   "last3f": 35.1,
+   "popularity": 4
+  },
+  {
+   "finish": "4",
+   "number": 9,
+   "name": "ナイトインチュニス",
+   "time": "1:34.8",
+   "margin": "１ 1/4",
+   "corners": "8-9-7",
+   "last3f": 34.7,
+   "popularity": 3
+  },
+  {
+   "finish": "5",
+   "number": 5,
+   "name": "ロインクロス",
+   "time": "1:35.0",
+   "margin": "１ 1/4",
+   "corners": "7-7-7",
+   "last3f": 35.0,
+   "popularity": 2
+  },
+  {
+   "finish": "6",
+   "number": 6,
+   "name": "ハクアイソー",
+   "time": "1:35.0",
+   "margin": "クビ",
+   "corners": "12-12-12",
+   "last3f": 34.5,
+   "popularity": 10
+  },
+  {
+   "finish": "7",
+   "number": 4,
+   "name": "ジーティーイレブン",
+   "time": "1:35.2",
+   "margin": "１ 1/2",
+   "corners": "1-1-1",
+   "last3f": 35.9,
+   "popularity": 8
+  },
+  {
+   "finish": "8",
+   "number": 12,
+   "name": "ラガッタレアーレ",
+   "time": "1:35.4",
+   "margin": "３／４",
+   "corners": "5-2-3",
+   "last3f": 35.8,
+   "popularity": 1
+  },
+  {
+   "finish": "9",
+   "number": 7,
+   "name": "トレビスドンナ",
+   "time": "1:35.5",
+   "margin": "１",
+   "corners": "3-4-5",
+   "last3f": 35.7,
+   "popularity": 6
+  },
+  {
+   "finish": "10",
+   "number": 8,
+   "name": "ポネンテ",
+   "time": "1:35.5",
+   "margin": "ハナ",
+   "corners": "5-6-5",
+   "last3f": 35.7,
+   "popularity": 7
+  },
+  {
+   "finish": "11",
+   "number": 2,
+   "name": "コルシカ",
+   "time": "1:35.7",
+   "margin": "１ 1/4",
+   "corners": "10-10-10",
+   "last3f": 35.5,
+   "popularity": 11
+  },
+  {
+   "finish": "12",
+   "number": 3,
+   "name": "エクセルブリーズ",
+   "time": "1:35.8",
+   "margin": "クビ",
+   "corners": "9-7-7",
+   "last3f": 35.8,
+   "popularity": 12
+  }
+ ],
+ "payouts": {
+  "単勝": [
+   {
+    "combo": "1",
+    "yen": 1380,
+    "pop": 5
+   }
+  ],
+  "複勝": [
+   {
+    "combo": "1",
+    "yen": 470,
+    "pop": 5
+   },
+   {
+    "combo": "10",
+    "yen": 590,
+    "pop": 7
+   },
+   {
+    "combo": "11",
+    "yen": 250,
+    "pop": 3
+   }
+  ],
+  "枠連": [
+   {
+    "combo": "1-7",
+    "yen": 4160,
+    "pop": 12
+   }
+  ],
+  "ワイド": [
+   {
+    "combo": "1-10",
+    "yen": 5340,
+    "pop": 39
+   },
+   {
+    "combo": "1-11",
+    "yen": 1750,
+    "pop": 19
+   },
+   {
+    "combo": "10-11",
+    "yen": 3000,
+    "pop": 30
+   }
+  ],
+  "馬連": [
+   {
+    "combo": "1-10",
+    "yen": 19720,
+    "pop": 38
+   }
+  ],
+  "馬単": [
+   {
+    "combo": "1-10",
+    "yen": 40040,
+    "pop": 72
+   }
+  ],
+  "3連複": [
+   {
+    "combo": "1-10-11",
+    "yen": 48960,
+    "pop": 97
+   }
+  ],
+  "3連単": [
+   {
+    "combo": "1-10-11",
+    "yen": 408830,
+    "pop": 625
+   }
+  ]
+ },
+ "source": "jra",
+ "date": "20261205",
+ "venue_code": "07",
+ "race_no": 4,
+ "url": "/JRADB/accessS.html?CNAME=pw01sde0107202604010420261205/22",
+ "title": "レース結果 JRA"
+}
