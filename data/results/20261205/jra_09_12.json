@@ -1,0 +1,138 @@
+{
+ "rows": [
+  {
+   "finish": "1",
+   "number": 6,
+   "name": "ソングオブザバード",
+   "time": "1:59.4",
+   "margin": "",
+   "corners": "",
+   "last3f": null,
+   "popularity": 5
+  },
+  {
+   "finish": "2",
+   "number": 5,
+   "name": "オープンザパンドラ",
+   "time": "",
+   "margin": "３／４",
+   "corners": "",
+   "last3f": null,
+   "popularity": 7
+  },
+  {
+   "finish": "3",
+   "number": 12,
+   "name": "ルクスキャンディ",
+   "time": "",
+   "margin": "１ 1/2",
+   "corners": "",
+   "last3f": null,
+   "popularity": 10
+  },
+  {
+   "finish": "4",
+   "number": 8,
+   "name": "コスモフィレンツェ",
+   "time": "",
+   "margin": "クビ",
+   "corners": "",
+   "last3f": null,
+   "popularity": 4
+  },
+  {
+   "finish": "5",
+   "number": 9,
+   "name": "マイリトルヒーロー",
+   "time": "",
+   "margin": "１ 1/4",
+   "corners": "",
+   "last3f": null,
+   "popularity": 1
+  }
+ ],
+ "payouts": {
+  "単勝": [
+   {
+    "combo": "6",
+    "yen": 1110,
+    "pop": 5
+   }
+  ],
+  "複勝": [
+   {
+    "combo": "6",
+    "yen": 300,
+    "pop": 5
+   },
+   {
+    "combo": "5",
+    "yen": 440,
+    "pop": 7
+   },
+   {
+    "combo": "12",
+    "yen": 1770,
+    "pop": 10
+   }
+  ],
+  "枠連": [
+   {
+    "combo": "4-4",
+    "yen": 7730,
+    "pop": 20
+   }
+  ],
+  "ワイド": [
+   {
+    "combo": "5-6",
+    "yen": 2240,
+    "pop": 24
+   },
+   {
+    "combo": "6-12",
+    "yen": 7060,
+    "pop": 38
+   },
+   {
+    "combo": "5-12",
+    "yen": 7710,
+    "pop": 40
+   }
+  ],
+  "馬連": [
+   {
+    "combo": "5-6",
+    "yen": 8050,
+    "pop": 24
+   }
+  ],
+  "馬単": [
+   {
+    "combo": "6-5",
+    "yen": 13210,
+    "pop": 42
+   }
+  ],
+  "3連複": [
+   {
+    "combo": "5-6-12",
+    "yen": 94110,
+    "pop": 132
+   }
+  ],
+  "3連単": [
+   {
+    "combo": "6-5-12",
+    "yen": 352190,
+    "pop": 571
+   }
+  ]
+ },
+ "source": "jra",
+ "date": "20261205",
+ "venue_code": "09",
+ "race_no": 12,
+ "url": "/JRADB/accessS.html?CNAME=pw01sde0109202605011220261205/CF",
+ "title": "レース結果 JRA"
+}
