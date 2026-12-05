@@ -1,6 +1,6 @@
 {
  "date": "20261205",
- "updated": "2026-12-05 16:47",
+ "updated": "2026-12-05 16:53",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -3464,8 +3464,8 @@
     "field": 10,
     "popularity": 9
    },
-   "odds": 4.3,
-   "popularity": 2
+   "odds": 5.6,
+   "popularity": 4
   },
   {
    "race_id": "202612050304180208",
@@ -3485,8 +3485,8 @@
     "field": 10,
     "popularity": 5
    },
-   "odds": 19.8,
-   "popularity": 8
+   "odds": 23.3,
+   "popularity": 9
   },
   {
    "race_id": "202612050304180208",
@@ -3506,7 +3506,7 @@
     "field": 9,
     "popularity": 8
    },
-   "odds": 14.3,
+   "odds": 11.6,
    "popularity": 6
   },
   {
@@ -3527,8 +3527,8 @@
     "field": 10,
     "popularity": 10
    },
-   "odds": 17.2,
-   "popularity": 7
+   "odds": 20.7,
+   "popularity": 8
   },
   {
    "race_id": "202612053230150107",
@@ -3570,8 +3570,8 @@
     "field": 8,
     "popularity": 3
    },
-   "odds": 93.4,
-   "popularity": 5
+   "odds": 102.5,
+   "popularity": 6
   },
   {
    "race_id": "202612053129110307",
@@ -3591,8 +3591,8 @@
     "field": 8,
     "popularity": 6
    },
-   "odds": 140.2,
-   "popularity": 8
+   "odds": 109.3,
+   "popularity": 7
   },
   {
    "race_id": "202612053129110307",
@@ -3612,8 +3612,8 @@
     "field": 9,
     "popularity": 8
    },
-   "odds": 93.4,
-   "popularity": 5
+   "odds": 56.5,
+   "popularity": 4
   },
   {
    "race_id": "202612053129110307",
@@ -3633,8 +3633,8 @@
     "field": 9,
     "popularity": 4
    },
-   "odds": 100.1,
-   "popularity": 7
+   "odds": 117.1,
+   "popularity": 8
   },
   {
    "race_id": "202612050304180209",
@@ -3894,6 +3894,20 @@
    "venue": "佐賀",
    "race_no": 9,
    "post_time": "19:05",
+   "number": 1,
+   "name": "タートルインメイ",
+   "types": [
+    "aitop"
+   ],
+   "odds": 4.7,
+   "popularity": 2
+  },
+  {
+   "race_id": "202612053230150109",
+   "results_key": "202612053230150109",
+   "venue": "佐賀",
+   "race_no": 9,
+   "post_time": "19:05",
    "number": 3,
    "name": "ムーンパスゴールド",
    "types": [
@@ -3950,6 +3964,20 @@
    },
    "odds": 2.7,
    "popularity": 1
+  },
+  {
+   "race_id": "202612053129110309",
+   "results_key": "202612053129110309",
+   "venue": "高知",
+   "race_no": 9,
+   "post_time": "19:20",
+   "number": 7,
+   "name": "スリーローズ",
+   "types": [
+    "aitop"
+   ],
+   "odds": 10.7,
+   "popularity": 4
   },
   {
    "race_id": "202612053129110309",
@@ -4034,6 +4062,20 @@
     "popularity": 6
    },
    "odds": 7.4,
+   "popularity": 5
+  },
+  {
+   "race_id": "202612053230150110",
+   "results_key": "202612053230150110",
+   "venue": "佐賀",
+   "race_no": 10,
+   "post_time": "19:35",
+   "number": 2,
+   "name": "リヴァイデント",
+   "types": [
+    "aitop"
+   ],
+   "odds": 9.7,
    "popularity": 5
   },
   {
@@ -4185,6 +4227,20 @@
    "popularity": 9
   },
   {
+   "race_id": "202612053129110311",
+   "results_key": "202612053129110311",
+   "venue": "高知",
+   "race_no": 11,
+   "post_time": "20:20",
+   "number": 7,
+   "name": "トサノシュジンコウ",
+   "types": [
+    "aitop"
+   ],
+   "odds": 2.9,
+   "popularity": 2
+  },
+  {
    "race_id": "202612053230150112",
    "results_key": "202612053230150112",
    "venue": "佐賀",
@@ -4204,6 +4260,20 @@
    },
    "odds": 148.0,
    "popularity": 13
+  },
+  {
+   "race_id": "202612053230150112",
+   "results_key": "202612053230150112",
+   "venue": "佐賀",
+   "race_no": 12,
+   "post_time": "20:40",
+   "number": 5,
+   "name": "グラデュエール",
+   "types": [
+    "aitop"
+   ],
+   "odds": 6.7,
+   "popularity": 2
   },
   {
    "race_id": "202612053230150112",
@@ -4267,6 +4337,20 @@
    },
    "odds": 10.9,
    "popularity": 5
+  },
+  {
+   "race_id": "202612053129110312",
+   "results_key": "202612053129110312",
+   "venue": "高知",
+   "race_no": 12,
+   "post_time": "20:50",
+   "number": 12,
+   "name": "ウォーターレモン",
+   "types": [
+    "aitop"
+   ],
+   "odds": 6.1,
+   "popularity": 2
   }
  ]
 }
