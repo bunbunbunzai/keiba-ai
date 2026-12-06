@@ -1,6 +1,6 @@
 {
  "date": "20261206",
- "updated": "2026-12-06 14:10",
+ "updated": "2026-12-06 14:15",
  "bias": {
   "中山ダ": {
    "judgement": "フラット・外",
@@ -74,17 +74,18 @@
    "horses": 10
   },
   "阪神芝": {
-   "judgement": "先行有利・外",
+   "judgement": "先行有利",
    "confidence": "中",
    "races": [
     3,
     4,
-    5
+    5,
+    9
    ],
    "front_share": 1.0,
-   "inner_share": 0.17,
+   "inner_share": 0.25,
    "outer_share": 0.5,
-   "horses": 6
+   "horses": 8
   }
  }
 }
