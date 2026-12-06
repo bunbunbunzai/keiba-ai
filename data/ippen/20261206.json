@@ -1,6 +1,6 @@
 {
  "date": "20261206",
- "updated": "2026-12-06 10:47",
+ "updated": "2026-12-06 12:30",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -891,6 +891,20 @@
    "popularity": 14
   },
   {
+   "race_id": "jra_20261206_中京_07",
+   "results_key": "jra_07_07",
+   "venue": "中京",
+   "race_no": 7,
+   "post_time": "13:20",
+   "number": 16,
+   "name": "ムーンライトダイヤ",
+   "types": [
+    "aitop"
+   ],
+   "odds": 8.0,
+   "popularity": 4
+  },
+  {
    "race_id": "jra_20261206_阪神_08",
    "results_key": "jra_09_08",
    "venue": "阪神",
@@ -1098,8 +1112,8 @@
     "field": 8,
     "popularity": 5
    },
-   "odds": null,
-   "popularity": null
+   "odds": 8.5,
+   "popularity": 5
   },
   {
    "race_id": "202612060304180301",
@@ -1140,8 +1154,8 @@
     "field": 8,
     "popularity": 4
    },
-   "odds": null,
-   "popularity": null
+   "odds": 3.7,
+   "popularity": 1
   },
   {
    "race_id": "jra_20261206_阪神_09",
@@ -2410,6 +2424,20 @@
    "venue": "阪神",
    "race_no": 12,
    "post_time": "16:01",
+   "number": 11,
+   "name": "ネッタイヤライ",
+   "types": [
+    "aitop"
+   ],
+   "odds": 6.4,
+   "popularity": 3
+  },
+  {
+   "race_id": "jra_20261206_阪神_12",
+   "results_key": "jra_09_12",
+   "venue": "阪神",
+   "race_no": 12,
+   "post_time": "16:01",
    "number": 16,
    "name": "タナスーペルノーバ",
    "types": [
@@ -3225,6 +3253,20 @@
    },
    "odds": null,
    "popularity": null
+  },
+  {
+   "race_id": "202612063129110409",
+   "results_key": "202612063129110409",
+   "venue": "高知",
+   "race_no": 9,
+   "post_time": "19:20",
+   "number": 7,
+   "name": "エクセスリターン",
+   "types": [
+    "aitop"
+   ],
+   "odds": 7.5,
+   "popularity": 2
   },
   {
    "race_id": "202612060304180311",
