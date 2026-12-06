@@ -1,0 +1,274 @@
+{
+ "slug": "asahi-hai-fs",
+ "date": "20261220",
+ "name": "朝日杯フューチュリティステークス",
+ "grade": "G1",
+ "venue": "阪神",
+ "course": "芝1600m",
+ "kind": "nominations",
+ "n": 19,
+ "asof": "2026-12-06",
+ "generated": "2026-12-06 21:16",
+ "hash": "73265924a2429559",
+ "model": "claude-opus-5-5",
+ "summary": "デイリー2Sを含めて3戦3勝、阪神芝1600mでも勝っているブラッドバローズを中心に見る。京王杯2歳Sを勝って3戦3勝のブルージェイ、新潟2歳Sを勝って2戦2勝のレッチュベルクが続き、重賞2着のある馬たちが差のない形で追う構図である。",
+ "marks": {
+  "◎": "ブラッドバローズ",
+  "〇": "ブルージェイ",
+  "▲": "レッチュベルク",
+  "△": [
+   "シェフザーデ",
+   "サトノハクマイ",
+   "トウシンマジック"
+  ]
+ },
+ "horses": [
+  {
+   "name": "イッペイ",
+   "axes": {
+    "ability": 4,
+    "human": 3,
+    "aptitude": 3,
+    "pace": 3,
+    "condition": 3
+   },
+   "score": 31,
+   "win_pct": 5,
+   "comment": "前走は萩ステークスを4番人気で勝った。近5走は1800m以上が中心で、マイルへの対応がカギになる。"
+  },
+  {
+   "name": "カレンハウ",
+   "axes": {
+    "ability": 3,
+    "human": 3,
+    "aptitude": 2,
+    "pace": 3,
+    "condition": 3
+   },
+   "score": 26,
+   "win_pct": null,
+   "comment": "前走は7頭立ての秋明菊賞で1着。近5走は1400m以下ばかりで、1600mへの距離延長が課題である。"
+  },
+  {
+   "name": "サトノハクマイ",
+   "axes": {
+    "ability": 4,
+    "human": 3,
+    "aptitude": 4,
+    "pace": 3,
+    "condition": 3
+   },
+   "score": 32,
+   "win_pct": 8,
+   "comment": "サウジRCで6番人気ながら2着に入った。芝1600mでは1着と2着で、今回と同じ距離で安定している。"
+  },
+  {
+   "name": "シェフザーデ",
+   "axes": {
+    "ability": 4,
+    "human": 3,
+    "aptitude": 4,
+    "pace": 3,
+    "condition": 3
+   },
+   "score": 32,
+   "win_pct": 9,
+   "comment": "デイリー2Sは1番人気で2着だった。2戦とも連対しており、マイル重賞でも上位を狙える力がある。"
+  },
+  {
+   "name": "ティフォシ",
+   "axes": {
+    "ability": 2,
+    "human": 3,
+    "aptitude": 3,
+    "pace": 3,
+    "condition": 3
+   },
+   "score": 23,
+   "win_pct": null,
+   "comment": "前走の東スポ2歳Sは11番人気で9着だった。重賞の相手では力の差があり、上積みが必要である。"
+  },
+  {
+   "name": "ディープリメンバー",
+   "axes": {
+    "ability": 3,
+    "human": 3,
+    "aptitude": 3,
+    "pace": 3,
+    "condition": 3
+   },
+   "score": 27,
+   "win_pct": null,
+   "comment": "新馬2着の後、芝1800mの未勝利戦を1番人気で勝った。重賞を走ったことがなく、相手が一気に強くなる。"
+  },
+  {
+   "name": "トウシンマジック",
+   "axes": {
+    "ability": 4,
+    "human": 3,
+    "aptitude": 4,
+    "pace": 3,
+    "condition": 3
+   },
+   "score": 32,
+   "win_pct": 6,
+   "comment": "新潟2歳Sで2着に入った。8月以来の出走になるが、芝1600mでは1着と2着で、距離は合っている。"
+  },
+  {
+   "name": "ニシノフランケン",
+   "axes": {
+    "ability": 2,
+    "human": 3,
+    "aptitude": 2,
+    "pace": 3,
+    "condition": 3
+   },
+   "score": 22,
+   "win_pct": null,
+   "comment": "近2走は芝2000mで4着と5着。勝ち切れないレースが続いており、マイルへの距離短縮も課題になる。"
+  },
+  {
+   "name": "フィリオソラーレ",
+   "axes": {
+    "ability": 3,
+    "human": 4,
+    "aptitude": 4,
+    "pace": 3,
+    "condition": 3
+   },
+   "score": 30,
+   "win_pct": 5,
+   "comment": "サウジRCは1番人気で3着だった。東京の芝1600mで新馬勝ちがあり、巻き返す余地はある。"
+  },
+  {
+   "name": "ブラッドバローズ",
+   "axes": {
+    "ability": 5,
+    "human": 4,
+    "aptitude": 5,
+    "pace": 3,
+    "condition": 3
+   },
+   "score": 39,
+   "win_pct": 22,
+   "comment": "デイリー2Sを含めて3戦3勝。阪神の芝1600mでも2勝しており、能力と条件の両面で最上位である。"
+  },
+  {
+   "name": "ブルージェイ",
+   "axes": {
+    "ability": 5,
+    "human": 3,
+    "aptitude": 4,
+    "pace": 3,
+    "condition": 3
+   },
+   "score": 36,
+   "win_pct": 18,
+   "comment": "京王杯2歳Sを1番人気で勝ち、3戦3勝。近走は1500m以下だが、地力の高さは上位である。"
+  },
+  {
+   "name": "ブレイクソロ",
+   "axes": {
+    "ability": 3,
+    "human": 3,
+    "aptitude": 4,
+    "pace": 3,
+    "condition": 3
+   },
+   "score": 28,
+   "win_pct": null,
+   "comment": "前走はベゴニア賞で7番人気ながら2着。東京の芝1600mで結果を出しているが、重賞はまだ走っていない。"
+  },
+  {
+   "name": "ホウキフジ",
+   "axes": {
+    "ability": 1,
+    "human": 3,
+    "aptitude": 3,
+    "pace": 3,
+    "condition": 3
+   },
+   "score": 19,
+   "win_pct": null,
+   "comment": "新馬戦は2番人気で18頭中15着だった。まだ勝っておらず、今回は相手がかなり強い。"
+  },
+  {
+   "name": "ボーデコール",
+   "axes": {
+    "ability": 3,
+    "human": 3,
+    "aptitude": 3,
+    "pace": 3,
+    "condition": 3
+   },
+   "score": 27,
+   "win_pct": null,
+   "comment": "芝1400mで2戦2勝と負けていない。重賞を走ったことがなく、1600mへの距離延長がポイントになる。"
+  },
+  {
+   "name": "ラスゲアード",
+   "axes": {
+    "ability": 3,
+    "human": 3,
+    "aptitude": 4,
+    "pace": 3,
+    "condition": 3
+   },
+   "score": 28,
+   "win_pct": null,
+   "comment": "京都の芝1600mで17頭立ての新馬戦を1番人気で勝った。重賞の相手にどこまで通用するかが焦点である。"
+  },
+  {
+   "name": "レゾルーティオ",
+   "axes": {
+    "ability": 2,
+    "human": 3,
+    "aptitude": 3,
+    "pace": 3,
+    "condition": 3
+   },
+   "score": 23,
+   "win_pct": null,
+   "comment": "7月の未勝利戦以来の出走になる。重賞を走ったことがなく、相手が強くなる点は厳しい。"
+  },
+  {
+   "name": "レッチュベルク",
+   "axes": {
+    "ability": 4,
+    "human": 3,
+    "aptitude": 4,
+    "pace": 3,
+    "condition": 3
+   },
+   "score": 32,
+   "win_pct": 12,
+   "comment": "新潟2歳Sを1番人気で勝ち、芝1600mで2戦2勝。8月以来でも上位候補である。"
+  },
+  {
+   "name": "レッドレヴェリー",
+   "axes": {
+    "ability": 2,
+    "human": 3,
+    "aptitude": 1,
+    "pace": 3,
+    "condition": 3
+   },
+   "score": 21,
+   "win_pct": null,
+   "comment": "近3走はダートを走っている。芝は新馬戦の7着だけで、芝のG1では苦しい。"
+  },
+  {
+   "name": "ロンドンガーズ",
+   "axes": {
+    "ability": 2,
+    "human": 3,
+    "aptitude": 2,
+    "pace": 3,
+    "condition": 3
+   },
+   "score": 22,
+   "win_pct": null,
+   "comment": "前走は京王杯2歳Sで8着（4番人気）。"
+  }
+ ]
+}
