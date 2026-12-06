@@ -1,9 +1,9 @@
 {
  "date": "20261206",
- "updated": "2026-12-06 09:51",
+ "updated": "2026-12-06 10:01",
  "races_total": 23,
- "races_scored": 1,
- "stake": 100,
+ "races_scored": 2,
+ "stake": 200,
  "return": 0,
  "roi": 0.0,
  "hit_races": 0,
@@ -44,7 +44,36 @@
   },
   {
    "race_id": "jra_20261206_中山_01",
-   "status": "結果未取得"
+   "confidence": "B",
+   "honmei": 10,
+   "honmei_finish": null,
+   "top3": [
+    12,
+    16,
+    7
+   ],
+   "stake": 100,
+   "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     12
+    ],
+    [
+     2,
+     16
+    ],
+    [
+     3,
+     7
+    ]
+   ],
+   "roi": 0.0,
+   "hits": [],
+   "voided": false
   },
   {
    "race_id": "jra_20261206_中山_02",
