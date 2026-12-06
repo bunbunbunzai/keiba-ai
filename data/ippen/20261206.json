@@ -1,6 +1,6 @@
 {
  "date": "20261206",
- "updated": "2026-12-06 15:11",
+ "updated": "2026-12-06 15:17",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -2381,7 +2381,7 @@
     "field": 12,
     "popularity": 5
    },
-   "odds": 20.5,
+   "odds": 17.4,
    "popularity": 9
   },
   {
@@ -2402,8 +2402,8 @@
     "field": 11,
     "popularity": 11
    },
-   "odds": 8.9,
-   "popularity": 5
+   "odds": 9.1,
+   "popularity": 6
   },
   {
    "race_id": "jra_20261206_阪神_12",
@@ -2766,6 +2766,20 @@
    "venue": "帯広ば",
    "race_no": 6,
    "post_time": "16:45",
+   "number": 5,
+   "name": "ロキノクラン",
+   "types": [
+    "aitop"
+   ],
+   "odds": 25.2,
+   "popularity": 10
+  },
+  {
+   "race_id": "202612060304180306",
+   "results_key": "202612060304180306",
+   "venue": "帯広ば",
+   "race_no": 6,
+   "post_time": "16:45",
    "number": 10,
    "name": "ダリア",
    "types": [
@@ -2778,8 +2792,8 @@
     "field": 10,
     "popularity": 9
    },
-   "odds": null,
-   "popularity": null
+   "odds": 12.6,
+   "popularity": 7
   },
   {
    "race_id": "202612063230150204",

@@ -2,7 +2,7 @@
  "source": "rakuten",
  "date": "20261206",
  "race_id": "202612063129110401",
- "tries": 3,
+ "tries": 4,
  "payouts": {
   "単勝": [
    {
@@ -69,5 +69,127 @@
    }
   ]
  },
- "rows": []
+ "rows": [
+  {
+   "finish": "1",
+   "frame": 5,
+   "number": 5,
+   "name": "ラクホマレ",
+   "time": "1:24.4",
+   "margin": "",
+   "pos4": 1,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "2",
+   "frame": 1,
+   "number": 1,
+   "name": "ロイガヴェーグル",
+   "time": "1:25.0",
+   "margin": "３",
+   "pos4": 1,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "3",
+   "frame": 2,
+   "number": 2,
+   "name": "ヴァリアントマーチ",
+   "time": "1:25.9",
+   "margin": "４",
+   "pos4": 4,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "4",
+   "frame": 6,
+   "number": 7,
+   "name": "ヴォーゲ",
+   "time": "1:26.2",
+   "margin": "１ １／２",
+   "pos4": 1,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "5",
+   "frame": 7,
+   "number": 9,
+   "name": "ショービット",
+   "time": "1:26.8",
+   "margin": "３",
+   "pos4": 4,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "6",
+   "frame": 6,
+   "number": 6,
+   "name": "ソルトダイヤモンド",
+   "time": "1:27.3",
+   "margin": "２ １／２",
+   "pos4": 8,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "7",
+   "frame": 3,
+   "number": 3,
+   "name": "アカリボーイ",
+   "time": "1:27.4",
+   "margin": "１／２",
+   "pos4": 6,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "8",
+   "frame": 8,
+   "number": 11,
+   "name": "キンデアポチャン",
+   "time": "1:27.6",
+   "margin": "３／４",
+   "pos4": 9,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "9",
+   "frame": 8,
+   "number": 10,
+   "name": "ジーティーホクサイ",
+   "time": "1:27.6",
+   "margin": "クビ",
+   "pos4": 9,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "10",
+   "frame": 7,
+   "number": 8,
+   "name": "ソシテアイサレテ",
+   "time": "1:28.0",
+   "margin": "２",
+   "pos4": 6,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "11",
+   "frame": 4,
+   "number": 4,
+   "name": "オリエンタルナイト",
+   "time": "1:28.8",
+   "margin": "４",
+   "pos4": 11,
+   "last3f": null,
+   "popularity": null
+  }
+ ]
 }
