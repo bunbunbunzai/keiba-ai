@@ -1,0 +1,138 @@
+{
+ "rows": [
+  {
+   "finish": "1",
+   "number": 5,
+   "name": "トウカイエルデ",
+   "time": "1:21.2",
+   "margin": "",
+   "corners": "",
+   "last3f": null,
+   "popularity": 10
+  },
+  {
+   "finish": "2",
+   "number": 16,
+   "name": "タナスーペルノーバ",
+   "time": "",
+   "margin": "３／４",
+   "corners": "",
+   "last3f": null,
+   "popularity": 9
+  },
+  {
+   "finish": "3",
+   "number": 6,
+   "name": "ワインクーラー",
+   "time": "",
+   "margin": "クビ",
+   "corners": "",
+   "last3f": null,
+   "popularity": 8
+  },
+  {
+   "finish": "4",
+   "number": 3,
+   "name": "サディーク",
+   "time": "",
+   "margin": "クビ",
+   "corners": "",
+   "last3f": null,
+   "popularity": 5
+  },
+  {
+   "finish": "5",
+   "number": 11,
+   "name": "ネッタイヤライ",
+   "time": "",
+   "margin": "ハナ",
+   "corners": "",
+   "last3f": null,
+   "popularity": 2
+  }
+ ],
+ "payouts": {
+  "単勝": [
+   {
+    "combo": "5",
+    "yen": 2270,
+    "pop": 10
+   }
+  ],
+  "複勝": [
+   {
+    "combo": "5",
+    "yen": 590,
+    "pop": 10
+   },
+   {
+    "combo": "16",
+    "yen": 780,
+    "pop": 11
+   },
+   {
+    "combo": "6",
+    "yen": 460,
+    "pop": 7
+   }
+  ],
+  "枠連": [
+   {
+    "combo": "3-8",
+    "yen": 3250,
+    "pop": 14
+   }
+  ],
+  "ワイド": [
+   {
+    "combo": "5-16",
+    "yen": 5280,
+    "pop": 52
+   },
+   {
+    "combo": "5-6",
+    "yen": 2750,
+    "pop": 31
+   },
+   {
+    "combo": "6-16",
+    "yen": 5890,
+    "pop": 55
+   }
+  ],
+  "馬連": [
+   {
+    "combo": "5-16",
+    "yen": 22370,
+    "pop": 55
+   }
+  ],
+  "馬単": [
+   {
+    "combo": "5-16",
+    "yen": 55770,
+    "pop": 116
+   }
+  ],
+  "3連複": [
+   {
+    "combo": "5-6-16",
+    "yen": 94550,
+    "pop": 203
+   }
+  ],
+  "3連単": [
+   {
+    "combo": "5-16-6",
+    "yen": 724310,
+    "pop": 1277
+   }
+  ]
+ },
+ "source": "jra",
+ "date": "20261206",
+ "venue_code": "09",
+ "race_no": 12,
+ "url": "/JRADB/accessS.html?CNAME=pw01sde0109202605021220261206/FF",
+ "title": "レース結果 JRA"
+}

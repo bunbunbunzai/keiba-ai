@@ -1,6 +1,6 @@
 {
  "date": "20261206",
- "updated": "2026-12-06 16:13",
+ "updated": "2026-12-06 16:19",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -2771,8 +2771,8 @@
    "types": [
     "aitop"
    ],
-   "odds": 32.8,
-   "popularity": 10
+   "odds": 14.3,
+   "popularity": 9
   },
   {
    "race_id": "202612060304180306",
@@ -2792,8 +2792,8 @@
     "field": 10,
     "popularity": 9
    },
-   "odds": 16.4,
-   "popularity": 7
+   "odds": 9.9,
+   "popularity": 6
   },
   {
    "race_id": "202612063230150204",
@@ -2890,7 +2890,7 @@
     "field": 11,
     "popularity": 10
    },
-   "odds": 55.5,
+   "odds": 72.2,
    "popularity": 12
   },
   {
@@ -2911,8 +2911,8 @@
     "field": 10,
     "popularity": 9
    },
-   "odds": 31.7,
-   "popularity": 8
+   "odds": 40.8,
+   "popularity": 10
   },
   {
    "race_id": "202612063129110405",
@@ -2932,8 +2932,8 @@
     "field": 11,
     "popularity": 8
    },
-   "odds": 24.6,
-   "popularity": 5
+   "odds": 27.6,
+   "popularity": 6
   },
   {
    "race_id": "202612063129110405",
@@ -2953,7 +2953,7 @@
     "field": 16,
     "popularity": 4
    },
-   "odds": 1.9,
+   "odds": 2.4,
    "popularity": 1
   },
   {
@@ -2965,7 +2965,9 @@
    "number": 10,
    "name": "マゴ",
    "types": [
-    "rebound"
+    "rebound",
+    "letdown",
+    "aitop"
    ],
    "gap_days": 7,
    "last": {
@@ -2974,7 +2976,21 @@
     "field": 9,
     "popularity": 3
    },
-   "odds": 6.4,
+   "odds": 6.8,
+   "popularity": 4
+  },
+  {
+   "race_id": "202612063230150205",
+   "results_key": "202612063230150205",
+   "venue": "佐賀",
+   "race_no": 5,
+   "post_time": "17:30",
+   "number": 4,
+   "name": "タマモマリアージュ",
+   "types": [
+    "aitop"
+   ],
+   "odds": 4.4,
    "popularity": 3
   },
   {
@@ -2995,7 +3011,7 @@
     "field": 11,
     "popularity": 3
    },
-   "odds": 15.2,
+   "odds": 19.0,
    "popularity": 6
   },
   {
@@ -3016,7 +3032,7 @@
     "field": 11,
     "popularity": 6
    },
-   "odds": 14.5,
+   "odds": 18.2,
    "popularity": 5
   },
   {
@@ -3037,7 +3053,7 @@
     "field": 11,
     "popularity": 8
    },
-   "odds": 20.3,
+   "odds": 26.2,
    "popularity": 9
   },
   {
