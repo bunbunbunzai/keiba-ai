@@ -1,0 +1,138 @@
+{
+ "rows": [
+  {
+   "finish": "1",
+   "number": 11,
+   "name": "ミッキーファイト",
+   "time": "1:50.0",
+   "margin": "",
+   "corners": "",
+   "last3f": null,
+   "popularity": 1
+  },
+  {
+   "finish": "2",
+   "number": 12,
+   "name": "ウィルソンテソーロ",
+   "time": "",
+   "margin": "アタマ",
+   "corners": "",
+   "last3f": null,
+   "popularity": 4
+  },
+  {
+   "finish": "3",
+   "number": 4,
+   "name": "パイロマンサー",
+   "time": "",
+   "margin": "ハナ",
+   "corners": "",
+   "last3f": null,
+   "popularity": 7
+  },
+  {
+   "finish": "4",
+   "number": 7,
+   "name": "ラムジェット",
+   "time": "",
+   "margin": "１ 1/2",
+   "corners": "",
+   "last3f": null,
+   "popularity": 10
+  },
+  {
+   "finish": "5",
+   "number": 10,
+   "name": "ロードクロンヌ",
+   "time": "",
+   "margin": "ハナ",
+   "corners": "",
+   "last3f": null,
+   "popularity": 5
+  }
+ ],
+ "payouts": {
+  "単勝": [
+   {
+    "combo": "11",
+    "yen": 190,
+    "pop": 1
+   }
+  ],
+  "複勝": [
+   {
+    "combo": "11",
+    "yen": 120,
+    "pop": 1
+   },
+   {
+    "combo": "12",
+    "yen": 200,
+    "pop": 3
+   },
+   {
+    "combo": "4",
+    "yen": 410,
+    "pop": 7
+   }
+  ],
+  "枠連": [
+   {
+    "combo": "6-6",
+    "yen": 740,
+    "pop": 3
+   }
+  ],
+  "ワイド": [
+   {
+    "combo": "11-12",
+    "yen": 320,
+    "pop": 2
+   },
+   {
+    "combo": "4-11",
+    "yen": 860,
+    "pop": 7
+   },
+   {
+    "combo": "4-12",
+    "yen": 2280,
+    "pop": 23
+   }
+  ],
+  "馬連": [
+   {
+    "combo": "11-12",
+    "yen": 750,
+    "pop": 3
+   }
+  ],
+  "馬単": [
+   {
+    "combo": "11-12",
+    "yen": 940,
+    "pop": 2
+   }
+  ],
+  "3連複": [
+   {
+    "combo": "4-11-12",
+    "yen": 4820,
+    "pop": 12
+   }
+  ],
+  "3連単": [
+   {
+    "combo": "11-12-4",
+    "yen": 12240,
+    "pop": 25
+   }
+  ]
+ },
+ "source": "jra",
+ "date": "20261206",
+ "venue_code": "07",
+ "race_no": 11,
+ "url": "/JRADB/accessS.html?CNAME=pw01sde0107202604021120261206/85",
+ "title": "レース結果 JRA"
+}
