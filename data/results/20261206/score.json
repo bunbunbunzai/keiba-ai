@@ -1,11 +1,11 @@
 {
  "date": "20261206",
- "updated": "2026-12-06 16:48",
+ "updated": "2026-12-06 16:57",
  "races_total": 71,
- "races_scored": 47,
- "stake": 4100,
+ "races_scored": 48,
+ "stake": 4200,
  "return": 2820,
- "roi": 68.8,
+ "roi": 67.1,
  "hit_races": 21,
  "honmei_win": 9,
  "honmei_top3": 26,
@@ -193,7 +193,7 @@
    "placings": [],
    "roi": 0.0,
    "hits": [],
-   "voided": true
+   "voided": false
   },
   {
    "race_id": "202612060304180307",
@@ -278,7 +278,7 @@
   {
    "race_id": "202612060304180312",
    "confidence": "C",
-   "honmei": 7,
+   "honmei": 8,
    "honmei_finish": null,
    "top3": [],
    "stake": 100,
@@ -474,7 +474,7 @@
   },
   {
    "race_id": "202612063129110409",
-   "confidence": "B",
+   "confidence": "C",
    "honmei": 4,
    "honmei_finish": null,
    "top3": [],
@@ -491,7 +491,7 @@
   {
    "race_id": "202612063129110410",
    "confidence": "C",
-   "honmei": 7,
+   "honmei": 5,
    "honmei_finish": null,
    "top3": [],
    "stake": 100,
@@ -506,8 +506,8 @@
   },
   {
    "race_id": "202612063129110411",
-   "confidence": "B",
-   "honmei": 10,
+   "confidence": "C",
+   "honmei": 11,
    "honmei_finish": null,
    "top3": [],
    "stake": 100,
@@ -523,7 +523,7 @@
   {
    "race_id": "202612063129110412",
    "confidence": "C",
-   "honmei": 3,
+   "honmei": 9,
    "honmei_finish": null,
    "top3": [],
    "stake": 100,
@@ -689,8 +689,8 @@
   },
   {
    "race_id": "202612063230150207",
-   "confidence": "B",
-   "honmei": 1,
+   "confidence": "A",
+   "honmei": 5,
    "honmei_finish": null,
    "top3": [],
    "stake": 100,
@@ -705,7 +705,7 @@
   },
   {
    "race_id": "202612063230150208",
-   "confidence": "B",
+   "confidence": "C",
    "honmei": 6,
    "honmei_finish": null,
    "top3": [],
@@ -757,13 +757,13 @@
    "honmei": 9,
    "honmei_finish": null,
    "top3": [],
-   "stake": 100,
+   "stake": 0,
    "return": 0,
    "hit_return": 0,
    "refund": 0,
    "hit_count": 0,
    "placings": [],
-   "roi": 0.0,
+   "roi": null,
    "hits": [],
    "voided": true
   },
