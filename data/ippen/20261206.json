@@ -1,6 +1,6 @@
 {
  "date": "20261206",
- "updated": "2026-12-06 15:26",
+ "updated": "2026-12-06 15:31",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -2813,8 +2813,64 @@
     "field": 9,
     "popularity": 7
    },
-   "odds": null,
-   "popularity": null
+   "odds": 41.7,
+   "popularity": 5
+  },
+  {
+   "race_id": "202612063230150204",
+   "results_key": "202612063230150204",
+   "venue": "佐賀",
+   "race_no": 4,
+   "post_time": "16:55",
+   "number": 4,
+   "name": "ユイノササヤキ",
+   "types": [
+    "aitop"
+   ],
+   "odds": 9.3,
+   "popularity": 2
+  },
+  {
+   "race_id": "202612063230150204",
+   "results_key": "202612063230150204",
+   "venue": "佐賀",
+   "race_no": 4,
+   "post_time": "16:55",
+   "number": 6,
+   "name": "アラバンサ",
+   "types": [
+    "letdown"
+   ],
+   "gap_days": 13,
+   "last": {
+    "date": "2026-11-23",
+    "finish": 6,
+    "field": 9,
+    "popularity": 1
+   },
+   "odds": 27.8,
+   "popularity": 4
+  },
+  {
+   "race_id": "202612063230150204",
+   "results_key": "202612063230150204",
+   "venue": "佐賀",
+   "race_no": 4,
+   "post_time": "16:55",
+   "number": 7,
+   "name": "セルリアンドロップ",
+   "types": [
+    "letdown"
+   ],
+   "gap_days": 13,
+   "last": {
+    "date": "2026-11-23",
+    "finish": 9,
+    "field": 9,
+    "popularity": 3
+   },
+   "odds": 54.0,
+   "popularity": 6
   },
   {
    "race_id": "202612063129110405",

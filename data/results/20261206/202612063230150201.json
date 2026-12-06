@@ -2,7 +2,155 @@
  "source": "rakuten",
  "date": "20261206",
  "race_id": "202612063230150201",
- "tries": 2,
- "payouts": {},
- "rows": []
+ "tries": 3,
+ "payouts": {
+  "単勝": [
+   {
+    "combo": "6",
+    "yen": 470
+   }
+  ],
+  "馬単": [
+   {
+    "combo": "6-7",
+    "yen": 3660
+   }
+  ],
+  "複勝": [
+   {
+    "combo": "6",
+    "yen": 190
+   },
+   {
+    "combo": "7",
+    "yen": 330
+   },
+   {
+    "combo": "8",
+    "yen": 140
+   }
+  ],
+  "ワイド": [
+   {
+    "combo": "6-7",
+    "yen": 520
+   },
+   {
+    "combo": "6-8",
+    "yen": 230
+   },
+   {
+    "combo": "7-8",
+    "yen": 230
+   }
+  ],
+  "3連複": [
+   {
+    "combo": "6-7-8",
+    "yen": 640
+   }
+  ],
+  "3連単": [
+   {
+    "combo": "6-7-8",
+    "yen": 7300
+   }
+  ],
+  "馬連": [
+   {
+    "combo": "6-7",
+    "yen": 1670
+   }
+  ]
+ },
+ "rows": [
+  {
+   "finish": "1",
+   "frame": 6,
+   "number": 6,
+   "name": "ダイメイサンシ",
+   "time": "1:23.8",
+   "margin": "",
+   "pos4": null,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "2",
+   "frame": 7,
+   "number": 7,
+   "name": "クラーケン",
+   "time": "1:23.9",
+   "margin": "クビ",
+   "pos4": null,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "3",
+   "frame": 8,
+   "number": 8,
+   "name": "イケビーノ",
+   "time": "1:24.4",
+   "margin": "２ １／２",
+   "pos4": null,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "4",
+   "frame": 1,
+   "number": 1,
+   "name": "ハクアイファミリー",
+   "time": "1:25.0",
+   "margin": "３",
+   "pos4": null,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "5",
+   "frame": 4,
+   "number": 4,
+   "name": "エスケンスナイパー",
+   "time": "1:25.1",
+   "margin": "１／２",
+   "pos4": null,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "6",
+   "frame": 5,
+   "number": 5,
+   "name": "ダバイホーオー",
+   "time": "1:25.3",
+   "margin": "１ １／４",
+   "pos4": null,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "7",
+   "frame": 2,
+   "number": 2,
+   "name": "ダバイスピーディ",
+   "time": "1:25.4",
+   "margin": "クビ",
+   "pos4": null,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "8",
+   "frame": 3,
+   "number": 3,
+   "name": "グランディオーソ",
+   "time": "1:26.5",
+   "margin": "６",
+   "pos4": null,
+   "last3f": null,
+   "popularity": null
+  }
+ ]
 }
