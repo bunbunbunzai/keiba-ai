@@ -31,9 +31,9 @@ def serve(root: Path) -> tuple[http.server.ThreadingHTTPServer, str]:
     return srv, f"http://127.0.0.1:{srv.server_address[1]}"
 
 
-def open_at(browser, url: str, when: datetime | None = None, built: datetime | None = None):
-    """url を開く。when でブラウザの時計を止め、built でページを作った時刻（body の data-built）を差し替える。"""
-    ctx = browser.new_context(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
+def open_at(browser, url: str, when: datetime | None = None, built: datetime | None = None, width: int = 390):
+    """url を開く。when でブラウザの時計を止め、built でページを作った時刻（body の data-built）を差し替える。width は画面の幅。"""
+    ctx = browser.new_context(viewport={"width": width, "height": 844}, is_mobile=True, has_touch=True)
     pg = ctx.new_page()
 
     def route(r):
@@ -366,8 +366,30 @@ def check_cancelled_today(browser, base: str, site: Path) -> list[str]:
     return out
 
 
+def check_podium_table_fits(browser, base: str, site: Path) -> list[str]:
+    """スマホの幅（375）で、「過去の結果」の最初の表（年・1着・2着・3着）が横にはみ出さない。"""
+    pages = sorted(site.glob("column/*-kako-kekka/index.html"))
+    if not pages:
+        return ["「過去の結果」の記事が無い"]
+    out = []
+    for f in dict.fromkeys([pages[0], pages[-1]] + [x for x in pages if x.parent.name == "tokyo-daishoten-kako-kekka"]):
+        rel = "/" + str(f.parent.relative_to(site)) + "/"
+        ctx, pg, errs = open_at(browser, base + rel, width=375)
+        v = pg.evaluate("""(() => { const s = document.querySelector('article .scroll'), t = s && s.querySelector('table');
+            return s ? {sw: s.scrollWidth, cw: s.clientWidth, cls: t.className, th: [].map.call(t.querySelectorAll('th'), e => e.textContent)} : null; })()""")
+        if not v or v["th"] != ["年", "1着", "2着", "3着"]:
+            out.append(f"{rel}：最初の表が「年・1着・2着・3着」ではない：{v}")
+        elif v["sw"] > v["cw"] + 1:
+            out.append(f"{rel}：最初の表が横にはみ出している（表 {v['sw']}px・画面 {v['cw']}px）")
+        if errs:
+            out.append(f"{rel}：スクリプトのエラー：{errs[:2]}")
+        ctx.close()
+    return out
+
+
 CHECKS = [check_race_toc, check_stale_notice, check_rollover, check_tensu_tool, check_odds_tool,
-          check_ev_tool, check_tax_tool, check_shushi_tool, check_sim_tool, check_cancelled_today]
+          check_ev_tool, check_tax_tool, check_shushi_tool, check_sim_tool, check_cancelled_today,
+          check_podium_table_fits]
 
 
 def main() -> int:

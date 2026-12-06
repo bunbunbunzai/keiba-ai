@@ -306,6 +306,18 @@ def inline(s: str) -> str:
     return s
 
 
+PODIUM_HEAD = ["年", "1着", "2着", "3着"]
+
+
+def table_class(head: list[str]) -> str:
+    """記事の表に付ける class。yr：最初の列が「年」の表（1列目は4文字なので、幅を詰める。ふつうの表は1列目を広く取っている）。
+    fit：「年・1着・2着・3着」の表。スマホでは折り返して横幅に収める（横に流すと 2着・3着 が画面の外になり、
+    いちばん読まれている「過去の結果」の記事の最初の画面で見えなかった。2026-12-07）。"""
+    if not head or head[0] != "年":
+        return ""
+    return "yr fit" if head == PODIUM_HEAD else "yr"
+
+
 def render(text: str, tables: dict) -> str:
     text = re.sub(r"<!--.*?-->", "", text, flags=re.S)
     out, para, lst, ltype, tbl = [], [], [], None, []
@@ -319,7 +331,8 @@ def render(text: str, tables: dict) -> str:
         if tbl:
             cells = [[c.strip() for c in r.strip().strip("|").split("|")] for r in tbl if not re.fullmatch(r"\|?[\s:\-|]+\|?", r.strip())]
             head, body = cells[0], cells[1:]
-            out.append("<div class='scroll'><table><thead><tr>" + "".join(f"<th>{inline(c)}</th>" for c in head) + "</tr></thead><tbody>"
+            cls = table_class(head)
+            out.append(f"<div class='scroll'><table{f' class={chr(39)}{cls}{chr(39)}' if cls else ''}><thead><tr>" + "".join(f"<th>{inline(c)}</th>" for c in head) + "</tr></thead><tbody>"
                        + "".join("<tr>" + "".join(f"<td>{inline(c)}</td>" for c in r) + "</tr>" for r in body) + "</tbody></table></div>")
         para, lst, ltype, tbl = [], [], None, []
 

@@ -515,10 +515,42 @@ def check_legacy_html(site: Path) -> list[str]:
     return out
 
 
+def check_skip_rows(site: Path) -> list[str]:
+    """skip-row：見送りのレースの行に「見送り」が2つ並んでいない（◎の欄は「買い目なし」、右の印が「見送り」）。"""
+    out = []
+    for f in [site / "index.html"] + day_pages(site)[-3:]:
+        s = f.read_text(encoding="utf-8")
+        bad = [r for r in re.findall(r"<li data-conf='見送り'(?:(?!</li>).)*</li>", s, re.S) if r.count(">見送り<") != 1]
+        if bad:
+            out.append(f"{f.relative_to(site)}：見送りの行 {len(bad)} 件で「見送り」の数が1つではない")
+    return out
+
+
+def check_headline_numbers(site: Path) -> list[str]:
+    """headline：検索結果に出る説明文・題名の回収率が、ページの上の数字（今のルールの回収率）とそろっている。全期間の累計も添えてある。"""
+    out = []
+    top, res = read(site, "index.html"), read(site, "results/index.html")
+    m = re.search(r"今のルール（[^）]*）の回収率は([\d.]+%)", top)  # トップの前文。今のルールのレース数が少ないうちは累計だけなので、出ていなければ見ない
+    if not m:
+        return out
+    now = m.group(1)
+    desc = re.search(r'<meta name="description" content="([^"]*)"', top).group(1)
+    if now not in desc or "全期間の累計" not in desc:
+        out.append(f"トップの説明文に、今のルールの回収率 {now} と全期間の累計がそろっていない：{desc[:70]}")
+    title = re.search(r"<title>(.*?)</title>", res).group(1)
+    if now not in title or "全期間" not in title:
+        out.append(f"成績ページの題名に、今のルールの回収率 {now} と全期間の数字がそろっていない：{title}")
+    line = next((x for x in read(site, "llms.txt").splitlines() if "/results/)" in x), "")  # AI向けの案内（llms.txt）の成績の行
+    if now not in line or "全期間" not in line:
+        out.append(f"llms.txt の成績の行に、今のルールの回収率 {now} と全期間の数字がそろっていない：{line[-60:]}")
+    return out
+
+
 CHECKS = [check_footer_helpline, check_no_webfont, check_race_names, check_gensen_zero_day, check_noindex_sitemap,
           check_sitemap_pages_are_indexable, check_feed, check_build_stats, check_even_badge, check_strategy_baseline,
           check_buy_guide_link, check_win5, check_kekka_pages, check_hub_order, check_top_rollover, check_no_bars,
-          check_internal_links, check_keisan_tools, check_payout_table, check_cancelled_races, check_legacy_html]
+          check_internal_links, check_keisan_tools, check_payout_table, check_cancelled_races, check_legacy_html,
+          check_skip_rows, check_headline_numbers]
 
 
 def main() -> int:

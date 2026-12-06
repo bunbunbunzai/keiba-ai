@@ -1443,7 +1443,8 @@ def race_item(date: str, p: dict) -> str:
         cls, txt = sitekit.result_badge(sc["stake"], sc["return"], roi_txt(sc["stake"], sc["return"]))
         badge = f"<span class='res {cls}'>{esc(txt)}</span>"
     hon = p.get("marks", {}).get("◎")
-    hon_txt = "見送り" if p.get("confidence") == "見送り" else f"◎{hon} {horse_name(p, hon)}"
+    # 見送りの行は、右の印が「見送り」なので、◎の欄は「買い目なし」にする（同じ言葉が2つ並んでいた。2026-12-07）
+    hon_txt = "買い目なし" if p.get("confidence") == "見送り" else f"◎{hon} {horse_name(p, hon)}"
     odds_txt = ""
     if hon is not None and p.get("confidence") != "見送り":
         hh = next((h for h in p["_race"].get("horses", []) or [] if h.get("number") == hon), None)
@@ -1964,6 +1965,30 @@ def baseline_section(by_date: dict) -> str:
             "AIの予想に意味があるかは、まずこの基準を上回れるかで見られる。</p></section>")
 
 
+def roi_phrase(t: dict, tn: dict) -> str:
+    """検索結果の説明文などに出す回収率。ページの上と同じく今のルールの数字を先に書き、全期間の累計も必ず添える
+    （説明文は累計だけ、ページの上は今のルールだけで、同じサイトの数字に見えなかった。2026-12-07）。
+    t：全期間、tn：今のルールになってから（totals の形）。今のルールのレース数が少ないうちは累計だけ。"""
+    if tn["n"] >= RULE_MIN:
+        return f"今のルール（{rule_label()}）の回収率{tn['roi']}・全期間の累計{t['roi']}"
+    return f"累計回収率{t['roi']}"
+
+
+def results_title(t: dict, tn: dict) -> str:
+    """成績ページの題名（サイト名の前まで）。"""
+    if tn["n"] >= RULE_MIN:
+        return f"AI競馬予想の成績・回収率（今のルール{tn['roi']}・全期間{t['roi']}）"
+    return f"AI競馬予想の成績・回収率（{t['n']}レース累計{t['roi']}）"
+
+
+def results_desc(t: dict, tn: dict, asof: str) -> str:
+    """成績ページの説明文。"""
+    if tn["n"] >= RULE_MIN:
+        return (f"AI競馬予想の全成績。{asof}時点で、今のルール（{rule_label()}）は{tn['n']}レース・回収率{tn['roi']}、"
+                f"全期間は{t['n']}レース・累計回収率{t['roi']}。自信度別・場別・日別の回収率。")
+    return f"AI競馬予想の全成績。{asof}時点で{t['n']}レース、累計回収率{t['roi']}、◎勝率{t['win']}。自信度別・場別・日別の回収率。"
+
+
 def results_page(rows: list[dict], venue_of_race: dict) -> str:
     days = sorted({r["date"] for r in rows})
     t = totals(rows)
@@ -1988,8 +2013,8 @@ def results_page(rows: list[dict], venue_of_race: dict) -> str:
           "url": BASE_URL + "/results/", "license": "https://creativecommons.org/licenses/by/4.0/",
           "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv",
                             "contentUrl": BASE_URL + "/data/results_ledger.csv"}]}
-    return page(f"AI競馬予想の成績・回収率（{t['n']}レース累計{t['roi']}） | {SITE_NAME}", body, "/results/",
-                desc=f"AI競馬予想の全成績。{asof}時点で{t['n']}レース、累計回収率{t['roi']}、◎勝率{t['win']}。自信度別・場別・日別の回収率。",
+    return page(f"{results_title(t, tn)} | {SITE_NAME}", body, "/results/",
+                desc=results_desc(t, tn, asof),
                 head_extra=jsonld(ld))
 
 
@@ -2885,6 +2910,9 @@ header nav.ovf.end{-webkit-mask-image:linear-gradient(to right,transparent,#000 
 .scroll tr.mk td:first-child{background:var(--acc-soft)}.scroll td:first-child{min-width:8.5em;max-width:11em}
 .scroll .facts th:first-child{position:static;box-shadow:none;white-space:normal;width:7.5em}
 .kpis b{font-size:clamp(19px,5.6vw,26px)}}
+.scroll table.yr th:first-child,.scroll table.yr td:first-child{min-width:0;max-width:none;white-space:nowrap}
+@media (max-width:720px){.scroll table.fit{white-space:normal;font-size:13px}.scroll table.fit th,.scroll table.fit td{padding:6px 5px}
+.scroll table.fit th:first-child,.scroll table.fit td:first-child{position:static;box-shadow:none}}
 .kpis b{overflow-wrap:anywhere}
 .jumpnav{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px;font-size:13px}
 .jumpnav a{border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:2px;padding:3px 10px}
@@ -3223,7 +3251,7 @@ def build() -> None:
                {"@context": "https://schema.org", "@type": "WebSite", "name": SITE_NAME, "url": BASE_URL + "/",
                 "potentialAction": {"@type": "SearchAction", "target": {"@type": "EntryPoint", "urlTemplate": BASE_URL + "/search/?q={search_term_string}"}, "query-input": "required name=search_term_string"}}]
     write("/", page(f"{SITE_NAME}｜今日の競馬AI予想（JRA・地方 全レース）と回収率", body, "/",
-                    desc=(f"AIが中央競馬・地方競馬の全レースを毎日予想。今日の予想と、外れも含めた全成績（累計回収率{t['roi']}）を公開。"
+                    desc=(f"AIが中央競馬・地方競馬の全レースを毎日予想。今日の予想と、外れも含めた全成績を公開している。{roi_phrase(t, tn_)}。"
                           "重賞の全頭診断と過去20年のデータ、G1の特集、競馬場ごとの傾向、初心者向けの用語集とコラムもある。"),
                     head_extra="".join(jsonld(x) for x in site_ld),
                     og_image=f"/og/{main_d}/day.jpg" if main_d and (OUT / "og" / main_d / "day.jpg").exists() else "/og/default.jpg"))
@@ -3425,7 +3453,7 @@ def build() -> None:
     (OUT / "llms.txt").write_text(
         f"# {SITE_NAME}\n\n> AI（Claude）が日本の競馬（JRA・地方）の全レースを毎日予想し、外れも含めた全予想の回収率を公開するサイト。\n\n"
         f"- [今日の予想]({BASE_URL}/)\n- [今週末の競馬まとめ]({BASE_URL}/weekend/)：今週の重賞とAI予想の公開状況・G1特集・この1週間の重賞の結果（毎週更新）\n"
-        f"- [重賞のAI予想一覧]({BASE_URL}/graded/)\n- [成績・回収率]({BASE_URL}/results/)：累計{t['n']}レース・回収率{t['roi']}\n"
+        f"- [重賞のAI予想一覧]({BASE_URL}/graded/)\n- [成績・回収率]({BASE_URL}/results/)：{roi_phrase(t, tn_)}（全期間{t['n']}レース）\n"
         f"- [買い方別の回収率]({BASE_URL}/strategy/)\n- [重賞回顧]({BASE_URL}/review/)\n- [馬別のAI評価履歴]({BASE_URL}/horse/)\n- [予想の方法]({BASE_URL}/about/)\n" + (f"- [初心者向けコラム]({BASE_URL}/column/)：馬券の種類・回収率・人気と勝率などを実データで解説\n" if HAS_COLUMN else "") + f"- [全予想の記録CSV]({REPO}/blob/main/results_ledger.csv)\n"
         + _more, encoding="utf-8")
     fixed = {"/": today_iso, "/results/": today_iso, "/strategy/": today_iso, "/ippen/": today_iso, "/about/": None, "/contact/": None, "/glossary/": None, "/limits/": today_iso, **({"/furusato/": FURUSATO.get("checked")} if FURUSATO.get("items") else {}), "/changelog/": today_iso, "/operator/": None, "/privacy/": None}

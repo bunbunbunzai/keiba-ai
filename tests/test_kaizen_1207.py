@@ -129,3 +129,39 @@ def test_horse_page_finish_for_cancelled_race():
     import horses  # noqa: PLC0415
     assert horses._finish(pred("C", BET, VOID_SC, void_res()), 3) == "取りやめ"
     assert horses._finish(pred("C", BET, sc(100, 450, hit_count=1), DONE), 3) == "1"
+
+
+# ---- Task 5：見送りの行・記事の表・看板の数字 ----
+def test_skip_row_says_skip_once():
+    html = build.race_item("20261206", pred("見送り", [], None, {}))
+    assert html.count(">見送り<") == 1 and "<span class='hon'>買い目なし</span>" in html
+
+
+def test_table_class():
+    assert column.table_class(["年", "1着", "2着", "3着"]) == "yr fit"
+    assert column.table_class(["年", "単勝", "馬連", "3連複", "3連単"]) == "yr"
+    assert column.table_class(["券種", "的中率"]) == ""
+    assert column.table_class([]) == ""
+
+
+def test_render_puts_class_on_year_tables_only():
+    md = "| 年 | 1着 | 2着 | 3着 |\n|---|---|---|---|\n| 2025 | A（1） | B（2） | C（3） |\n\n| 券種 | 的中率 |\n|---|---|\n| 単勝 | 30% |"
+    html = column.render(md, {})
+    assert "<table class='yr fit'>" in html and html.count("<table>") == 1
+
+
+T, TN = {"n": 2043, "roi": "68.7%", "win": "34.1%"}, {"n": 1246, "roi": "85.9%"}
+
+
+def test_headline_numbers_lead_with_current_rule_and_keep_total():
+    assert build.roi_phrase(T, TN) == f"今のルール（{build.rule_label()}）の回収率85.9%・全期間の累計68.7%"
+    assert build.results_title(T, TN) == "AI競馬予想の成績・回収率（今のルール85.9%・全期間68.7%）"
+    d = build.results_desc(T, TN, "2026年12月6日")
+    assert "1246レース・回収率85.9%" in d and "2043レース・累計回収率68.7%" in d
+
+
+def test_headline_numbers_fall_back_to_total_while_current_rule_is_young():
+    young = {"n": build.RULE_MIN - 1, "roi": "120.0%"}
+    assert build.roi_phrase(T, young) == "累計回収率68.7%"
+    assert build.results_title(T, young) == "AI競馬予想の成績・回収率（2043レース累計68.7%）"
+    assert build.results_desc(T, young, "2026年12月6日") == "AI競馬予想の全成績。2026年12月6日時点で2043レース、累計回収率68.7%、◎勝率34.1%。自信度別・場別・日別の回収率。"
