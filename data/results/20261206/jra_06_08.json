@@ -1,0 +1,248 @@
+{
+ "rows": [
+  {
+   "finish": "1",
+   "number": 8,
+   "name": "ケンキョ",
+   "time": "1:10.6",
+   "margin": "",
+   "corners": "10-9",
+   "last3f": 36.4,
+   "popularity": 15
+  },
+  {
+   "finish": "2",
+   "number": 7,
+   "name": "ショウナンタハティ",
+   "time": "1:10.6",
+   "margin": "クビ",
+   "corners": "7-7",
+   "last3f": 36.6,
+   "popularity": 2
+  },
+  {
+   "finish": "3",
+   "number": 4,
+   "name": "ホウオウプレミア",
+   "time": "1:10.8",
+   "margin": "１ 1/4",
+   "corners": "13-12",
+   "last3f": 36.3,
+   "popularity": 13
+  },
+  {
+   "finish": "4",
+   "number": 11,
+   "name": "クラシオン",
+   "time": "1:11.0",
+   "margin": "３／４",
+   "corners": "3-3",
+   "last3f": 37.5,
+   "popularity": 9
+  },
+  {
+   "finish": "5",
+   "number": 15,
+   "name": "パープルナイト",
+   "time": "1:11.1",
+   "margin": "１／２",
+   "corners": "10-11",
+   "last3f": 36.9,
+   "popularity": 10
+  },
+  {
+   "finish": "6",
+   "number": 6,
+   "name": "ルイステソーロ",
+   "time": "1:11.1",
+   "margin": "クビ",
+   "corners": "1-1",
+   "last3f": 37.7,
+   "popularity": 4
+  },
+  {
+   "finish": "7",
+   "number": 1,
+   "name": "ヤマメキング",
+   "time": "1:11.2",
+   "margin": "クビ",
+   "corners": "16-15",
+   "last3f": 36.3,
+   "popularity": 16
+  },
+  {
+   "finish": "8",
+   "number": 13,
+   "name": "エリカマユーリ",
+   "time": "1:11.2",
+   "margin": "ハナ",
+   "corners": "7-9",
+   "last3f": 37.2,
+   "popularity": 1
+  },
+  {
+   "finish": "9",
+   "number": 3,
+   "name": "マサノピンクレディ",
+   "time": "1:11.2",
+   "margin": "クビ",
+   "corners": "4-4",
+   "last3f": 37.5,
+   "popularity": 3
+  },
+  {
+   "finish": "10",
+   "number": 5,
+   "name": "ルーフオブヘヴン",
+   "time": "1:11.2",
+   "margin": "ハナ",
+   "corners": "4-4",
+   "last3f": 37.5,
+   "popularity": 8
+  },
+  {
+   "finish": "11",
+   "number": 16,
+   "name": "タイセイピューマ",
+   "time": "1:11.3",
+   "margin": "クビ",
+   "corners": "12-12",
+   "last3f": 36.9,
+   "popularity": 14
+  },
+  {
+   "finish": "12",
+   "number": 12,
+   "name": "ヒットミー",
+   "time": "1:11.3",
+   "margin": "ハナ",
+   "corners": "13-15",
+   "last3f": 36.7,
+   "popularity": 7
+  },
+  {
+   "finish": "13",
+   "number": 10,
+   "name": "キョウエイカンフ",
+   "time": "1:11.4",
+   "margin": "３／４",
+   "corners": "13-14",
+   "last3f": 36.8,
+   "popularity": 5
+  },
+  {
+   "finish": "14",
+   "number": 2,
+   "name": "バシレイア",
+   "time": "1:11.5",
+   "margin": "アタマ",
+   "corners": "7-7",
+   "last3f": 37.5,
+   "popularity": 11
+  },
+  {
+   "finish": "15",
+   "number": 9,
+   "name": "ヒナノムサシ",
+   "time": "1:11.6",
+   "margin": "３／４",
+   "corners": "2-2",
+   "last3f": 38.2,
+   "popularity": 12
+  },
+  {
+   "finish": "16",
+   "number": 14,
+   "name": "ウチュウノセカイ",
+   "time": "1:11.6",
+   "margin": "クビ",
+   "corners": "4-4",
+   "last3f": 37.9,
+   "popularity": 6
+  }
+ ],
+ "payouts": {
+  "単勝": [
+   {
+    "combo": "8",
+    "yen": 10390,
+    "pop": 15
+   }
+  ],
+  "複勝": [
+   {
+    "combo": "8",
+    "yen": 1770,
+    "pop": 15
+   },
+   {
+    "combo": "7",
+    "yen": 200,
+    "pop": 2
+   },
+   {
+    "combo": "4",
+    "yen": 780,
+    "pop": 10
+   }
+  ],
+  "枠連": [
+   {
+    "combo": "4-4",
+    "yen": 17940,
+    "pop": 33
+   }
+  ],
+  "ワイド": [
+   {
+    "combo": "7-8",
+    "yen": 6220,
+    "pop": 59
+   },
+   {
+    "combo": "4-8",
+    "yen": 16450,
+    "pop": 100
+   },
+   {
+    "combo": "4-7",
+    "yen": 2100,
+    "pop": 21
+   }
+  ],
+  "馬連": [
+   {
+    "combo": "7-8",
+    "yen": 22890,
+    "pop": 57
+   }
+  ],
+  "馬単": [
+   {
+    "combo": "8-7",
+    "yen": 64970,
+    "pop": 141
+   }
+  ],
+  "3連複": [
+   {
+    "combo": "4-7-8",
+    "yen": 126180,
+    "pop": 267
+   }
+  ],
+  "3連単": [
+   {
+    "combo": "8-7-4",
+    "yen": 929410,
+    "pop": 1650
+   }
+  ]
+ },
+ "source": "jra",
+ "date": "20261206",
+ "venue_code": "06",
+ "race_no": 8,
+ "url": "/JRADB/accessS.html?CNAME=pw01sde0106202605020820261206/0D",
+ "title": "レース結果 JRA"
+}
