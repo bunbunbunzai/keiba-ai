@@ -1,6 +1,6 @@
 {
  "date": "20261206",
- "updated": "2026-12-06 14:41",
+ "updated": "2026-12-06 14:46",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -2492,7 +2492,8 @@
    "number": 5,
    "name": "リアスコトブキ",
    "types": [
-    "rebound"
+    "rebound",
+    "letdown"
    ],
    "gap_days": 15,
    "last": {
@@ -2501,8 +2502,8 @@
     "field": 10,
     "popularity": 3
    },
-   "odds": null,
-   "popularity": null
+   "odds": 10.8,
+   "popularity": 6
   },
   {
    "race_id": "202612060304180305",
@@ -2522,8 +2523,8 @@
     "field": 10,
     "popularity": 9
    },
-   "odds": null,
-   "popularity": null
+   "odds": 19.8,
+   "popularity": 8
   },
   {
    "race_id": "202612060304180305",
@@ -2543,8 +2544,8 @@
     "field": 10,
     "popularity": 10
    },
-   "odds": null,
-   "popularity": null
+   "odds": 23.8,
+   "popularity": 9
   },
   {
    "race_id": "jra_20261206_中山_12",

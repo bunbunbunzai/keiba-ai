@@ -1,0 +1,138 @@
+{
+ "rows": [
+  {
+   "finish": "1",
+   "number": 6,
+   "name": "アクセス",
+   "time": "1:45.5",
+   "margin": "",
+   "corners": "",
+   "last3f": null,
+   "popularity": 1
+  },
+  {
+   "finish": "2",
+   "number": 10,
+   "name": "シャハザマーン",
+   "time": "",
+   "margin": "２ 1/2",
+   "corners": "",
+   "last3f": null,
+   "popularity": 3
+  },
+  {
+   "finish": "3",
+   "number": 1,
+   "name": "ダノンジャイアン",
+   "time": "",
+   "margin": "３／４",
+   "corners": "",
+   "last3f": null,
+   "popularity": 7
+  },
+  {
+   "finish": "4",
+   "number": 2,
+   "name": "ガジュノリ",
+   "time": "",
+   "margin": "１／２",
+   "corners": "",
+   "last3f": null,
+   "popularity": 5
+  },
+  {
+   "finish": "5",
+   "number": 4,
+   "name": "フェアリーライク",
+   "time": "",
+   "margin": "クビ",
+   "corners": "",
+   "last3f": null,
+   "popularity": 4
+  }
+ ],
+ "payouts": {
+  "単勝": [
+   {
+    "combo": "6",
+    "yen": 140,
+    "pop": 1
+   }
+  ],
+  "複勝": [
+   {
+    "combo": "6",
+    "yen": 110,
+    "pop": 1
+   },
+   {
+    "combo": "10",
+    "yen": 170,
+    "pop": 2
+   },
+   {
+    "combo": "1",
+    "yen": 350,
+    "pop": 7
+   }
+  ],
+  "枠連": [
+   {
+    "combo": "6-8",
+    "yen": 580,
+    "pop": 2
+   }
+  ],
+  "ワイド": [
+   {
+    "combo": "6-10",
+    "yen": 280,
+    "pop": 1
+   },
+   {
+    "combo": "1-6",
+    "yen": 460,
+    "pop": 6
+   },
+   {
+    "combo": "1-10",
+    "yen": 2350,
+    "pop": 28
+   }
+  ],
+  "馬連": [
+   {
+    "combo": "6-10",
+    "yen": 590,
+    "pop": 2
+   }
+  ],
+  "馬単": [
+   {
+    "combo": "6-10",
+    "yen": 610,
+    "pop": 1
+   }
+  ],
+  "3連複": [
+   {
+    "combo": "1-6-10",
+    "yen": 3720,
+    "pop": 17
+   }
+  ],
+  "3連単": [
+   {
+    "combo": "6-10-1",
+    "yen": 8620,
+    "pop": 31
+   }
+  ]
+ },
+ "source": "jra",
+ "date": "20261206",
+ "venue_code": "09",
+ "race_no": 10,
+ "url": "/JRADB/accessS.html?CNAME=pw01sde0109202605021020261206/95",
+ "title": "レース結果 JRA"
+}
