@@ -1,0 +1,138 @@
+{
+ "rows": [
+  {
+   "finish": "1",
+   "number": 6,
+   "name": "テムスターオー",
+   "time": "1:54.2",
+   "margin": "",
+   "corners": "10-10-9-6",
+   "last3f": null,
+   "popularity": 6
+  },
+  {
+   "finish": "2",
+   "number": 5,
+   "name": "キフクマル",
+   "time": "",
+   "margin": "５",
+   "corners": "2-2-2-2",
+   "last3f": null,
+   "popularity": 4
+  },
+  {
+   "finish": "3",
+   "number": 3,
+   "name": "カフジカニステル",
+   "time": "",
+   "margin": "２",
+   "corners": "5-5-4-3",
+   "last3f": null,
+   "popularity": 5
+  },
+  {
+   "finish": "4",
+   "number": 7,
+   "name": "ジェイエルバージ",
+   "time": "",
+   "margin": "アタマ",
+   "corners": "11-11-11-10",
+   "last3f": null,
+   "popularity": 7
+  },
+  {
+   "finish": "5",
+   "number": 4,
+   "name": "プリメラエストレラ",
+   "time": "",
+   "margin": "クビ",
+   "corners": "1-1-1-1",
+   "last3f": null,
+   "popularity": 1
+  }
+ ],
+ "payouts": {
+  "単勝": [
+   {
+    "combo": "6",
+    "yen": 1330,
+    "pop": 6
+   }
+  ],
+  "複勝": [
+   {
+    "combo": "6",
+    "yen": 670,
+    "pop": 6
+   },
+   {
+    "combo": "5",
+    "yen": 610,
+    "pop": 5
+   },
+   {
+    "combo": "3",
+    "yen": 480,
+    "pop": 4
+   }
+  ],
+  "枠連": [
+   {
+    "combo": "5-6",
+    "yen": 2220,
+    "pop": 9
+   }
+  ],
+  "ワイド": [
+   {
+    "combo": "5-6",
+    "yen": 1650,
+    "pop": 20
+   },
+   {
+    "combo": "3-6",
+    "yen": 1630,
+    "pop": 19
+   },
+   {
+    "combo": "3-5",
+    "yen": 1340,
+    "pop": 14
+   }
+  ],
+  "馬連": [
+   {
+    "combo": "5-6",
+    "yen": 6030,
+    "pop": 17
+   }
+  ],
+  "馬単": [
+   {
+    "combo": "6-5",
+    "yen": 12670,
+    "pop": 36
+   }
+  ],
+  "3連複": [
+   {
+    "combo": "3-5-6",
+    "yen": 15100,
+    "pop": 39
+   }
+  ],
+  "3連単": [
+   {
+    "combo": "6-5-3",
+    "yen": 75350,
+    "pop": 179
+   }
+  ]
+ },
+ "source": "jra",
+ "date": "20261206",
+ "venue_code": "07",
+ "race_no": 1,
+ "url": "/JRADB/accessS.html?CNAME=pw01sde0107202604020120261206/33",
+ "title": "レース結果 JRA"
+}
