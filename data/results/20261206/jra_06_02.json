@@ -1,0 +1,228 @@
+{
+ "rows": [
+  {
+   "finish": "1",
+   "number": 10,
+   "name": "ジーティーカグラ",
+   "time": "1:55.4",
+   "margin": "",
+   "corners": "",
+   "last3f": null,
+   "popularity": 2
+  },
+  {
+   "finish": "2",
+   "number": 6,
+   "name": "インヴィディア",
+   "time": "1:56.0",
+   "margin": "４",
+   "corners": "",
+   "last3f": null,
+   "popularity": 3
+  },
+  {
+   "finish": "3",
+   "number": 12,
+   "name": "ポッドレーヴ",
+   "time": "1:56.5",
+   "margin": "２ 1/2",
+   "corners": "",
+   "last3f": null,
+   "popularity": 5
+  },
+  {
+   "finish": "4",
+   "number": 2,
+   "name": "フリューゲルホープ",
+   "time": "1:56.9",
+   "margin": "２ 1/2",
+   "corners": "",
+   "last3f": null,
+   "popularity": 14
+  },
+  {
+   "finish": "5",
+   "number": 11,
+   "name": "サスケソルトバーン",
+   "time": "1:57.0",
+   "margin": "３／４",
+   "corners": "",
+   "last3f": null,
+   "popularity": 8
+  },
+  {
+   "finish": "6",
+   "number": 1,
+   "name": "ベヒル",
+   "time": "1:57.2",
+   "margin": "３／４",
+   "corners": "",
+   "last3f": null,
+   "popularity": 11
+  },
+  {
+   "finish": "7",
+   "number": 8,
+   "name": "ルバート",
+   "time": "1:57.2",
+   "margin": "ハナ",
+   "corners": "",
+   "last3f": null,
+   "popularity": 6
+  },
+  {
+   "finish": "8",
+   "number": 9,
+   "name": "ビクトリーコン",
+   "time": "1:57.8",
+   "margin": "３ 1/2",
+   "corners": "",
+   "last3f": null,
+   "popularity": 4
+  },
+  {
+   "finish": "9",
+   "number": 13,
+   "name": "イチロケンソウ",
+   "time": "1:58.0",
+   "margin": "１ 1/4",
+   "corners": "",
+   "last3f": null,
+   "popularity": 7
+  },
+  {
+   "finish": "10",
+   "number": 14,
+   "name": "スーパーユタカ",
+   "time": "1:58.5",
+   "margin": "３ 1/2",
+   "corners": "",
+   "last3f": null,
+   "popularity": 1
+  },
+  {
+   "finish": "11",
+   "number": 7,
+   "name": "タカシーズ",
+   "time": "1:58.7",
+   "margin": "１ 1/2",
+   "corners": "",
+   "last3f": null,
+   "popularity": 13
+  },
+  {
+   "finish": "12",
+   "number": 4,
+   "name": "ショーツヨシ",
+   "time": "1:58.8",
+   "margin": "クビ",
+   "corners": "",
+   "last3f": null,
+   "popularity": 10
+  },
+  {
+   "finish": "13",
+   "number": 3,
+   "name": "ニシノツムジカゼ",
+   "time": "1:58.8",
+   "margin": "クビ",
+   "corners": "",
+   "last3f": null,
+   "popularity": 9
+  },
+  {
+   "finish": "14",
+   "number": 5,
+   "name": "サターンテソーロ",
+   "time": "1:59.6",
+   "margin": "５",
+   "corners": "",
+   "last3f": null,
+   "popularity": 12
+  }
+ ],
+ "payouts": {
+  "単勝": [
+   {
+    "combo": "10",
+    "yen": 360,
+    "pop": 2
+   }
+  ],
+  "複勝": [
+   {
+    "combo": "10",
+    "yen": 170,
+    "pop": 2
+   },
+   {
+    "combo": "6",
+    "yen": 230,
+    "pop": 4
+   },
+   {
+    "combo": "12",
+    "yen": 280,
+    "pop": 5
+   }
+  ],
+  "枠連": [
+   {
+    "combo": "4-6",
+    "yen": 870,
+    "pop": 3
+   }
+  ],
+  "ワイド": [
+   {
+    "combo": "6-10",
+    "yen": 520,
+    "pop": 5
+   },
+   {
+    "combo": "10-12",
+    "yen": 550,
+    "pop": 7
+   },
+   {
+    "combo": "6-12",
+    "yen": 1430,
+    "pop": 15
+   }
+  ],
+  "馬連": [
+   {
+    "combo": "6-10",
+    "yen": 1400,
+    "pop": 5
+   }
+  ],
+  "馬単": [
+   {
+    "combo": "10-6",
+    "yen": 2740,
+    "pop": 11
+   }
+  ],
+  "3連複": [
+   {
+    "combo": "6-10-12",
+    "yen": 4390,
+    "pop": 14
+   }
+  ],
+  "3連単": [
+   {
+    "combo": "10-6-12",
+    "yen": 17800,
+    "pop": 54
+   }
+  ]
+ },
+ "source": "jra",
+ "date": "20261206",
+ "venue_code": "06",
+ "race_no": 2,
+ "url": "/JRADB/accessS.html?CNAME=pw01sde0106202605020220261206/CF",
+ "title": "レース結果 JRA"
+}
