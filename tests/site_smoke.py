@@ -375,22 +375,16 @@ def check_top_rollover(site: Path) -> list[str]:
     return out
 
 
-def check_survey_replaces_bar(site: Path) -> list[str]:
-    """survey：「はじめての方へ」の帯は無く（ページ下の案内のボタンは残す）、1問アンケートが入っている。"""
+def check_no_bars(site: Path) -> list[str]:
+    """bars：「はじめての方へ」の帯も、1問アンケートも無い（どちらも使われなかったので外した）。ページ下の案内のボタンは残す。"""
     js, css = read(site, "app.js"), read(site, "style.css")
     out = []
     if "サイトの見方を1分で案内します" in js or ".zkbar" in css:
         out.append("「はじめての方へ」の帯（.zkbar）が残っている")
     if "全頭くんのサイト案内" not in js or "welcome_reopen" not in js:
         out.append("ページ下の「全頭くんのサイト案内」のボタンが無くなっている")
-    if "何を調べに来ましたか" not in js or ".zksv" not in css:
-        out.append("1問アンケート（.zksv）が入っていない")
-    for key in ("yosou", "kekka", "nittei", "data", "other"):
-        if f"['{key}'," not in js:
-            out.append(f"アンケートの答え {key} が無い")
-    for href in re.findall(r"""\['(/[^']*)','[^']+を見る'\]""", js):  # 答えたあとに出すリンク先が、実際にある
-        if not page_file(site, BASE + href.split("#")[0]).exists():
-            out.append(f"アンケートのリンク先が無い：{href}")
+    if "何を調べに来ましたか" in js or "zksurvey" in js or ".zksv" in css:
+        out.append("アンケート（.zksv）が残っている")
     return out
 
 
@@ -523,7 +517,7 @@ def check_legacy_html(site: Path) -> list[str]:
 
 CHECKS = [check_footer_helpline, check_no_webfont, check_race_names, check_gensen_zero_day, check_noindex_sitemap,
           check_sitemap_pages_are_indexable, check_feed, check_build_stats, check_even_badge, check_strategy_baseline,
-          check_buy_guide_link, check_win5, check_kekka_pages, check_hub_order, check_top_rollover, check_survey_replaces_bar,
+          check_buy_guide_link, check_win5, check_kekka_pages, check_hub_order, check_top_rollover, check_no_bars,
           check_internal_links, check_keisan_tools, check_payout_table, check_cancelled_races, check_legacy_html]
 
 

@@ -2852,12 +2852,6 @@ th.sortable{cursor:pointer;user-select:none}th.sortable:hover{color:var(--acc)}t
 @media (max-width:720px){.logo small{display:none}.bar{padding:8px 0 6px;flex-wrap:nowrap}.bar .logo{flex:1 1 auto}.logo img{width:36px;height:36px}.roi-badge{flex-basis:auto!important;margin-left:auto!important;text-align:right;white-space:nowrap}.roi-badge .rn{display:none}ul.rtoc{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}ul.rtoc li{flex:0 0 auto}.gkpi{gap:4px 16px}.gkpi b{font-size:20px}.mtop .marks{gap:2px 18px}.mtop .marks b{font-size:22px}.mtop .marks span{font-size:16px}.mtop .marks .m:first-child span{font-size:18px}}
 .fhorse{display:inline-block;font-size:12px;margin:2px 0;color:var(--acc)}.ftoc{display:flex;flex-wrap:wrap;gap:6px 8px;margin:12px 0 6px}.ftoc a{border:1px solid var(--line);padding:4px 10px;font-size:13px;text-decoration:none;background:var(--panel)}.furu{list-style:none;margin:0;padding:0}.furu li{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line)}.furu li:first-child{border-top:0}.furu .fimg{flex:0 0 96px}.furu img{display:block;width:96px;height:96px;object-fit:cover;background:var(--panel)}.furu b{display:block;line-height:1.5}.furu .meta{display:block;margin:2px 0}.furu p{margin:4px 0 8px;font-size:14px}.fbtn{display:inline-block;border:1px solid var(--acc);color:var(--acc);padding:4px 12px;font-size:13px;font-weight:700;text-decoration:none;border-radius:2px}.fbtn:hover{background:var(--acc);color:var(--on-acc)}
 .refc{margin-top:14px;padding-top:10px;border-top:1px dashed var(--line)}.refc h3{margin:0 0 4px;font-size:14px}.bets.ref li{border-style:dashed;background:transparent}
-.zksv{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;max-width:560px;margin:0 auto;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-left:4px solid var(--acc);box-shadow:0 6px 18px rgba(0,0,0,.18);padding:8px 40px 9px 12px;font-size:14px;line-height:1.5}
-.zksv p{margin:0 0 6px}.zksv p b{display:block}.zksv p span{color:var(--mut);font-size:12px}.zksv p.th{margin:0}.zksv a{font-weight:700}
-.zksv .as{display:flex;flex-wrap:wrap;gap:6px}.zksv .as button{font:inherit;font-size:13px;cursor:pointer;background:var(--acc-soft);color:inherit;border:1px solid var(--acc);border-radius:999px;padding:6px 11px;min-height:34px}
-.zksv .x{position:absolute;top:2px;right:2px;background:transparent;border:0;color:var(--mut);font-size:20px;line-height:1;padding:8px 10px;cursor:pointer}
-@media (min-width:561px){.zksv.fab{right:92px}}@media (max-width:560px){.zksv.fab{bottom:calc(92px + env(safe-area-inset-bottom))}}
-@media print{.zksv{display:none}}
 .zkw-bg{position:fixed;inset:0;z-index:80;background:rgba(10,20,14,.45);display:flex;align-items:center;justify-content:center;padding:16px}
 .zkw{position:relative;width:420px;max-width:100%;background:var(--panel);color:var(--fg);border-radius:18px;padding:20px 20px 16px;box-shadow:0 16px 40px rgba(0,0,0,.3);border-top:6px solid var(--acc)}
 .zkw .zkw-in{display:flex;gap:14px;align-items:flex-start}.zkw img{flex:none;width:96px;height:96px}
@@ -3044,30 +3038,8 @@ var fb=document.querySelector('.prefs');if(fb){var gb=document.createElement('bu
 /* 「はじめての方へ」の帯は外した（2026-12-03）。7日間で129回出て、案内を始めた人は0人だった（閉じた人が3人）。
    案内は、ページの下の「全頭くんのサイト案内」からいつでも開ける */
 })();
-/* 1問アンケート「何を調べに来ましたか？」（2026-12-03）。検索から来た人が何を探していたかを知り、ページの直し方を決めるため。
-   開いて10秒後に画面の下に出す。答え（か閉じる）は1回だけで、そのあとは出さない。答えないまま2回見た人にも、もう出さない。
-   答えは GA4 のイベント名（survey_<答え>）で数える（設定を足さなくても、イベントの一覧で数が読める）。個人の情報は取らない */
-(function(){
-var K='zksurvey',SK=['/privacy/','/contact/','/operator/','/search/','/vs/'];
-var A=[['yosou','今日・週末の予想'],['kekka','結果・配当'],['nittei','日程・出走馬'],['data','過去のデータ'],['other','そのほか']];
-var L={yosou:['/','今日のAI予想を見る'],kekka:['/weekend/','重賞の結果とAI予想を見る'],nittei:['/column/g1-nittei-2027/','G1の日程を見る'],data:['/column/#gdata','重賞の過去20年データを見る']};
-function ga(n,p){try{if(window.gtag)gtag('event',n,p||{})}catch(e){}}
-function get(k){try{return localStorage.getItem(k)}catch(e){return 'x'}}
-function set(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}}
-var force=/[?&]survey=1/.test(location.search);
-if(get(K)||SK.some(function(p){return location.pathname.indexOf(p)===0;}))return;
-if(!force&&(navigator.webdriver||/bot|crawl|spider|lighthouse|headless/i.test(navigator.userAgent)))return;
-var n=+(get(K+'_n')||0);if(n>=2){set(K,'auto');return;}
-setTimeout(function(){if(get(K)||document.querySelector('.askpop.open,.zkw-bg'))return;
- if(!set(K+'_n',String(n+1)))return;
- var bar=document.createElement('div');bar.className='zksv'+(document.querySelector('.zkfab')?' fab':'');bar.setAttribute('role','region');bar.setAttribute('aria-label','アンケート');
- bar.innerHTML='<p><b>何を調べに来ましたか？</b><span>1つ押すだけ。サイトの改善に使います</span></p><div class="as">'+A.map(function(a){return '<button type="button" data-a="'+a[0]+'">'+a[1]+'</button>';}).join('')+'</div><button type="button" class="x" aria-label="閉じる">×</button>';
- bar.querySelector('.x').onclick=function(){bar.remove();set(K,'closed');ga('survey_close',{page:location.pathname});};
- bar.querySelectorAll('.as button').forEach(function(b){b.onclick=function(){var a=b.dataset.a,l=L[a];set(K,a);ga('survey_'+a,{page:location.pathname});
-  bar.innerHTML='<p class="th"><b>ありがとうございます。</b>'+(l?'<a href="'+l[0]+'" data-ns="survey" data-ns-to="'+a+'">'+l[1]+' →</a>':'')+'</p><button type="button" class="x" aria-label="閉じる">×</button>';
-  bar.querySelector('.x').onclick=function(){bar.remove();};setTimeout(function(){if(bar.parentNode)bar.remove();},8000);};});
- document.body.appendChild(bar);ga('survey_shown',{page:location.pathname});},10000);
-})();
+/* 画面の下に出していた1問アンケート（来た目的を1つ選ぶ帯。2026-12-03〜12-06）は外した（2026-12-07）。174回出て、答えは3件、閉じた人が33人だった。
+   何を見に来たかは、入口のページの記録（GA4）で分かる */
 (function(){var n=document.querySelector('header nav');if(!n)return;function f(){var o=n.scrollWidth>n.clientWidth+4;n.classList.toggle('ovf',o);n.classList.toggle('beg',n.scrollLeft<=4);n.classList.toggle('end',!o||n.scrollLeft+n.clientWidth>=n.scrollWidth-4);}var a=n.querySelector('a.on');if(a&&a.offsetLeft+a.offsetWidth>n.clientWidth)n.scrollLeft=a.offsetLeft-(n.clientWidth-a.offsetWidth)/2;f();n.addEventListener('scroll',f,{passive:true});window.addEventListener('resize',f);})();
 """
 
