@@ -1,0 +1,146 @@
+{
+ "rows": [
+  {
+   "finish": "1",
+   "number": 4,
+   "name": "ノリヤンモーニン",
+   "time": "1:10.0",
+   "margin": "レコード",
+   "corners": "1-1",
+   "last3f": 35.6,
+   "popularity": 1
+  },
+  {
+   "finish": "2",
+   "number": 2,
+   "name": "スクワミッシュ",
+   "time": "1:10.7",
+   "margin": "４",
+   "corners": "5-4",
+   "last3f": 35.6,
+   "popularity": 4
+  },
+  {
+   "finish": "3",
+   "number": 6,
+   "name": "ジゼルアリーナ",
+   "time": "1:10.8",
+   "margin": "クビ",
+   "corners": "3-2",
+   "last3f": 36.0,
+   "popularity": 7
+  },
+  {
+   "finish": "4",
+   "number": 3,
+   "name": "フィリップヴィル",
+   "time": "1:10.8",
+   "margin": "アタマ",
+   "corners": "6-4",
+   "last3f": 35.6,
+   "popularity": 2
+  },
+  {
+   "finish": "5",
+   "number": 5,
+   "name": "ロングテールテット",
+   "time": "1:11.1",
+   "margin": "２",
+   "corners": "6-7",
+   "last3f": 35.8,
+   "popularity": 5
+  },
+  {
+   "finish": "6",
+   "number": 1,
+   "name": "アワードリームス",
+   "time": "1:12.1",
+   "margin": "６",
+   "corners": "2-2",
+   "last3f": 37.4,
+   "popularity": 3
+  },
+  {
+   "finish": "7",
+   "number": 7,
+   "name": "モーモーコネクト",
+   "time": "1:13.5",
+   "margin": "８",
+   "corners": "3-4",
+   "last3f": 38.6,
+   "popularity": 6
+  }
+ ],
+ "payouts": {
+  "単勝": [
+   {
+    "combo": "4",
+    "yen": 160,
+    "pop": 1
+   }
+  ],
+  "複勝": [
+   {
+    "combo": "4",
+    "yen": 110,
+    "pop": 1
+   },
+   {
+    "combo": "2",
+    "yen": 240,
+    "pop": 4
+   }
+  ],
+  "ワイド": [
+   {
+    "combo": "2-4",
+    "yen": 300,
+    "pop": 3
+   },
+   {
+    "combo": "4-6",
+    "yen": 740,
+    "pop": 9
+   },
+   {
+    "combo": "2-6",
+    "yen": 2260,
+    "pop": 17
+   }
+  ],
+  "馬連": [
+   {
+    "combo": "2-4",
+    "yen": 690,
+    "pop": 3
+   }
+  ],
+  "馬単": [
+   {
+    "combo": "4-2",
+    "yen": 1080,
+    "pop": 4
+   }
+  ],
+  "3連複": [
+   {
+    "combo": "2-4-6",
+    "yen": 5840,
+    "pop": 16
+   }
+  ],
+  "3連単": [
+   {
+    "combo": "4-2-6",
+    "yen": 14250,
+    "pop": 42
+   }
+  ]
+ },
+ "source": "jra",
+ "date": "20261206",
+ "venue_code": "09",
+ "race_no": 7,
+ "url": "/JRADB/accessS.html?CNAME=pw01sde0109202605020720261206/36",
+ "title": "レース結果 JRA"
+}
