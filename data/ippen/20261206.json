@@ -1,6 +1,6 @@
 {
  "date": "20261206",
- "updated": "2026-12-06 16:48",
+ "updated": "2026-12-06 16:51",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -3075,7 +3075,7 @@
     "field": 10,
     "popularity": 2
    },
-   "odds": 6.4,
+   "odds": 6.0,
    "popularity": 4
   },
   {
@@ -3096,7 +3096,7 @@
     "field": 10,
     "popularity": 6
    },
-   "odds": 4.8,
+   "odds": 5.4,
    "popularity": 3
   },
   {
@@ -3110,7 +3110,7 @@
    "types": [
     "aitop"
    ],
-   "odds": 7.7,
+   "odds": 6.6,
    "popularity": 5
   },
   {
@@ -3549,6 +3549,20 @@
    "venue": "高知",
    "race_no": 10,
    "post_time": "19:50",
+   "number": 7,
+   "name": "ゴーマックス",
+   "types": [
+    "aitop"
+   ],
+   "odds": 13.5,
+   "popularity": 7
+  },
+  {
+   "race_id": "202612063129110410",
+   "results_key": "202612063129110410",
+   "venue": "高知",
+   "race_no": 10,
+   "post_time": "19:50",
    "number": 8,
    "name": "エナジーポコアポコ",
    "types": [
@@ -3584,6 +3598,48 @@
    },
    "odds": 9.9,
    "popularity": 7
+  },
+  {
+   "race_id": "202612060304180312",
+   "results_key": "202612060304180312",
+   "venue": "帯広ば",
+   "race_no": 12,
+   "post_time": "20:00",
+   "number": 7,
+   "name": "サクラジョージ",
+   "types": [
+    "aitop"
+   ],
+   "odds": 6.4,
+   "popularity": 3
+  },
+  {
+   "race_id": "202612063129110411",
+   "results_key": "202612063129110411",
+   "venue": "高知",
+   "race_no": 11,
+   "post_time": "20:20",
+   "number": 10,
+   "name": "ロードインファイト",
+   "types": [
+    "aitop"
+   ],
+   "odds": 11.0,
+   "popularity": 3
+  },
+  {
+   "race_id": "202612063129110412",
+   "results_key": "202612063129110412",
+   "venue": "高知",
+   "race_no": 12,
+   "post_time": "20:50",
+   "number": 3,
+   "name": "ベンガルボダイジュ",
+   "types": [
+    "aitop"
+   ],
+   "odds": 7.3,
+   "popularity": 3
   }
  ]
 }
