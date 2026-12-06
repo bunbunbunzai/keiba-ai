@@ -1,6 +1,6 @@
 {
  "date": "20261206",
- "updated": "2026-12-06 14:06",
+ "updated": "2026-12-06 14:10",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -2262,27 +2262,6 @@
    "venue": "帯広ば",
    "race_no": 4,
    "post_time": "15:35",
-   "number": 2,
-   "name": "オシマダイヤ",
-   "types": [
-    "rebound"
-   ],
-   "gap_days": 7,
-   "last": {
-    "date": "2026-11-29",
-    "finish": 9,
-    "field": 10,
-    "popularity": 7
-   },
-   "odds": null,
-   "popularity": null
-  },
-  {
-   "race_id": "202612060304180304",
-   "results_key": "202612060304180304",
-   "venue": "帯広ば",
-   "race_no": 4,
-   "post_time": "15:35",
    "number": 3,
    "name": "ホクセイゼット",
    "types": [
@@ -2295,8 +2274,8 @@
     "field": 9,
     "popularity": 9
    },
-   "odds": null,
-   "popularity": null
+   "odds": 16.4,
+   "popularity": 8
   },
   {
    "race_id": "202612060304180304",
@@ -2307,7 +2286,8 @@
    "number": 6,
    "name": "パリスエンジェル",
    "types": [
-    "rebound"
+    "rebound",
+    "letdown"
    ],
    "gap_days": 7,
    "last": {
@@ -2316,8 +2296,8 @@
     "field": 10,
     "popularity": 3
    },
-   "odds": null,
-   "popularity": null
+   "odds": 32.8,
+   "popularity": 9
   },
   {
    "race_id": "202612060304180304",
@@ -2337,8 +2317,8 @@
     "field": 10,
     "popularity": 8
    },
-   "odds": null,
-   "popularity": null
+   "odds": 7.5,
+   "popularity": 4
   },
   {
    "race_id": "jra_20261206_中京_11",
