@@ -60,8 +60,11 @@ def built_at(site: Path, rel: str) -> datetime:
     return datetime.fromisoformat(re.search(r'data-built="([^"]+)"', s).group(1))
 
 
-def post_times(site: Path, rel: str) -> list[datetime]:
+def post_times(site: Path, rel: str, bets_only: bool = False) -> list[datetime]:
+    """一覧の行の発走時刻。bets_only：見送りの行を除く（見送りは結果待ちに数えないので、「結果が無いレース」の例に使えない）。"""
     s = (site / rel).read_text(encoding="utf-8")
+    if bets_only:
+        s = re.sub(r"<li data-conf='見送り'[^>]*>", "<li>", s)
     return sorted({datetime.strptime(p, "%Y%m%d%H%M").replace(tzinfo=JST) for p in re.findall(r"data-post='(\d{12})'", s)})
 
 
@@ -110,7 +113,7 @@ def check_stale_notice(browser, base: str, site: Path) -> list[str]:
         out.append(f"最初のレース（{posts[0]:%H:%M}発走）の前の {morning:%H:%M} に、まだ結果待ちのレースが無いのに出ている")
     late = built + timedelta(hours=7)
     # 3. 作ったあとに発走するレースがあり、その発走を過ぎて7時間以上たてば出る（結果の反映が止まっている）
-    after = [t for t in posts if t > built]
+    after = [t for t in post_times(site, "index.html", bets_only=True) if t > built]
     if after:
         when = max(after[0] + timedelta(minutes=5), late)
         if not shown(when):
@@ -421,8 +424,41 @@ def check_sim_tool(browser, base: str, site: Path) -> list[str]:
     return out + [f"スクリプトのエラー：{e}" for e in errs]
 
 
+def check_cancelled_today(browser, base: str, site: Path) -> list[str]:
+    """取りやめのレースがある日のトップ：その行は「取りやめ」のままで「結果待ち」を足さない。ほかの結果がそろっていれば、古いページの注意は出ず、再読み込みもしない。"""
+    s = (site / "index.html").read_text(encoding="utf-8")
+    today = s[s.find("<section class='today'"):]
+    if "res void" not in today:
+        print("      （対象なし：今日の一覧に取りやめのレースが無い。KEIBA_NOW=2026-12-06T22:30:00 を付けて組み立てると確かめられる）")
+        return []
+    cur = re.search(r"<section class='today' id='today' data-date='(\d{8})'", s).group(1)
+    posts = [t for t in post_times(site, "index.html") if f"{t:%Y%m%d}" == cur]
+    # その日の最後の発走の1時間後（日付が変わると翌日の一覧に替わるので、23:50 までに収める）
+    when = min(posts[-1] + timedelta(hours=1), posts[-1].replace(hour=23, minute=50))
+    ctx, pg, errs = open_at(browser, base + "/", when, when - timedelta(hours=7))
+    v = pg.evaluate("""(() => { const rows = [].slice.call(document.querySelectorAll('.today .races li[data-post]'));
+        const st = document.querySelector('.notice.stale');
+        return {void: rows.filter(li => li.querySelector('.res.void')).length,
+                both: rows.filter(li => li.querySelector('.res.void') && li.querySelector('.res.wait')).length,
+                pend: rows.filter(li => !li.querySelector('.res.hit,.res.miss,.res.tg,.res.void') && li.dataset.conf !== '見送り').length,
+                stale: !!st && !st.hidden}; })()""")
+    out = [f"スクリプトのエラー：{e}" for e in errs[:2]]
+    if v["both"]:
+        out.append(f"取りやめの行に「結果待ち」が足されている：{v}")
+    if not v["pend"]:
+        if v["stale"]:
+            out.append(f"結果待ちのレースが無いのに「最終更新から時間がたっています」が出ている：{v}")
+        pg.evaluate("window.__same = 1")
+        pg.clock.run_for(6 * 60 * 1000)
+        pg.wait_for_timeout(500)
+        if pg.evaluate("window.__same") != 1:
+            out.append(f"結果待ちのレースが無いのに、5分後にページを読み込み直している：{v}")
+    ctx.close()
+    return out
+
+
 CHECKS = [check_race_toc, check_stale_notice, check_rollover, check_survey, check_tensu_tool, check_odds_tool,
-          check_ev_tool, check_tax_tool, check_shushi_tool, check_sim_tool]
+          check_ev_tool, check_tax_tool, check_shushi_tool, check_sim_tool, check_cancelled_today]
 
 
 def main() -> int:

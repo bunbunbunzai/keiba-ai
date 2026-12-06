@@ -476,10 +476,39 @@ def check_payout_table(site: Path) -> list[str]:
     return out[:10]
 
 
+def check_cancelled_races(site: Path) -> list[str]:
+    """cancel：取りやめのレース（2026-12-06 の高知4R）は「取りやめ」と出て「結果待ち」と書かれず、その日の成績の分母にも入らない。"""
+    rp, dp = site / "2026/12/06/kochi/04r/index.html", site / "2026/12/06/index.html"
+    if not rp.exists() or not dp.exists():  # 古いページを整理して無くなったら、この点検は役目を終える
+        return []
+    out = []
+    s = rp.read_text(encoding="utf-8")
+    if "このレースは取りやめになった" not in s:
+        out.append("高知4R（12/6）のページに「このレースは取りやめになった」が無い")
+    if "結果待ち、または返還" in s:
+        out.append("高知4R（12/6）のページが「結果待ち、または返還」のまま")
+    if "schema.org/EventCancelled" not in s:
+        out.append("高知4R（12/6）の構造化データが EventCancelled になっていない")
+    d = dp.read_text(encoding="utf-8")
+    row = re.search(r"<li [^>]*><a href='/2026/12/06/kochi/04r/'>(?:(?!</li>).)*</li>", d, re.S)
+    if not row or "<span class='res void'>取りやめ</span>" not in row.group(0):
+        out.append("12/6 の一覧の高知4Rの行に「取りやめ」の印が無い")
+    board = d[d.find("<section class='card live'>"):]
+    board = board[:board.find("</section>")]
+    if "48／65" in board:
+        out.append("12/6 の成績の分母に、取りやめのレースが入っている（48／65）")
+    if not re.search(r"このほかに\d+レースが取りやめ", board):
+        out.append("12/6 の成績に「このほかに〜レースが取りやめ」の説明が無い")
+    m = re.search(r"<b>(\d+)／(\d+)</b><span>結果が出たレース", board)
+    if not m or m.group(1) != m.group(2):  # 取りやめを除けば、この日のレースは全部結果が出ている（取消の馬がいた高知9R・佐賀10Rも取りやめ）
+        out.append(f"12/6 の成績に、結果待ちのレースが残っている：{m.group(0)[3:8] if m else '数字が読めない'}")
+    return out
+
+
 CHECKS = [check_footer_helpline, check_no_webfont, check_race_names, check_gensen_zero_day, check_noindex_sitemap,
           check_sitemap_pages_are_indexable, check_feed, check_build_stats, check_even_badge, check_strategy_baseline,
           check_buy_guide_link, check_win5, check_kekka_pages, check_hub_order, check_top_rollover, check_survey_replaces_bar,
-          check_internal_links, check_keisan_tools, check_payout_table]
+          check_internal_links, check_keisan_tools, check_payout_table, check_cancelled_races]
 
 
 def main() -> int:

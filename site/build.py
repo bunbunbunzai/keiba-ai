@@ -540,11 +540,19 @@ def rollover_template(nxt: str, n: int, inner: str) -> str:
 
 BUILT_ISO = ""
 SCORE_UPDATED: dict[str, str] = {}
+VOID_TXT = "取りやめ"  # 主催者が競走を取りやめたレースに出す言葉（一覧の印・当日の成績）
 
 
 def scored(p: dict) -> dict | None:
     sc = p.get("_score")
     return sc if sc and "stake" in sc and not sc.get("voided") else None
+
+
+def cancelled(p: dict) -> bool:
+    """レースが取りやめになったか（主催者が競走を取りやめ、馬券はすべて返還）。結果のファイルから見分ける（sitekit.race_cancelled）。
+    採点の voided は「払戻が無い」という意味で、結果がまだ出ていないレースも同じ値になる。それだけでは見分けられず、
+    取りやめのレースがずっと「結果待ち」と出ていた（2026-12-06 の高知・佐賀の17レース）。"""
+    return sitekit.race_cancelled(p.get("_result"))
 
 
 def predictions(date: str) -> list[dict]:
@@ -660,6 +668,8 @@ def top_txt(sc: dict) -> str:
 
 def result_text(p: dict, date: str = "") -> str:
     sc = p.get("_score")
+    if cancelled(p):
+        return "レースは取りやめ（馬券は返還）"
     if not sc or "stake" not in sc:
         return ""
     if sc.get("voided"):
@@ -678,7 +688,7 @@ def result_text(p: dict, date: str = "") -> str:
 def answer_sentence(date: str, p: dict) -> str:
     hon = p.get("marks", {}).get("◎")
     pt = (p.get("_race") or {}).get("post_time") or ""
-    pre = before_post(date, p)
+    pre = before_post(date, p) and not cancelled(p)
     base = f"{race_label(p)}（{fmt_date(date)}{f' {pt}発走' if pre and pt else ''}）のAI予想は"
     if p.get("confidence") == "見送り":
         s = base + "見送り（データ不足などで買い目なし）。"
@@ -984,7 +994,11 @@ def race_page(date: str, p: dict, prev_next: tuple) -> str:
     subs = "　".join(f"{m}{'・'.join(str(x) for x in (v if isinstance(v, list) else [v]))}"
                     for m, v in zip(("△", "☆"), sub) if v)
     res_html = ""
-    if sc and "stake" in sc and not sc.get("voided") and not sc.get("stake"):
+    off = cancelled(p)
+    if off:  # 取りやめ：着順も払戻も無い。成績にも数えていないことを書く
+        res_html = (f"<section class='card'><h2>結果</h2><p class='big'>このレースは{VOID_TXT}になった</p>"
+                    "<p>馬券はすべて返還。このサイトの成績には数えていない。</p></section>")
+    elif sc and "stake" in sc and not sc.get("voided") and not sc.get("stake"):
         # 見送り・買い目0点：購入していないので的中・不的中は出さない（◎の着順だけ示す）
         res_html = (f"<section class='card'><h2>結果</h2><p>1〜3着：{esc(top_txt(sc))}"
                     f"／◎は{esc(sc.get('honmei_finish') or '-')}着</p>"
@@ -1045,7 +1059,7 @@ def race_page(date: str, p: dict, prev_next: tuple) -> str:
     ask_html = ""
     # 全頭くんへの質問：発走前に加えて、結果が出たあと7日間は「なぜ外れた？」などの振り返りも聞ける（結果を渡す）
     _res_rows = (p.get("_result") or {}).get("rows") or []
-    ask_done = bool(_res_rows) and date >= (now_jst() - timedelta(days=7)).strftime("%Y%m%d")
+    ask_done = bool(_res_rows) and not off and date >= (now_jst() - timedelta(days=7)).strftime("%Y%m%d")
     if ASK_URL and p.get("confidence") != "見送り" and (date >= TODAY or ask_done) and horses:
         post_ = f"{date}{(r.get('post_time') or '23:59').replace(':', '')}"
         try:
@@ -1088,7 +1102,7 @@ def race_page(date: str, p: dict, prev_next: tuple) -> str:
     start = f"{date[:4]}-{date[4:6]}-{date[6:8]}" + (f"T{r['post_time']}:00+09:00" if r.get("post_time") else "")
     ld = [
         {"@context": "https://schema.org", "@type": "SportsEvent", "name": race_label(p), "sport": "競馬",
-         "startDate": start, "eventStatus": "https://schema.org/EventScheduled",
+         "startDate": start, "eventStatus": f"https://schema.org/{'EventCancelled' if off else 'EventScheduled'}",
          "location": {"@type": "Place", "name": f"{VENUE_NAME.get(venue, venue)}競馬場"},
          "description": answer_sentence(date, p), "url": BASE_URL + path},
         {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
@@ -1105,7 +1119,7 @@ def race_page(date: str, p: dict, prev_next: tuple) -> str:
 {pre_odds_notice(date, p)}
 <section class="card">
 <h2>結論</h2>{plain_line(p)}<p class="sum">{esc(p.get('summary'))}</p>{ai_top_line(p)}
-<h3>買い目（各100円・計{len(p.get('bets', []))}点）</h3><ul class="bets">{bets or '<li>買い目なし</li>'}</ul>{bets_note}{aff_rakuten('race', banner=not scored(p)) if not str(p['race_id']).startswith('jra_') and p.get('confidence') != '見送り' else ''}</section>
+<h3>買い目（各100円・計{len(p.get('bets', []))}点）</h3><ul class="bets">{bets or '<li>買い目なし</li>'}</ul>{bets_note}{aff_rakuten('race', banner=not scored(p) and not off) if not str(p['race_id']).startswith('jra_') and p.get('confidence') != '見送り' else ''}</section>
 {res_html}
 {vs_html}
 {ask_html}
@@ -1314,7 +1328,7 @@ def date_tabs(date: str) -> str:
 def hero(date: str, preds: list[dict]) -> tuple[str, str | None]:
     """その日の目玉レース：発走前の重賞があればそれ、無ければ勝負レースの1位。"""
     cand = [p for p in preds if p.get("confidence") != "見送り" and extra.grade_of(p["_race"], p.get("race_name") or p["_race"].get("race_name") or "")]
-    cand = [p for p in cand if not scored(p)] or cand
+    cand = [p for p in cand if not scored(p) and not cancelled(p)] or cand  # 発走前の重賞を先に（取りやめは「これから」ではない）
     pk = picks(preds, 1)
     p = (sorted(cand, key=lambda q: q["_race"].get("post_time") or "99")[0] if cand else (pk[0] if pk else None))
     if not p:
@@ -1326,7 +1340,9 @@ def hero(date: str, preds: list[dict]) -> tuple[str, str | None]:
     sc = scored(p)
     wp, od, val = honmei_value(p)
     marks = "".join(f"<span><b>{m}</b>{p['marks'][m]} {esc(horse_name(p, p['marks'][m]))}</span>" for m in ("◎", "〇", "▲") if p["marks"].get(m) is not None)
-    if sc and sc["stake"]:
+    if cancelled(p):
+        res = f"<p class='hres'>{VOID_TXT}（馬券は返還）</p>"
+    elif sc and sc["stake"]:
         top = top_txt(sc)
         res = (f"<p class='hres {'hit' if is_hit(sc) and sc['return'] >= sc['stake'] else 'tg' if is_hit(sc) else 'miss'}'>結果 {esc(top)}　"
                f"{'的中' if is_hit(sc) else '不的中'}　回収率{roi_txt(sc['stake'], sc['return'])}</p>")
@@ -1421,7 +1437,9 @@ def plain_line(p: dict) -> str:
 def race_item(date: str, p: dict) -> str:
     sc = scored(p)
     badge = ""
-    if sc and sc["stake"]:
+    if cancelled(p):  # 取りやめ：印を出しておく（無いと、画面のスクリプトが発走時刻のあとに「結果待ち」を足す）
+        badge = f"<span class='res void'>{VOID_TXT}</span>"
+    elif sc and sc["stake"]:
         cls, txt = sitekit.result_badge(sc["stake"], sc["return"], roi_txt(sc["stake"], sc["return"]))
         badge = f"<span class='res {cls}'>{esc(txt)}</span>"
     hon = p.get("marks", {}).get("◎")
@@ -1457,20 +1475,25 @@ def filters(venues: list[str]) -> str:
 def scoreboard(date: str, preds: list[dict]) -> str:
     """当日のここまでの成績（レースが確定するたびに更新）。"""
     # 見送りと買い目0点（印だけ）のレースは購入していないので、的中率の分母に入れない
-    bet = [p for p in preds if p.get("confidence") != "見送り" and p.get("bets")]
+    bet_all = [p for p in preds if p.get("confidence") != "見送り" and p.get("bets")]
+    # 取りやめのレース（馬券は返還）は結果が出ないので、分母に入れない。入れると、その日がずっと「集計の途中」に見える
+    off = [p for p in bet_all if cancelled(p)]
+    bet = [p for p in bet_all if not cancelled(p)]
     done = [scored(p) for p in bet if scored(p)]
     if not done:
-        return f"<p class='meta live0'>当日の成績：結果が出たレース 0／{len(bet)}。最初のレースの結果が出ると、的中数と回収率がここに出る。</p>"
+        return (f"<p class='meta live0'>当日の成績：結果が出たレース 0／{len(bet)}{f'（{VOID_TXT}{len(off)}レースは数えない）' if off else ''}。"
+                + ("最初のレースの結果が出ると、的中数と回収率がここに出る。" if bet else "") + "</p>")
     st, rt = sum(s["stake"] for s in done), sum(s["return"] for s in done)
     hit = sum(1 for s in done if is_hit(s))
     win = sum(1 for s in done if str(s.get("honmei_finish")) == "1")
     top3 = sum(1 for s in done if str(s.get("honmei_finish")) in ("1", "2", "3"))
     rows = []
-    for v in sorted({venue_of(p) for p in bet}):
+    for v in sorted({venue_of(p) for p in bet_all}):
         vb = [p for p in bet if venue_of(p) == v]
         vd = [scored(p) for p in vb if scored(p)]
+        vo = sum(1 for p in off if venue_of(p) == v)
         vs, vr = sum(s["stake"] for s in vd), sum(s["return"] for s in vd)
-        rows.append(f"<tr><td>{esc(VENUE_NAME.get(v, v))}</td><td>{len(vd)}／{len(vb)}</td>"
+        rows.append(f"<tr><td>{esc(VENUE_NAME.get(v, v))}</td><td>{len(vd)}／{len(vb)}{f'<small>{VOID_TXT}{vo}</small>' if vo else ''}</td>"
                     f"<td>{sum(1 for s in vd if is_hit(s))}</td><td>{roi_txt(vs, vr)}</td><td>{vr - vs:+,}円</td></tr>")
     upd = SCORE_UPDATED.get(date)
     return (f"<section class='card live'><h2>当日の成績{f'（{esc(upd)}時点）' if upd else ''}</h2>"
@@ -1479,7 +1502,8 @@ def scoreboard(date: str, preds: list[dict]) -> str:
             f"<div><b>{roi_txt(st, rt)}</b><span>当日回収率</span></div>"
             f"<div><b>{rt - st:+,}円</b><span>収支（購入{st:,}円）</span></div>"
             f"<div><b>{win}・{top3}</b><span>◎の1着・3着内</span></div></div>"
-            f"<div class='scroll'><table><thead><tr><th>場</th><th>終了</th><th>的中</th><th>回収率</th><th>収支</th></tr></thead>"
+            + (f"<p class='meta'>このほかに{len(off)}レースが{VOID_TXT}（馬券は返還）。成績には数えていない。</p>" if off else "")
+            + f"<div class='scroll'><table><thead><tr><th>場</th><th>終了</th><th>的中</th><th>回収率</th><th>収支</th></tr></thead>"
             f"<tbody>{''.join(rows)}</tbody></table></div>"
             f"<p class='meta'>レースの結果が出るたびに自動で更新（数分おき）。買い目を1点100円ずつ買った計算で、買い目を出さなかった「見送り」のレースは含まない。</p></section>")
 
@@ -1546,7 +1570,9 @@ def picks_html(date: str, preds: list[dict], today: bool, exclude: str | None = 
         hon = p["marks"]["◎"]
         wp, od, val = honmei_value(p)
         sc = scored(p)
-        if sc and sc["stake"]:
+        if cancelled(p):
+            res = f"<span class='res void'>{VOID_TXT}</span>"
+        elif sc and sc["stake"]:
             res = (f"<span class='res miss'>不的中</span>" if not is_hit(sc) else
                    f"<span class='res {'tg' if sc['return'] < sc['stake'] else 'hit'}'>的中 回収率{roi_txt(sc['stake'], sc['return'])}</span>")
         else:
@@ -2731,7 +2757,7 @@ main{padding-bottom:24px}
 .races li.next a{border-left-color:var(--acc);background:var(--acc-soft)}.races li.next .rt::after{content:" 次"; color:var(--acc);font-weight:700}
 .races li.gone a{color:var(--mut)}.races li.gone .rno,.races li.gone .hon{color:var(--fg)}
 .rno{font-weight:700;min-width:78px}.rt{color:var(--mut);font-size:13px;min-width:44px}.hon{flex:1;min-width:150px}
-.res{font-size:13px}.res.wait{color:var(--mut)}.live .kpis{margin:8px 0}
+.res{font-size:13px}.res.wait,.res.void{color:var(--mut)}.live .kpis{margin:8px 0}.live td small{margin-left:6px;color:var(--mut)}
 .races.fold li.gone:not(.keep){display:none}.races.fold li.gone.keep{opacity:.9}
 .picks .races a{flex-wrap:wrap;row-gap:2px;padding:10px}.picks .rno{flex-basis:100%;font-size:16px;min-width:0}.picks .meta{margin:0;flex-basis:100%}.picks .res{margin-left:auto}
 .jump{display:flex;gap:12px;align-items:center;font-size:13px;margin:10px 0 6px}
@@ -2956,8 +2982,8 @@ function apply(){var fs=document.querySelectorAll('.filters[data-kind]');if(!fs.
 document.querySelectorAll('.filters[data-kind]').forEach(function(f){f.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
  f.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});var k=f.dataset.kind;st[k]=b.dataset[k];try{localStorage.setItem('filters',JSON.stringify(st))}catch(e){}apply();});});
 var now=new Date(Date.now()+9*3600e3),s=now.toISOString().replace(/[-:T]/g,'').slice(0,12),first=null;
-(function(){var b=document.body.dataset.built;if(!b)return;var age=(Date.now()-Date.parse(b))/36e5;var st=document.querySelector('.notice.stale');if(st&&age>6){var nowk=new Date(Date.now()+9*3600e3).toISOString().replace(/[-:T]/g,'').slice(0,12),rows=[].slice.call(document.querySelectorAll('.races li[data-post]')).filter(function(li){return li.dataset.post.length>=12});if(!rows.length||rows.some(function(li){return li.dataset.post<=nowk&&li.dataset.conf!=='見送り'&&!li.querySelector('.res.hit,.res.miss,.res.tg')}))st.hidden=false;}
- if(document.querySelector('.today')&&document.querySelector('.races li[data-post]')){var pend=[].some.call(document.querySelectorAll('.races li[data-post]'),function(li){return !li.querySelector('.res.hit,.res.miss,.res.tg')&&li.dataset.conf!=='見送り'});
+(function(){var b=document.body.dataset.built;if(!b)return;var age=(Date.now()-Date.parse(b))/36e5;var st=document.querySelector('.notice.stale');if(st&&age>6){var nowk=new Date(Date.now()+9*3600e3).toISOString().replace(/[-:T]/g,'').slice(0,12),rows=[].slice.call(document.querySelectorAll('.races li[data-post]')).filter(function(li){return li.dataset.post.length>=12});if(!rows.length||rows.some(function(li){return li.dataset.post<=nowk&&li.dataset.conf!=='見送り'&&!li.querySelector('.res.hit,.res.miss,.res.tg,.res.void')}))st.hidden=false;}
+ if(document.querySelector('.today')&&document.querySelector('.races li[data-post]')){var pend=[].some.call(document.querySelectorAll('.races li[data-post]'),function(li){return !li.querySelector('.res.hit,.res.miss,.res.tg,.res.void')&&li.dataset.conf!=='見送り'});
   if(pend){setInterval(function(){var ae=document.activeElement;if(document.visibilityState!=='visible'||(ae&&/^(INPUT|SELECT|TEXTAREA)$/.test(ae.tagName))||document.querySelector('.zkw-bg,.askpop.open'))return;location.reload();},5*60*1000);}}})();
 document.querySelectorAll('.races li[data-post]').forEach(function(li){var p=li.dataset.post;if(p.length<12)return;
  if(p<=s){li.classList.add('gone');if(!li.querySelector('.res')&&li.dataset.conf!=='見送り'){var w=document.createElement('span');w.className='res wait';w.textContent='結果待ち';li.querySelector('a').appendChild(w);}}else if(!first){first=li;}});

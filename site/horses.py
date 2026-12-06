@@ -15,6 +15,7 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
+import sitekit
 from extra import nfkc, pct, short_id
 
 INFO: dict[str, dict] = {}  # 馬名 → data/horse_info の中身（JRAの馬ページ）
@@ -39,6 +40,8 @@ def extra_names() -> set[str]:
 
 
 def _finish(p: dict, num) -> str:
+    if sitekit.race_cancelled(p.get("_result")):  # レースごと取りやめ（着順の欄は「-」）
+        return "取りやめ"
     for row in (p.get("_result") or {}).get("rows") or []:
         if row.get("number") == num:
             return str(row.get("finish") or "")
@@ -253,7 +256,7 @@ def build_pages(B, by_date: dict, today: str) -> dict[str, str]:
         info_runs = [r for r in info.get("runs") or [] if _ymd(r.get("date", ""))]
         venues = sorted({B.VENUE_NAME.get(B.venue_of(x["p"]), B.venue_of(x["p"])) for x in items}) or sorted({ABROAD.get(r["venue"], LOCAL.get(r["venue"], r["venue"])) for r in info_runs[:10] if r.get("venue")})
         # 馬名で調べる人が知りたい順に書く：どんな馬か → 次に走るレース → 直近の結果 → このサイトのAIの評価
-        nxt = [x for x in items if x["d"] >= today and not x["finish"].isdigit() and x["finish"] not in ("取消", "除外", "中止")]
+        nxt = [x for x in items if x["d"] >= today and not x["finish"].isdigit() and x["finish"] not in ("取消", "除外", "中止", "取りやめ")]
         nxt = sorted(nxt, key=lambda x: x["d"])[:1]
         last_run = runs[0] if runs else None
         ir = next((r for r in info_runs if (r.get("finish") or "").isdigit()), None) if not last_run else None

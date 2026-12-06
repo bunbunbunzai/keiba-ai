@@ -167,6 +167,18 @@ def test_race_cancelled_rakuten_shape():
     assert sitekit.race_cancelled(_void_res()) is True
 
 
+def test_race_cancelled_with_a_horse_scratched_beforehand():
+    # 取りやめの前に出走取消になっていた馬は、着差の欄が「取消」のまま残る（12/6 の高知9R・佐賀10R）
+    res = _void_res()
+    res["rows"][1] = {"finish": "-", "number": 2, "margin": "取消", "time": "-"}
+    assert sitekit.race_cancelled(res) is True
+
+
+def test_race_with_only_scratched_horses_is_not_cancelled():
+    res = {"payouts": {}, "rows": [{"finish": "-", "number": n, "margin": "取消"} for n in (1, 2)]}
+    assert sitekit.race_cancelled(res) is False   # 「取止」の馬が1頭もいなければ、取りやめとは言えない
+
+
 def test_race_cancelled_by_flag_or_status():
     assert sitekit.race_cancelled({"cancelled": True}) is True
     assert sitekit.race_cancelled({"status": "取止"}) is True

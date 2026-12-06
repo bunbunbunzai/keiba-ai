@@ -49,3 +49,83 @@ def pred(conf, bets, score, result, venue="高知", no=4):
 # ---- Task 1：取りやめの見分け ----
 def test_versus_treats_cancelled_race_as_void():
     assert versus.race_result(void_res(), [1, 2, 3])["state"] == "void"
+
+
+# ---- Task 2：取りやめのレースの表示 ----
+def test_cancelled_reads_the_result_file():
+    assert build.cancelled(pred("C", BET, VOID_SC, void_res())) is True
+    assert build.cancelled(pred("C", BET, VOID_SC, {"rows": [], "payouts": {}})) is False   # 結果待ち
+    assert build.cancelled(pred("C", BET, sc(100, 450, hit_count=1), DONE)) is False
+
+
+def test_result_text_says_cancelled():
+    t = build.result_text(pred("C", BET, VOID_SC, void_res()))
+    assert "取りやめ" in t and "返還" in t and "結果待ち" not in t
+
+
+def test_result_text_pending_is_unchanged():
+    assert build.result_text(pred("C", BET, VOID_SC, {"rows": [], "payouts": {}})) == "結果待ち、または返還"
+
+
+def test_answer_sentence_for_cancelled_race_has_no_post_time():
+    s = build.answer_sentence("20261206", pred("C", BET, VOID_SC, void_res()))
+    assert s.endswith("レースは取りやめ（馬券は返還）。") and "発走" not in s
+
+
+def test_race_item_shows_cancelled_badge():
+    html = build.race_item("20261206", pred("C", BET, VOID_SC, void_res()))
+    assert "<span class='res void'>取りやめ</span>" in html
+
+
+def test_race_item_skip_and_cancelled():
+    html = build.race_item("20261206", pred("見送り", [], dict(VOID_SC, stake=0), void_res()))
+    assert "<span class='res void'>取りやめ</span>" in html
+
+
+def test_race_item_pending_has_no_badge():
+    html = build.race_item("20261206", pred("C", BET, VOID_SC, {"rows": [], "payouts": {}}))
+    assert "class='res" not in html   # 結果待ちの印は、発走時刻を過ぎたら画面のスクリプトが足す
+
+
+def test_picks_show_cancelled_instead_of_post_time():
+    ps = [pred("A", BET, VOID_SC, void_res(), no=5), pred("B", BET, sc(100, 0, hit_count=0), DONE, no=6),
+          pred("B", BET, sc(100, 450, hit_count=1), DONE, no=7)]
+    html = build.picks_html("20261206", ps, today=False)
+    assert "<span class='res void'>取りやめ</span>" in html and "16:35発走" not in html
+
+
+def test_hero_shows_cancelled_instead_of_post_time(monkeypatch):
+    monkeypatch.setattr(build, "race_og", lambda d, p: "/og/default.jpg")
+    html, _ = build.hero("20261206", [pred("C", BET, VOID_SC, void_res())])
+    assert "取りやめ（馬券は返還）" in html and "16:35発走" not in html
+
+
+def test_scoreboard_leaves_cancelled_out_of_the_denominator():
+    ps = [pred("B", BET, sc(100, 450, hit_count=1), DONE), pred("B", BET, sc(100, 0, hit_count=0), DONE, no=2),
+          pred("C", BET, VOID_SC, void_res(), no=5), pred("見送り", [], dict(VOID_SC, stake=0), void_res(), no=6)]
+    html = build.scoreboard("20261206", ps)
+    assert "<b>2／2</b>" in html and "2／3" not in html
+    assert "このほかに1レースが取りやめ" in html
+    assert "<td>2／2<small>取りやめ1</small></td>" in html
+
+
+def test_scoreboard_without_cancelled_is_unchanged():
+    ps = [pred("B", BET, sc(100, 450, hit_count=1), DONE), pred("B", BET, VOID_SC, {"rows": [], "payouts": {}}, no=2)]
+    html = build.scoreboard("20261206", ps)
+    assert "<b>1／2</b>" in html and "取りやめ" not in html
+
+
+def test_scoreboard_all_cancelled():
+    html = build.scoreboard("20261206", [pred("C", BET, VOID_SC, void_res())])
+    assert "取りやめ1レース" in html and "0／0" in html
+
+
+def test_site_script_counts_cancelled_as_settled():
+    assert ".res.hit,.res.miss,.res.tg'" not in build.JS and build.JS.count(".res.hit,.res.miss,.res.tg,.res.void") == 2
+    assert ".res.void{" in build.CSS
+
+
+def test_horse_page_finish_for_cancelled_race():
+    import horses  # noqa: PLC0415
+    assert horses._finish(pred("C", BET, VOID_SC, void_res()), 3) == "取りやめ"
+    assert horses._finish(pred("C", BET, sc(100, 450, hit_count=1), DONE), 3) == "1"
