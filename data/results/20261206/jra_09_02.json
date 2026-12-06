@@ -1,0 +1,208 @@
+{
+ "rows": [
+  {
+   "finish": "1",
+   "number": 10,
+   "name": "ライフイズアソング",
+   "time": "1:13.0",
+   "margin": "",
+   "corners": "",
+   "last3f": null,
+   "popularity": 1
+  },
+  {
+   "finish": "2",
+   "number": 6,
+   "name": "ジョリープリュム",
+   "time": "1:13.1",
+   "margin": "１／２",
+   "corners": "",
+   "last3f": null,
+   "popularity": 5
+  },
+  {
+   "finish": "3",
+   "number": 7,
+   "name": "レグルスロウ",
+   "time": "1:13.3",
+   "margin": "１ 1/4",
+   "corners": "",
+   "last3f": null,
+   "popularity": 3
+  },
+  {
+   "finish": "4",
+   "number": 11,
+   "name": "トラゲット",
+   "time": "1:13.4",
+   "margin": "３／４",
+   "corners": "",
+   "last3f": null,
+   "popularity": 6
+  },
+  {
+   "finish": "5",
+   "number": 4,
+   "name": "モズデキマリ",
+   "time": "1:13.7",
+   "margin": "２",
+   "corners": "",
+   "last3f": null,
+   "popularity": 4
+  },
+  {
+   "finish": "6",
+   "number": 8,
+   "name": "ポッドハンター",
+   "time": "1:13.8",
+   "margin": "１／２",
+   "corners": "",
+   "last3f": null,
+   "popularity": 2
+  },
+  {
+   "finish": "7",
+   "number": 12,
+   "name": "ラムネ",
+   "time": "1:13.8",
+   "margin": "アタマ",
+   "corners": "",
+   "last3f": null,
+   "popularity": 7
+  },
+  {
+   "finish": "8",
+   "number": 3,
+   "name": "スターオブファイア",
+   "time": "1:14.1",
+   "margin": "１ 1/2",
+   "corners": "",
+   "last3f": null,
+   "popularity": 8
+  },
+  {
+   "finish": "9",
+   "number": 9,
+   "name": "バミューダブーケ",
+   "time": "1:14.2",
+   "margin": "１／２",
+   "corners": "",
+   "last3f": null,
+   "popularity": 11
+  },
+  {
+   "finish": "10",
+   "number": 1,
+   "name": "ドリームリボン",
+   "time": "1:14.3",
+   "margin": "クビ",
+   "corners": "",
+   "last3f": null,
+   "popularity": 9
+  },
+  {
+   "finish": "11",
+   "number": 2,
+   "name": "リキサンステラ",
+   "time": "1:14.3",
+   "margin": "アタマ",
+   "corners": "",
+   "last3f": null,
+   "popularity": 10
+  },
+  {
+   "finish": "12",
+   "number": 5,
+   "name": "コパノハーバード",
+   "time": "1:15.3",
+   "margin": "６",
+   "corners": "",
+   "last3f": null,
+   "popularity": 12
+  }
+ ],
+ "payouts": {
+  "単勝": [
+   {
+    "combo": "10",
+    "yen": 170,
+    "pop": 1
+   }
+  ],
+  "複勝": [
+   {
+    "combo": "10",
+    "yen": 110,
+    "pop": 1
+   },
+   {
+    "combo": "6",
+    "yen": 210,
+    "pop": 4
+   },
+   {
+    "combo": "7",
+    "yen": 160,
+    "pop": 3
+   }
+  ],
+  "枠連": [
+   {
+    "combo": "5-7",
+    "yen": 1240,
+    "pop": 6
+   }
+  ],
+  "ワイド": [
+   {
+    "combo": "6-10",
+    "yen": 410,
+    "pop": 4
+   },
+   {
+    "combo": "7-10",
+    "yen": 260,
+    "pop": 2
+   },
+   {
+    "combo": "6-7",
+    "yen": 630,
+    "pop": 8
+   }
+  ],
+  "馬連": [
+   {
+    "combo": "6-10",
+    "yen": 1130,
+    "pop": 4
+   }
+  ],
+  "馬単": [
+   {
+    "combo": "10-6",
+    "yen": 1500,
+    "pop": 5
+   }
+  ],
+  "3連複": [
+   {
+    "combo": "6-7-10",
+    "yen": 1440,
+    "pop": 5
+   }
+  ],
+  "3連単": [
+   {
+    "combo": "10-6-7",
+    "yen": 4880,
+    "pop": 10
+   }
+  ]
+ },
+ "source": "jra",
+ "date": "20261206",
+ "venue_code": "09",
+ "race_no": 2,
+ "url": "/JRADB/accessS.html?CNAME=pw01sde0109202605020220261206/AD",
+ "title": "レース結果 JRA"
+}
