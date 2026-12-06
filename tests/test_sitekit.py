@@ -195,3 +195,16 @@ def test_race_cancelled_false_cases():
     half = _void_res()
     half["rows"][0] = {"finish": "1", "number": 1, "margin": ""}
     assert sitekit.race_cancelled(half) is False                                 # 全頭が取止のときだけ
+
+
+# ---- 古いURL（results.html・about.html）に、本物のページと同じ中身を置く ----
+def test_copy_page_writes_the_same_html(tmp_path):
+    (tmp_path / "results").mkdir()
+    (tmp_path / "results" / "index.html").write_text("<title>成績</title>本文", encoding="utf-8")
+    assert sitekit.copy_page(tmp_path, "/results/", "results.html") is True
+    assert (tmp_path / "results.html").read_text(encoding="utf-8") == "<title>成績</title>本文"
+
+
+def test_copy_page_missing_source(tmp_path):
+    assert sitekit.copy_page(tmp_path, "/results/", "results.html") is False
+    assert not (tmp_path / "results.html").exists()

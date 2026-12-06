@@ -375,3 +375,16 @@ def race_cancelled(res: dict | None) -> bool:
              for r in res.get("rows") or [] if r.get("number") is not None]
     return (any(m & VOID_MARKS for m in marks)
             and all(m & (VOID_MARKS | SCRATCH_MARKS) for m in marks))
+
+
+# ---- 古いURL（〇〇.html）に、いまのページと同じ中身を置く ----
+def copy_page(out: Path, src: str, dst: str) -> bool:
+    """out/<src>/index.html の中身を out/<dst> に書く。元のページがまだ無ければ何も書かず False。
+    GitHub Pages は /results に results.html を返す（results/ のページより先）。そこが転送だけのページだと、
+    末尾の / を外して読みに来る相手（AIの読み取りツールなど）は空のページしか受け取れない（2026-12-06 に確認）。
+    同じ中身を置けば、どちらのURLでも読める。canonical は元のページのもの（末尾 / のURL）がそのまま入る。"""
+    f = out / src.strip("/") / "index.html"
+    if not f.exists():
+        return False
+    (out / dst.lstrip("/")).write_text(f.read_text(encoding="utf-8"), encoding="utf-8")
+    return True

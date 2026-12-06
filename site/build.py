@@ -3388,8 +3388,11 @@ def build() -> None:
     for sl in _cs:  # 重賞の結果一覧は、20年分にしたときに記事名を変えた（古いURLから移す）
         if sl.endswith("-kako-kekka") and sl[:-11] + "-kako10nen" not in _cs:
             write(f"/column/{sl[:-11]}-kako10nen/", redirect_page(f"/column/{sl}/"))
+    # 公開した最初のころのURL（results.html・about.html）。転送だけのページにすると、/results・/about（末尾の / なし）で
+    # 空のページが返る（GitHub Pages が 〇〇.html を先に返す）ので、いまのページと同じ中身を置く（2026-12-07〜）
     for old, new in (("results.html", "/results/"), ("about.html", "/about/")):
-        (OUT / old).write_text(redirect_page(new), encoding="utf-8")
+        if not sitekit.copy_page(OUT, new, old):
+            (OUT / old).write_text(redirect_page(new), encoding="utf-8")
     social_page()
     write("/404.html", page(f"ページが見つかりません | {SITE_NAME}",
                             "<h1>ページが見つかりません</h1>" + zk_art("lost", "<p class='answer'>URLが変わったか、削除された可能性がある。上の検索欄で馬名やレース名から探せる。</p>") +

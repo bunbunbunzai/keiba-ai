@@ -505,10 +505,26 @@ def check_cancelled_races(site: Path) -> list[str]:
     return out
 
 
+def check_legacy_html(site: Path) -> list[str]:
+    """legacy：/results と /about（末尾の / なし）でも中身のあるページが返る（「移動しました」だけのページを置かない）。
+    GitHub Pages は /results に results.html を返す。末尾の / を外して読みに来るAIの読み取りツールが、空のページしか受け取れなかった。"""
+    out = []
+    for old, new in (("results.html", "results/"), ("about.html", "about/")):
+        a, b = read(site, old), read(site, new + "index.html")
+        ta, tb = re.search(r"<title>(.*?)</title>", a), re.search(r"<title>(.*?)</title>", b)
+        if not b:
+            out.append(f"/{new} のページが無い")
+        elif "移動しました" in (ta.group(1) if ta else "") or not ta or not tb or ta.group(1) != tb.group(1):
+            out.append(f"{old} が /{new} と同じページになっていない（題名：{ta.group(1) if ta else '無し'}）")
+        elif f'<link rel="canonical" href="{BASE}/{new}">' not in a:
+            out.append(f"{old} の canonical が {BASE}/{new} になっていない")
+    return out
+
+
 CHECKS = [check_footer_helpline, check_no_webfont, check_race_names, check_gensen_zero_day, check_noindex_sitemap,
           check_sitemap_pages_are_indexable, check_feed, check_build_stats, check_even_badge, check_strategy_baseline,
           check_buy_guide_link, check_win5, check_kekka_pages, check_hub_order, check_top_rollover, check_survey_replaces_bar,
-          check_internal_links, check_keisan_tools, check_payout_table, check_cancelled_races]
+          check_internal_links, check_keisan_tools, check_payout_table, check_cancelled_races, check_legacy_html]
 
 
 def main() -> int:
