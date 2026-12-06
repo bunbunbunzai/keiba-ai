@@ -1,0 +1,138 @@
+{
+ "rows": [
+  {
+   "finish": "1",
+   "number": 2,
+   "name": "ベルジャンブ",
+   "time": "1:10.6",
+   "margin": "",
+   "corners": "4-3",
+   "last3f": null,
+   "popularity": 4
+  },
+  {
+   "finish": "2",
+   "number": 3,
+   "name": "メジェグレイス",
+   "time": "",
+   "margin": "ハナ",
+   "corners": "1-1",
+   "last3f": null,
+   "popularity": 7
+  },
+  {
+   "finish": "3",
+   "number": 8,
+   "name": "スターオブザイヤー",
+   "time": "",
+   "margin": "クビ",
+   "corners": "2-2",
+   "last3f": null,
+   "popularity": 10
+  },
+  {
+   "finish": "4",
+   "number": 1,
+   "name": "コパノアクション",
+   "time": "",
+   "margin": "１ 1/4",
+   "corners": "7-5",
+   "last3f": null,
+   "popularity": 16
+  },
+  {
+   "finish": "5",
+   "number": 13,
+   "name": "カツダルマ",
+   "time": "",
+   "margin": "アタマ",
+   "corners": "11-10",
+   "last3f": null,
+   "popularity": 2
+  }
+ ],
+ "payouts": {
+  "単勝": [
+   {
+    "combo": "2",
+    "yen": 910,
+    "pop": 4
+   }
+  ],
+  "複勝": [
+   {
+    "combo": "2",
+    "yen": 320,
+    "pop": 4
+   },
+   {
+    "combo": "3",
+    "yen": 340,
+    "pop": 5
+   },
+   {
+    "combo": "8",
+    "yen": 750,
+    "pop": 10
+   }
+  ],
+  "枠連": [
+   {
+    "combo": "1-2",
+    "yen": 2720,
+    "pop": 12
+   }
+  ],
+  "ワイド": [
+   {
+    "combo": "2-3",
+    "yen": 1850,
+    "pop": 22
+   },
+   {
+    "combo": "2-8",
+    "yen": 4240,
+    "pop": 46
+   },
+   {
+    "combo": "3-8",
+    "yen": 3710,
+    "pop": 40
+   }
+  ],
+  "馬連": [
+   {
+    "combo": "2-3",
+    "yen": 5560,
+    "pop": 22
+   }
+  ],
+  "馬単": [
+   {
+    "combo": "2-3",
+    "yen": 10830,
+    "pop": 40
+   }
+  ],
+  "3連複": [
+   {
+    "combo": "2-3-8",
+    "yen": 38960,
+    "pop": 121
+   }
+  ],
+  "3連単": [
+   {
+    "combo": "2-3-8",
+    "yen": 220080,
+    "pop": 636
+   }
+  ]
+ },
+ "source": "jra",
+ "date": "20261206",
+ "venue_code": "07",
+ "race_no": 4,
+ "url": "/JRADB/accessS.html?CNAME=pw01sde0107202604020420261206/52",
+ "title": "レース結果 JRA"
+}
