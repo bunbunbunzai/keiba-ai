@@ -1,0 +1,188 @@
+{
+ "rows": [
+  {
+   "finish": "1",
+   "number": 8,
+   "name": "マザーバタフライ",
+   "time": "1:13.5",
+   "margin": "",
+   "corners": "",
+   "last3f": null,
+   "popularity": 1
+  },
+  {
+   "finish": "2",
+   "number": 4,
+   "name": "ヴェルデノヴァ",
+   "time": "1:13.9",
+   "margin": "２",
+   "corners": "",
+   "last3f": null,
+   "popularity": 2
+  },
+  {
+   "finish": "3",
+   "number": 10,
+   "name": "イチザハッピー",
+   "time": "1:14.5",
+   "margin": "３ 1/2",
+   "corners": "",
+   "last3f": null,
+   "popularity": 7
+  },
+  {
+   "finish": "4",
+   "number": 6,
+   "name": "ソメデイストワール",
+   "time": "1:14.5",
+   "margin": "クビ",
+   "corners": "",
+   "last3f": null,
+   "popularity": 5
+  },
+  {
+   "finish": "5",
+   "number": 1,
+   "name": "キングボーイ",
+   "time": "1:14.6",
+   "margin": "３／４",
+   "corners": "",
+   "last3f": null,
+   "popularity": 3
+  },
+  {
+   "finish": "6",
+   "number": 5,
+   "name": "アクトレスサージ",
+   "time": "1:14.7",
+   "margin": "クビ",
+   "corners": "",
+   "last3f": null,
+   "popularity": 10
+  },
+  {
+   "finish": "7",
+   "number": 2,
+   "name": "バレリーノ",
+   "time": "1:15.1",
+   "margin": "２ 1/2",
+   "corners": "",
+   "last3f": null,
+   "popularity": 4
+  },
+  {
+   "finish": "8",
+   "number": 7,
+   "name": "メビウスノワ",
+   "time": "1:15.2",
+   "margin": "１／２",
+   "corners": "",
+   "last3f": null,
+   "popularity": 9
+  },
+  {
+   "finish": "9",
+   "number": 9,
+   "name": "コテパン",
+   "time": "1:17.7",
+   "margin": "大差",
+   "corners": "",
+   "last3f": null,
+   "popularity": 6
+  },
+  {
+   "finish": "10",
+   "number": 3,
+   "name": "ニンニン",
+   "time": "1:18.4",
+   "margin": "４",
+   "corners": "",
+   "last3f": null,
+   "popularity": 8
+  }
+ ],
+ "payouts": {
+  "単勝": [
+   {
+    "combo": "8",
+    "yen": 120,
+    "pop": 1
+   }
+  ],
+  "複勝": [
+   {
+    "combo": "8",
+    "yen": 110,
+    "pop": 1
+   },
+   {
+    "combo": "4",
+    "yen": 140,
+    "pop": 2
+   },
+   {
+    "combo": "10",
+    "yen": 280,
+    "pop": 6
+   }
+  ],
+  "枠連": [
+   {
+    "combo": "4-7",
+    "yen": 250,
+    "pop": 1
+   }
+  ],
+  "ワイド": [
+   {
+    "combo": "4-8",
+    "yen": 170,
+    "pop": 1
+   },
+   {
+    "combo": "8-10",
+    "yen": 410,
+    "pop": 5
+   },
+   {
+    "combo": "4-10",
+    "yen": 840,
+    "pop": 11
+   }
+  ],
+  "馬連": [
+   {
+    "combo": "4-8",
+    "yen": 260,
+    "pop": 1
+   }
+  ],
+  "馬単": [
+   {
+    "combo": "8-4",
+    "yen": 300,
+    "pop": 1
+   }
+  ],
+  "3連複": [
+   {
+    "combo": "4-8-10",
+    "yen": 1260,
+    "pop": 4
+   }
+  ],
+  "3連単": [
+   {
+    "combo": "8-4-10",
+    "yen": 2150,
+    "pop": 6
+   }
+  ]
+ },
+ "source": "jra",
+ "date": "20261206",
+ "venue_code": "06",
+ "race_no": 6,
+ "url": "/JRADB/accessS.html?CNAME=pw01sde0106202605020620261206/A3",
+ "title": "レース結果 JRA"
+}
