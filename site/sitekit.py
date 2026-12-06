@@ -351,3 +351,23 @@ def synthetic_odds(odds: list[float]) -> float | None:
     if not odds or any(not isinstance(o, (int, float)) or o <= 0 for o in odds):
         return None
     return round(1 / sum(1 / o for o in odds), 2)
+
+
+# ---- レースの取りやめ ----
+# 主催者が競走を取りやめたとき、楽天競馬の結果は「全頭の着順が『-』・着差の欄が『取止』・払戻なし」で出る
+# （2026-12-06 の高知4〜12R・佐賀4〜11R。悪天候）。採点（scraper/score.py）は払戻が無いので voided にして成績から外すが、
+# voided は「まだ結果が出ていない」ときも同じ値なので、取りやめかどうかは結果のファイルから見分ける。
+VOID_MARKS = frozenset({"取止", "取り止め", "取りやめ", "取止め", "競走取止", "競走取止め", "競走取りやめ"})
+
+
+def race_cancelled(res: dict | None) -> bool:
+    """レースそのものが取りやめになったか。res は結果のファイル（data/results/<日付>/<レース>.json）の中身。
+    1頭だけの取消・除外や、結果がまだ無い（行が空）のレースは取りやめではない。
+    JRA のように結果のページ自体が無い取りやめは、ここでは見分けられない（結果待ちのまま）。"""
+    if not res:
+        return False
+    if res.get("cancelled") is True or res.get("canceled") is True or res.get("status") in VOID_MARKS | {"中止", "不成立"}:
+        return True
+    rows = [r for r in res.get("rows") or [] if r.get("number") is not None]
+    return bool(rows) and all(str(r.get("finish") or "").strip() in VOID_MARKS or str(r.get("margin") or "").strip() in VOID_MARKS
+                              for r in rows)

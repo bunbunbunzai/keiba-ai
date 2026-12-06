@@ -13,6 +13,8 @@ import re
 import hashlib
 import json
 
+import sitekit
+
 def resolve_url(raw) -> str:
     """設定（LEAGUE_URL）からAPIのアドレスを決める。off・空・https で始まらない値は「使わない」（空文字）。
     以前は "off" がそのままアドレスとして埋め込まれ、ランキングのページと導線が残っていた（点検 P16）。"""
@@ -259,10 +261,8 @@ def race_result(res: dict, nums) -> dict:
     rows = res.get("rows") or []
     fin = {str(r["number"]): str(r.get("finish") or "").strip()
            for r in rows if r.get("number") is not None}
-    void_marks = {"取止", "取り止め", "競走取止", "取止め", "競走取止め"}
-    void = (res.get("cancelled") is True or res.get("canceled") is True or
-            res.get("status") in void_marks | {"中止", "不成立"} or
-            bool(fin) and all(f in void_marks for f in fin.values()))
+    # 取りやめの見分けは sitekit.race_cancelled（着順の欄だけでなく着差の欄の「取止」も見る。楽天競馬は着順を「-」にして着差の欄に書く）
+    void = sitekit.race_cancelled(res)
     win = []
     for w in (res.get("payouts") or {}).get("単勝") or []:
         try:

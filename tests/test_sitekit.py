@@ -155,3 +155,31 @@ def test_favorite_baseline_skips_rows_without_popularity_or_payout():
     rows = [_row({}, {"1": 110}, {"1": 180}, 100, 110, "1"),
             {"pop": {"1": 1}, "stake": 100, "ret": 0, "honmei": "1", "jra": False, "payouts": {}}]
     assert sitekit.favorite_baseline(rows) == {}
+
+
+# ---- レースの取りやめ（2026-12-06 の高知・佐賀：楽天競馬の結果は全頭の着順が「-」・着差の欄が「取止」・払戻なし） ----
+def _void_res():
+    return {"payouts": {"_refund": []},
+            "rows": [{"finish": "-", "number": n, "margin": "取止", "time": "-"} for n in (1, 2, 3)]}
+
+
+def test_race_cancelled_rakuten_shape():
+    assert sitekit.race_cancelled(_void_res()) is True
+
+
+def test_race_cancelled_by_flag_or_status():
+    assert sitekit.race_cancelled({"cancelled": True}) is True
+    assert sitekit.race_cancelled({"status": "取止"}) is True
+    assert sitekit.race_cancelled({"rows": [{"finish": "取止", "number": 1}, {"finish": "取止", "number": 2}]}) is True
+
+
+def test_race_cancelled_false_cases():
+    assert sitekit.race_cancelled(None) is False
+    assert sitekit.race_cancelled({}) is False
+    assert sitekit.race_cancelled({"rows": [], "payouts": {}}) is False          # 結果がまだ無い
+    done = {"rows": [{"finish": "1", "number": 3, "margin": ""}, {"finish": "取消", "number": 5, "margin": ""}],
+            "payouts": {"単勝": [{"combo": "3", "yen": 160}]}}
+    assert sitekit.race_cancelled(done) is False                                 # 1頭の取消は取りやめではない
+    half = _void_res()
+    half["rows"][0] = {"finish": "1", "number": 1, "margin": ""}
+    assert sitekit.race_cancelled(half) is False                                 # 全頭が取止のときだけ
