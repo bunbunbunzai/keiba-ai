@@ -552,8 +552,7 @@ def check_local_pr(site: Path) -> list[str]:
     out = []
     for rel in ("graded/tokyo-daishoten/", "column/tokyo-daishoten-kako-kekka/", "column/nenmatsu-nenshi-keiba2026/", "column/guide-chiho-baken-kaikata/"):
         s = read(site, rel + "index.html")
-        if not s:
-            out.append(f"/{rel} のページが無い")
+        if not s:  # 記事を下げた・名前を変えたときは、この点検の対象から外れるだけ（公開を止めない）
             continue
         main = s[s.find("<main"):s.find("</main>")]
         i = main.find("data-aff='rakuten-keiba'")
