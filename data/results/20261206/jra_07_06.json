@@ -1,0 +1,218 @@
+{
+ "rows": [
+  {
+   "finish": "1",
+   "number": 7,
+   "name": "ナムラティアラ",
+   "time": "1:24.0",
+   "margin": "",
+   "corners": "3-3",
+   "last3f": 36.2,
+   "popularity": 2
+  },
+  {
+   "finish": "2",
+   "number": 11,
+   "name": "メイショウナナユキ",
+   "time": "1:24.2",
+   "margin": "１",
+   "corners": "5-5",
+   "last3f": 36.2,
+   "popularity": 1
+  },
+  {
+   "finish": "3",
+   "number": 1,
+   "name": "ショウナンラウール",
+   "time": "1:24.3",
+   "margin": "３／４",
+   "corners": "9-9",
+   "last3f": 36.0,
+   "popularity": 10
+  },
+  {
+   "finish": "4",
+   "number": 4,
+   "name": "オリビアサンライズ",
+   "time": "1:24.4",
+   "margin": "１／２",
+   "corners": "3-3",
+   "last3f": 36.6,
+   "popularity": 11
+  },
+  {
+   "finish": "5",
+   "number": 9,
+   "name": "ツァレヴナ",
+   "time": "1:24.5",
+   "margin": "１／２",
+   "corners": "10-10",
+   "last3f": 36.1,
+   "popularity": 4
+  },
+  {
+   "finish": "6",
+   "number": 13,
+   "name": "クシマトゥルー",
+   "time": "1:24.5",
+   "margin": "クビ",
+   "corners": "2-2",
+   "last3f": 36.9,
+   "popularity": 6
+  },
+  {
+   "finish": "7",
+   "number": 6,
+   "name": "ハンザキ",
+   "time": "1:24.7",
+   "margin": "３／４",
+   "corners": "1-1",
+   "last3f": 37.2,
+   "popularity": 5
+  },
+  {
+   "finish": "8",
+   "number": 8,
+   "name": "グディンナ",
+   "time": "1:24.8",
+   "margin": "１",
+   "corners": "13-12",
+   "last3f": 36.1,
+   "popularity": 8
+  },
+  {
+   "finish": "9",
+   "number": 5,
+   "name": "フィデリス",
+   "time": "1:24.9",
+   "margin": "クビ",
+   "corners": "8-8",
+   "last3f": 36.7,
+   "popularity": 3
+  },
+  {
+   "finish": "10",
+   "number": 2,
+   "name": "ピョイットハレルヤ",
+   "time": "1:25.4",
+   "margin": "３",
+   "corners": "6-6",
+   "last3f": 37.3,
+   "popularity": 7
+  },
+  {
+   "finish": "11",
+   "number": 3,
+   "name": "ブライティアブーケ",
+   "time": "1:25.5",
+   "margin": "３／４",
+   "corners": "6-6",
+   "last3f": 37.4,
+   "popularity": 12
+  },
+  {
+   "finish": "12",
+   "number": 10,
+   "name": "アスコットアイ",
+   "time": "1:26.2",
+   "margin": "４",
+   "corners": "10-10",
+   "last3f": 37.8,
+   "popularity": 13
+  },
+  {
+   "finish": "13",
+   "number": 12,
+   "name": "タイセイルビー",
+   "time": "1:26.7",
+   "margin": "３",
+   "corners": "12-12",
+   "last3f": 38.2,
+   "popularity": 9
+  }
+ ],
+ "payouts": {
+  "単勝": [
+   {
+    "combo": "7",
+    "yen": 350,
+    "pop": 2
+   }
+  ],
+  "複勝": [
+   {
+    "combo": "7",
+    "yen": 150,
+    "pop": 2
+   },
+   {
+    "combo": "11",
+    "yen": 140,
+    "pop": 1
+   },
+   {
+    "combo": "1",
+    "yen": 510,
+    "pop": 10
+   }
+  ],
+  "枠連": [
+   {
+    "combo": "5-7",
+    "yen": 550,
+    "pop": 1
+   }
+  ],
+  "ワイド": [
+   {
+    "combo": "7-11",
+    "yen": 320,
+    "pop": 1
+   },
+   {
+    "combo": "1-7",
+    "yen": 1390,
+    "pop": 18
+   },
+   {
+    "combo": "1-11",
+    "yen": 1610,
+    "pop": 22
+   }
+  ],
+  "馬連": [
+   {
+    "combo": "7-11",
+    "yen": 700,
+    "pop": 2
+   }
+  ],
+  "馬単": [
+   {
+    "combo": "7-11",
+    "yen": 1560,
+    "pop": 3
+   }
+  ],
+  "3連複": [
+   {
+    "combo": "1-7-11",
+    "yen": 4840,
+    "pop": 14
+   }
+  ],
+  "3連単": [
+   {
+    "combo": "7-11-1",
+    "yen": 19800,
+    "pop": 59
+   }
+  ]
+ },
+ "source": "jra",
+ "date": "20261206",
+ "venue_code": "07",
+ "race_no": 6,
+ "url": "/JRADB/accessS.html?CNAME=pw01sde0107202604020620261206/BC",
+ "title": "レース結果 JRA"
+}
