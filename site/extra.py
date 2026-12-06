@@ -354,6 +354,20 @@ def _graded_phase(B, slug: str, name: str, g: str, et, has_gdata: bool) -> dict 
                     f"{span}の人気・枠・前走のデータとレースの特徴をまとめている。"}
 
 
+_JRA_VENUE_NAMES = ("札幌", "函館", "福島", "新潟", "東京", "中山", "中京", "京都", "阪神", "小倉")
+
+
+def aff_kind(grade, venue: str = "") -> str:
+    """重賞ページに置くPRの種類。nar：地方の競馬場で行うレース（楽天競馬で買える）、jra：中央のレース（競馬最強の法則WEB）。
+    競馬場が分かるときは競馬場で決める。格付けだけで決めると、東京大賞典（格付けは「G1」・大井）が中央のレース扱いになり、
+    買えるサイトの案内が出ていなかった（2026-12-07 まで）。競馬場が分からないときは、今までどおり格付けで決める。"""
+    v = str(venue or "").replace("競馬場", "").strip()
+    if v:
+        return "jra" if v in _JRA_VENUE_NAMES else "nar"
+    g = str(grade)
+    return "nar" if g.startswith("Jpn") or not g.startswith(("G", "J")) else "jra"
+
+
 def build_pages(B, by_date: dict, today: str) -> dict[str, str]:
     """B は build モジュール（page・write・esc などを使う）。{path: lastmod} を返す。"""
     global _COURSE_PAGES, _COURSE_INPUTS
@@ -404,7 +418,7 @@ def build_pages(B, by_date: dict, today: str) -> dict[str, str]:
                 + _next(slug) + weekly.pre_eval_section(slug) + weekly.live_section(slug) + feature_notice(esc, name, feats) + gdata_notice(esc, slug) + race_guide_html(B, slug) +
                 f"<section class='card'><h2>年ごとのAI予想と結果</h2><ul class='days'>{''.join(lis)}</ul></section>"
                 f"<p class='meta'>毎年このページに追加される。最新の予想はレース当日の昼（重賞は前日夜にも）公開。</p>"
-                + B.aff_line("nar" if str(g).startswith("Jpn") or not str(g).startswith(("G", "J")) else "jra")
+                + B.aff_line(aff_kind(g, B.venue_of(p0)))
                 + B.share_links(B.BASE_URL + path, f"{name}のAI予想と傾向（{g}）", f"競馬全頭ログ,{name.replace('(', '').replace(')', '')}"))
         ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": B.SITE_NAME, "item": B.BASE_URL + "/"},
@@ -429,7 +443,7 @@ def build_pages(B, by_date: dict, today: str) -> dict[str, str]:
                 f"<h1>{esc(h1)}</h1><p class='answer'>{esc(gd.get('lead', ''))}</p>"
                 + _next(slug) + weekly.pre_eval_section(slug) + weekly.live_section(slug) + feature_notice(esc, name, feats) + gdata_notice(esc, slug) + race_guide_html(B, slug, show_lead=not gd.get("lead"))
                 + "<p class='meta'>このレースのAI予想（全頭の評価点・印・買い目）は、レースの前日夜または当日昼にこのページに追加される。</p>")
-        body += B.aff_line("nar" if str(g).startswith("Jpn") or not str(g).startswith(("G", "J")) else "jra")
+        body += B.aff_line(aff_kind(g, venue))
         body += B.share_links(B.BASE_URL + path, f"{name}の傾向とレースガイド（{g}）", f"競馬全頭ログ,{name.replace('(', '').replace(')', '')}")
         ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": B.SITE_NAME, "item": B.BASE_URL + "/"},

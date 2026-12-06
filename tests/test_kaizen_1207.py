@@ -165,3 +165,21 @@ def test_headline_numbers_fall_back_to_total_while_current_rule_is_young():
     assert build.roi_phrase(T, young) == "累計回収率68.7%"
     assert build.results_title(T, young) == "AI競馬予想の成績・回収率（2043レース累計68.7%）"
     assert build.results_desc(T, young, "2026年12月6日") == "AI競馬予想の全成績。2026年12月6日時点で2043レース、累計回収率68.7%、◎勝率34.1%。自信度別・場別・日別の回収率。"
+
+
+# ---- Task 6：楽天競馬の案内（地方の競馬場で行うレース） ----
+def test_aff_kind():
+    assert extra.aff_kind("G1", "大井") == "nar"          # 東京大賞典：格付けはG1でも地方の競馬場
+    assert extra.aff_kind("G1", "大井競馬場") == "nar"
+    assert extra.aff_kind("G1", "中山") == "jra"
+    assert extra.aff_kind("J・G1", "中山") == "jra"
+    assert extra.aff_kind("Jpn1", "") == "nar"
+    assert extra.aff_kind("S1", "") == "nar"
+    assert extra.aff_kind("G3", "") == "jra"
+    assert extra.aff_kind("Jpn1", "京都") == "jra"        # 中央の競馬場で行う交流G1は、楽天競馬では買えない日がある
+
+
+@pytest.mark.parametrize("slug", ["tokyo-daishoten-kako-kekka", "nenmatsu-nenshi-keiba2026", "guide-chiho-baken-kaikata"])
+def test_local_articles_carry_the_rakuten_placeholder(slug):
+    body = column.parse(ROOT / "columns" / f"{slug}.md")["body"]
+    assert "\n{{aff_rakuten}}\n" in body

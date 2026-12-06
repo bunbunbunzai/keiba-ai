@@ -546,11 +546,31 @@ def check_headline_numbers(site: Path) -> list[str]:
     return out
 
 
+def check_local_pr(site: Path) -> list[str]:
+    """local-pr：東京大賞典のレースガイド・過去10年の結果、年末年始の競馬日程、地方競馬の馬券の買い方に、楽天競馬の案内（PRの印つき）がある。
+    東京大賞典は格付けが「G1」なので中央のレース扱いになり、別の案内が出ていた（大井＝地方の競馬場。楽天競馬で買える）。"""
+    out = []
+    for rel in ("graded/tokyo-daishoten/", "column/tokyo-daishoten-kako-kekka/", "column/nenmatsu-nenshi-keiba2026/", "column/guide-chiho-baken-kaikata/"):
+        s = read(site, rel + "index.html")
+        if not s:
+            out.append(f"/{rel} のページが無い")
+            continue
+        main = s[s.find("<main"):s.find("</main>")]
+        i = main.find("data-aff='rakuten-keiba'")
+        if i < 0:
+            out.append(f"/{rel}：楽天競馬の案内が無い")
+        elif "<span class='pr'>PR</span>" not in main[max(0, i - 600):i]:
+            out.append(f"/{rel}：楽天競馬の案内に PR の印が無い")
+        if rel.startswith("graded/") and "data-aff='saikyo-web'" in main:
+            out.append(f"/{rel}：地方のレースなのに、中央のレース向けの案内（競馬最強の法則WEB）が出ている")
+    return out
+
+
 CHECKS = [check_footer_helpline, check_no_webfont, check_race_names, check_gensen_zero_day, check_noindex_sitemap,
           check_sitemap_pages_are_indexable, check_feed, check_build_stats, check_even_badge, check_strategy_baseline,
           check_buy_guide_link, check_win5, check_kekka_pages, check_hub_order, check_top_rollover, check_no_bars,
           check_internal_links, check_keisan_tools, check_payout_table, check_cancelled_races, check_legacy_html,
-          check_skip_rows, check_headline_numbers]
+          check_skip_rows, check_headline_numbers, check_local_pr]
 
 
 def main() -> int:
