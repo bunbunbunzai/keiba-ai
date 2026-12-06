@@ -76,6 +76,37 @@ def deploy() -> None:
     print("pages dispatch:", "ok" if r.returncode == 0 else r.stderr.strip()[:200])
 
 
+SOCIAL_WINDOW = ("12:25", "14:30")  # social.py の「今日の厳選レース」を出す時間帯（GENSEN_WINDOW と勝負レースの13:00に合わせる）
+SOCIAL_EVERY = timedelta(minutes=25)
+_SOCIAL_KICKED: dict[str, datetime] = {}
+
+
+def kick_social(date: str, t: datetime | None = None) -> bool:
+    """昼の窓で「今日の厳選レース」（無ければ勝負レース）がまだ作られていなければ、social を起動する（25分に1回まで）。
+    日中の公開はほとんどが live の起動で、その完了では social の workflow_run が発火しない。定時の起動（JST 12:40・13:40）も
+    GitHub の混雑で数時間遅れることがあり、12/6 は 12:36 を最後に 14:30 まで social が一度も動かず、昼の投稿が出なかった
+    （厳選レースは15時台のオッズで初めて自信度Aになり、13:00以降の勝負レースを出す回が無かった）。2026-12-07。"""
+    t = t or now()
+    if not os.environ.get("GH_TOKEN") or t.strftime("%Y%m%d") != date:
+        return False
+    if not (SOCIAL_WINDOW[0] <= t.strftime("%H:%M") <= SOCIAL_WINDOW[1]):
+        return False
+    try:
+        posts = json.loads((ROOT / "social" / date / "posts.json").read_text(encoding="utf-8")).get("posts") or {}
+    except Exception:  # noqa: BLE001
+        posts = {}
+    if f"picks-{date}" in posts:
+        return False
+    last = _SOCIAL_KICKED.get(date)
+    if last and t - last < SOCIAL_EVERY:
+        return False
+    _SOCIAL_KICKED[date] = t
+    repo = os.environ.get("GITHUB_REPOSITORY", "bunbunbunzai/keiba-ai")
+    r = sh("gh", "workflow", "run", "social.yml", "-R", repo, "-f", f"date={date}")
+    print("social dispatch:", "ok" if r.returncode == 0 else r.stderr.strip()[:200])
+    return r.returncode == 0
+
+
 PUSH_FAILED = False   # 最後の保存に失敗したままなら、終了時に失敗で終える
 
 
@@ -290,6 +321,7 @@ def main() -> None:
     while now() < end:
         t0 = time.monotonic()
         cycle(a.date)
+        kick_social(a.date)
         rest = a.interval - (time.monotonic() - t0)
         if rest > 0 and now() + timedelta(seconds=rest) < end:
             time.sleep(rest)
