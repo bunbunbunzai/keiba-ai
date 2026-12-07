@@ -1,6 +1,6 @@
 {
  "date": "20261207",
- "updated": "2026-12-07 18:23",
+ "updated": "2026-12-07 18:41",
  "bias": {
   "水沢ダ": {
    "judgement": "先行有利",
@@ -19,10 +19,10 @@
     11,
     12
    ],
-   "front_share": 0.93,
-   "inner_share": 0.21,
-   "outer_share": 0.43,
-   "horses": 14
+   "front_share": 0.94,
+   "inner_share": 0.19,
+   "outer_share": 0.44,
+   "horses": 16
   },
   "船橋ダ": {
    "judgement": "先行有利",
@@ -37,9 +37,9 @@
     7
    ],
    "front_share": 1.0,
-   "inner_share": 0.3,
-   "outer_share": 0.3,
-   "horses": 10
+   "inner_share": 0.25,
+   "outer_share": 0.33,
+   "horses": 12
   },
   "名古屋ダ": {
    "judgement": "先行有利・外",
@@ -56,8 +56,8 @@
    ],
    "front_share": 1.0,
    "inner_share": 0.0,
-   "outer_share": 0.5,
-   "horses": 6
+   "outer_share": 0.42,
+   "horses": 12
   },
   "佐賀ダ": {
    "judgement": "先行有利・外",
@@ -68,12 +68,13 @@
     4,
     5,
     6,
-    7
+    7,
+    8
    ],
    "front_share": 1.0,
    "inner_share": 0.0,
-   "outer_share": 1.0,
-   "horses": 4
+   "outer_share": 0.6,
+   "horses": 10
   }
  }
 }
