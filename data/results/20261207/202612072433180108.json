@@ -2,7 +2,205 @@
  "source": "rakuten",
  "date": "20261207",
  "race_id": "202612072433180108",
- "tries": 1,
- "payouts": {},
- "rows": []
+ "tries": 4,
+ "payouts": {
+  "単勝": [
+   {
+    "combo": "12",
+    "yen": 110
+   }
+  ],
+  "馬単": [
+   {
+    "combo": "12-8",
+    "yen": 360
+   }
+  ],
+  "複勝": [
+   {
+    "combo": "12",
+    "yen": 100
+   },
+   {
+    "combo": "8",
+    "yen": 140
+   },
+   {
+    "combo": "4",
+    "yen": 160
+   }
+  ],
+  "ワイド": [
+   {
+    "combo": "8-12",
+    "yen": 150
+   },
+   {
+    "combo": "4-12",
+    "yen": 220
+   },
+   {
+    "combo": "4-8",
+    "yen": 510
+   }
+  ],
+  "枠連": [
+   {
+    "combo": "6-8",
+    "yen": 240
+   }
+  ],
+  "3連複": [
+   {
+    "combo": "4-8-12",
+    "yen": 500
+   }
+  ],
+  "3連単": [
+   {
+    "combo": "12-8-4",
+    "yen": 1040
+   }
+  ],
+  "馬連": [
+   {
+    "combo": "8-12",
+    "yen": 300
+   }
+  ]
+ },
+ "rows": [
+  {
+   "finish": "1",
+   "frame": 8,
+   "number": 12,
+   "name": "ペプチドマッハ",
+   "time": "1:38.4",
+   "margin": "",
+   "pos4": null,
+   "last3f": 38.2,
+   "popularity": null
+  },
+  {
+   "finish": "2",
+   "frame": 6,
+   "number": 8,
+   "name": "ワイルドカイザー",
+   "time": "1:39.3",
+   "margin": "４",
+   "pos4": null,
+   "last3f": 39.0,
+   "popularity": null
+  },
+  {
+   "finish": "3",
+   "frame": 4,
+   "number": 4,
+   "name": "エコロガルダ",
+   "time": "1:39.9",
+   "margin": "３",
+   "pos4": null,
+   "last3f": 39.6,
+   "popularity": null
+  },
+  {
+   "finish": "4",
+   "frame": 1,
+   "number": 1,
+   "name": "クールロジック",
+   "time": "1:40.3",
+   "margin": "２",
+   "pos4": null,
+   "last3f": 39.9,
+   "popularity": null
+  },
+  {
+   "finish": "5",
+   "frame": 5,
+   "number": 5,
+   "name": "ルミナスレイナ",
+   "time": "1:41.1",
+   "margin": "４",
+   "pos4": null,
+   "last3f": 40.5,
+   "popularity": null
+  },
+  {
+   "finish": "6",
+   "frame": 7,
+   "number": 9,
+   "name": "ケイズシャーロット",
+   "time": "1:41.2",
+   "margin": "１／２",
+   "pos4": null,
+   "last3f": 40.0,
+   "popularity": null
+  },
+  {
+   "finish": "7",
+   "frame": 7,
+   "number": 10,
+   "name": "アルティシエル",
+   "time": "1:41.8",
+   "margin": "３",
+   "pos4": null,
+   "last3f": 40.7,
+   "popularity": null
+  },
+  {
+   "finish": "8",
+   "frame": 6,
+   "number": 7,
+   "name": "ミカレオス",
+   "time": "1:41.8",
+   "margin": "クビ",
+   "pos4": null,
+   "last3f": 40.9,
+   "popularity": null
+  },
+  {
+   "finish": "9",
+   "frame": 8,
+   "number": 11,
+   "name": "オーシャンクロノス",
+   "time": "1:41.9",
+   "margin": "１／２",
+   "pos4": null,
+   "last3f": 41.6,
+   "popularity": null
+  },
+  {
+   "finish": "10",
+   "frame": 5,
+   "number": 6,
+   "name": "ノーサイドガール",
+   "time": "1:42.0",
+   "margin": "クビ",
+   "pos4": null,
+   "last3f": 41.9,
+   "popularity": null
+  },
+  {
+   "finish": "11",
+   "frame": 3,
+   "number": 3,
+   "name": "シグナトリー",
+   "time": "1:42.3",
+   "margin": "１ １／２",
+   "pos4": null,
+   "last3f": 41.2,
+   "popularity": null
+  },
+  {
+   "finish": "12",
+   "frame": 2,
+   "number": 2,
+   "name": "ノアソノマ",
+   "time": "1:44.4",
+   "margin": "大差",
+   "pos4": null,
+   "last3f": 43.2,
+   "popularity": null
+  }
+ ]
 }
