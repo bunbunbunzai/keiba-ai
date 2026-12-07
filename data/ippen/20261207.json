@@ -1,6 +1,6 @@
 {
  "date": "20261207",
- "updated": "2026-12-07 11:27",
+ "updated": "2026-12-07 11:32",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -28,6 +28,27 @@
    },
    "odds": null,
    "popularity": null
+  },
+  {
+   "race_id": "202612071106080404",
+   "results_key": "202612071106080404",
+   "venue": "水沢",
+   "race_no": 4,
+   "post_time": "12:20",
+   "number": 9,
+   "name": "ロジタイガー",
+   "types": [
+    "letdown"
+   ],
+   "gap_days": 8,
+   "last": {
+    "date": "2026-11-29",
+    "finish": 9,
+    "field": 10,
+    "popularity": 2
+   },
+   "odds": 33.7,
+   "popularity": 4
   },
   {
    "race_id": "202612071106080405",
