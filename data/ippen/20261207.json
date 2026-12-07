@@ -1,6 +1,6 @@
 {
  "date": "20261207",
- "updated": "2026-12-07 15:19",
+ "updated": "2026-12-07 15:23",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -1044,8 +1044,8 @@
     "field": 12,
     "popularity": 11
    },
-   "odds": null,
-   "popularity": null
+   "odds": 62.8,
+   "popularity": 11
   },
   {
    "race_id": "202612071914090105",
@@ -1056,7 +1056,8 @@
    "number": 9,
    "name": "マイビリーブ",
    "types": [
-    "rebound"
+    "rebound",
+    "letdown"
    ],
    "gap_days": 34,
    "last": {
@@ -1065,8 +1066,8 @@
     "field": 12,
     "popularity": 3
    },
-   "odds": null,
-   "popularity": null
+   "odds": 8.9,
+   "popularity": 4
   },
   {
    "race_id": "202612071914090105",
@@ -1086,8 +1087,8 @@
     "field": 12,
     "popularity": 6
    },
-   "odds": null,
-   "popularity": null
+   "odds": 14.0,
+   "popularity": 6
   },
   {
    "race_id": "202612072433180106",
