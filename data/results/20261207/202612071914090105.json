@@ -2,7 +2,205 @@
  "source": "rakuten",
  "date": "20261207",
  "race_id": "202612071914090105",
- "tries": 1,
- "payouts": {},
- "rows": []
+ "tries": 2,
+ "payouts": {
+  "単勝": [
+   {
+    "combo": "6",
+    "yen": 8760
+   }
+  ],
+  "馬単": [
+   {
+    "combo": "6-5",
+    "yen": 23740
+   }
+  ],
+  "複勝": [
+   {
+    "combo": "6",
+    "yen": 880
+   },
+   {
+    "combo": "5",
+    "yen": 160
+   },
+   {
+    "combo": "10",
+    "yen": 130
+   }
+  ],
+  "ワイド": [
+   {
+    "combo": "5-6",
+    "yen": 2210
+   },
+   {
+    "combo": "6-10",
+    "yen": 1890
+   },
+   {
+    "combo": "5-10",
+    "yen": 240
+   }
+  ],
+  "枠連": [
+   {
+    "combo": "5-5",
+    "yen": 6960
+   }
+  ],
+  "3連複": [
+   {
+    "combo": "5-6-10",
+    "yen": 5460
+   }
+  ],
+  "3連単": [
+   {
+    "combo": "6-5-10",
+    "yen": 87860
+   }
+  ],
+  "馬連": [
+   {
+    "combo": "5-6",
+    "yen": 9960
+   }
+  ]
+ },
+ "rows": [
+  {
+   "finish": "1",
+   "frame": 5,
+   "number": 6,
+   "name": "エイシンジンジャー",
+   "time": "1:15.6",
+   "margin": "",
+   "pos4": null,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "2",
+   "frame": 5,
+   "number": 5,
+   "name": "フローライト",
+   "time": "1:15.8",
+   "margin": "３／４",
+   "pos4": null,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "3",
+   "frame": 7,
+   "number": 10,
+   "name": "カウィバウィボ",
+   "time": "1:15.8",
+   "margin": "アタマ",
+   "pos4": null,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "4",
+   "frame": 2,
+   "number": 2,
+   "name": "イニシエート",
+   "time": "1:16.1",
+   "margin": "１ １／２",
+   "pos4": null,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "5",
+   "frame": 8,
+   "number": 11,
+   "name": "アースブルー",
+   "time": "1:16.1",
+   "margin": "アタマ",
+   "pos4": null,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "6",
+   "frame": 7,
+   "number": 9,
+   "name": "マイビリーブ",
+   "time": "1:16.3",
+   "margin": "１",
+   "pos4": null,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "7",
+   "frame": 4,
+   "number": 4,
+   "name": "トーヤマノゴールド",
+   "time": "1:16.4",
+   "margin": "１／２",
+   "pos4": null,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "8",
+   "frame": 6,
+   "number": 8,
+   "name": "フレンドシルバー",
+   "time": "1:16.4",
+   "margin": "アタマ",
+   "pos4": null,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "9",
+   "frame": 1,
+   "number": 1,
+   "name": "キャッスルレーヴ",
+   "time": "1:16.4",
+   "margin": "アタマ",
+   "pos4": null,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "10",
+   "frame": 3,
+   "number": 3,
+   "name": "ラブシックボッサ",
+   "time": "1:16.5",
+   "margin": "１／２",
+   "pos4": null,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "11",
+   "frame": 8,
+   "number": 12,
+   "name": "ゴールドステージ",
+   "time": "1:16.8",
+   "margin": "１ １／２",
+   "pos4": null,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "12",
+   "frame": 6,
+   "number": 7,
+   "name": "パドメ",
+   "time": "1:18.7",
+   "margin": "９",
+   "pos4": null,
+   "last3f": null,
+   "popularity": null
+  }
+ ]
 }
