@@ -1,6 +1,6 @@
 {
  "date": "20261207",
- "updated": "2026-12-07 12:57",
+ "updated": "2026-12-07 13:03",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -124,8 +124,8 @@
     "field": 10,
     "popularity": 5
    },
-   "odds": 20.0,
-   "popularity": 4
+   "odds": 30.7,
+   "popularity": 7
   },
   {
    "race_id": "202612071106080406",
@@ -145,8 +145,29 @@
     "field": 10,
     "popularity": 1
    },
-   "odds": 6.9,
+   "odds": 7.1,
    "popularity": 2
+  },
+  {
+   "race_id": "202612071106080406",
+   "results_key": "202612071106080406",
+   "venue": "水沢",
+   "race_no": 6,
+   "post_time": "13:30",
+   "number": 9,
+   "name": "レンダリング",
+   "types": [
+    "letdown"
+   ],
+   "gap_days": 8,
+   "last": {
+    "date": "2026-11-29",
+    "finish": 9,
+    "field": 11,
+    "popularity": 1
+   },
+   "odds": 18.5,
+   "popularity": 5
   },
   {
    "race_id": "202612072433180101",
