@@ -2,7 +2,194 @@
  "source": "rakuten",
  "date": "20261207",
  "race_id": "202612072433180103",
- "tries": 1,
- "payouts": {},
- "rows": []
+ "tries": 3,
+ "payouts": {
+  "単勝": [
+   {
+    "combo": "1",
+    "yen": 140
+   }
+  ],
+  "馬単": [
+   {
+    "combo": "1-2",
+    "yen": 520
+   }
+  ],
+  "複勝": [
+   {
+    "combo": "1",
+    "yen": 130
+   },
+   {
+    "combo": "2",
+    "yen": 150
+   },
+   {
+    "combo": "9",
+    "yen": 760
+   }
+  ],
+  "ワイド": [
+   {
+    "combo": "1-2",
+    "yen": 210
+   },
+   {
+    "combo": "1-9",
+    "yen": 2270
+   },
+   {
+    "combo": "2-9",
+    "yen": 4560
+   }
+  ],
+  "枠連": [
+   {
+    "combo": "1-2",
+    "yen": 360
+   }
+  ],
+  "3連複": [
+   {
+    "combo": "1-2-9",
+    "yen": 9150
+   }
+  ],
+  "3連単": [
+   {
+    "combo": "1-2-9",
+    "yen": 18160
+   }
+  ],
+  "馬連": [
+   {
+    "combo": "1-2",
+    "yen": 420
+   }
+  ]
+ },
+ "rows": [
+  {
+   "finish": "1",
+   "frame": 1,
+   "number": 1,
+   "name": "ミスカノヤローザ",
+   "time": "1:41.0",
+   "margin": "",
+   "pos4": null,
+   "last3f": 39.3,
+   "popularity": null
+  },
+  {
+   "finish": "2",
+   "frame": 2,
+   "number": 2,
+   "name": "ゴールドアベニュー",
+   "time": "1:41.3",
+   "margin": "１ １／２",
+   "pos4": null,
+   "last3f": 39.3,
+   "popularity": null
+  },
+  {
+   "finish": "3",
+   "frame": 7,
+   "number": 9,
+   "name": "セイヒンクイーン",
+   "time": "1:41.4",
+   "margin": "１／２",
+   "pos4": null,
+   "last3f": 39.5,
+   "popularity": null
+  },
+  {
+   "finish": "4",
+   "frame": 7,
+   "number": 8,
+   "name": "スマートピクタス",
+   "time": "1:41.7",
+   "margin": "１ １／２",
+   "pos4": null,
+   "last3f": 40.0,
+   "popularity": null
+  },
+  {
+   "finish": "5",
+   "frame": 8,
+   "number": 10,
+   "name": "ココプレミア",
+   "time": "1:42.3",
+   "margin": "３",
+   "pos4": null,
+   "last3f": 40.2,
+   "popularity": null
+  },
+  {
+   "finish": "6",
+   "frame": 8,
+   "number": 11,
+   "name": "レーヌシェーヌ",
+   "time": "1:42.8",
+   "margin": "２ １／２",
+   "pos4": null,
+   "last3f": 40.5,
+   "popularity": null
+  },
+  {
+   "finish": "7",
+   "frame": 3,
+   "number": 3,
+   "name": "ビーチェ",
+   "time": "1:42.9",
+   "margin": "クビ",
+   "pos4": null,
+   "last3f": 40.6,
+   "popularity": null
+  },
+  {
+   "finish": "8",
+   "frame": 6,
+   "number": 6,
+   "name": "シルヴァークラウン",
+   "time": "1:43.2",
+   "margin": "１ １／２",
+   "pos4": null,
+   "last3f": 40.7,
+   "popularity": null
+  },
+  {
+   "finish": "9",
+   "frame": 4,
+   "number": 4,
+   "name": "ウワサノモアナ",
+   "time": "1:43.7",
+   "margin": "２ １／２",
+   "pos4": null,
+   "last3f": 40.7,
+   "popularity": null
+  },
+  {
+   "finish": "10",
+   "frame": 5,
+   "number": 5,
+   "name": "ジューンミレニアム",
+   "time": "1:43.8",
+   "margin": "１／２",
+   "pos4": null,
+   "last3f": 41.4,
+   "popularity": null
+  },
+  {
+   "finish": "11",
+   "frame": 6,
+   "number": 7,
+   "name": "ナムラアダム",
+   "time": "1:45.5",
+   "margin": "８",
+   "pos4": null,
+   "last3f": 42.5,
+   "popularity": null
+  }
+ ]
 }
