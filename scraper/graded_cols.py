@@ -45,6 +45,11 @@ ABBR = [("東スポ杯", "東京スポーツ杯"), ("アメリカJCC", "アメ�
         ("チャレンジC", "チャレンジカップ"), ("クイーンC", "クイーンカップ"), ("阪神C", "阪神カップ"), ("エプソムC", "エプソムカップ"), ("アーリントンC", "アーリントンカップ"),
         ("フラワーC", "フラワーカップ"), ("エルムS", "エルムステークス")]
 HASH_RE = re.compile(r"-[0-9a-f]{8}$")
+TODAY = ""  # 今日（YYYYMMDD）。空なら実際の今日。main() が --today を入れる（確認用）
+
+
+def _today() -> str:
+    return TODAY or datetime.now(JST).strftime("%Y%m%d")
 
 
 def expand(abbr: str) -> str:
@@ -226,6 +231,8 @@ class Race:
         self.R = [dict(x, year=y) for y in self.ys for x in runners(self.past[y])]
         self.same = [y for y in self.ys if (self.past[y].get("venue"), self.past[y].get("surface"), self.past[y].get("distance"))
                      == (self.now.get("venue"), self.now.get("surface"), self.now.get("distance"))]
+        # ほかの記事へのリンクを出してよい種類（None：全部＝G1と、--slug で作るとき。集合：その種類だけ＝「過去の結果」だけを書くレース）
+        self.kinds: set[str] | None = None
 
     def _name(self) -> str:
         if self.slug in NAME_BY_SLUG:
@@ -299,7 +306,7 @@ def hero(rc: Race) -> str:
 
 
 def front(rc: Race, kind: str, order: int, title: str, desc: str, lead: str, hero_: str | None = None) -> str:
-    today = datetime.now(JST).strftime("%Y-%m-%d")
+    today = datetime.strptime(_today(), "%Y%m%d").strftime("%Y-%m-%d")
     meta = {"title": title, "description": desc, "lead": lead, "date": today, "draft": "false", "order": order, "series": "gdata",
             "race": rc.slug, "race_name": rc.name, "race_date": rc.now["date"], "year": rc.year, "kind": kind, "hero": hero_ or hero(rc)}
     return "---\n" + "\n".join(f"{k}: {str(v).replace(chr(10), ' ')}" for k, v in meta.items()) + "\n---\n"
@@ -314,7 +321,8 @@ def this_year(rc: Race) -> str:
 def links(rc: Race, me: str) -> str:
     items = [("kako-kekka", "過去の結果一覧"), ("ninki-waku", "人気・枠順・脚質の傾向"), ("nenrei-kishu", "年齢・性別・騎手・厩舎の傾向"), ("jinx", "ジンクス"),
              ("zenso", "前走別の成績（ローテーション）")]
-    out = [f"- [{rc.name}の{t}](/column/{rc.slug}-{k}/)" for k, t in items if k != me and (k != "zenso" or zenso_ok(rc))]
+    out = [f"- [{rc.name}の{t}](/column/{rc.slug}-{k}/)" for k, t in items
+           if k != me and (k != "zenso" or zenso_ok(rc)) and (rc.kinds is None or k in rc.kinds)]
     if (DATA_DIR / "race_guides" / f"{rc.slug}.json").exists():
         out.append(f"- [{rc.name}のレースガイドとAI予想](/graded/{rc.slug}/)")
     return "\n".join(out)
@@ -357,8 +365,9 @@ def kako10(rc: Race) -> str:
             + (f"最も人気がなかった勝ち馬は{upset['year']}年の{upset['name']}（{upset['pop']}番人気）。" if upset["pop"] >= 4 else "勝ち馬はすべて3番人気以内だった。")
             + (f"3連単は{man(t3[0])}から{man(t3[-1])}まで開きがあり、10万円を超えたのは{over}回。" if t3 else "") + this_year(rc))
     title = f"{rc.name}{rc.kako}の結果一覧（{rc.span}）｜勝ち馬・人気・枠・配当"
+    when = "次回" if rc.year > int(_today()[:4]) else "今年"  # 12月のうちに書く1月のレースを「今年は2027年…」と書かない
     desc = (f"{rc.name}（{rc.grade()}）{rc.span}の勝ち馬・2着・3着と人気、枠、騎手、勝ち時計、配当をJRA公式の成績から一覧にした。"
-            f"勝ち馬は{pop_sentence(c)}。今年は{rc.date_txt()}に{rc.now['venue']}で行われる。")
+            f"勝ち馬は{pop_sentence(c)}。{when}は{rc.date_txt()}に{rc.now['venue']}で行われる。")
     t1 = "| 年 | 1着 | 2着 | 3着 |\n|---|---|---|---|\n" + "".join(
         f"| {y} | {names(rc.top(y, 1))} | {names(rc.top(y, 2))} | {names(rc.top(y, 3))} |\n" for y in rc.ys)
     t2 = "| 年 | 勝ち馬 | 性齢 | 枠・馬番 | 騎手 | 勝ち時計 | 開催・馬場 |\n|---|---|---|---|---|---|---|\n"
@@ -398,9 +407,15 @@ def kako10(rc: Race) -> str:
     rp = repeaters(rc)
     if rp:
         bl.append("- **続けて好走した馬**：" + "、".join(rp))
+    # ほかの種類の記事（人気・枠順など）があるレースだけ、その案内を書く。「過去の結果」だけのレースは、あるページへのリンクだけ
+    lk = links(rc, "kako-kekka")
+    if rc.kinds is None or any(k != "kako-kekka" for k in rc.kinds):
+        more = "人気や枠、年齢ごとの成績は次の記事にまとめている。\n\n" + lk
+    else:
+        more = "\n\n" + lk if lk else ""
     body = ("\n## 勝ち馬と2着・3着（" + rc.span + "）\n\nかっこ内は単勝の人気。\n\n" + t1 + "\n## 勝ち馬の詳細\n\n" + t2 + "\n" + rc.venue_note()
             + "\n\n## 配当\n\n" + t3t + "\n" + pay_txt + "\n\n## 勝ち馬" + str(len(wins)) + "頭の共通点\n\n" + "\n".join(bl)
-            + f"\n\n## {rc.year}年に向けて\n\n" + this_year(rc) + "人気や枠、年齢ごとの成績は次の記事にまとめている。\n\n" + links(rc, "kako-kekka")
+            + f"\n\n## {rc.year}年に向けて\n\n" + this_year(rc) + more
             + "\n\n" + CAUTION + "\n\n## 出典\n\n" + rc.src() + "\n")
     return front(rc, "kako-kekka", 1, title, desc, lead) + body
 
@@ -1039,6 +1054,7 @@ def zenso(rc: Race) -> str | None:
 
 
 KINDS = {"kako-kekka": kako10, "ninki-waku": ninki, "nenrei-kishu": nenrei, "jinx": jinx, "zenso": zenso}
+ONLY = ("kako-kekka",)  # G1以外の重賞で、自動で書く種類（2026-12-08〜。検索からの入口になっているのは「過去の結果」だった）
 
 
 def front_year(p: Path) -> int | None:
@@ -1048,55 +1064,89 @@ def front_year(p: Path) -> int | None:
     return int(m.group(1)) if m else 0
 
 
+def _grade_stale(p: Path, rc: Race) -> bool:
+    """書いてある記事の説明文の格付け（「根岸ステークス（G3）」）が、いまの一覧の格付けと違うか。
+    レースの前に格付けが変わることがある（2027年の根岸S・オーシャンSは、G2昇格の審査が1月）。"""
+    m = re.search(r"^description:\s*(.*)$", p.read_text(encoding="utf-8")[:3000], re.M)
+    return bool(m) and bool(rc.grade()) and f"{rc.name}（{rc.grade()}）" not in m.group(1)
+
+
+def kinds_on_disk(slug: str, year: int, cols: Path | None = None) -> set[str]:
+    """その年の分として、もう書いてある記事の種類（頭書きの year: がその年のファイル）。"""
+    cols = COLS if cols is None else cols
+    return {k for k in KINDS if front_year(cols / f"{slug}-{k}.md") == year}
+
+
+def targets(K: dict, today: str, days: int, slugs: list[str] | None = None, year: int | None = None) -> list[tuple[str, int, tuple[str, ...]]]:
+    """記事を書くレース：[(slug, 年, 書く記事の種類)]。レースの日付順（同じ日は slug 順）。today は YYYYMMDD。
+    slugs が無いとき：今年と来年の重賞の一覧から、今日〜 days 日先のレース。年をまたぐレース（1月の金杯）も12月のうちに拾う。
+      G1（J・G1を含む）は全部の種類、ほかの重賞は「過去の結果」の1本だけ（ONLY）。名前から重賞ページを決められないレースは入れない。
+    slugs があるとき：そのレースの year（無ければ今年）の分を、全部の種類で（手で作り直すとき。これまでの --slug と同じ）。"""
+    y0 = int(today[:4])
+    out = []
+    if slugs:
+        y = year or y0
+        for s in slugs:
+            r = (K.get(s) or {}).get(y)
+            if r:
+                out.append((r["date"], s, y, tuple(KINDS)))
+    else:
+        hi = (datetime.strptime(today, "%Y%m%d") + timedelta(days=days)).strftime("%Y%m%d")
+        for s, ys in K.items():
+            if s.startswith("abbr:"):
+                continue
+            for y in (y0, y0 + 1):
+                r = ys.get(y)
+                if r and today <= r["date"] <= hi:
+                    out.append((r["date"], s, y, tuple(KINDS) if r.get("grade") in ("G1", "J・G1") else ONLY))
+    return [(s, y, k) for _, s, y, k in sorted(out)]
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--days", type=int, default=16)
     ap.add_argument("--slug", action="append", default=[])
+    ap.add_argument("--year", type=int, default=None, help="--slug と一緒に：どの年の分を作るか（既定は今年）")
+    ap.add_argument("--today", default="", help="今日の日付 YYYYMMDD（確認用。既定は今日）")
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--dry", action="store_true")
     a = ap.parse_args()
     _init_names()
     all_ = load_all()
-    now = datetime.now(JST)
-    year = now.year
-    if year not in all_:
+    today = a.today or datetime.now(JST).strftime("%Y%m%d")
+    if int(today[:4]) not in all_:
         print("今年の重賞一覧がまだ無い")
         return
     K = keyed(all_)
     build_prior(K)
-    lo, hi = now.strftime("%Y%m%d"), (now + timedelta(days=a.days)).strftime("%Y%m%d")
+    global TODAY
+    saved, TODAY = TODAY, today
+    try:
+        n = _write_all(K, today, a)
+    finally:
+        TODAY = saved
+    print("記事:", n)
+
+
+def _write_all(K: dict, today: str, a) -> int:
     n = 0
-    for slug, ys in sorted(K.items(), key=lambda kv: (kv[1].get(year) or {}).get("date", "9")):
-        cur = ys.get(year)
-        if not cur:
-            continue
-        if a.slug:
-            if slug not in a.slug:
-                continue
-        elif not (lo <= cur["date"] <= hi):
-            continue
-        elif cur.get("grade") not in ("G1", "J・G1"):
-            # 2026-11-20〜：自動で書くのはG1だけ。G2・G3まで1レース4〜5本ずつ書くと数が多くなりすぎ、
-            # Googleにサイト全体を「量産された記事」と見られやすいため（--slug で名前を指定したときは書く）
-            print("skip（G1以外は自動で書かない）:", slug, cur.get("grade"), flush=True)
-            continue
-        if slug.startswith("abbr:"):
-            print("skip（重賞ページの名前が決まらない）:", cur["abbr"], cur["date"], flush=True)
-            continue
-        manual = False
+    for slug, year, kinds in targets(K, today, a.days, a.slug, a.year):
+        ys = K[slug]
         rc = Race(slug, ys, year)
         if rc.n < MIN_RUNS:
             print("skip（過去の成績が足りない）:", slug, rc.n, flush=True)
             continue
-        for kind, fn in KINDS.items():
-            if manual and kind != "jinx":  # 手書きの特集がある年は、特集に無いジンクス記事だけ作る
-                continue
+        only = kinds == ONLY  # G1以外の重賞：「過去の結果」の1本だけ（2026-11-20〜12-07 は1本も書いていなかった）
+        if only:
+            rc.kinds = set(ONLY) | kinds_on_disk(slug, year)
+        for kind in kinds:
+            fn = KINDS[kind]
             out = COLS / f"{slug}-{kind}.md"
             fy = front_year(out)
             if fy == 0 and not a.force:
                 print("skip（同じ名前の手書き記事がある）:", out.name)
                 continue
-            if fy == year and not a.force:
+            if fy == year and not a.force and not (only and _grade_stale(out, rc)):
                 continue
             try:
                 md = fn(rc)
@@ -1112,7 +1162,7 @@ def main() -> None:
                 out.write_text(md, encoding="utf-8")
                 print("wrote", out.name, flush=True)
             n += 1
-    print("記事:", n)
+    return n
 
 
 if __name__ == "__main__":
