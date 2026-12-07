@@ -1,6 +1,6 @@
 {
  "date": "20261207",
- "updated": "2026-12-07 12:17",
+ "updated": "2026-12-07 12:38",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -124,8 +124,8 @@
     "field": 10,
     "popularity": 5
    },
-   "odds": null,
-   "popularity": null
+   "odds": 20.0,
+   "popularity": 4
   },
   {
    "race_id": "202612071106080406",
@@ -145,8 +145,8 @@
     "field": 10,
     "popularity": 1
    },
-   "odds": 12.0,
-   "popularity": 3
+   "odds": 6.9,
+   "popularity": 2
   },
   {
    "race_id": "202612072433180101",
@@ -1616,6 +1616,20 @@
     "field": 12,
     "popularity": 11
    },
+   "odds": 18.0,
+   "popularity": 4
+  },
+  {
+   "race_id": "202612072433180110",
+   "results_key": "202612072433180110",
+   "venue": "名古屋",
+   "race_no": 10,
+   "post_time": "19:20",
+   "number": 10,
+   "name": "ベラケンタウロス",
+   "types": [
+    "aitop"
+   ],
    "odds": 18.0,
    "popularity": 4
   },
