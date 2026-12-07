@@ -1,6 +1,6 @@
 {
  "date": "20261207",
- "updated": "2026-12-07 16:30",
+ "updated": "2026-12-07 16:31",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -1162,7 +1162,8 @@
    "number": 11,
    "name": "ロマンス",
    "types": [
-    "letdown"
+    "letdown",
+    "aitop"
    ],
    "gap_days": 28,
    "last": {
@@ -1173,6 +1174,20 @@
    },
    "odds": 21.3,
    "popularity": 9
+  },
+  {
+   "race_id": "202612073230150306",
+   "results_key": "202612073230150306",
+   "venue": "佐賀",
+   "race_no": 6,
+   "post_time": "17:15",
+   "number": 6,
+   "name": "ホットロッドスター",
+   "types": [
+    "aitop"
+   ],
+   "odds": 13.4,
+   "popularity": 5
   },
   {
    "race_id": "202612071914090106",
