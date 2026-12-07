@@ -1,6 +1,6 @@
 {
  "date": "20261207",
- "updated": "2026-12-07 13:37",
+ "updated": "2026-12-07 13:43",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -286,7 +286,7 @@
     "field": 6,
     "popularity": 4
    },
-   "odds": 181.7,
+   "odds": 145.1,
    "popularity": 12
   },
   {
@@ -307,7 +307,7 @@
     "field": 12,
     "popularity": 2
    },
-   "odds": 13.3,
+   "odds": 15.7,
    "popularity": 2
   },
   {
@@ -328,8 +328,8 @@
     "field": 9,
     "popularity": 7
    },
-   "odds": 35.0,
-   "popularity": 5
+   "odds": 39.1,
+   "popularity": 8
   },
   {
    "race_id": "202612073230150302",
@@ -349,8 +349,8 @@
     "field": 11,
     "popularity": 7
    },
-   "odds": null,
-   "popularity": null
+   "odds": 278.4,
+   "popularity": 10
   },
   {
    "race_id": "202612073230150302",
@@ -370,8 +370,8 @@
     "field": 11,
     "popularity": 6
    },
-   "odds": null,
-   "popularity": null
+   "odds": 26.5,
+   "popularity": 3
   },
   {
    "race_id": "202612073230150302",
@@ -382,7 +382,8 @@
    "number": 5,
    "name": "ツキヨノネガイ",
    "types": [
-    "rebound"
+    "rebound",
+    "letdown"
    ],
    "gap_days": 15,
    "last": {
@@ -391,8 +392,8 @@
     "field": 9,
     "popularity": 3
    },
-   "odds": null,
-   "popularity": null
+   "odds": 34.8,
+   "popularity": 6
   },
   {
    "race_id": "202612073230150302",
@@ -412,8 +413,22 @@
     "field": 9,
     "popularity": 6
    },
-   "odds": null,
-   "popularity": null
+   "odds": 111.3,
+   "popularity": 8
+  },
+  {
+   "race_id": "202612073230150302",
+   "results_key": "202612073230150302",
+   "venue": "佐賀",
+   "race_no": 2,
+   "post_time": "15:10",
+   "number": 7,
+   "name": "サンベニト",
+   "types": [
+    "aitop"
+   ],
+   "odds": 26.5,
+   "popularity": 3
   },
   {
    "race_id": "202612071914090102",
