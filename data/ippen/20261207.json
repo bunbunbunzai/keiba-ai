@@ -1,6 +1,6 @@
 {
  "date": "20261207",
- "updated": "2026-12-07 16:47",
+ "updated": "2026-12-07 16:48",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -1484,6 +1484,20 @@
    "venue": "佐賀",
    "race_no": 8,
    "post_time": "18:20",
+   "number": 1,
+   "name": "クロームボーイ",
+   "types": [
+    "aitop"
+   ],
+   "odds": 10.9,
+   "popularity": 5
+  },
+  {
+   "race_id": "202612073230150308",
+   "results_key": "202612073230150308",
+   "venue": "佐賀",
+   "race_no": 8,
+   "post_time": "18:20",
    "number": 2,
    "name": "ルクスソレイユ",
    "types": [
@@ -1540,6 +1554,20 @@
    },
    "odds": 15.7,
    "popularity": 7
+  },
+  {
+   "race_id": "202612071914090108",
+   "results_key": "202612071914090108",
+   "venue": "船橋",
+   "race_no": 8,
+   "post_time": "18:30",
+   "number": 1,
+   "name": "コールブラック",
+   "types": [
+    "aitop"
+   ],
+   "odds": 12.5,
+   "popularity": 6
   },
   {
    "race_id": "202612071914090108",
@@ -1710,6 +1738,34 @@
    "popularity": 8
   },
   {
+   "race_id": "202612073230150309",
+   "results_key": "202612073230150309",
+   "venue": "佐賀",
+   "race_no": 9,
+   "post_time": "18:55",
+   "number": 10,
+   "name": "ウインクルキセキ",
+   "types": [
+    "aitop"
+   ],
+   "odds": 12.9,
+   "popularity": 5
+  },
+  {
+   "race_id": "202612071914090109",
+   "results_key": "202612071914090109",
+   "venue": "船橋",
+   "race_no": 9,
+   "post_time": "19:05",
+   "number": 4,
+   "name": "ライトカーテン",
+   "types": [
+    "aitop"
+   ],
+   "odds": 9.0,
+   "popularity": 6
+  },
+  {
    "race_id": "202612071914090109",
    "results_key": "202612071914090109",
    "venue": "船橋",
@@ -1858,7 +1914,8 @@
    "number": 5,
    "name": "ブラーブデシジョン",
    "types": [
-    "layoff"
+    "layoff",
+    "aitop"
    ],
    "gap_days": 121,
    "last": {
@@ -2177,6 +2234,20 @@
    "venue": "船橋",
    "race_no": 11,
    "post_time": "20:15",
+   "number": 12,
+   "name": "バランスザブックス",
+   "types": [
+    "aitop"
+   ],
+   "odds": 6.1,
+   "popularity": 3
+  },
+  {
+   "race_id": "202612071914090111",
+   "results_key": "202612071914090111",
+   "venue": "船橋",
+   "race_no": 11,
+   "post_time": "20:15",
    "number": 13,
    "name": "リュウノレガシー",
    "types": [
@@ -2254,6 +2325,20 @@
    },
    "odds": 25.6,
    "popularity": 7
+  },
+  {
+   "race_id": "202612071914090112",
+   "results_key": "202612071914090112",
+   "venue": "船橋",
+   "race_no": 12,
+   "post_time": "20:50",
+   "number": 3,
+   "name": "ナフセッド",
+   "types": [
+    "aitop"
+   ],
+   "odds": 12.1,
+   "popularity": 4
   },
   {
    "race_id": "202612071914090112",
