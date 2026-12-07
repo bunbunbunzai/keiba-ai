@@ -1,6 +1,6 @@
 {
  "date": "20261207",
- "updated": "2026-12-07 14:08",
+ "updated": "2026-12-07 14:13",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -448,7 +448,7 @@
     "field": 15,
     "popularity": 13
    },
-   "odds": 3.5,
+   "odds": 4.2,
    "popularity": 2
   },
   {
@@ -469,8 +469,8 @@
     "field": 11,
     "popularity": 10
    },
-   "odds": 154.8,
-   "popularity": 10
+   "odds": 150.7,
+   "popularity": 12
   },
   {
    "race_id": "202612071914090102",
@@ -490,8 +490,8 @@
     "field": 12,
     "popularity": 8
    },
-   "odds": 44.2,
-   "popularity": 8
+   "odds": 53.8,
+   "popularity": 9
   },
   {
    "race_id": "202612071914090102",
@@ -511,7 +511,7 @@
     "field": 18,
     "popularity": 13
    },
-   "odds": 10.6,
+   "odds": 11.5,
    "popularity": 4
   },
   {
@@ -532,8 +532,29 @@
     "field": 14,
     "popularity": 6
    },
-   "odds": null,
-   "popularity": null
+   "odds": 75.2,
+   "popularity": 10
+  },
+  {
+   "race_id": "202612073230150303",
+   "results_key": "202612073230150303",
+   "venue": "佐賀",
+   "race_no": 3,
+   "post_time": "15:40",
+   "number": 2,
+   "name": "モラール",
+   "types": [
+    "letdown"
+   ],
+   "gap_days": 14,
+   "last": {
+    "date": "2026-11-23",
+    "finish": 6,
+    "field": 10,
+    "popularity": 2
+   },
+   "odds": 30.0,
+   "popularity": 7
   },
   {
    "race_id": "202612071914090103",
