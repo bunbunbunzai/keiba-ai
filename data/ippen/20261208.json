@@ -1,6 +1,6 @@
 {
  "date": "20261208",
- "updated": "2026-12-08 15:16",
+ "updated": "2026-12-08 15:23",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -794,7 +794,7 @@
     "field": 12,
     "popularity": 7
    },
-   "odds": 94.4,
+   "odds": 103.6,
    "popularity": 11
   },
   {
@@ -815,8 +815,8 @@
     "field": 16,
     "popularity": 8
    },
-   "odds": 3.4,
-   "popularity": 2
+   "odds": 1.9,
+   "popularity": 1
   },
   {
    "race_id": "202612082433180204",
@@ -829,7 +829,7 @@
    "types": [
     "aitop"
    ],
-   "odds": 6.5,
+   "odds": 6.9,
    "popularity": 3
   },
   {
@@ -1018,7 +1018,7 @@
     "field": 10,
     "popularity": 8
    },
-   "odds": 37.0,
+   "odds": 38.0,
    "popularity": 9
   },
   {
@@ -1124,8 +1124,29 @@
     "field": 10,
     "popularity": 7
    },
-   "odds": null,
-   "popularity": null
+   "odds": 40.2,
+   "popularity": 10
+  },
+  {
+   "race_id": "202612081914090205",
+   "results_key": "202612081914090205",
+   "venue": "船橋",
+   "race_no": 5,
+   "post_time": "16:45",
+   "number": 3,
+   "name": "ニシノギャルズ",
+   "types": [
+    "letdown"
+   ],
+   "gap_days": 35,
+   "last": {
+    "date": "2026-11-03",
+    "finish": 6,
+    "field": 12,
+    "popularity": 2
+   },
+   "odds": 16.0,
+   "popularity": 7
   },
   {
    "race_id": "202612081914090205",
@@ -1145,8 +1166,8 @@
     "field": 11,
     "popularity": null
    },
-   "odds": null,
-   "popularity": null
+   "odds": 5.1,
+   "popularity": 2
   },
   {
    "race_id": "202612081914090205",
@@ -1166,8 +1187,8 @@
     "field": 11,
     "popularity": 9
    },
-   "odds": null,
-   "popularity": null
+   "odds": 49.5,
+   "popularity": 11
   },
   {
    "race_id": "202612081914090205",
@@ -1178,7 +1199,8 @@
    "number": 8,
    "name": "ベイビーメイビー",
    "types": [
-    "rebound"
+    "rebound",
+    "letdown"
    ],
    "gap_days": 36,
    "last": {
@@ -1187,8 +1209,8 @@
     "field": 11,
     "popularity": 2
    },
-   "odds": null,
-   "popularity": null
+   "odds": 26.8,
+   "popularity": 8
   },
   {
    "race_id": "202612081914090205",
@@ -1208,8 +1230,22 @@
     "field": 12,
     "popularity": 10
    },
-   "odds": null,
-   "popularity": null
+   "odds": 31.3,
+   "popularity": 9
+  },
+  {
+   "race_id": "202612081914090205",
+   "results_key": "202612081914090205",
+   "venue": "船橋",
+   "race_no": 5,
+   "post_time": "16:45",
+   "number": 10,
+   "name": "ケイジ",
+   "types": [
+    "aitop"
+   ],
+   "odds": 5.6,
+   "popularity": 3
   },
   {
    "race_id": "202612081914090205",
@@ -1229,8 +1265,8 @@
     "field": 9,
     "popularity": 5
    },
-   "odds": null,
-   "popularity": null
+   "odds": 12.8,
+   "popularity": 6
   },
   {
    "race_id": "202612082218160105",
