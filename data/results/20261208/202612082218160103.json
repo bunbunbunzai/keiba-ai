@@ -2,7 +2,140 @@
  "source": "rakuten",
  "date": "20261208",
  "race_id": "202612082218160103",
- "tries": 1,
- "payouts": {},
- "rows": []
+ "tries": 3,
+ "payouts": {
+  "単勝": [
+   {
+    "combo": "2",
+    "yen": 160
+   }
+  ],
+  "馬単": [
+   {
+    "combo": "2-5",
+    "yen": 370
+   }
+  ],
+  "複勝": [
+   {
+    "combo": "2",
+    "yen": 100
+   },
+   {
+    "combo": "5",
+    "yen": 140
+   }
+  ],
+  "ワイド": [
+   {
+    "combo": "2-5",
+    "yen": 170
+   },
+   {
+    "combo": "1-2",
+    "yen": 450
+   },
+   {
+    "combo": "1-5",
+    "yen": 1250
+   }
+  ],
+  "3連複": [
+   {
+    "combo": "1-2-5",
+    "yen": 1800
+   }
+  ],
+  "3連単": [
+   {
+    "combo": "2-5-1",
+    "yen": 4140
+   }
+  ],
+  "馬連": [
+   {
+    "combo": "2-5",
+    "yen": 270
+   }
+  ]
+ },
+ "rows": [
+  {
+   "finish": "1",
+   "frame": 2,
+   "number": 2,
+   "name": "マイネルオラクル",
+   "time": "1:31.6",
+   "margin": "",
+   "pos4": null,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "2",
+   "frame": 5,
+   "number": 5,
+   "name": "オメガオリーブ",
+   "time": "1:31.7",
+   "margin": "クビ",
+   "pos4": null,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "3",
+   "frame": 1,
+   "number": 1,
+   "name": "ナマラメンコイ",
+   "time": "1:33.4",
+   "margin": "８",
+   "pos4": null,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "4",
+   "frame": 6,
+   "number": 6,
+   "name": "デルマシラカミ",
+   "time": "1:33.5",
+   "margin": "クビ",
+   "pos4": null,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "5",
+   "frame": 7,
+   "number": 7,
+   "name": "ジュンオルレアン",
+   "time": "1:33.9",
+   "margin": "２",
+   "pos4": null,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "6",
+   "frame": 3,
+   "number": 3,
+   "name": "キヨスミ",
+   "time": "1:35.7",
+   "margin": "９",
+   "pos4": null,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "7",
+   "frame": 4,
+   "number": 4,
+   "name": "リノセロンテ",
+   "time": "1:37.1",
+   "margin": "７",
+   "pos4": null,
+   "last3f": null,
+   "popularity": null
+  }
+ ]
 }
