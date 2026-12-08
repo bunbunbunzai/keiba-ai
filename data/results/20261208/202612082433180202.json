@@ -2,7 +2,7 @@
  "source": "rakuten",
  "date": "20261208",
  "race_id": "202612082433180202",
- "tries": 2,
+ "tries": 3,
  "payouts": {
   "単勝": [
    {
@@ -69,5 +69,116 @@
    }
   ]
  },
- "rows": []
+ "rows": [
+  {
+   "finish": "1",
+   "frame": 8,
+   "number": 10,
+   "name": "コンティ",
+   "time": "1:35.6",
+   "margin": "",
+   "pos4": 2,
+   "last3f": 39.0,
+   "popularity": null
+  },
+  {
+   "finish": "2",
+   "frame": 1,
+   "number": 1,
+   "name": "ガルフコースト",
+   "time": "1:35.9",
+   "margin": "１ １／２",
+   "pos4": 1,
+   "last3f": 39.3,
+   "popularity": null
+  },
+  {
+   "finish": "3",
+   "frame": 8,
+   "number": 9,
+   "name": "ポンテヴェッキオ",
+   "time": "1:36.6",
+   "margin": "３",
+   "pos4": 5,
+   "last3f": 37.8,
+   "popularity": null
+  },
+  {
+   "finish": "4",
+   "frame": 6,
+   "number": 6,
+   "name": "チョコブラウニー",
+   "time": "1:37.3",
+   "margin": "３",
+   "pos4": 4,
+   "last3f": 39.7,
+   "popularity": null
+  },
+  {
+   "finish": "5",
+   "frame": 7,
+   "number": 7,
+   "name": "サマーバンク",
+   "time": "1:37.3",
+   "margin": "アタマ",
+   "pos4": 3,
+   "last3f": 40.5,
+   "popularity": null
+  },
+  {
+   "finish": "6",
+   "frame": 3,
+   "number": 3,
+   "name": "アロハオエ",
+   "time": "1:37.8",
+   "margin": "２ １／２",
+   "pos4": 6,
+   "last3f": 39.6,
+   "popularity": null
+  },
+  {
+   "finish": "7",
+   "frame": 5,
+   "number": 5,
+   "name": "マイネルアルゴー",
+   "time": "1:39.8",
+   "margin": "大差",
+   "pos4": 7,
+   "last3f": 41.2,
+   "popularity": null
+  },
+  {
+   "finish": "8",
+   "frame": 7,
+   "number": 8,
+   "name": "ファルコンブラック",
+   "time": "1:40.4",
+   "margin": "３",
+   "pos4": 8,
+   "last3f": 40.9,
+   "popularity": null
+  },
+  {
+   "finish": "9",
+   "frame": 2,
+   "number": 2,
+   "name": "イヌボウノサザナミ",
+   "time": "1:40.6",
+   "margin": "１",
+   "pos4": 9,
+   "last3f": 40.9,
+   "popularity": null
+  },
+  {
+   "finish": "10",
+   "frame": 4,
+   "number": 4,
+   "name": "シュガームーン",
+   "time": "1:41.5",
+   "margin": "４",
+   "pos4": 9,
+   "last3f": 41.8,
+   "popularity": null
+  }
+ ]
 }
