@@ -1,6 +1,6 @@
 {
  "date": "20261208",
- "updated": "2026-12-08 14:11",
+ "updated": "2026-12-08 14:16",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -596,7 +596,7 @@
     "field": 9,
     "popularity": 2
    },
-   "odds": 5.4,
+   "odds": 5.6,
    "popularity": 3
   },
   {
@@ -640,6 +640,27 @@
    "venue": "船橋",
    "race_no": 3,
    "post_time": "15:40",
+   "number": 2,
+   "name": "ビーヴィーヴォ",
+   "types": [
+    "letdown"
+   ],
+   "gap_days": 13,
+   "last": {
+    "date": "2026-11-25",
+    "finish": 7,
+    "field": 12,
+    "popularity": 3
+   },
+   "odds": 40.3,
+   "popularity": 10
+  },
+  {
+   "race_id": "202612081914090203",
+   "results_key": "202612081914090203",
+   "venue": "船橋",
+   "race_no": 3,
+   "post_time": "15:40",
    "number": 7,
    "name": "スプリングネージュ",
    "types": [
@@ -652,8 +673,8 @@
     "field": 12,
     "popularity": 4
    },
-   "odds": null,
-   "popularity": null
+   "odds": 68.2,
+   "popularity": 11
   },
   {
    "race_id": "202612081914090203",
@@ -673,8 +694,8 @@
     "field": 12,
     "popularity": null
    },
-   "odds": null,
-   "popularity": null
+   "odds": 2.0,
+   "popularity": 1
   },
   {
    "race_id": "202612081914090203",
@@ -695,8 +716,8 @@
     "field": 17,
     "popularity": 8
    },
-   "odds": null,
-   "popularity": null
+   "odds": 4.1,
+   "popularity": 2
   },
   {
    "race_id": "202612081106080510",
