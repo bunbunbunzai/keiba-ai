@@ -2,7 +2,7 @@
  "source": "rakuten",
  "date": "20261208",
  "race_id": "202612081914090202",
- "tries": 2,
+ "tries": 3,
  "payouts": {
   "単勝": [
    {
@@ -69,5 +69,127 @@
    }
   ]
  },
- "rows": []
+ "rows": [
+  {
+   "finish": "1",
+   "frame": 4,
+   "number": 4,
+   "name": "アズエヴァー",
+   "time": "1:16.7",
+   "margin": "",
+   "pos4": 1,
+   "last3f": 38.7,
+   "popularity": null
+  },
+  {
+   "finish": "2",
+   "frame": 8,
+   "number": 10,
+   "name": "バラデロ",
+   "time": "1:17.7",
+   "margin": "５",
+   "pos4": 7,
+   "last3f": 39.1,
+   "popularity": null
+  },
+  {
+   "finish": "3",
+   "frame": 8,
+   "number": 11,
+   "name": "キミトヒカレ",
+   "time": "1:18.6",
+   "margin": "４",
+   "pos4": 3,
+   "last3f": 40.2,
+   "popularity": null
+  },
+  {
+   "finish": "4",
+   "frame": 6,
+   "number": 7,
+   "name": "マルヒロデラックス",
+   "time": "1:18.6",
+   "margin": "アタマ",
+   "pos4": 3,
+   "last3f": 40.4,
+   "popularity": null
+  },
+  {
+   "finish": "5",
+   "frame": 1,
+   "number": 1,
+   "name": "ティーズブロンシュ",
+   "time": "1:18.6",
+   "margin": "ハナ",
+   "pos4": 7,
+   "last3f": 40.0,
+   "popularity": null
+  },
+  {
+   "finish": "6",
+   "frame": 7,
+   "number": 8,
+   "name": "マドンナヴェル",
+   "time": "1:19.1",
+   "margin": "２ １／２",
+   "pos4": 3,
+   "last3f": 40.7,
+   "popularity": null
+  },
+  {
+   "finish": "7",
+   "frame": 7,
+   "number": 9,
+   "name": "ツクバヴィヴァン",
+   "time": "1:19.1",
+   "margin": "クビ",
+   "pos4": 10,
+   "last3f": 39.7,
+   "popularity": null
+  },
+  {
+   "finish": "8",
+   "frame": 6,
+   "number": 6,
+   "name": "レイナファミリア",
+   "time": "1:19.2",
+   "margin": "クビ",
+   "pos4": 9,
+   "last3f": 39.8,
+   "popularity": null
+  },
+  {
+   "finish": "9",
+   "frame": 3,
+   "number": 3,
+   "name": "オンディーヌ",
+   "time": "1:19.6",
+   "margin": "２",
+   "pos4": 1,
+   "last3f": 41.8,
+   "popularity": null
+  },
+  {
+   "finish": "10",
+   "frame": 5,
+   "number": 5,
+   "name": "コーズグッド",
+   "time": "1:20.6",
+   "margin": "５",
+   "pos4": 3,
+   "last3f": 42.4,
+   "popularity": null
+  },
+  {
+   "finish": "11",
+   "frame": 2,
+   "number": 2,
+   "name": "アルファチェルシー",
+   "time": "1:21.2",
+   "margin": "３",
+   "pos4": 11,
+   "last3f": 42.0,
+   "popularity": null
+  }
+ ]
 }
