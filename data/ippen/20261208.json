@@ -1,6 +1,6 @@
 {
  "date": "20261208",
- "updated": "2026-12-08 13:10",
+ "updated": "2026-12-08 13:16",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -378,8 +378,29 @@
     "field": 11,
     "popularity": null
    },
-   "odds": null,
-   "popularity": null
+   "odds": 12.8,
+   "popularity": 4
+  },
+  {
+   "race_id": "202612081914090201",
+   "results_key": "202612081914090201",
+   "venue": "船橋",
+   "race_no": 1,
+   "post_time": "14:40",
+   "number": 6,
+   "name": "シリウスフォンテン",
+   "types": [
+    "letdown"
+   ],
+   "gap_days": 35,
+   "last": {
+    "date": "2026-11-03",
+    "finish": 7,
+    "field": 10,
+    "popularity": 3
+   },
+   "odds": 14.2,
+   "popularity": 6
   },
   {
    "race_id": "202612082433180202",
