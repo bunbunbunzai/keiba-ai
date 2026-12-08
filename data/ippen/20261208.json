@@ -1,6 +1,6 @@
 {
  "date": "20261208",
- "updated": "2026-12-08 16:50",
+ "updated": "2026-12-08 16:55",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -1513,8 +1513,8 @@
     "field": 12,
     "popularity": 3
    },
-   "odds": 6.8,
-   "popularity": 4
+   "odds": 6.6,
+   "popularity": 5
   },
   {
    "race_id": "202612081914090207",
@@ -1535,7 +1535,7 @@
     "field": 11,
     "popularity": 3
    },
-   "odds": 10.4,
+   "odds": 12.0,
    "popularity": 6
   },
   {
@@ -1556,7 +1556,7 @@
     "field": 14,
     "popularity": 9
    },
-   "odds": 51.6,
+   "odds": 62.3,
    "popularity": 11
   },
   {
@@ -1577,8 +1577,8 @@
     "field": 9,
     "popularity": 9
    },
-   "odds": 17.9,
-   "popularity": 10
+   "odds": 19.0,
+   "popularity": 8
   },
   {
    "race_id": "202612081914090207",
@@ -1598,8 +1598,8 @@
     "field": 11,
     "popularity": 7
    },
-   "odds": 16.0,
-   "popularity": 9
+   "odds": 15.9,
+   "popularity": 7
   },
   {
    "race_id": "202612082433180208",
@@ -1769,6 +1769,20 @@
    },
    "odds": 31.6,
    "popularity": 9
+  },
+  {
+   "race_id": "202612082433180209",
+   "results_key": "202612082433180209",
+   "venue": "名古屋",
+   "race_no": 9,
+   "post_time": "18:35",
+   "number": 1,
+   "name": "アイドルアイズ",
+   "types": [
+    "aitop"
+   ],
+   "odds": 4.4,
+   "popularity": 2
   },
   {
    "race_id": "202612082433180209",
@@ -1962,18 +1976,18 @@
    "popularity": 1
   },
   {
-   "race_id": "202612082433180210",
-   "results_key": "202612082433180210",
-   "venue": "名古屋",
-   "race_no": 10,
-   "post_time": "19:10",
-   "number": 1,
-   "name": "リトルリリイ",
+   "race_id": "202612081914090209",
+   "results_key": "202612081914090209",
+   "venue": "船橋",
+   "race_no": 9,
+   "post_time": "18:50",
+   "number": 12,
+   "name": "スプリンガフォート",
    "types": [
     "aitop"
    ],
-   "odds": 4.4,
-   "popularity": 2
+   "odds": 9.6,
+   "popularity": 3
   },
   {
    "race_id": "202612082433180210",
@@ -2058,6 +2072,20 @@
    },
    "odds": 22.5,
    "popularity": 8
+  },
+  {
+   "race_id": "202612082218160109",
+   "results_key": "202612082218160109",
+   "venue": "金沢",
+   "race_no": 9,
+   "post_time": "19:20",
+   "number": 8,
+   "name": "レッツリブオン",
+   "types": [
+    "aitop"
+   ],
+   "odds": 4.9,
+   "popularity": 2
   },
   {
    "race_id": "202612082218160109",
@@ -2163,6 +2191,20 @@
    },
    "odds": 140.5,
    "popularity": 14
+  },
+  {
+   "race_id": "202612082433180211",
+   "results_key": "202612082433180211",
+   "venue": "名古屋",
+   "race_no": 11,
+   "post_time": "19:50",
+   "number": 7,
+   "name": "アーマードトラック",
+   "types": [
+    "aitop"
+   ],
+   "odds": 5.2,
+   "popularity": 2
   },
   {
    "race_id": "202612082218160110",
