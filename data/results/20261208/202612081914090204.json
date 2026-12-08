@@ -2,7 +2,7 @@
  "source": "rakuten",
  "date": "20261208",
  "race_id": "202612081914090204",
- "tries": 2,
+ "tries": 3,
  "payouts": {
   "単勝": [
    {
@@ -69,5 +69,138 @@
    }
   ]
  },
- "rows": []
+ "rows": [
+  {
+   "finish": "1",
+   "frame": 5,
+   "number": 6,
+   "name": "クニノアスコット",
+   "time": "1:16.4",
+   "margin": "",
+   "pos4": 3,
+   "last3f": 39.3,
+   "popularity": null
+  },
+  {
+   "finish": "2",
+   "frame": 8,
+   "number": 12,
+   "name": "マフイカ",
+   "time": "1:16.8",
+   "margin": "２",
+   "pos4": 8,
+   "last3f": 39.3,
+   "popularity": null
+  },
+  {
+   "finish": "3",
+   "frame": 5,
+   "number": 5,
+   "name": "スターダストレディ",
+   "time": "1:17.1",
+   "margin": "１ １／２",
+   "pos4": 8,
+   "last3f": 39.2,
+   "popularity": null
+  },
+  {
+   "finish": "4",
+   "frame": 1,
+   "number": 1,
+   "name": "ラグーンクィーン",
+   "time": "1:17.4",
+   "margin": "１ １／２",
+   "pos4": 1,
+   "last3f": 40.7,
+   "popularity": null
+  },
+  {
+   "finish": "5",
+   "frame": 2,
+   "number": 2,
+   "name": "トミフェイス",
+   "time": "1:17.7",
+   "margin": "１ １／２",
+   "pos4": 2,
+   "last3f": 40.8,
+   "popularity": null
+  },
+  {
+   "finish": "6",
+   "frame": 7,
+   "number": 10,
+   "name": "サンヨウキャプテン",
+   "time": "1:18.0",
+   "margin": "１ １／２",
+   "pos4": 10,
+   "last3f": 39.9,
+   "popularity": null
+  },
+  {
+   "finish": "7",
+   "frame": 6,
+   "number": 7,
+   "name": "ケイズブレイヴ",
+   "time": "1:18.2",
+   "margin": "１",
+   "pos4": 7,
+   "last3f": 40.7,
+   "popularity": null
+  },
+  {
+   "finish": "8",
+   "frame": 8,
+   "number": 11,
+   "name": "チャナローズ",
+   "time": "1:18.4",
+   "margin": "１",
+   "pos4": 5,
+   "last3f": 41.3,
+   "popularity": null
+  },
+  {
+   "finish": "9",
+   "frame": 6,
+   "number": 8,
+   "name": "フレンドタワー",
+   "time": "1:19.6",
+   "margin": "６",
+   "pos4": 5,
+   "last3f": 42.5,
+   "popularity": null
+  },
+  {
+   "finish": "10",
+   "frame": 4,
+   "number": 4,
+   "name": "アイリスアウト",
+   "time": "1:19.6",
+   "margin": "クビ",
+   "pos4": 3,
+   "last3f": 42.5,
+   "popularity": null
+  },
+  {
+   "finish": "11",
+   "frame": 7,
+   "number": 9,
+   "name": "サマローリ",
+   "time": "1:20.6",
+   "margin": "５",
+   "pos4": 11,
+   "last3f": 41.7,
+   "popularity": null
+  },
+  {
+   "finish": "-",
+   "frame": 3,
+   "number": 3,
+   "name": "イコロ",
+   "time": "-",
+   "margin": "取消",
+   "pos4": null,
+   "last3f": null,
+   "popularity": null
+  }
+ ]
 }
