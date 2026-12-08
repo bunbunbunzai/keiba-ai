@@ -1,0 +1,184 @@
+{
+ "source": "rakuten",
+ "date": "20261208",
+ "race_id": "202612081106080501",
+ "tries": 3,
+ "payouts": {
+  "単勝": [
+   {
+    "combo": "2",
+    "yen": 120
+   }
+  ],
+  "馬単": [
+   {
+    "combo": "2-5",
+    "yen": 220
+   }
+  ],
+  "複勝": [
+   {
+    "combo": "2",
+    "yen": 100
+   },
+   {
+    "combo": "5",
+    "yen": 100
+   },
+   {
+    "combo": "7",
+    "yen": 110
+   }
+  ],
+  "ワイド": [
+   {
+    "combo": "2-5",
+    "yen": 120
+   },
+   {
+    "combo": "2-7",
+    "yen": 130
+   },
+   {
+    "combo": "5-7",
+    "yen": 180
+   }
+  ],
+  "枠連": [
+   {
+    "combo": "2-5",
+    "yen": 180
+   }
+  ],
+  "3連複": [
+   {
+    "combo": "2-5-7",
+    "yen": 280
+   }
+  ],
+  "3連単": [
+   {
+    "combo": "2-5-7",
+    "yen": 490
+   }
+  ],
+  "馬連": [
+   {
+    "combo": "2-5",
+    "yen": 150
+   }
+  ]
+ },
+ "rows": [
+  {
+   "finish": "1",
+   "frame": 2,
+   "number": 2,
+   "name": "マケン",
+   "time": "50.9",
+   "margin": "",
+   "pos4": 1,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "2",
+   "frame": 5,
+   "number": 5,
+   "name": "ノースハマナス",
+   "time": "51.3",
+   "margin": "２ １／２",
+   "pos4": 3,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "3",
+   "frame": 7,
+   "number": 7,
+   "name": "アンジュリオ",
+   "time": "51.6",
+   "margin": "２",
+   "pos4": 2,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "4",
+   "frame": 7,
+   "number": 8,
+   "name": "ハートループ",
+   "time": "51.8",
+   "margin": "３／４",
+   "pos4": 4,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "5",
+   "frame": 4,
+   "number": 4,
+   "name": "カガバベル",
+   "time": "52.0",
+   "margin": "１ １／４",
+   "pos4": 7,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "6",
+   "frame": 6,
+   "number": 6,
+   "name": "コスモヴェレッド",
+   "time": "52.1",
+   "margin": "１／２",
+   "pos4": 5,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "7",
+   "frame": 8,
+   "number": 9,
+   "name": "クリノサクセス",
+   "time": "52.2",
+   "margin": "３／４",
+   "pos4": 6,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "8",
+   "frame": 3,
+   "number": 3,
+   "name": "リケアヴィオレ",
+   "time": "52.6",
+   "margin": "２ １／２",
+   "pos4": 8,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "9",
+   "frame": 8,
+   "number": 10,
+   "name": "マローディープ",
+   "time": "53.6",
+   "margin": "６",
+   "pos4": 8,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "-",
+   "frame": 1,
+   "number": 1,
+   "name": "ビップレジアス",
+   "time": "-",
+   "margin": "取消",
+   "pos4": null,
+   "last3f": null,
+   "popularity": null
+  }
+ ]
+}
