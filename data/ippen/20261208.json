@@ -1,6 +1,6 @@
 {
  "date": "20261208",
- "updated": "2026-12-08 13:02",
+ "updated": "2026-12-08 13:05",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -301,8 +301,29 @@
     "field": 16,
     "popularity": 14
    },
-   "odds": null,
-   "popularity": null
+   "odds": 1.2,
+   "popularity": 1
+  },
+  {
+   "race_id": "202612082218160101",
+   "results_key": "202612082218160101",
+   "venue": "金沢",
+   "race_no": 1,
+   "post_time": "14:30",
+   "number": 4,
+   "name": "セレナブリーズ",
+   "types": [
+    "letdown"
+   ],
+   "gap_days": 15,
+   "last": {
+    "date": "2026-11-23",
+    "finish": 8,
+    "field": 12,
+    "popularity": 3
+   },
+   "odds": 28.2,
+   "popularity": 4
   },
   {
    "race_id": "202612081106080508",
