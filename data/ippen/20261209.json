@@ -1,6 +1,6 @@
 {
  "date": "20261209",
- "updated": "2026-12-09 13:12",
+ "updated": "2026-12-09 13:20",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -528,8 +528,8 @@
     "field": 8,
     "popularity": 6
    },
-   "odds": 10.2,
-   "popularity": 5
+   "odds": 22.1,
+   "popularity": 6
   },
   {
    "race_id": "202612092726200107",
@@ -549,8 +549,8 @@
     "field": 12,
     "popularity": 11
    },
-   "odds": 25.7,
-   "popularity": 9
+   "odds": 52.2,
+   "popularity": 10
   },
   {
    "race_id": "202612092726200107",
@@ -570,8 +570,8 @@
     "field": 11,
     "popularity": 6
    },
-   "odds": 13.4,
-   "popularity": 6
+   "odds": 28.1,
+   "popularity": 9
   },
   {
    "race_id": "202612092726200107",
@@ -591,8 +591,8 @@
     "field": 8,
     "popularity": 7
    },
-   "odds": 15.6,
-   "popularity": 7
+   "odds": 23.0,
+   "popularity": 8
   },
   {
    "race_id": "202612091106080607",
@@ -661,7 +661,7 @@
     "field": 12,
     "popularity": 8
    },
-   "odds": 58.1,
+   "odds": 42.2,
    "popularity": 7
   },
   {
@@ -675,8 +675,8 @@
    "types": [
     "aitop"
    ],
-   "odds": 3.8,
-   "popularity": 2
+   "odds": 4.7,
+   "popularity": 3
   },
   {
    "race_id": "202612092726200108",
@@ -696,8 +696,8 @@
     "field": 12,
     "popularity": 3
    },
-   "odds": 23.2,
-   "popularity": 5
+   "odds": 21.1,
+   "popularity": 6
   },
   {
    "race_id": "202612092726200108",
@@ -717,7 +717,7 @@
     "field": 12,
     "popularity": 3
    },
-   "odds": 11.2,
+   "odds": 12.3,
    "popularity": 4
   },
   {
@@ -908,8 +908,8 @@
     "field": 8,
     "popularity": 3
    },
-   "odds": 16.8,
-   "popularity": 5
+   "odds": 23.5,
+   "popularity": 9
   },
   {
    "race_id": "202612092433180302",
@@ -929,8 +929,8 @@
     "field": 8,
     "popularity": null
    },
-   "odds": 16.8,
-   "popularity": 5
+   "odds": 8.4,
+   "popularity": 3
   },
   {
    "race_id": "202612092433180302",
@@ -941,7 +941,8 @@
    "number": 6,
    "name": "リンクディエンド",
    "types": [
-    "rebound"
+    "rebound",
+    "letdown"
    ],
    "gap_days": 13,
    "last": {
@@ -950,8 +951,8 @@
     "field": 11,
     "popularity": 3
    },
-   "odds": 3.3,
-   "popularity": 1
+   "odds": 16.3,
+   "popularity": 8
   },
   {
    "race_id": "202612092726200109",
