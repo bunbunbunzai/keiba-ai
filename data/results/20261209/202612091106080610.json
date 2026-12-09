@@ -2,7 +2,205 @@
  "source": "rakuten",
  "date": "20261209",
  "race_id": "202612091106080610",
- "tries": 1,
- "payouts": {},
- "rows": []
+ "tries": 3,
+ "payouts": {
+  "単勝": [
+   {
+    "combo": "8",
+    "yen": 1340
+   }
+  ],
+  "馬単": [
+   {
+    "combo": "8-3",
+    "yen": 8870
+   }
+  ],
+  "複勝": [
+   {
+    "combo": "8",
+    "yen": 200
+   },
+   {
+    "combo": "3",
+    "yen": 170
+   },
+   {
+    "combo": "6",
+    "yen": 220
+   }
+  ],
+  "ワイド": [
+   {
+    "combo": "3-8",
+    "yen": 650
+   },
+   {
+    "combo": "6-8",
+    "yen": 900
+   },
+   {
+    "combo": "3-6",
+    "yen": 460
+   }
+  ],
+  "枠連": [
+   {
+    "combo": "3-6",
+    "yen": 1650
+   }
+  ],
+  "3連複": [
+   {
+    "combo": "3-6-8",
+    "yen": 3840
+   }
+  ],
+  "3連単": [
+   {
+    "combo": "8-3-6",
+    "yen": 42350
+   }
+  ],
+  "馬連": [
+   {
+    "combo": "3-8",
+    "yen": 2220
+   }
+  ]
+ },
+ "rows": [
+  {
+   "finish": "1",
+   "frame": 6,
+   "number": 8,
+   "name": "シュガーストーン",
+   "time": "1:27.3",
+   "margin": "",
+   "pos4": null,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "2",
+   "frame": 3,
+   "number": 3,
+   "name": "ジュンハンス",
+   "time": "1:27.7",
+   "margin": "２ １／２",
+   "pos4": null,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "3",
+   "frame": 5,
+   "number": 6,
+   "name": "ダンストンセリュー",
+   "time": "1:27.8",
+   "margin": "３／４",
+   "pos4": null,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "4",
+   "frame": 8,
+   "number": 12,
+   "name": "シンシア",
+   "time": "1:28.0",
+   "margin": "１",
+   "pos4": null,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "5",
+   "frame": 5,
+   "number": 5,
+   "name": "マルケイロジャー",
+   "time": "1:28.1",
+   "margin": "１／２",
+   "pos4": null,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "6",
+   "frame": 7,
+   "number": 10,
+   "name": "ダイユウファリーナ",
+   "time": "1:28.5",
+   "margin": "２ １／２",
+   "pos4": null,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "7",
+   "frame": 2,
+   "number": 2,
+   "name": "スマイルディシー",
+   "time": "1:28.5",
+   "margin": "クビ",
+   "pos4": null,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "8",
+   "frame": 8,
+   "number": 11,
+   "name": "ヤマショウクイーン",
+   "time": "1:28.6",
+   "margin": "クビ",
+   "pos4": null,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "9",
+   "frame": 1,
+   "number": 1,
+   "name": "エコセーズ",
+   "time": "1:28.9",
+   "margin": "１ ３／４",
+   "pos4": null,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "10",
+   "frame": 4,
+   "number": 4,
+   "name": "フークタオユエン",
+   "time": "1:29.1",
+   "margin": "１",
+   "pos4": null,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "11",
+   "frame": 6,
+   "number": 7,
+   "name": "フクノアンタレス",
+   "time": "1:29.5",
+   "margin": "２ １／２",
+   "pos4": null,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "12",
+   "frame": 7,
+   "number": 9,
+   "name": "プリモジョーカー",
+   "time": "1:29.8",
+   "margin": "１ ３／４",
+   "pos4": null,
+   "last3f": null,
+   "popularity": null
+  }
+ ]
 }
