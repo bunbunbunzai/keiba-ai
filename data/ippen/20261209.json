@@ -1,6 +1,6 @@
 {
  "date": "20261209",
- "updated": "2026-12-09 16:16",
+ "updated": "2026-12-09 16:17",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -1630,20 +1630,6 @@
    "popularity": 3
   },
   {
-   "race_id": "202612091106080612",
-   "results_key": "202612091106080612",
-   "venue": "水沢",
-   "race_no": 12,
-   "post_time": "17:00",
-   "number": 12,
-   "name": "プリンスミノル",
-   "types": [
-    "aitop"
-   ],
-   "odds": 2.7,
-   "popularity": 1
-  },
-  {
    "race_id": "202612092433180306",
    "results_key": "202612092433180306",
    "venue": "名古屋",
@@ -1663,20 +1649,6 @@
    },
    "odds": 23.0,
    "popularity": 9
-  },
-  {
-   "race_id": "202612092433180306",
-   "results_key": "202612092433180306",
-   "venue": "名古屋",
-   "race_no": 6,
-   "post_time": "17:05",
-   "number": 6,
-   "name": "ニュークリアス",
-   "types": [
-    "aitop"
-   ],
-   "odds": 2.3,
-   "popularity": 1
   },
   {
    "race_id": "202612092433180306",
@@ -1747,6 +1719,20 @@
    "venue": "船橋",
    "race_no": 6,
    "post_time": "17:15",
+   "number": 7,
+   "name": null,
+   "types": [
+    "aitop"
+   ],
+   "odds": null,
+   "popularity": null
+  },
+  {
+   "race_id": "202612091914090306",
+   "results_key": "202612091914090306",
+   "venue": "船橋",
+   "race_no": 6,
+   "post_time": "17:15",
    "number": 10,
    "name": "ベルスバラード",
    "types": [
@@ -1806,6 +1792,20 @@
    "popularity": 1
   },
   {
+   "race_id": "202612092433180307",
+   "results_key": "202612092433180307",
+   "venue": "名古屋",
+   "race_no": 7,
+   "post_time": "17:35",
+   "number": 5,
+   "name": "ピュアバルキリー",
+   "types": [
+    "aitop"
+   ],
+   "odds": 21.7,
+   "popularity": 7
+  },
+  {
    "race_id": "202612091914090307",
    "results_key": "202612091914090307",
    "venue": "船橋",
@@ -1846,6 +1846,20 @@
    },
    "odds": 16.1,
    "popularity": 7
+  },
+  {
+   "race_id": "202612091914090307",
+   "results_key": "202612091914090307",
+   "venue": "船橋",
+   "race_no": 7,
+   "post_time": "17:45",
+   "number": 7,
+   "name": "カスタネアローズ",
+   "types": [
+    "aitop"
+   ],
+   "odds": 12.2,
+   "popularity": 6
   },
   {
    "race_id": "202612091914090307",
