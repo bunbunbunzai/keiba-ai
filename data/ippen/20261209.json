@@ -1,6 +1,6 @@
 {
  "date": "20261209",
- "updated": "2026-12-09 12:30",
+ "updated": "2026-12-09 12:32",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -591,8 +591,22 @@
     "field": 10,
     "popularity": 6
    },
-   "odds": null,
-   "popularity": null
+   "odds": 24.8,
+   "popularity": 9
+  },
+  {
+   "race_id": "202612091106080607",
+   "results_key": "202612091106080607",
+   "venue": "水沢",
+   "race_no": 7,
+   "post_time": "14:00",
+   "number": 6,
+   "name": "ミツカネトーラス",
+   "types": [
+    "aitop"
+   ],
+   "odds": 7.0,
+   "popularity": 3
   },
   {
    "race_id": "202612092726200108",
