@@ -1,6 +1,6 @@
 {
  "date": "20261209",
- "updated": "2026-12-09 14:18",
+ "updated": "2026-12-09 14:22",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -1315,7 +1315,8 @@
    "number": 7,
    "name": "フクノアンタレス",
    "types": [
-    "rebound"
+    "rebound",
+    "letdown"
    ],
    "gap_days": 17,
    "last": {
@@ -1324,8 +1325,8 @@
     "field": 12,
     "popularity": 3
    },
-   "odds": null,
-   "popularity": null
+   "odds": 32.6,
+   "popularity": 11
   },
   {
    "race_id": "202612091106080610",
@@ -1345,8 +1346,8 @@
     "field": 12,
     "popularity": 10
    },
-   "odds": 31.2,
-   "popularity": 6
+   "odds": 32.6,
+   "popularity": 11
   },
   {
    "race_id": "202612092433180304",
