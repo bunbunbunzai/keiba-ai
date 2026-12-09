@@ -1,6 +1,6 @@
 {
  "date": "20261209",
- "updated": "2026-12-09 11:06",
+ "updated": "2026-12-09 11:15",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -152,8 +152,8 @@
     "field": 12,
     "popularity": 12
    },
-   "odds": null,
-   "popularity": null
+   "odds": 70.3,
+   "popularity": 6
   },
   {
    "race_id": "202612091106080603",
@@ -173,8 +173,8 @@
     "field": 9,
     "popularity": 4
    },
-   "odds": null,
-   "popularity": null
+   "odds": 82.7,
+   "popularity": 9
   },
   {
    "race_id": "202612092726200104",
@@ -194,7 +194,7 @@
     "field": 10,
     "popularity": 4
    },
-   "odds": 15.2,
+   "odds": 19.3,
    "popularity": 9
   },
   {
@@ -216,8 +216,8 @@
     "field": 10,
     "popularity": 1
    },
-   "odds": 6.7,
-   "popularity": 4
+   "odds": 8.8,
+   "popularity": 6
   },
   {
    "race_id": "202612092726200104",
@@ -230,8 +230,8 @@
    "types": [
     "aitop"
    ],
-   "odds": 39.3,
-   "popularity": 10
+   "odds": 48.4,
+   "popularity": 11
   },
   {
    "race_id": "202612092726200104",
@@ -251,8 +251,22 @@
     "field": 10,
     "popularity": 10
    },
-   "odds": 14.4,
-   "popularity": 7
+   "odds": 18.4,
+   "popularity": 8
+  },
+  {
+   "race_id": "202612091106080604",
+   "results_key": "202612091106080604",
+   "venue": "水沢",
+   "race_no": 4,
+   "post_time": "12:20",
+   "number": 3,
+   "name": "ハニービート",
+   "types": [
+    "aitop"
+   ],
+   "odds": 7.5,
+   "popularity": 3
   },
   {
    "race_id": "202612091106080604",
@@ -272,8 +286,8 @@
     "field": 12,
     "popularity": 11
    },
-   "odds": null,
-   "popularity": null
+   "odds": 34.2,
+   "popularity": 9
   },
   {
    "race_id": "202612091106080604",
@@ -284,7 +298,8 @@
    "number": 8,
    "name": "キタノオンザバス",
    "types": [
-    "rebound"
+    "rebound",
+    "letdown"
    ],
    "gap_days": 8,
    "last": {
@@ -293,8 +308,8 @@
     "field": 12,
     "popularity": 3
    },
-   "odds": null,
-   "popularity": null
+   "odds": 7.7,
+   "popularity": 4
   },
   {
    "race_id": "202612091106080604",
@@ -314,8 +329,8 @@
     "field": 12,
     "popularity": 6
    },
-   "odds": 22.4,
-   "popularity": 6
+   "odds": 13.3,
+   "popularity": 7
   },
   {
    "race_id": "202612091106080605",
