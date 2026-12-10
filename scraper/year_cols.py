@@ -24,7 +24,8 @@ JST = timezone(timedelta(hours=9))
 WD = "月火水木金土日"
 FIRST_DATE = "2026-11-20"  # この特集を始めた日（記事の date）
 PAST = (2025, 2024, 2023)  # 終わった年のG1の一覧を作る年（2026-12-08〜。python year_cols.py --year <年> --closed で1回だけ作る）
-GOOGLE_OFF = True  # 新しく足した一覧（重賞の全結果・終わった年のG1）を Google に載せないか。載せるときは False にして作り直す（切り替えはここだけ）
+GOOGLE_OFF = True  # 新しく足した一覧（重賞の全結果・終わった年のG1）を Google に載せないか。載せるときは False にして作り直す（切り替えはここだけ。
+                   # 作り直し：今年の分は毎日の回で、終わった年の分は python year_cols.py --year <年> --closed を PAST の年ごとに）
 
 
 def load(y: int) -> list[dict]:
