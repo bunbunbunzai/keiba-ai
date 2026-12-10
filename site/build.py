@@ -415,6 +415,10 @@ def banner(slug: str, alt: str = "") -> str:
 
 
 NOINDEX_PAGES: dict[str, str] = {}  # Google にだけ載せないページ → その設定に変わった日（"" は最初から）。/sitemap-noindex.xml を作る
+# Google にだけ載せない（サイトマップに入れない）が、Bing などには今までどおり IndexNow で更新を知らせるページ → 更新日（2026-12-11〜）。
+# 外したページをサイトマップから抜くだけだと Bing にも知らせなくなる（IndexNow の一覧はサイトマップと同じ lastmod から作るため）。
+# 値は外す前の lastmod と同じにして、Bing への知らせ（_site/indexnow-state.json）を1文字も変えない
+BING_ONLY: dict[str, str] = {}
 
 
 _OG_SIZE: dict = {}
@@ -914,13 +918,16 @@ HIDE_LOCAL_AFTER = 3  # 地方の重賞以外のレース予想は、レース�
 HIDE_JRA_AFTER = 7    # 中央の重賞以外のレース予想は1週間
 
 
-def race_hidden(date: str, p: dict) -> bool:
-    """Googleに載せないレース予想のページ：重賞以外のレースで、レースの日から地方は3日（2026-11-20〜）、中央は7日（11-23〜）たったもの。
-    毎日のレースは1日に100前後あり、レースが終わると検索されることがほとんど無い（11月上旬でも検索結果に出たのは1日12回ほど）。
-    同じ形のページが増え続けると、Googleにサイト全体を「量産されたページ」と見られやすいので、終わったものから外す。
-    ページ自体（成績の記録）とサイト内のリンクは残し、BingやChatGPTなどからは今までどおり見える（page の noindex="google"）。重賞は載せたまま。"""
+def _graded_race(p: dict) -> bool:
     r = p.get("_race") or {}
-    if extra.grade_of(r, p.get("race_name") or r.get("race_name") or r.get("title_text") or ""):
+    return bool(extra.grade_of(r, p.get("race_name") or r.get("race_name") or r.get("title_text") or ""))
+
+
+def old_race_hidden(date: str, p: dict) -> bool:
+    """2026-11-20〜12-10 の決まり：重賞以外のレースで、レースの日から地方は3日（2026-11-20〜）、中央は7日（11-23〜）たったもの。
+    いまは Google には race_hidden で最初から載せないが、Bing などへの更新の知らせ（IndexNow）はこの期間のまま続ける
+    （知らせる回数を増やしも減らしもしない）。"""
+    if _graded_race(p):
         return False
     jra = venue_of(p) in JRA_VENUES or str(p.get("race_id", "")).startswith("jra")
     days = HIDE_JRA_AFTER if jra else HIDE_LOCAL_AFTER
@@ -928,10 +935,39 @@ def race_hidden(date: str, p: dict) -> bool:
     return bool(lim) and date <= lim
 
 
+def race_hidden(date: str, p: dict) -> bool:
+    """Googleに載せないレース予想のページ：重賞以外のレースは、最初から載せない（2026-12-11〜）。
+    毎日のレースは1日に100前後あり、検索から来ることがほとんど無い（11/7〜14 でも1日8回ほどの表示）。同じ形のページが毎日増え続けると、
+    Googleにサイト全体を「量産されたページ」と見られやすい（11月のコアアップデートで落ちたのは、まさにこの形のフォルダ）。
+    それまでは地方3日・中央7日たってから外していた（old_race_hidden）。予想を探す人の入口は、競馬場ページ・日付ページ・重賞。
+    ページ自体（成績の記録）とサイト内のリンクは残し、BingやChatGPTなどからは今までどおり見える（page の noindex="google"）。"""
+    return not _graded_race(p)
+
+
 def race_hidden_since(date: str, p: dict) -> str:
-    """race_hidden のレースが、Google に載せない設定へ変わった日（YYYY-MM-DD）。地方は 2026-11-20、中央は 11-23 に決まりを入れた。"""
+    """race_hidden のレースが、Google に載せない設定へ変わった日（YYYY-MM-DD）。/sitemap-noindex.xml の更新日になる。
+    今までの決まりですでに外れていたレースはその日（地方は 2026-11-20、中央は 11-23 に決まりを入れた）。
+    12/11 まで Google に見せていたレースは 12/11。それより後のレースは ""（生まれたときから載せない。見直しを頼む意味が無い）。"""
     jra = venue_of(p) in JRA_VENUES or str(p.get("race_id", "")).startswith("jra")
-    return sitekit.hidden_since(date, HIDE_JRA_AFTER if jra else HIDE_LOCAL_AFTER, "2026-11-23" if jra else "2026-11-20")
+    old = sitekit.hidden_since(date, HIDE_JRA_AFTER if jra else HIDE_LOCAL_AFTER, "2026-11-23" if jra else "2026-11-20")
+    if old <= sitekit.GOOGLE_OFF_SINCE:
+        return old
+    return sitekit.GOOGLE_OFF_SINCE if date <= sitekit.GOOGLE_OFF_SINCE.replace("-", "") else ""
+
+
+DAY_VISIBLE_DAYS = 7  # 日付ページ（/YYYY/MM/DD/）を Google に見せる日数（2026-12-11〜。中央の一般戦のレースページと同じ7日）
+
+
+def day_hidden(d: str) -> bool:
+    """Google に載せない日付ページ：レースの日から7日をこえたもの（2026-12-11〜）。その日の予想を探す人はもういない。
+    ページと一覧（/days/）・Bing などは今のまま。"""
+    lim = (datetime.strptime(TODAY, "%Y%m%d") - timedelta(days=DAY_VISIBLE_DAYS)).strftime("%Y%m%d") if TODAY else ""
+    return bool(lim) and d <= lim
+
+
+def day_hidden_since(d: str) -> str:
+    """day_hidden の日付ページが Google に載せない設定へ変わった日（YYYY-MM-DD）。"""
+    return sitekit.hidden_since(d, DAY_VISIBLE_DAYS, sitekit.GOOGLE_OFF_SINCE)
 
 
 def race_page(date: str, p: dict, prev_next: tuple) -> str:
@@ -2478,7 +2514,8 @@ def glossary_term_pages() -> dict[str, str]:
             {"@type": "ListItem", "position": 1, "name": SITE_NAME, "item": BASE_URL + "/"},
             {"@type": "ListItem", "position": 2, "name": "用語集", "item": BASE_URL + "/glossary/"},
             {"@type": "ListItem", "position": 3, "name": x["term"], "item": BASE_URL + path}]}
-        write(path, page(title, body, path, desc=desc[:118], head_extra=jsonld(ld) + jsonld(bc)))
+        # 1語ずつのページは Google にだけ載せない（2026-12-11〜。11月のコアアップデートで落ちた「1語1ページ」の形。一覧の /glossary/ は載せる）
+        write(path, page(title, body, path, desc=desc[:118], head_extra=jsonld(ld) + jsonld(bc), noindex="google", hidden=sitekit.GOOGLE_OFF_SINCE))
         # 更新日：数字は毎日少しずつ変わるが、検索エンジンへのお知らせは週に1回で足りるので、その週の月曜にする
         wk = (datetime.strptime(TODAY, "%Y%m%d") - timedelta(days=datetime.strptime(TODAY, "%Y%m%d").weekday())).strftime("%Y-%m-%d") if TODAY else ""
         out[path] = max(x.get("updated") or "", wk) if gd_html else x.get("updated")
@@ -2586,8 +2623,9 @@ def meiba_pages() -> dict[str, str]:
             {"@type": "ListItem", "position": 1, "name": SITE_NAME, "item": BASE_URL + "/"},
             {"@type": "ListItem", "position": 2, "name": "馬に関わるふるさと納税", "item": BASE_URL + "/furusato/"},
             {"@type": "ListItem", "position": 3, "name": x["name"], "item": BASE_URL + path}]}
+        # Google にだけ載せない（2026-12-11〜。ふるさと納税の案内が中心の短いページ。Bing などには今までどおり見える）
         write(path, page(f"{x['name']}の現在｜引退後の暮らし・主な成績・グッズ｜{SITE_NAME}", body, path,
-                         desc=(x["now"] + x["career"])[:118], head_extra=jsonld(bc)))
+                         desc=(x["now"] + x["career"])[:118], head_extra=jsonld(bc), noindex="google", hidden=sitekit.GOOGLE_OFF_SINCE))
         out[path] = chk
     return out
 
@@ -3186,8 +3224,9 @@ def build() -> None:
             path = race_path(d, p)
             write(path, race_page(d, p, pn))
             write(f"/races/{d}/{p['race_id']}.html", redirect_page(path))
-            if p.get("confidence") != "見送り" and not race_hidden(d, p):
-                lastmod[path] = f"{d[:4]}-{d[4:6]}-{d[6:8]}"
+            if p.get("confidence") != "見送り" and not old_race_hidden(d, p):
+                # Google に見せるのは重賞だけ（race_hidden）。一般戦も、今までどおりの期間は Bing などに知らせる（BING_ONLY）
+                (BING_ONLY if race_hidden(d, p) else lastmod)[path] = f"{d[:4]}-{d[4:6]}-{d[6:8]}"
                 if (p.get("_result") or {}).get("rows"):
                     INDEXNOW_SUFFIX[path] = "r"  # 結果が載ったら、もう1回だけ知らせる
         st, rt = day_stats(ps)
@@ -3206,8 +3245,9 @@ def build() -> None:
                                 + day_list(d, ps), day_path(d),
                                 desc=(f"{fmt_date(d)}の競馬（JRA・地方）全{len(ps)}レースのAI予想と結果。当日回収率{roi_txt(st, rt)}。"
                                       f"開催は{'・'.join(dict.fromkeys(VENUE_NAME.get(venue_of(p), venue_of(p)) for p in ps))}。"
-                                      "レースごとの◎・自信度・買い目と、的中・払戻を1ページの一覧で見られる。"), og_image=dog))
-        lastmod[day_path(d)] = f"{d[:4]}-{d[4:6]}-{d[6:8]}"
+                                      "レースごとの◎・自信度・買い目と、的中・払戻を1ページの一覧で見られる。"), og_image=dog,
+                                noindex="google" if day_hidden(d) else False, hidden=day_hidden_since(d) if day_hidden(d) else None))
+        (BING_ONLY if day_hidden(d) else lastmod)[day_path(d)] = f"{d[:4]}-{d[4:6]}-{d[6:8]}"
     # トップ：今日（無ければ最新日）を中心に
     led = ledger()
     t = totals(led)
@@ -3341,7 +3381,7 @@ def build() -> None:
     except Exception as e:  # noqa: BLE001
         print("glossdata: 集計に失敗", repr(e))
         glossdata._B = None
-    lastmod.update(glossary_term_pages())
+    BING_ONLY.update(glossary_term_pages())  # 1語ずつのページは Google にだけ載せない（2026-12-11〜）。Bing などには今までどおり知らせる
     lastmod.update(keisan.build_pages(_sys.modules[__name__], by_date))  # 馬券の計算ツール（点数・合成オッズ・期待値・シミュレーター・収支・税金）
     _vb = defaultdict(lambda: [0, 0, 0])
     for r in led:
@@ -3464,7 +3504,7 @@ def build() -> None:
         f"- [買い方別の回収率]({BASE_URL}/strategy/)\n- [重賞回顧]({BASE_URL}/review/)\n- [馬別のAI評価履歴]({BASE_URL}/horse/)\n- [予想の方法]({BASE_URL}/about/)\n" + (f"- [初心者向けコラム]({BASE_URL}/column/)：馬券の種類・回収率・人気と勝率などを実データで解説\n" if HAS_COLUMN else "") + f"- [全予想の記録CSV]({REPO}/blob/main/results_ledger.csv)\n"
         + _more, encoding="utf-8")
     fixed = {"/": today_iso, "/results/": today_iso, "/strategy/": today_iso, "/ippen/": today_iso, "/about/": None, "/contact/": None, "/glossary/": None, "/limits/": today_iso, **({"/furusato/": FURUSATO.get("checked")} if FURUSATO.get("items") else {}), "/changelog/": today_iso, "/operator/": None, "/privacy/": None}
-    fixed.update(_meiba_mod)
+    BING_ONLY.update(_meiba_mod)  # 名馬のページは Google にだけ載せない（2026-12-11〜）。Bing などには今までどおり知らせる
     # 更新日は今日より先にしない（前の日に予想を出すレースや、その馬・コースのページはレースの日付が入り、未来の日付になっていた）
     sm = "".join(f"<url><loc>{BASE_URL}{u}</loc>{f'<lastmod>{min(m, today_iso)}</lastmod>' if m else ''}</url>"
                  for u, m in list(fixed.items()) + sorted(lastmod.items(), reverse=True))
@@ -3472,10 +3512,17 @@ def build() -> None:
     # Google にだけ載せない設定へ変わったページの一覧。Search Console の「サイトマップ」から送り、早めに見直してもらう。
     # Bing には知らせたくないので robots.txt には書かない（Bing などには今までどおり見えるページ）
     (OUT / "sitemap-noindex.xml").write_text(sitekit.noindex_sitemap(NOINDEX_PAGES, BASE_URL, today_iso), encoding="utf-8")
+    # 消したページの一覧（data/removed_urls.json）。これも Search Console から送り、Google に早く 404 を見てもらう（2026-12-11〜）。
+    # Bing には消したときに IndexNow で知らせてあるので robots.txt には書かない。またできたページは入れない
+    _removed = (load_json(ROOT / "data" / "removed_urls.json") or {}).get("removed") or {}
+    (OUT / "sitemap-removed.xml").write_text(
+        sitekit.removed_sitemap(_removed, lambda u: (OUT / u.lstrip("/") / "index.html").exists(), BASE_URL, today_iso), encoding="utf-8")
     # Bingなどへの更新のお知らせ（IndexNow）用：ページごとの「いまの状態」（更新日＋印）の一覧。
     # site/indexnow.py が公開中の一覧と比べ、新しいページ・状態が変わったページだけを送る（同じページの送り直しをやめる）。
     # Googleにだけ載せないページのうち、G2・G3の重賞データ記事は Bing には知らせる（column.BING_EXTRA）
-    state = {u: (min(m, today_iso) if m else "-") + INDEXNOW_SUFFIX.get(u, "") for u, m in list(fixed.items()) + list(lastmod.items())}
+    # Google にだけ載せないページのうち、外す前にサイトマップにあったもの（BING_ONLY）も、同じ値で入れる（2026-12-11〜）
+    state = {u: (min(m, today_iso) if m else "-") + INDEXNOW_SUFFIX.get(u, "")
+             for u, m in list(BING_ONLY.items()) + list(fixed.items()) + list(lastmod.items())}
     state.update({u: min(m, today_iso) for u, m in getattr(column, "BING_EXTRA", {}).items() if u not in state})
     (OUT / "indexnow-state.json").write_text(json.dumps(state, ensure_ascii=False, separators=(",", ":"), sort_keys=True), encoding="utf-8")
     # サイト全体の大きさとファイル数（GitHub Pages の上限は1GB）。毎日の見張り（.github/workflows/size.yml）が公開中のこれを読む。必ず最後に書く

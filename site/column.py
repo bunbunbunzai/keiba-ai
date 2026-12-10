@@ -25,6 +25,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 import hubfaq  # 特集まとめに入れる「よくある質問」
+import sitekit
 
 ROOT = Path(__file__).resolve().parent.parent
 COLDIR = ROOT / "columns"
@@ -602,6 +603,21 @@ def _hidden_flag(c: dict) -> bool:
     return str(c.get("google") or "").strip().lower() == "off"
 
 
+TEMPLATE_KINDS = ("nenrei-kishu", "ninki-waku", "zenso")  # G1 の自動データ記事のうち Google にだけ載せない種類（2026-12-11〜）
+
+
+def _hidden_template(c: dict) -> bool:
+    """Google にだけ載せない、型で作った記事（2026-12-11〜。11月のコアアップデートへの対応）。Bing などには今までどおり知らせる。
+    - 重賞の自動データ記事のうち 年齢・騎手／人気・枠／前走（kind。G1 の分。G2・G3 は _hidden_gdata で 11/20 から外している）と、
+      11月前半の特集の中で同じ型で書いた記事（mile-nenrei-kishu など）。1レースに5〜6本の同じ型が並ぶ形で、要点（人気・年齢・枠・騎手）は
+      「過去の結果」の「勝ち馬の共通点」にある。ジンクスと過去の結果は、Google で今もクリックがあるので載せたまま。
+    - 有馬記念2026のファン投票の記事（推し・投票の案内。最終結果が出た 12/10 で役目を終えた。結果の記事 arima2026-fan-vote は載せる）"""
+    slug = c.get("slug") or ""
+    if c.get("kind") in TEMPLATE_KINDS or re.search(r"-(nenrei-kishu|ninki-waku)$", slug):
+        return True
+    return bool(re.match(r"arima2026-(oshi|vote)-", slug))
+
+
 def columns() -> list[dict]:
     return sorted((parse(f) for f in COLDIR.glob("*.md")), key=lambda c: (c["order"], c["slug"]))
 
@@ -932,12 +948,17 @@ def build(write, page, jsonld, base_url: str, site_name: str, stats_from: str, t
                     "<p class='meta'>公開", f"<picture>{src}<img class='hero' src='/assets/{hero}.jpg' alt='' width='1200' height='800' fetchpriority='high'></picture><p class='meta'>公開", 1)
             ld["image"] = base_url + og_img
         html_ = html_.replace("<!--hero-->", "")  # 見出し画像が無い記事
-        hide = c["draft"] or _hidden_gdata(c) or _hidden_hub(c) or _hidden_flag(c)
+        older = _hidden_gdata(c) or _hidden_hub(c) or _hidden_flag(c)  # 11/20〜12/10 の決まりで外していた記事
+        tmpl = not older and _hidden_template(c)  # 12/11 から外す記事（それまで Google に見せていた）
+        hide = c["draft"] or older or tmpl
         if hide and not c["draft"]:
             BING_EXTRA[path] = mod_iso  # Googleにだけ載せないが、Bingなどには更新を知らせる
+        _pub = _iso(c.get("date")) or ""
+        hidden_kw = ({"hidden": "2026-11-20" if _pub < "2026-11-20" else ""} if older else
+                     {"hidden": sitekit.GOOGLE_OFF_SINCE if _pub <= sitekit.GOOGLE_OFF_SINCE else ""} if tmpl else {})
         write(path, page(f"{title} | {site_name}", html_, path, desc=desc, noindex=True if c["draft"] else ("google" if hide else False),
                          head_extra=jsonld(ld) + jsonld(crumb) + (jsonld(faq_ld) if faq_ld else ""), og_image=og_img,
-                         **({"hidden": "2026-11-20" if (_iso(c.get("date")) or "") < "2026-11-20" else ""} if hide and not c["draft"] else {})))
+                         **({} if c["draft"] else hidden_kw)))
         if not hide:
             lastmod[path] = mod_iso
     def clip(lis: list, n: int = 6) -> str:

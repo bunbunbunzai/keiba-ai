@@ -146,6 +146,48 @@ def check_noindex_sitemap(site: Path) -> list[str]:
     return out
 
 
+SITEMAP_MAX = 1200  # ふだんのサイトマップの上限（2026-12-11 に 2,090 → 623 に絞った。型のページが戻って増えたら気づくため）
+
+
+def check_google_scope(site: Path) -> list[str]:
+    """Google に見せるページ（ふだんのサイトマップ）が絞れたまま：件数が上限以下で、用語集の1語ページ・名馬・一般戦のレースページが無い（2026-12-11〜）。"""
+    locs = [u[len(BASE):] for u in sitemap_locs(read(site, "sitemap.xml") or "<urlset/>")]
+    out = []
+    if len(locs) > SITEMAP_MAX:
+        out.append(f"sitemap.xml：{len(locs)}件（上限 {SITEMAP_MAX}）。型で作ったページが Google に見える設定に戻っていないか")
+    if bad := [u for u in locs if re.match(r"^/glossary/[^/]+/$", u) or u.startswith("/meiba/")]:
+        out.append(f"sitemap.xml：用語集の1語ページ・名馬のページが載っている（{len(bad)}件。例 {bad[0]}）")
+    races = [u for u in locs if re.match(r"^/\d{4}/\d\d/\d\d/[^/]+/\d+r/$", u)]
+    for u in races[:40]:
+        s = page_file(site, u).read_text(encoding="utf-8")[:3000] if page_file(site, u).exists() else ""
+        title = re.search(r"<title>(.*?)</title>", s)
+        if title and not re.search(r"G[1-3]|Jpn|J・G|重賞|S[1-3]|H[1-2]|M[1-2]|SP[1-2]|BG[1-3]|[（(][A-Z]", title.group(1)):
+            out.append(f"sitemap.xml：一般戦のレースページが載っている：{u}")
+            break
+    return out
+
+
+def check_removed_sitemap(site: Path) -> list[str]:
+    """消したページの一覧（/sitemap-removed.xml。Search Console から送る）：載っているページはどれもサイトに無く、更新日が範囲内で、
+    ふだんのサイトマップと重ならず、robots.txt に書いていない（2026-12-11〜）。"""
+    xml = read(site, "sitemap-removed.xml")
+    if not xml:
+        return ["sitemap-removed.xml が無い"]
+    out = []
+    urls = [(u.findtext(f"{NS}loc") or "", u.findtext(f"{NS}lastmod") or "") for u in ET.fromstring(xml)]
+    if back := [u for u, _ in urls if page_file(site, u).exists()]:
+        out.append(f"sitemap-removed.xml：今あるページが載っている（{len(back)}件。例 {back[0]}）")
+    if dup := {u for u, _ in urls} & set(sitemap_locs(read(site, "sitemap.xml"))):
+        out.append(f"sitemap-removed.xml：ふだんのサイトマップと重なっている（{len(dup)}件）")
+    now = datetime.now(timezone(timedelta(hours=9)))
+    oldest = (now - timedelta(days=sitekit.NOINDEX_SITEMAP_DAYS + 1)).strftime("%Y-%m-%d")
+    if off := [(u, d) for u, d in urls if not oldest <= d <= now.strftime("%Y-%m-%d")]:
+        out.append(f"sitemap-removed.xml：更新日が範囲の外：{len(off)}件。例 {off[0]}")
+    if "sitemap-removed" in read(site, "robots.txt"):
+        out.append("robots.txt：sitemap-removed.xml が書かれている")
+    return out
+
+
 def check_sitemap_pages_are_indexable(site: Path) -> list[str]:
     """ふだんのサイトマップに載せたページは、検索に載せない設定になっていない（抜き取り）。"""
     locs = sitemap_locs(read(site, "sitemap.xml") or "<urlset/>")
@@ -604,7 +646,7 @@ def check_new_lists(site: Path) -> list[str]:
 
 
 CHECKS = [check_footer_helpline, check_no_webfont, check_race_names, check_gensen_zero_day, check_noindex_sitemap,
-          check_sitemap_pages_are_indexable, check_feed, check_build_stats, check_even_badge, check_strategy_baseline,
+          check_google_scope, check_removed_sitemap, check_sitemap_pages_are_indexable, check_feed, check_build_stats, check_even_badge, check_strategy_baseline,
           check_buy_guide_link, check_win5, check_kekka_pages, check_hub_order, check_top_rollover, check_no_bars,
           check_internal_links, check_keisan_tools, check_payout_table, check_cancelled_races, check_legacy_html,
           check_skip_rows, check_headline_numbers, check_local_pr, check_year_list_links,

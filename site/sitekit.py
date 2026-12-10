@@ -7,7 +7,7 @@ from __future__ import annotations
 import unicodedata
 from datetime import datetime, timedelta
 from pathlib import Path
-from typing import Iterable
+from typing import Callable, Iterable
 from xml.sax.saxutils import escape
 
 
@@ -29,6 +29,9 @@ def tidy_race_name(name) -> str:
 # 設定が変わったページの一覧（/sitemap-noindex.xml）を作り、Search Console の「サイトマップ」から送って見直しを促す。
 NOINDEX_SINCE = "2026-11-23"   # 馬・騎手・重賞データ記事を載せない設定にした日（騎手とデータ記事は 11-20 から。遅いほうにそろえる）
 NOINDEX_SITEMAP_DAYS = 90      # 設定が変わってからこの日数だけ一覧に載せる（Google が見直すのに十分な時間がたったら外す）
+# 型で量産したページ（馬・用語集・一般戦のレース・古い日付・薄い重賞ページ・名馬・G1の分割データ記事など）を
+# Google にだけ載せない設定にした日（11月のコアアップデートへの対応。docs/superpowers/specs/2026-12-11-google-shibori-design.md）
+GOOGLE_OFF_SINCE = "2026-12-11"
 
 
 def hidden_since(race_date: str, days: int, policy_start: str) -> str:
@@ -45,6 +48,26 @@ def noindex_sitemap(pages: dict[str, str], base_url: str, today_iso: str, days: 
     oldest = (datetime.strptime(today_iso, "%Y-%m-%d") - timedelta(days=days)).strftime("%Y-%m-%d")
     rows = [f"<url><loc>{escape(base_url + p)}</loc><lastmod>{d}</lastmod></url>"
             for p, d in sorted(pages.items()) if d and d >= oldest]
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+            + "".join(rows) + "</urlset>\n")
+
+
+def removed_sitemap(removed: dict[str, list[str]], exists: Callable[[str], bool], base_url: str, today_iso: str,
+                    days: int = NOINDEX_SITEMAP_DAYS) -> str:
+    """消したページの一覧（サイトマップの形。/sitemap-removed.xml。2026-12-11〜）。更新日は消した日。
+    Google は消したページを読み直しに来るまで登録したままにする（12/4 に消した馬のページの多くが、12/11 でも登録済みだった）。
+    この一覧を Search Console から送り、早く 404 を見てもらう。
+    removed：消した日（YYYY-MM-DD）→ パスの一覧（data/removed_urls.json）。exists(path) が真のページ（またできたページ）は入れない。
+    消した日から days 日を過ぎた分も外す（sitemap-noindex.xml と同じ）。"""
+    oldest = (datetime.strptime(today_iso, "%Y-%m-%d") - timedelta(days=days)).strftime("%Y-%m-%d")
+    out: dict[str, str] = {}
+    for d, paths in removed.items():
+        if not oldest <= d <= today_iso:
+            continue
+        for p in paths:
+            if not exists(p):
+                out[p] = max(out.get(p, ""), d)
+    rows = [f"<url><loc>{escape(base_url + p)}</loc><lastmod>{d}</lastmod></url>" for p, d in sorted(out.items())]
     return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
             + "".join(rows) + "</urlset>\n")
 

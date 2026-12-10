@@ -186,6 +186,14 @@ def visited_ids(root) -> set[str]:
     return {str(k) for k in (d.get("ids") or {})}
 
 
+def google_visible(name: str) -> bool:
+    """Google に見せる馬のページ（2026-12-11〜）：これからの重賞に出走予定（weekly.ENTRY_BY_HORSE）・特別登録（NOM_BY_HORSE）の馬だけ。
+    馬名で調べられるのはレースの前で、このサイトにしか無いもの（重賞の事前評価・AIの印）があるのもこの馬たち。
+    それ以外の馬のページは JRA の競走馬情報が中心で、同じ作りのページが千を超えていた（11月のコアアップデートで落ちた形）。"""
+    import weekly  # noqa: PLC0415
+    return bool(weekly.ENTRY_BY_HORSE.get(name) or weekly.NOM_BY_HORSE.get(name))
+
+
 def page_names(by_date: dict, hist: set[str], visited: set[str]) -> set[str]:
     """馬のページを作る（サイト内からリンクする）馬。2026-12-04〜。
 
@@ -373,14 +381,23 @@ def build_pages(B, by_date: dict, today: str) -> dict[str, str]:
         #   このサイトが予想した重賞（中央の重賞・ダートグレード）に出た馬／これからの重賞に特別登録・出走予定の馬／JRAの重賞の成績に名前がある馬。
         # 11/20の「JRAの馬情報あり、またはAIが3回以上評価」は、地方の馬のほぼ全部が数週間で3回に届き、3日で1,553→2,020ページに増えたので締め直した。
         # 条件に合わないページも残し、サイト内のリンクもそのまま。Googleにだけ載せない設定（noindex="google"）にしてサイトマップから外す
-        index_me = (any(_major_graded(x["p"]) for x in items) or name in hist
-                    or bool(weekly.ENTRY_BY_HORSE.get(name) or weekly.NOM_BY_HORSE.get(name)))
+        # 2026-12-11〜：Google に見せるのは、これからの重賞に出走予定・特別登録の馬だけ（google_visible）。
+        # 11/23〜12/10 の決まり（old_index）で見せていた約1,100ページも、11月のコアアップデートで落ちた「1つの型を何千回も使ったフォルダ」の形なので外す。
+        # Bing などへの更新の知らせは、今までの決まりのまま続ける（B.BING_ONLY）
+        old_index = (any(_major_graded(x["p"]) for x in items) or name in hist
+                     or bool(weekly.ENTRY_BY_HORSE.get(name) or weekly.NOM_BY_HORSE.get(name)))
+        index_me = google_visible(name)
         born = min((x["d"] for x in items), default="")  # このサイトで最初に評価した日（JRAの情報だけの馬は ""）
+        if old_index:  # 12/10 まで Google に見せていたページ（それより後に生まれたページは、最初から載せない）
+            hidden = B.sitekit.GOOGLE_OFF_SINCE if not born or born <= B.sitekit.GOOGLE_OFF_SINCE.replace("-", "") else ""
+        else:
+            hidden = None if born and born < B.sitekit.NOINDEX_SINCE.replace("-", "") else ""
         write(path, page(f"{title}｜{B.SITE_NAME}", body, path, desc=lead[:120], head_extra=jsonld(ld), noindex=False if index_me else "google",
-                         hidden=None if born and born < B.sitekit.NOINDEX_SINCE.replace("-", "") else ""))
+                         hidden=hidden))
         last_d = latest.get("d") or _ymd(info_runs[0]["date"]) if (items or info_runs) else today
-        if index_me:
-            lastmod[path] = max(f"{last_d[:4]}-{last_d[4:6]}-{last_d[6:8]}", (info.get("fetched") or "")[:10] if not items else "")
+        if old_index or index_me:
+            (lastmod if index_me else B.BING_ONLY)[path] = max(f"{last_d[:4]}-{last_d[4:6]}-{last_d[6:8]}",
+                                                               (info.get("fetched") or "")[:10] if not items else "")
         index_rows.append((last_d, name, path, len(items), n_hon))
     index_rows.sort(key=lambda x: (x[0], x[3]), reverse=True)
     lis = "".join(f"<li><a href='{r[2]}'><span>{esc(r[1])}</span><span>{f'{r[3]}回評価・◎{r[4]}回' if r[3] else '重賞に登録・AI評価はこれから'}</span></a></li>"
