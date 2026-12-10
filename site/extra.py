@@ -143,6 +143,12 @@ def feature_links() -> dict[str, tuple[str, str]]:
 _GDATA = None
 
 
+def graded_google_visible(root, slug: str) -> bool:
+    """Google に見せる重賞ページ（/graded/<slug>/。2026-12-11〜）：レースガイド（data/race_guides/<slug>.json）があるレースだけ。
+    ガイドの無い重賞のページは、年ごとのAI予想の一覧（いまは1年分）とデータ記事へのリンクだけで、本文が数百字しかない。"""
+    return (Path(root) / "data" / "race_guides" / f"{slug}.json").exists()
+
+
 def gdata_notice(esc, slug: str) -> str:
     """重賞ページに出す、そのレースの「過去10年データ記事」（columns の series: gdata）へのリンク。"""
     global _GDATA
@@ -425,8 +431,13 @@ def build_pages(B, by_date: dict, today: str) -> dict[str, str]:
             {"@type": "ListItem", "position": 2, "name": "重賞", "item": B.BASE_URL + "/graded/"},
             {"@type": "ListItem", "position": 3, "name": name, "item": B.BASE_URL + path}]}
         title = (ph["title"] if ph else f"{et[0]}とAI予想・過去の結果" if et else f"{name}の傾向・過去の結果とAI予想の記録")
-        write(path, page(f"{title}｜{B.SITE_NAME}", body, path, desc=(ph["desc"] if ph else et[1] if et else lead)[:120], head_extra=jsonld(ld)))
-        lastmod[path] = max(iso(items[0][0]), weekly.entries_date(slug), weekly.pre_eval_date(slug), _phase_day(ph))
+        # Google に見せるのは、レースガイドがある重賞だけ（2026-12-11〜）。ガイドの無い重賞は「年ごとの予想の一覧」だけの薄いページなので
+        # Google にだけ載せない（ガイドができれば自動で戻る）。Bing などへの知らせは今までどおり（B.BING_ONLY）
+        vis = graded_google_visible(B.ROOT, slug)
+        hid = None if vis else (B.sitekit.GOOGLE_OFF_SINCE if items[-1][0] <= B.sitekit.GOOGLE_OFF_SINCE.replace("-", "") else "")
+        write(path, page(f"{title}｜{B.SITE_NAME}", body, path, desc=(ph["desc"] if ph else et[1] if et else lead)[:120], head_extra=jsonld(ld),
+                         noindex=False if vis else "google", hidden=hid))
+        (lastmod if vis else B.BING_ONLY)[path] = max(iso(items[0][0]), weekly.entries_date(slug), weekly.pre_eval_date(slug), _phase_day(ph))
         rows_all.append((latest[0], latest[1], name, g, slug))
     # 予想がまだ無い重賞も、ガイドがあればページを作る（レース前から検索の受け皿にする）
     guide_only = []
@@ -524,8 +535,11 @@ def build_pages(B, by_date: dict, today: str) -> dict[str, str]:
         body = (f"<p class='crumb'><a href='/'>トップ</a> › <a href='/course/'>コース別</a> › {esc(name)}</p>"
                 f"<h1>{esc(name)}の傾向（人気・枠・脚質・配当）</h1>" + B.banner(B.venue_pic(v, surf, dist, today), name) + f"<p class='answer'>{esc(lead)}</p>" + "".join(parts)
                 + f"<p class='meta'><a href='{B.venue_path(v)}'>{esc(vn)}競馬の予想一覧</a>・<a href='/course/'>ほかのコース</a></p>")
-        write(path, page(f"{name}の傾向｜人気・枠・脚質・配当のデータ｜{B.SITE_NAME}", body, path, desc=lead[:120]))
-        lastmod[path] = iso(max([d for d, _ in items] + ([h[1]["last"]] if h else [])))
+        # Google に見せるのは、公式の過去成績の集計があるコースだけ（2026-12-11〜）。このサイトの予想数だけのコース（地方など）は
+        # 数レース分の表だけの薄いページなので、Google にだけ載せない（Bing などへの知らせは今までどおり：B.BING_ONLY）
+        write(path, page(f"{name}の傾向｜人気・枠・脚質・配当のデータ｜{B.SITE_NAME}", body, path, desc=lead[:120],
+                         noindex=False if h else "google", hidden=None if h else B.sitekit.GOOGLE_OFF_SINCE))
+        (lastmod if h else B.BING_ONLY)[path] = iso(max([d for d, _ in items] + ([h[1]["last"]] if h else [])))
         clist.append((vn, surf, dist, path, (h[1]["races"] if h else 0), B.roi_txt(sum(x["stake"] for x in done), sum(x["return"] for x in done)) if len(done) >= 5 else ""))
     clist.sort()
     write("/course/", page(f"コース別 AI予想の成績と傾向｜{B.SITE_NAME}",
