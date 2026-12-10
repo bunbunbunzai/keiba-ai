@@ -130,25 +130,35 @@ def test_dir_stats_counts_bytes_and_files(tmp_path):
 
 
 # ---- 1番人気を買うだけの場合との比較 ----
-def _row(pop, fuku, tan, stake, ret, honmei, jra=False):
+def _row(pop, fuku, tan, stake, ret, honmei, jra=False, wide=None):
     return {"pop": pop, "stake": stake, "ret": ret, "honmei": honmei, "jra": jra,
             "payouts": {"複勝": [{"combo": k, "yen": v} for k, v in fuku.items()],
-                        "単勝": [{"combo": k, "yen": v} for k, v in tan.items()]}}
+                        "単勝": [{"combo": k, "yen": v} for k, v in tan.items()],
+                        "ワイド": [{"combo": k, "yen": v} for k, v in (wide or {}).items()]}}
 
 
 def test_favorite_baseline_totals_and_split():
     rows = [_row({"1": 1, "2": 2}, {"1": 110, "2": 150}, {"1": 180}, 100, 110, "1"),
             _row({"3": 1, "4": 2}, {"4": 300}, {"4": 900}, 100, 0, "4", jra=True)]
     b = sitekit.favorite_baseline(rows)
-    assert b["all"] == {"n": 2, "fuku": 55.0, "tan": 90.0, "site": 55.0, "same": 1}
-    assert b["nar"] == {"n": 1, "fuku": 110.0, "tan": 180.0, "site": 110.0, "same": 1}
-    assert b["jra"] == {"n": 1, "fuku": 0.0, "tan": 0.0, "site": 0.0, "same": 0}
+    assert b["all"] == {"n": 2, "fuku": 55.0, "tan": 90.0, "wide": 0.0, "site": 55.0, "same": 1}
+    assert b["nar"] == {"n": 1, "fuku": 110.0, "tan": 180.0, "wide": 0.0, "site": 110.0, "same": 1}
+    assert b["jra"] == {"n": 1, "fuku": 0.0, "tan": 0.0, "wide": 0.0, "site": 0.0, "same": 0}
 
 
 def test_favorite_baseline_accepts_numeric_keys():
     rows = [{"pop": {1: 1, 2: 2}, "stake": 100, "ret": 0, "honmei": 2, "jra": False,
              "payouts": {"複勝": [{"combo": 1, "yen": 120}], "単勝": [{"combo": "1", "yen": 250}]}}]
-    assert sitekit.favorite_baseline(rows)["all"] == {"n": 1, "fuku": 120.0, "tan": 250.0, "site": 0.0, "same": 0}
+    assert sitekit.favorite_baseline(rows)["all"] == {"n": 1, "fuku": 120.0, "tan": 250.0, "wide": 0.0, "site": 0.0, "same": 0}
+
+
+def test_favorite_baseline_wide_and_bought_only():
+    # 12/12から：1・2番人気のワイドも基準に。サイトが買わなかった（購入額0円）レースは基準からも外す
+    rows = [_row({"1": 1, "2": 2, "3": 3}, {"1": 110}, {"1": 180}, 100, 230, "1", wide={"1-2": 230, "1-3": 150}),
+            _row({"1": 1, "2": 2, "3": 3}, {"1": 120}, {"1": 200}, 0, 0, "3", wide={"1-2": 300})]
+    b = sitekit.favorite_baseline(rows)
+    assert b["all"]["n"] == 1
+    assert b["all"]["wide"] == 230.0
 
 
 def test_favorite_baseline_skips_rows_without_popularity_or_payout():

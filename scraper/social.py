@@ -40,6 +40,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from common import DATA_DIR
+import bets as BT
 
 
 def _is_hit(sc: dict) -> bool:
@@ -413,7 +414,7 @@ def texts(date: str, c: dict, cfg: dict) -> dict:
             od = next((h.get("odds") for h in p["_race"].get("horses", []) or [] if h.get("number") == hon), None)
             ex = f"（補正勝率{b.get('honmei_pct'):.0f}%" + (f"・単勝{float(od):.1f}倍" if od else "") + "）" if b.get("honmei_pct") is not None else ""
             lines.append(f"{p['_race'].get('post_time') or ''} {venue(p)}{rno(p)}R ◎{hon}{horse(p, hon)}{ex}")
-        lines.append("AIの◎が勝つ確率50%以上のレース。買い目は◎の単勝か複勝1点（発走前のオッズで変わることあり）")
+        lines.append(f"AIの◎が勝つ確率50%以上のレース。{kaime_txt(date)}（発走前のオッズで変わることあり）")
         tags = ["#競馬予想", "#AI予想", "#厳選レース"]
         url = BASE_URL + f"/{date[:4]}/{date[4:6]}/{date[6:8]}/"
     elif kind == "picks":
@@ -471,6 +472,13 @@ def texts(date: str, c: dict, cfg: dict) -> dict:
 
 
 # ---------------- 画像の中身 ----------------
+def kaime_txt(date: str, short: bool = False) -> str:
+    """その日の買い目の決まりの説明（12/12からワイド◎-〇の1点、それより前は◎の単勝か複勝1点）。short は画像のカード用。"""
+    if BT.rule_for(date) != "wide":
+        return "買い目は◎の単勝か複勝1点"
+    return "買い目はワイド◎-〇の1点" + ("" if short else "。AIと人気の見立てが割れたレースは買わない")
+
+
 def card(date: str, c: dict) -> dict:
     kind = c["kind"]
     md = f"{int(date[:4])}.{int(date[4:6])}.{int(date[6:8])}"
@@ -499,7 +507,7 @@ def card(date: str, c: dict) -> dict:
             rows.append(f"{p['_race'].get('post_time') or ''}発走" + (f"　補正勝率{b['honmei_pct']:.0f}%" if b.get("honmei_pct") is not None else "")
                         + (f"・単勝{float(od):.1f}倍" if od else ""))
         return {"kind": "grade_pre", "label": "今日の厳選レース", "date": md, "head": f"AIの◎が勝つ確率50%以上の{len(lines)}レース",
-                "sub": "買い目は◎の単勝か複勝1点（投稿時点のオッズ）", "lines": lines[:6], "rows": rows[:6]}
+                "sub": f"{kaime_txt(date, short=True)}（投稿時点のオッズ）", "lines": lines[:6], "rows": rows[:6]}
     if kind == "picks":
         from build import honmei_value
         lines, rows = [], []

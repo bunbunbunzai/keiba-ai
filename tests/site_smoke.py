@@ -295,7 +295,7 @@ def check_strategy_baseline(site: Path) -> list[str]:
     if not m:
         return ["strategy/：「1番人気を買うだけ」との比較の欄が無い"]
     t = text_of(m.group(1))
-    return [f"strategy/：比較の欄に「{w}」が無い" for w in ("1番人気の複勝", "1番人気の単勝", "このサイトの買い目") if w not in t]
+    return [f"strategy/：比較の欄に「{w}」が無い" for w in ("1・2番人気のワイド", "1番人気の複勝", "1番人気の単勝", "このサイトの買い目") if w not in t]
 
 
 def check_buy_guide_link(site: Path) -> list[str]:
@@ -684,7 +684,30 @@ def check_kekka_same_race(site: Path) -> list[str]:
     return out
 
 
-CHECKS = [check_footer_helpline, check_no_webfont, check_race_names, check_gensen_zero_day, check_noindex_sitemap,
+OLD_RULE = ("買い目は◎の単勝か複勝", "◎の単勝か複勝の1点", "◎の単勝か複勝1点", "◎の単勝か複勝を1点")
+HISTORY = ("11月11日", "12月11日", "11/11", "12/11")
+
+
+def check_kaime_rule(site: Path) -> list[str]:
+    """12/12から買い目はワイド◎-〇の1点。予想の方法と用語集にその説明があり、今の決まりとして「◎の単勝か複勝」と
+    書いた文が主なページに残っていない（11/11〜12/11 の経緯として書いた文は除く）。"""
+    out = []
+    for rel in ("about/index.html", "glossary/index.html"):
+        if "ワイド◎-〇" not in text_of(read(site, rel)):
+            out.append(f"{rel}：今の買い目（ワイド◎-〇）の説明が無い")
+    g = re.search(r'<section class="card gensen-box" id="gensen">(.*?)</section>', read(site, "results/index.html"), re.S)
+    if g and "数え直" not in text_of(g.group(1)):
+        out.append("results/：厳選の成績を買い目の切り替えで数え直したことが書かれていない（厳選自体は11月11日から）")
+    for rel in ("about/index.html", "results/index.html", "strategy/index.html", "index.html", "llms.txt"):
+        t = re.sub(r"\s+", " ", text_of(read(site, rel)))
+        for sent in re.split(r"[。\n]", t):
+            if any(w in sent for w in OLD_RULE) and not any(h in sent for h in HISTORY):
+                out.append(f"{rel}：今の決まりとして「◎の単勝か複勝」と書いた文が残っている：{sent.strip()[:60]}")
+                break
+    return out
+
+
+CHECKS = [check_kaime_rule, check_footer_helpline, check_no_webfont, check_race_names, check_gensen_zero_day, check_noindex_sitemap,
           check_google_scope, check_removed_sitemap, check_own_numbers, check_sitemap_pages_are_indexable, check_feed, check_build_stats, check_even_badge, check_strategy_baseline,
           check_buy_guide_link, check_win5, check_kekka_pages, check_hub_order, check_top_rollover, check_no_bars,
           check_internal_links, check_keisan_tools, check_payout_table, check_cancelled_races, check_legacy_html,

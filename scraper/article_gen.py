@@ -18,6 +18,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import ai
+import bets as BT
 import digest
 from common import DATA_DIR
 
@@ -184,7 +185,9 @@ def make(date: str, pred: dict, race: dict, slug: str, name: str, grade: str) ->
             f"単勝は予想を出した時点のオッズ。判定は、AIの見積もった勝つ確率と単勝オッズを掛けた値が1.2以上なら「妙味あり」（人気の割に勝ち目がある）、0.8未満なら「過剰人気」（人気ほどの勝ち目はない）。\n\n"
             f"**◎{hon} {hon_name}の根拠。** {j.get('honmei', '')}\n\n"
             f"## 展開予想\n\n{j.get('tenkai', '')}\n\n## 相手の選び方\n\n{j.get('aite', '')}\n\n## 人気との比較\n\n{j.get('ninki', '')}\n\n"
-            f"## 買い目（各100円）\n\n{bets_text(pred)}\n\n" + ("買い目はAIの裁量ではなく型で決めている：◎の単勝か複勝の1点だけ（1〜2番人気は複勝、3〜5番人気は単勝、6番人気以下は買わない）。3連複をやめた理由は[3連複フォーメーションのコラム](/column/sanrenpuku-formation/)へ。\n\n" if date >= "20261111"
+            f"## 買い目（各100円）\n\n{bets_text(pred)}\n\n" + ("買い目はAIの裁量ではなく型で決めている：ワイド◎-〇の1点（◎と〇がどちらも3着以内で的中。AIと人気の見立てが割れたレースは買わない）。"
+             "◎の単勝か複勝をやめた理由は[予想の方法](/about/)へ。\n\n" if date >= BT.WIDE_FROM
+             else "買い目はAIの裁量ではなく型で決めている：◎の単勝か複勝の1点だけ（1〜2番人気は複勝、3〜5番人気は単勝、6番人気以下は買わない）。3連複をやめた理由は[3連複フォーメーションのコラム](/column/sanrenpuku-formation/)へ。\n\n" if date >= "20261111"
              else "買い目はAIの裁量ではなく型で決めている（◎の単勝か複勝1点、自信度Aのときは3連複フォーメーション◎→〇▲→印全部から、オッズを見て当たっても購入額を下回る組み合わせを外したもの）。型の理由は[3連複フォーメーションのコラム](/column/sanrenpuku-formation/)と[トリガミのコラム](/column/torigami/)へ。\n\n" if date >= "20261108"
              else "買い目はAIの裁量ではなく型で決めている（◎の単勝か複勝1点＋自信度Aのときだけ3連複フォーメーション◎→〇▲→印全部）。型の理由は[3連複フォーメーションのコラム](/column/sanrenpuku-formation/)と[単勝と複勝のコラム](/column/tansho-fukusho/)へ。\n\n" if date >= "20261107"
              else "買い目はAIの裁量ではなく型で決めている（◎の単勝か複勝1点＋3連複フォーメーション◎→〇▲→印全部）。型の理由は[3連複フォーメーションのコラム](/column/sanrenpuku-formation/)と[単勝と複勝のコラム](/column/tansho-fukusho/)へ。\n\n" if date >= "20261102" else "") +

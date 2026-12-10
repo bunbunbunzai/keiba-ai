@@ -201,7 +201,9 @@ def aff_line(kind: str = "jra") -> str:
 
 
 STATS_FROM = "20261026"  # 自動運用を始めた日。これより前（試運転）は成績に含めない
-GENSEN_FROM = "20261111"  # 厳選レース（自信度A・◎の単複1点）の成績を数え始めた日
+GENSEN_FROM = strategy._BT.WIDE_FROM  # 厳選レース（自信度A）の成績を数え始めた日。12/12から買い目がワイド◎-〇の1点になったので数え直した（11/11〜12/11は◎の単複1点）
+HONMEI_FROM = "20261111"  # ◎と自信度を補正勝率で決め、自信度Aを「厳選」として出し始めた日（12/12からも同じ）。
+# ◎の成績（実力と限界・シミュレーター）と、日ごとの一覧の厳選の枠はこの日から。買い目の成績（今のルール・厳選の回収率）は GENSEN_FROM から
 VENUE_SLUG = {
     "札幌": "sapporo", "函館": "hakodate", "福島": "fukushima", "新潟": "niigata", "東京": "tokyo",
     "中山": "nakayama", "中京": "chukyo", "京都": "kyoto", "阪神": "hanshin", "小倉": "kokura",
@@ -316,9 +318,10 @@ GLOSSARY = [
     ("torigami", "トリガミ", "馬券は当たったが、払戻が買った金額を下回ること。「的中」でも収支はマイナス。"),
     ("motogaeshi", "元返し", "馬券は当たったが、払戻が買った金額と同じで、収支が0円になること。1倍台の人気馬の複勝で起きやすい（複勝の払戻は最低でも100円）。"),
     ("formation", "3連複フォーメーション", "1頭目◎、2頭目〇▲、3頭目は印全部、という組み合わせの3連複。このサイトでは11月2日〜10日に買っていたが、11月11日にやめた（平均の回収率は◎の単複と同程度で、ぶれがはるかに大きかった）。"),
-    ("gensen", "厳選レース", "自信度A（◎の補正勝率50%以上）のレース。全体の1割ほどで、成績を別に集計している。買い目は他のレースと同じ◎の単複1点。"),
+    ("gensen", "厳選レース", "自信度A（◎の補正勝率50%以上）のレース。全体の1割ほどで、成績を別に集計している。買い目は他のレースと同じワイド◎-〇の1点（12月11日までは◎の単複1点）。"),
     ("ippen", "一変候補", "休み明け・前走で大敗したが以前は好走していた馬・前走で人気を裏切った人気薄など、成績が一変するかもしれない馬。実験として毎日記録しているが、予想や成績には数えていない。"),
-    ("tanpuku", "単複の切り替え", "◎の単勝か複勝かを人気で決める方式。1〜2番人気は複勝、3〜5番人気は単勝、6番人気以下は買わない。2026年11月11日からは、このサイトの買い目はこの1点だけ。"),
+    ("tanpuku", "単複の切り替え", "◎の単勝か複勝かを人気で決める方式。1〜2番人気は複勝、3〜5番人気は単勝、6番人気以下は買わない。このサイトでは2026年11月11日〜12月11日の買い目だった（12月12日からはワイド◎-〇の1点）。"),
+    ("wareta", "AIと人気が割れたレース", "AIが自分の評価で付けた◎が、単勝オッズ（世の中の評価）と合わせた計算では◎から外れたレース。このサイトでは2026年12月12日から、このレースは買い目を出さず印だけにしている。これまでのレースでは、◎と〇が2頭そろって3着以内に入る率がほかのレースより低かった。"),
 ]
 GLOSSARY_ID = {k: t for k, t, _ in GLOSSARY}
 
@@ -908,7 +911,7 @@ def ask_context(date: str, p: dict) -> str:
         big = "\n\n【過去の公式レース結果（AIの予想とは無関係。主催者が公開した結果から集計。数が多いので傾向の根拠に向く）】\n" + big
     if hist:
         hist = ("\n\n【このサイトの過去の記録（印ごとの着順・配当・人気・脚質・このサイトの成績）】\n" + hist
-                + "\n（このサイトの買い目は、2026年11月11日から◎の単勝か複勝の1点だけ。それまでは自信度Aのレースで3連複フォーメーション（◎→〇▲→印全部）も買っていた。3連単・馬単は買っていない）")
+                + "\n（このサイトの買い目は、2026年12月12日からワイド◎-〇の1点（AIと人気の見立てが割れたレースは買わない）。11月11日〜12月11日は◎の単勝か複勝の1点、11月10日までは自信度Aのレースで3連複フォーメーション（◎→〇▲→印全部）も買っていた。3連単・馬単は買っていない）")
     hist = big + hist
     return ctx[:14000 - len(hist)] + hist
 
@@ -1278,7 +1281,7 @@ def pre_odds_notice(date: str, p: dict) -> str:
     if not pre_odds(date, p):
         return ""
     return ("<p class='notice pre-odds'>この予想は単勝オッズが出る前（前日夜）に作ったもの。オッズが出たら（中央は当日朝、地方は発走の90〜22分前）、"
-            "オッズを入れて◎・自信度・買い目（単勝か複勝か）を決め直す。変わったときはこのページの更新履歴に残る。</p>")
+            "オッズを入れて◎・自信度・買い目（ワイドを買うかどうかと、その相手）を決め直す。変わったときはこのページの更新履歴に残る。</p>")
 
 
 def race_og(date: str, p: dict) -> str:
@@ -1417,11 +1420,15 @@ def course_link(p: dict) -> str:
 
 
 def ref_combos(p) -> str:
-    """相手を絡めた参考の組み合わせ（ワイド・馬連）。買い目ではなく、成績にも数えない（2026-11-24から）。
-    11/11〜11/23の694レースで、◎の複勝に ワイド◎-〇 か 馬連◎-〇 を足すと、自信度Aのレースの回収率は約100%→約85%に下がった
-    （Aのワイド◎-〇単独は69%・的中43%）。買い目に入れると成績が下がるので、読む人の参考として表示だけする。"""
+    """◎と〇・▲の参考の組み合わせ（ワイド・馬連）。買い目ではなく、成績にも数えない（2026-11-24から）。
+    12/12から買い目がワイド◎-〇になったので、買い目と同じ組み合わせは出さない（AIと人気の見立てが割れて
+    買わなかったレースでは、ワイド◎-〇も参考に出る）。"""
     m = p.get("marks") or {}
-    h, o, s = m.get("◎"), m.get("〇"), m.get("▲")
+
+    def first(v):
+        return v[0] if isinstance(v, list) and v else (None if isinstance(v, list) else v)
+
+    h, o, s = first(m.get("◎")), first(m.get("〇")), first(m.get("▲"))
     if p.get("confidence") == "見送り" or h is None or o is None:
         return ""
     pay = (p.get("_result") or {}).get("payouts") or {}
@@ -1440,7 +1447,11 @@ def ref_combos(p) -> str:
 
     try:
         items = [("ワイド", key(h, o)), ("馬連", key(h, o))] + ([("ワイド", key(h, s))] if s is not None else [])
+        bought = {(b.get("type"), key(*str(b.get("combo")).split("-"))) for b in p.get("bets") or [] if "-" in str(b.get("combo"))}
     except (TypeError, ValueError):
+        return ""
+    items = [x for x in items if x not in bought]
+    if not items:
         return ""
     done = bool(pay.get("ワイド") or pay.get("馬連"))
     lis = ""
@@ -1448,10 +1459,9 @@ def ref_combos(p) -> str:
         y = paid(kind, combo) if done else None
         lis += (f"<li class='{'won' if y else ''}'>{kind} {esc(combo)}"
                 + (f"<span class='bo'>{'的中 ' + format(y, ',') + '円' if y else '外れ'}</span>" if done else "") + "</li>")
-    return ("<div class='refc'><h3>相手を絡めるなら（参考）</h3>"
+    return ("<div class='refc'><h3>ほかの組み合わせ（参考）</h3>"
             f"<ul class='bets ref'>{lis}</ul>"
-            "<p class='betnote'>◎と〇・▲の組み合わせ。このサイトの買い目ではなく、成績にも数えない。"
-            "これまでの集計では、◎の単勝・複勝だけを買うより回収率が低い。</p></div>")
+            "<p class='betnote'>◎と〇・▲の組み合わせ。このサイトの買い目ではなく、成績にも数えない。</p></div>")
 
 
 def plain_line(p: dict) -> str:
@@ -1466,9 +1476,14 @@ def plain_line(p: dict) -> str:
     for b in bets:
         if b["type"] not in kinds:
             kinds.append(b["type"])
-    bt = "・".join(kinds) + f"で{len(bets)}点" if bets else "買い目なし"
+    if bets:
+        bt = "買い目は" + "・".join(kinds) + f"で{len(bets)}点（各100円）"
+    elif p.get("bet_note") == strategy._BT.SPLIT_NOTE:
+        bt = "買い目は出していない（AIと人気の見立てが割れたため）"
+    else:
+        bt = "買い目は出していない"
     return (f"<p class='plain'>一言でいうと：本命は<b>◎{hon} {esc(horse_name(p, hon))}</b>" + (f"、相手は{esc(rest)}" if rest else "")
-            + f"。買い目は{esc(bt)}（各100円）。自信度{esc(p.get('confidence'))}。</p>")
+            + f"。{esc(bt)}。自信度{esc(p.get('confidence'))}。</p>")
 
 
 def race_item(date: str, p: dict) -> str:
@@ -1708,7 +1723,7 @@ def ippen_page(by_date: dict) -> str:
 
 
 def gensen_stats(by_date: dict, led: list[dict]) -> dict:
-    """厳選レース（自信度A）の成績。実績は GENSEN_FROM から、参考は それより前のレースに今の決め方（補正勝率の◎・単複1点）を当てはめたもの。"""
+    """厳選レース（自信度A）の成績。実績は GENSEN_FROM から、参考は それより前のレースに今の決め方（補正勝率の◎・ワイド◎-〇の1点）を当てはめたもの。"""
     arows = [r for r in led if r["date"] >= GENSEN_FROM and r.get("confidence") == "A"]
     act = totals(arows)
     cum, cs, cr = [], 0, 0
@@ -1756,7 +1771,7 @@ def gensen_line() -> str:
 
 def gensen_day(date: str, preds: list[dict]) -> str:
     """その日の厳選レース（自信度A）の一覧。"""
-    if date < GENSEN_FROM:
+    if date < HONMEI_FROM:
         return ""
     a = [p for p in preds if p.get("confidence") == "A"]
     when = "今日" if date == TODAY else "この日"
@@ -1764,7 +1779,7 @@ def gensen_day(date: str, preds: list[dict]) -> str:
     act = GENSEN.get("act") or {}
     rec = (f"{int(GENSEN_FROM[4:6])}月{int(GENSEN_FROM[6:8])}日からの実績は{act['n']}レース・回収率{act['roi']}・◎の3着内率{act['top3']}。"
            if act.get("n") else "")
-    expl = (f"<p class='meta'>◎の{term('adjpct', '補正勝率')}が50%以上のレース。買い目は他と同じ◎の単勝か複勝1点。"
+    expl = (f"<p class='meta'>◎の{term('adjpct', '補正勝率')}が50%以上のレース。買い目は他と同じワイド◎-〇の1点。"
             f"{esc(rec)}<a href='/results/#gensen'>厳選レースの成績</a></p>")
     kp = (f"<div class='gkpi'><div><b>{esc(act['hit'])}</b><span>的中率</span></div><div><b>{esc(act['top3'])}</b><span>◎の3着内率</span></div>"
           f"<div><b>{esc(act['roi'])}</b><span>回収率</span></div><div><b>{act['n']}</b><span>レース（{int(GENSEN_FROM[4:6])}/{int(GENSEN_FROM[6:8])}〜）</span></div></div>"
@@ -1911,7 +1926,7 @@ def gensen_table() -> str:
             f"<tbody>{rows}</tbody></table></div>")
 
 
-RULE_FROM = GENSEN_FROM  # 今の予想ルール（◎は補正勝率・買い目は◎の単複1点）を始めた日
+RULE_FROM = GENSEN_FROM  # 今の予想ルール（◎は補正勝率・買い目はワイド◎-〇の1点）を始めた日
 RULE_MIN = 30            # 今のルールの成績を見出しに出すレース数の目安
 
 
@@ -2039,39 +2054,57 @@ def _period_html(rows: list[dict], venue_of_race: dict, full: bool) -> str:
 
 
 def baseline_section(by_date: dict) -> str:
-    """買い方別のページ：「1番人気の馬を買うだけ」の回収率と、このサイトの買い目を同じレースで比べる（2026-11-26〜）。
+    """買い方別のページ：「人気どおりに買うだけ」の回収率と、このサイトの買い目を同じレースで比べる（2026-11-26〜）。
+    12/12から1・2番人気のワイドも並べ、サイトが買わなかった（AIと人気の見立てが割れた）レースは比べない。
     人気は発走の約8分前に記録した単勝の人気（data/final_odds）。記録が無いレースと、払戻が無効のレースは比べない。"""
-    rows = []
-    days = [d for d in sorted(by_date) if d >= RULE_FROM]
-    for d in days:
-        for p in by_date[d]:
-            sc = p.get("_score") or {}
-            if sc.get("voided"):
+    def collect(lo: str, hi: str | None) -> list[dict]:
+        out = []
+        for d in sorted(by_date):
+            if d < lo or (hi and d >= hi):
                 continue
-            fo = load_json(ROOT / "data" / "final_odds" / d / f"{p['race_id']}.json") or {}
-            rows.append({"d": d, "pop": fo.get("popularity"), "payouts": (p.get("_result") or {}).get("payouts"),
-                         "stake": sc.get("stake") or 0, "ret": sc.get("return") or 0, "honmei": (p.get("marks") or {}).get("◎"),
-                         "jra": venue_of(p) in JRA_VENUES or str(p.get("race_id", "")).startswith("jra")})
+            for p in by_date[d]:
+                sc = p.get("_score") or {}
+                if sc.get("voided"):
+                    continue
+                fo = load_json(ROOT / "data" / "final_odds" / d / f"{p['race_id']}.json") or {}
+                out.append({"d": d, "pop": fo.get("popularity"), "payouts": (p.get("_result") or {}).get("payouts"),
+                            "stake": sc.get("stake") or 0, "ret": sc.get("return") or 0, "honmei": (p.get("marks") or {}).get("◎"),
+                            "jra": venue_of(p) in JRA_VENUES or str(p.get("race_id", "")).startswith("jra")})
+        return out
+
+    since, wide_rule = RULE_FROM, RULE_FROM >= strategy._BT.WIDE_FROM
+    rows = collect(RULE_FROM, None)
     b = sitekit.favorite_baseline(rows)
+    prev = ""
+    if not b or b["all"]["n"] < RULE_MIN:  # 今のルールのレースが少ないうちは、前のルール（◎の単複1点）の期間で比べる
+        since, wide_rule = HONMEI_FROM, False
+        rows = collect(HONMEI_FROM, RULE_FROM)
+        b = sitekit.favorite_baseline(rows)
+        prev = (f"今のルール（{rule_label()}、買い目はワイド◎-〇）のレースが{RULE_MIN}レースたまるまでは、"
+                "前のルール（11月11日〜12月11日、買い目は◎の単勝か複勝の1点）の期間で比べている。")
     if not b:
         return ""
     last = max(r["d"] for r in rows if r["pop"] and (r["payouts"] or {}).get("複勝"))  # 比べた最後の日（今日の分は人気の記録がまだ無いことが多い）
     # スマホでは表の右側が隠れるので、このサイトの買い目を左に置く
-    trs = "".join(f"<tr><td>{lab}</td><td><b>{x['site']:.1f}%</b></td><td>{x['fuku']:.1f}%</td><td>{x['tan']:.1f}%</td><td>{x['n']}</td>"
+    trs = "".join(f"<tr><td>{lab}</td><td><b>{x['site']:.1f}%</b></td><td>{x['wide']:.1f}%</td><td>{x['fuku']:.1f}%</td><td>{x['tan']:.1f}%</td><td>{x['n']}</td>"
                   f"<td>{round(x['same'] / x['n'] * 100)}%</td></tr>"
                   for key, lab in (("all", "全体"), ("jra", "中央"), ("nar", "地方")) if (x := b.get(key)))
     a = b["all"]
-    gap = a["site"] - max(a["fuku"], a["tan"])
-    verdict = (f"この期間は、このサイトの買い目（{a['site']:.1f}%）が、1番人気を買うだけの回収率を{gap:.1f}ポイント上回っている。" if gap > 0 else
-               f"この期間は、このサイトの買い目（{a['site']:.1f}%）が、1番人気を買うだけの回収率（複勝{a['fuku']:.1f}%・単勝{a['tan']:.1f}%）に届いていない。")
-    return (f"<section class='card' id='baseline'><h2>比べる基準：1番人気を買うだけなら</h2>"
-            f"<p>{int(RULE_FROM[4:6])}月{int(RULE_FROM[6:8])}日〜{int(last[4:6])}月{int(last[6:8])}日の{a['n']}レースで、1番人気の馬を100円ずつ買った場合と、"
-            f"このサイトの買い目の回収率を、同じレースで比べた。{esc(verdict)}</p>"
-            "<div class='scroll'><table><thead><tr><th>区分</th><th>このサイトの買い目</th><th>1番人気の複勝</th><th>1番人気の単勝</th><th>レース数</th><th>◎が1番人気</th></tr></thead>"
+    # 同じ券種の基準（12/12からはワイド、それまでは1番人気の単勝・複勝の高いほう）と比べる
+    same_kind = a["wide"] if wide_rule else max(a["fuku"], a["tan"])
+    kind_txt = "1・2番人気のワイド" if wide_rule else "1番人気の単勝・複勝"
+    gap = a["site"] - same_kind
+    verdict = (f"この期間は、このサイトの買い目（{a['site']:.1f}%）が、{kind_txt}を買うだけの回収率（{same_kind:.1f}%）を{gap:.1f}ポイント上回っている。" if gap > 0 else
+               f"この期間は、このサイトの買い目（{a['site']:.1f}%）が、{kind_txt}を買うだけの回収率（{same_kind:.1f}%）に届いていない。")
+    return (f"<section class='card' id='baseline'><h2>比べる基準：人気どおりに買うなら</h2>"
+            f"<p>{int(since[4:6])}月{int(since[6:8])}日〜{int(last[4:6])}月{int(last[6:8])}日の{a['n']}レースで、人気どおりに100円ずつ買った場合"
+            f"（1・2番人気のワイド、1番人気の複勝・単勝）と、このサイトの買い目の回収率を、同じレースで比べた。{esc(prev + verdict)}</p>"
+            "<div class='scroll'><table><thead><tr><th>区分</th><th>このサイトの買い目</th><th>1・2番人気のワイド</th><th>1番人気の複勝</th><th>1番人気の単勝</th><th>レース数</th><th>◎が1番人気</th></tr></thead>"
             f"<tbody>{trs}</tbody></table></div>"
             "<p class='meta'>人気は発走の約8分前に記録した単勝の人気で、最終の人気と少し違うことがある（記録が無いレースは比べていない）。"
-            "単勝・複勝は売上の2割ほどが差し引かれてから払い戻されるので、1番人気を買い続けても回収率はふつう100%に届かない。"
-            "AIの予想に意味があるかは、まずこの基準を上回れるかで見られる。</p></section>")
+            "このサイトが買わなかったレース（AIと人気の見立てが割れたレースなど）は比べていない。"
+            "単勝・複勝は売上の2割ほど、ワイドは2割強が差し引かれてから払い戻されるので、人気どおりに買い続けても回収率はふつう100%に届かない。"
+            "1番人気の複勝は当たりやすく戻りもいいが、予想をしなくても買える。AIの予想に意味があるかは、同じ券種の基準を上回れるかで見られる。</p></section>")
 
 
 def roi_phrase(t: dict, tn: dict) -> str:
@@ -2110,11 +2143,11 @@ def results_page(rows: list[dict], venue_of_race: dict) -> str:
     body = f"""<h1>成績</h1>{banner("results")}
 <p class="answer">{SITE_NAME}のAI予想の成績は、{asof}時点で{t['n']}レース・累計回収率{t['roi']}（◎が1着になった割合{t['win']}、3着以内に入った割合{t['top3']}）。{esc(now_txt)}外れも含めたすべての予想を、買い目を1点100円ずつ買ったとして計算している。</p>
 <div class="filters ptabs" role="tablist" data-def="{default}"><button type="button" data-p="now" role="tab">今のルール（{int(RULE_FROM[4:6])}/{int(RULE_FROM[6:8])}〜）</button><button type="button" data-p="all" role="tab">全期間（10/26〜）</button></div>
-<p class="meta">今のルール：◎と自信度は補正勝率（単勝オッズとAIの評価を合わせた勝つ確率）で決め、買い目は◎の単勝か複勝の1点。ルールを変えた経緯は<a href="/changelog/">更新履歴</a>へ。</p>
+<p class="meta">今のルール：◎と自信度は補正勝率（単勝オッズとAIの評価を合わせた勝つ確率）で決め、買い目はワイド◎-〇の1点（{term('wareta', 'AIと人気の見立てが割れたレース')}は買わない）。12月11日までの買い目は◎の単勝か複勝の1点だった。ルールを変えた経緯は<a href="/changelog/">更新履歴</a>へ。</p>
 <div class="period" data-p="now"><h2 class="ph">今のルール（{rule_label()}）</h2>{_period_html(now_rows, venue_of_race, False)}</div>
 <div class="period" data-p="all"><h2 class="ph">全期間</h2>{_period_html(rows, venue_of_race, True)}</div>
 {graded_section(rows)}
-<section class="card gensen-box" id="gensen"><h2>厳選レース（自信度A）</h2><p>◎の{term('adjpct', '補正勝率')}が50%以上のレースを「厳選」とし、{int(GENSEN_FROM[4:6])}月{int(GENSEN_FROM[6:8])}日から成績を別に出している。買い目は他のレースと同じ◎の単勝か複勝1点。全体の1割ほどのレースに絞った場合の成績が分かる。</p>
+<section class="card gensen-box" id="gensen"><h2>厳選レース（自信度A）</h2><p>◎の{term('adjpct', '補正勝率')}が50%以上のレースを「厳選」とし、{int(HONMEI_FROM[4:6])}月{int(HONMEI_FROM[6:8])}日から成績を別に出している（買い目をワイド◎-〇に変えた{int(GENSEN_FROM[4:6])}月{int(GENSEN_FROM[6:8])}日から数え直した）。買い目は他のレースと同じワイド◎-〇の1点。全体の1割ほどのレースに絞った場合の成績が分かる。</p>
 {gensen_table()}{gensen_chart()}<p class="meta">{esc(gensen_line())}</p></section>
 <p class="meta">買い方を変えた場合の回収率は<a href="/strategy/">買い方別</a>、成績に数えない実験は<a href="/ippen/">実験中の狙い馬</a>、コースごとの成績と傾向は<a href="/course/">コース別</a>、騎手ごとは<a href="/jockey/">騎手別</a>、重賞は<a href="/graded/">重賞一覧</a>へ。</p>
 <p class="meta">毎日の自動予想を始めた2026年10月26日以降のレースが対象。買い目を出さなかった「見送り」のレースは含まない。全予想の記録（CSV）は<a href="/data/results_ledger.csv" download>ダウンロード</a>でき、<a href="{REPO}/blob/main/results_ledger.csv">GitHub</a>でも公開している。</p>"""
@@ -2470,7 +2503,7 @@ ABOUT = f"""<h1>予想の方法</h1>{banner("about")}
 <li>展開利（×1）：想定ペースと脚質、枠順、当日の馬場の傾向</li>
 <li>状態・ローテ（×1）：間隔、休み明け、馬体重</li></ul>
 <p class="meta">配点は2026年11月10日に変えた（それまでは、能力×3・条件適性×2・展開利×2・状態×1・人的×1）。実際の着順をよく説明していた軸を重くした。</p></section>
-<section class="card"><h2>印・自信度・買い目</h2><p>印は◎（本命）〇（対抗）▲（単穴）△（連下）☆（穴）。2026年11月10日からは、本命（◎）と自信度を「補正勝率」で決めている。補正勝率は、単勝オッズ（世の中の評価）とAIの評価点を合わせて計算した勝つ確率で、過去約740レースではオッズだけ・AIの評価だけのどちらよりも着順をよく当てた。◎は補正勝率1位の馬で、自信度はA（◎の補正勝率50%以上）・B（35〜49%）・C（35%未満）・見送りの4段階。AIが自分の評価だけで選んだ1位（評価点1位）が◎と違うときは、レースページに「AIの評価点1位」として表示している。評価点の配点は、実績で着順を説明していた割合に合わせて、能力を最も重く、次に騎手・厩舎の最近の成績を重く見ている。AIの想定勝率に単勝オッズを掛けた「妙味」は参考として表示している。判断材料が足りないレースは「見送り」にして買い目を出さない。買い目は◎の単複1点だけ（2026年11月11日から）：1〜2番人気は複勝、3〜5番人気は単勝、6番人気以下は買わない（印だけ）。発走の90〜22分前にオッズを見て決め直すので、単勝と複勝が入れ替わることがある。それまでは自信度Aのレースで3連複フォーメーション（◎→〇▲→印全部）も買っていたが、約800レースで比べると、平均の回収率は◎の単複1点とほぼ同じで、数件の大当たりを除くと単複のほうが13ポイント高かった。自信度Aのレースは「厳選」として成績を別に出している。馬連・馬単・3連単・ワイド・3連複は使わない。</p></section>
+<section class="card"><h2>印・自信度・買い目</h2><p>印は◎（本命）〇（対抗）▲（単穴）△（連下）☆（穴）。2026年11月10日からは、本命（◎）と自信度を「補正勝率」で決めている。補正勝率は、単勝オッズ（世の中の評価）とAIの評価点を合わせて計算した勝つ確率で、過去約740レースではオッズだけ・AIの評価だけのどちらよりも着順をよく当てた。◎は補正勝率1位の馬で、自信度はA（◎の補正勝率50%以上）・B（35〜49%）・C（35%未満）・見送りの4段階。AIが自分の評価だけで選んだ1位（評価点1位）が◎と違うときは、レースページに「AIの評価点1位」として表示している。評価点の配点は、実績で着順を説明していた割合に合わせて、能力を最も重く、次に騎手・厩舎の最近の成績を重く見ている。AIの想定勝率に単勝オッズを掛けた「妙味」は参考として表示している。判断材料が足りないレースは「見送り」にして買い目を出さない。買い目はワイド◎-〇の1点（2026年12月12日から）。◎と〇の2頭がどちらも3着以内に入れば的中。AIが自分の評価で付けた◎が、オッズと合わせた計算で◎から外れたレース（AIと人気の見立てが割れたレース）は、買い目を出さず印だけにする。〇が出走を取り消したときは▲と組む。発走の90〜22分前にオッズを見て決め直すので、買うかどうかと相手が変わることがある。12月11日までの買い目は◎の単勝か複勝の1点（1〜2番人気は複勝、3〜5番人気は単勝）だったが、◎の複勝は当たっても100〜110円のことが多く、1番人気の複勝を買うだけでも同じくらい戻る。予想の力が数字に出るワイドにした（11月11日〜12月10日のレースに当てはめると、回収率は単複の約85%に対して約81%と少し下がる）。11月10日までは自信度Aのレースで3連複フォーメーション（◎→〇▲→印全部）も買っていた。自信度Aのレースは「厳選」として成績を別に出している。馬連・馬単・3連単・3連複は使わない。</p></section>
 <section class="card"><h2>当たらないこともある</h2><p>回収率は100%を下回っている。どこが弱いか、数字をどう見るかは<a href="/limits/">AI予想の実力と限界</a>に、全レースの記録で正直にまとめている。</p></section>
 <section class="card support-box"><h2>運営を支援する</h2><p>予想・集計・SNS投稿はすべて自動で動いていますが、サーバー代などの運営費は個人で負担しています。応援してもよいと思ったら、<a href="{OFUSE_URL}" target="_blank" rel="noopener">OFUSE（オフセ）</a>からファンレターと一緒に支援できます（コンビニ・PayPay・クレジットカード対応）。支援の有無で予想の内容や公開範囲は変わりません。</p><p><a class="btn" href="{OFUSE_URL}" target="_blank" rel="noopener">OFUSEで応援する</a></p></section>
 <section class="card"><h2>よくある質問</h2>
@@ -2716,8 +2749,8 @@ def limits_page(t: dict, worst_venue: tuple[str, str] | None, jrows: list[dict])
     """AI予想の実力と限界（/limits/。2026-12-11 に作り直し）。数字は全レースの記録から組み立てのたびに計算する（site/jitsuryoku.py）。
     それまでは本文が短く、「◎の複勝だけなら80%前後」など手で書いた数字が古くなっていた。"""
     P = jitsuryoku.pct
-    now = [r for r in jrows if r["d"] >= RULE_FROM]
-    since = f"{int(RULE_FROM[4:6])}月{int(RULE_FROM[6:8])}日"
+    now = [r for r in jrows if r["d"] >= HONMEI_FROM]  # ◎の決め方（補正勝率）は11/11から同じ。12/12に変えたのは買い目だけ
+    since = f"{int(HONMEI_FROM[4:6])}月{int(HONMEI_FROM[6:8])}日"
     fav = jitsuryoku.compare_favorite(now)
     ai = jitsuryoku.compare_ai_top(now)
     sk = jitsuryoku.skip_stats(jrows)
@@ -2793,6 +2826,10 @@ def limits_page(t: dict, worst_venue: tuple[str, str] | None, jrows: list[dict])
 
 
 SITE_CHANGES = [
+    ("2026-12-11", "買い目を12月12日からワイド◎-〇の1点にしたのに合わせて、サイトの説明を直した。買い方別のページの「比べる基準」に、"
+                   "人気どおりに買った場合として「1・2番人気のワイド」を足した（サイトが買わなかったレースは比べない）。"
+                   "レースページの「相手を絡めるなら（参考）」は「ほかの組み合わせ（参考）」にし、買い目と同じ組み合わせを出さないようにした。"
+                   "用語集に「AIと人気が割れたレース」を足した。"),
     ("2026-12-07", "取りやめになったレースを「取りやめ」と表示するようにした。12月6日の高知・佐賀の4R以降（17レース）が「結果待ち」のままになっていた。"
                    "馬券は返還になるので、当日の成績の数にも入れていない。"),
     ("2026-12-07", "画面の下に出していたアンケートをやめた。見送りのレースの行に「見送り」が2つ並んでいたのと、"

@@ -2,7 +2,16 @@
 
 印と自信度はAIの評価点とオッズから決め（blend.py）、買い目はこのスクリプトが決める。
 
-2026-11-11から：買い目は◎の単複1点だけ。
+2026-12-12から（WIDE_FROM）：買い目はワイド◎-〇の1点。AIと人気の見立てが割れたレースは買わない（印だけ）。
+- 「割れた」：オッズ込みの補正勝率で、AIが付けた◎（blend.ai_marks）が◎から外れたとき。AIの◎が取消・除外なら数えない。
+  オッズがそろう前（前日夜など）は判断しない。
+- 相手は〇。〇が無い・取消なら▲。どちらも無ければ買わない。◎の人気で買わない決まりは無い。
+- 根拠（設計 docs/superpowers/specs/2026-12-11-wide-kaime-design.md）：11/11〜12/10 の 1,421 レースに当てはめると、
+  回収率 81.0%（◎の単複 85.5%）。複勝は当たりの 86% が 150 円未満で「当たって当たり前」に見えるため、運営者が複勝だけの買い目をやめた。
+  割れたレース（27%）はワイド◎-〇が 66.3% と弱く、外すと前半・後半とも約4ポイント上がった。
+- 切り替えの日より前のレースは、発走前の見直しでも前の決まり（下の◎の単複1点、rule="tanpuku"）で組む。
+
+2026-11-11〜12-11：買い目は◎の単複1点だけ。
 - ◎が1〜2番人気または単勝3.9倍以下 → 複勝、3〜5番人気（4.0〜9.9倍）→ 単勝、6番人気以下 → 買わない。
   オッズが無ければ複勝。
 - 3連複はやめた。11/1〜11/10の全レースで、3連複フォーメーションの回収率は自信度Aでも約73%で、
@@ -36,6 +45,17 @@ CAL = 0.59      # 較正係数（実際の配当／素の推定の中央値。20
 MIN_TRIO = 2    # 3連複は2点以上残ったときだけ買う
 PUB_SAFETY = 0.8  # 発表オッズは締め切りまでに人気の組み合わせほど下がるので、判定は8割で行う（予想時→確定で◎の単勝は中央値0.72倍）
 LOCK_MIN = 20   # 発走20分前を過ぎたら買い目を変えない
+WIDE_FROM = "20261212"  # この日のレースから、買い目はワイド◎-〇の1点（それより前は◎の単複1点）
+RULE_SHORT = "ワイド◎-〇の1点（AIと人気の見立てが割れたレースは買わない）"
+SPLIT_NOTE = "AIと人気の見立てが割れたため、買い目なし（印だけ）"
+NOTE_SPLIT = "オッズの変化でAIと人気の見立てが割れたため、買い目を外した"
+NOTE_AGREE = "オッズの変化でAIと人気の見立てがそろったため、ワイドを入れた"
+NOTE_SWITCH = "買い目の決まりを12月12日から変えたため、"
+
+
+def rule_for(date: str) -> str:
+    """その日付のレースの買い目の決まり：'wide'（WIDE_FROM 以降）か 'tanpuku'（◎の単複1点）。"""
+    return "wide" if str(date) >= WIDE_FROM else "tanpuku"
 
 
 def _int_list(v) -> list[int]:
@@ -131,14 +151,49 @@ def formation(pred: dict, scratched: set[int]) -> list[tuple[int, int, int]]:
     return sorted({tuple(sorted((hon, a, b))) for a in second for b in third if a != b})
 
 
-def build(pred: dict, race: dict, trio: dict | None = None, with_trio: bool = False) -> tuple[list[dict], str]:
-    """(買い目, 読者向けの一言) を返す。with_trio=True は11/8〜11/10の型（比較用）。"""
+def is_split(pred: dict, race: dict) -> bool:
+    """AIと人気の見立てが割れたか：オッズ込みの計算で、出走しているAIの◎が◎から外れた。オッズがそろう前は割れたとしない。"""
+    b = pred.get("blend") or {}
+    if b.get("kind") != "オッズ込み":
+        return False
+    od = win_odds(race)
+    if not odds_ready(race, od):
+        return False
+    ai = _int_list((b.get("ai_marks") or {}).get("◎"))
+    hon = _int_list((pred.get("marks") or {}).get("◎"))
+    return bool(ai and hon) and ai[0] != hon[0] and ai[0] in od
+
+
+def wide_partner(pred: dict, race: dict) -> int | None:
+    """ワイドの相手：〇。〇が無い・取消（オッズがそろっているのにオッズが無い）なら▲。どちらも無ければ None。"""
+    m = pred.get("marks") or {}
+    hon = _int_list(m.get("◎"))
+    if not hon:
+        return None
+    od = win_odds(race)
+    ready = odds_ready(race, od)
+    for k in ("〇", "▲"):
+        for x in _int_list(m.get(k)):
+            if x != hon[0] and (not ready or x in od):
+                return x
+    return None
+
+
+def build(pred: dict, race: dict, trio: dict | None = None, with_trio: bool = False,
+          rule: str = "wide") -> tuple[list[dict], str]:
+    """(買い目, 読者向けの一言) を返す。rule：'wide'（12/12から）・'tanpuku'（11/11〜12/11の◎の単複1点）。
+    with_trio=True は11/8〜11/10の型（比較用。rule は見ない）。"""
     if pred.get("confidence") == "見送り":
         return [], ""
     hon = _int_list((pred.get("marks") or {}).get("◎"))
     if not hon:
         return [], ""
     hon = hon[0]
+    if rule == "wide" and not with_trio:
+        if is_split(pred, race):
+            return [], SPLIT_NOTE
+        x = wide_partner(pred, race)
+        return ([{"type": "ワイド", "combo": f"{min(hon, x)}-{max(hon, x)}"}], "") if x is not None else ([], "")
     od = win_odds(race)
     ready = odds_ready(race, od)
     tp = tanpuku(hon, od if ready else {})
@@ -215,6 +270,18 @@ def frozen(date: str, rid: str, race: dict, pred: dict, now: datetime, done_key:
     return now > post - timedelta(minutes=LOCK_MIN)
 
 
+def update_text(old: list[dict], old_note: str, bets: list[dict], note: str) -> str:
+    """ワイドの決まりで買い目が変わったときの、レースページの更新履歴の1行（空なら書かない）。
+    ◎が替わったときは blend.py が書く更新履歴に任せる。"""
+    if {b.get("type") for b in old} & {"単勝", "複勝", "3連複"}:
+        return NOTE_SWITCH + ("ワイドに組み直した" if bets else "買い目を外した（AIと人気の見立てが割れたため）")
+    if old and not bets and note == SPLIT_NOTE:
+        return NOTE_SPLIT
+    if not old and bets and old_note == SPLIT_NOTE:
+        return NOTE_AGREE
+    return ""
+
+
 def _same(a: list[dict], b: list[dict]) -> bool:
     key = lambda x: [(y.get("type"), str(y.get("combo"))) for y in x]  # noqa: E731
     return sorted(key(a)) == sorted(key(b))
@@ -235,7 +302,8 @@ def apply(date: str, race_ids: list[str] | None = None, write: bool = False, for
             continue
         race = json.loads(rf.read_text(encoding="utf-8"))
         locked = frozen(date, rid, race, pred, now, "bet_note")
-        bets, note = build(pred, race, load_trio(date, rid))
+        rule = rule_for(date)
+        bets, note = build(pred, race, load_trio(date, rid), rule=rule)
         old = pred.get("bets") or []
         same = _same(old, bets)
         line = (f"{rid} 自信度{pred.get('confidence')} "
@@ -246,15 +314,19 @@ def apply(date: str, race_ids: list[str] | None = None, write: bool = False, for
             continue
         if same and pred.get("bet_note", "") == note and all(b.get("odds") == o.get("odds") for b, o in zip(sorted(bets, key=str), sorted(old, key=str))):
             continue
+        old_note = pred.get("bet_note", "")
         pred["bets"], pred["bet_note"] = bets, note
-        if not same and old:
+        text = ""
+        if not same and rule == "wide":
+            text = reason or update_text(old, old_note, bets, note)
+        elif not same and old:
             horses_old = {c for b in old for c in str(b.get("combo")).split("-")}
             hon_changed = bool(bets) and str(bets[0]["combo"]) not in horses_old
             text = reason or ("" if hon_changed else  # ◎が替わったときは blend.py が書いた更新履歴で足りる
                               "オッズの変化で◎の人気が変わったため、単勝と複勝を切り替えた" if bets
                               else "◎が6番人気以下になったため、買い目を外した")
-            if text:
-                pred.setdefault("updates", []).append({"at": now.strftime("%m/%d %H:%M"), "text": text})
+        if text:
+            pred.setdefault("updates", []).append({"at": now.strftime("%m/%d %H:%M"), "text": text})
         f.write_text(json.dumps(pred, ensure_ascii=False, indent=2), encoding="utf-8")
         if not same:
             changed.append(rid)

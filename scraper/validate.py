@@ -75,7 +75,8 @@ def check_blend(pred: dict, race: dict | None, date: str) -> list[str]:
 
 
 def check_bets(pred: dict, race: dict | None, date: str) -> list[str]:
-    """買い目が bets.py の組み方（11/11から◎の単複1点）と同じか。発走20分前を過ぎたレースは見ない。"""
+    """買い目が bets.py の組み方（その日付の決まり：12/12からワイド◎-〇の1点、11/11〜12/11は◎の単複1点）と同じか。
+    発走20分前を過ぎたレースは見ない。"""
     if not race:
         return []
     from datetime import datetime, timedelta
@@ -85,7 +86,7 @@ def check_bets(pred: dict, race: dict | None, date: str) -> list[str]:
     post = BT._post_dt(date, race)
     if post is not None and datetime.now(BT.JST) > post - timedelta(minutes=BT.LOCK_MIN):
         return []
-    want, _ = BT.build(pred, race, BT.load_trio(date, pred.get("race_id")))
+    want, _ = BT.build(pred, race, BT.load_trio(date, pred.get("race_id")), rule=BT.rule_for(date))
     if not BT._same(pred.get("bets") or [], want):
         return [f"買い目が型と違う（python bets.py --date {date} --write で直す）"]
     return []
