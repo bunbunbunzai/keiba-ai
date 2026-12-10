@@ -1,6 +1,7 @@
 # 素材ストック（画像）
 
 Codex で作った画像の一覧と置き場所。新しく作ったら、この表に足す。
+絵を並べて見られるページ（見本帳。持ち主だけが開ける）：https://claude.ai/artifact/BeNZd2ukAMeuBXNkNW6pn3
 
 ## 置き場所と変換
 
