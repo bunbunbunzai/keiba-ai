@@ -1,6 +1,6 @@
 {
  "date": "20261210",
- "updated": "2026-12-10 11:47",
+ "updated": "2026-12-10 12:28",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -294,8 +294,22 @@
     "field": 9,
     "popularity": null
    },
-   "odds": 105.2,
-   "popularity": 12
+   "odds": 72.7,
+   "popularity": 10
+  },
+  {
+   "race_id": "202612102726200207",
+   "results_key": "202612102726200207",
+   "venue": "園田",
+   "race_no": 7,
+   "post_time": "13:45",
+   "number": 4,
+   "name": "メイショウトッド",
+   "types": [
+    "aitop"
+   ],
+   "odds": 9.0,
+   "popularity": 5
   },
   {
    "race_id": "202612102726200207",
@@ -315,8 +329,8 @@
     "field": 10,
     "popularity": 5
    },
-   "odds": 11.0,
-   "popularity": 6
+   "odds": 16.4,
+   "popularity": 7
   },
   {
    "race_id": "202612102433180401",
@@ -1651,6 +1665,20 @@
    "venue": "名古屋",
    "race_no": 11,
    "post_time": "20:00",
+   "number": 4,
+   "name": "マンノライトニング",
+   "types": [
+    "aitop"
+   ],
+   "odds": 8.0,
+   "popularity": 4
+  },
+  {
+   "race_id": "202612102433180411",
+   "results_key": "202612102433180411",
+   "venue": "名古屋",
+   "race_no": 11,
+   "post_time": "20:00",
    "number": 7,
    "name": "アルバーシャ",
    "types": [
@@ -1728,6 +1756,20 @@
    },
    "odds": null,
    "popularity": null
+  },
+  {
+   "race_id": "202612102433180412",
+   "results_key": "202612102433180412",
+   "venue": "名古屋",
+   "race_no": 12,
+   "post_time": "20:35",
+   "number": 8,
+   "name": "ナガノキングダイヤ",
+   "types": [
+    "aitop"
+   ],
+   "odds": 12.2,
+   "popularity": 7
   },
   {
    "race_id": "202612101914090412",
