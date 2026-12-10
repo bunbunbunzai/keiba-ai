@@ -178,7 +178,7 @@ class Interleaver:
         self.last = time.monotonic()
 
 
-BET_WINDOW = (22, 90)   # 発走の90〜22分前のレースは、オッズを見て◎・自信度・買い目（単勝か複勝か）を決め直す
+BET_WINDOW = (22, 90)   # 発走の90〜22分前のレースは、オッズを見て◎・自信度・買い目（12/12からはワイドを買うか・相手）を決め直す
 ODDS_MAX_AGE = 20       # 地方の単勝オッズは20分たったら取り直す
 LAST_WINDOW = (2, 12)   # 地方は発走の12〜2分前にもう一度出馬表を取り、直前のオッズを final_odds に残す
 _card_fetched: dict[str, float] = {}
