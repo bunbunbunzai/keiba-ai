@@ -638,7 +638,14 @@ def _hon_line(res: dict) -> str:
         return ""
     hon = p["marks"]["◎"]
     me = next((x for x in res["rows"] if x.get("num") == hon), None)
-    return f"AIの◎{_B.horse_name(p, hon)}は" + (f"{me['fin']}着" if me else "着順なし（取消・除外・中止など）")
+    if me:
+        return f"AIの◎{_B.horse_name(p, hon)}は{me['fin']}着"
+    # 結果を上位5頭までしか持っていないレース（2026-11-01 の中央の11レース）。◎が載っていないのは6着以下で、取消ではない
+    # （該当は東京11Rの天皇賞(秋)の◎マスカレードボールだけ。単勝2.5倍で出走し、払い戻しは無かった。2026-12-11 に確認）
+    raw = (p.get("_result") or {}).get("rows") or []
+    if 0 < len(raw) <= 5 < len(p["_race"].get("horses") or []) and all(str(x.get("finish") or "").isdigit() for x in raw):
+        return f"AIの◎{_B.horse_name(p, hon)}は{len(raw) + 1}着以下"
+    return f"AIの◎{_B.horse_name(p, hon)}は着順なし（取消・除外・中止など）"
 
 
 def result_box(slug: str, year: str, full: bool = False) -> str:
@@ -672,29 +679,31 @@ def result_box(slug: str, year: str, full: bool = False) -> str:
             + "<p class='meta'>出典：JRAのレース結果。</p></section>")
 
 
-def _g1_slug(d: str, cell: str) -> str:
-    """その日のJRAのG1（障害のJ・G1を含む）のレースの記号。同じ日に2つあるときは、表のレース名で選ぶ。無ければ空。"""
+def _graded_slug(d: str, cell: str, g1_only: bool = True) -> str:
+    """その日のJRAの重賞のレースの記号。g1_only なら G1（障害の J・G1 を含む）だけ。同じ日に2つ以上あるときは、表のレース名で選ぶ。
+    名前のあとの格付けのかっこ（「京阪杯（G3）」）は外して比べる。「天皇賞(秋)」のかっこは名前の一部なので外さない。決められなければ空。"""
     y = int(d[:4])
     c = [(s, r) for s, ys in _K.items() for r in [ys.get(y)] if r and r.get("date") == d
-         and str(r.get("grade") or "").replace("・", "").replace("J", "").strip().upper() == "G1"]
+         and (not g1_only or str(r.get("grade") or "").replace("・", "").replace("J", "").strip().upper() == "G1")]
     if len(c) > 1:
-        nm = cell.replace(" ", "").replace("　", "")
-        c = [(s, r) for s, r in c if nm in ((r.get("name") or "").replace(" ", ""), (r.get("abbr") or "").replace(" ", ""))] or c[:0]
+        nm = re.sub(r"[（(](?:J・?)?G[123][）)]$", "", cell.strip()).replace(" ", "").replace("　", "")
+        c = [(s, r) for s, r in c if nm in ((r.get("name") or "").replace(" ", ""), (r.get("abbr") or "").replace(" ", ""))]
     return c[0][0] if len(c) == 1 else ""
 
 
-def year_ai_links(body_html: str, year: str) -> str:
+def year_ai_links(body_html: str, year: str, g1_only: bool = True) -> str:
     """「〇年のG1 全レース結果一覧」の表に、同じレースの入口を足す（2026-12-11）。
     この一覧は検索・AIからの入口でいちばん人が来るのに、置いていた案内は「今日のAI予想」で、結果を調べに来た人の用件と合っていなかった
     （11/26〜12/10 で 88人・入口のクリック3回）。終わったレースには「AIの◎は〇着・答え合わせ」、これからのレースには特集かAI予想へのリンクを、
-    レース名の欄に出す。このサイトが予想していないレース（公開前の分）には何も足さない。"""
+    レース名の欄に出す。このサイトが予想していないレース（公開前の分）には何も足さない。
+    g1_only=False は「〇年のJRA重賞 全レース結果一覧（G1・G2・G3）」用（2026-12-11 に別の作業で足された一覧。同じ形の表）。"""
     if _B is None or not year.isdigit():
         return body_html
     B, esc = _B, _B.esc
 
     def done(m):
         d = f"{year}{int(m.group(2)):02d}{int(m.group(3)):02d}"
-        slug = _g1_slug(d, m.group(5))
+        slug = _graded_slug(d, m.group(5), g1_only)
         res = _result_of(slug, year) if slug else None
         hl = _hon_line(res) if res and res["date"] == d else ""
         if not hl:
@@ -704,7 +713,7 @@ def year_ai_links(body_html: str, year: str) -> str:
 
     def coming(m):
         d = f"{year}{int(m.group(2)):02d}{int(m.group(3)):02d}"
-        slug = _g1_slug(d, m.group(5))
+        slug = _graded_slug(d, m.group(5), g1_only)
         if not slug or d < TODAY:
             return m.group(0)
         t = target(slug)
@@ -718,8 +727,37 @@ def year_ai_links(body_html: str, year: str) -> str:
 
     out = re.sub(r"(<tr>\s*<td[^>]*>(\d{1,2})/(\d{1,2})</td>\s*)(<td[^>]*>)([^<]+)</td>", done, body_html)
     out = re.sub(r"(<tr>\s*<td[^>]*>(\d{1,2})月(\d{1,2})日[^<]*</td>\s*)(<td[^>]*>)([^<]+)</td>", coming, out)
-    if out != body_html and "class='ailink'" in out:
-        out = out.replace("</h2>", "</h2><p class='meta'>レース名の下のリンクから、このサイトのAIがそのレースをどう予想したか（◎の着順と全頭の評価）を見られる。</p>", 1)
+    i = out.find("class='ailink'")
+    if out != body_html and i >= 0:
+        note = "<p class='meta'>レース名の下のリンクから、このサイトのAIがそのレースをどう予想したか（◎の着順と全頭の評価）を見られる。</p>"
+        j = out.rfind("</h2>", 0, i)
+        out = out[:j + 5] + note + out[j + 5:] if j >= 0 else note + out
+    return out
+
+
+def kekka_links(slug: str, year: str, name: str = "") -> list[tuple[str, str, str, str]]:
+    """「過去の結果」の記事から、同じレースへの入口（2026-12-11）。(リンク先, 見出し, 説明, 行き先の記号) を出す順に返す：
+    その年のレースのAI予想の答え合わせ → その年の特集まとめ → 次の年の特集まとめ → 重賞ページ（傾向と過去のAI予想）。
+    過去の結果を調べに来た人に「今日のAI予想」を勧めても用件と合わなかった（11/26〜12/10、ジャパンカップの過去の結果は51人で入口のクリック0〜1回）。
+    どれも無ければ空（呼ぶ側は今までの案内のまま）。"""
+    if _B is None or not slug or not str(year).isdigit():
+        return []
+    B, year = _B, str(year)
+    res = _result_of(slug, year)
+    name = (res or {}).get("name") or name or _guide_name(slug)
+    if not name:
+        return []
+    out = []
+    if res and res.get("p") and (hl := _hon_line(res)):
+        out.append((B.race_path(res["date"], res["p"]), f"{name}{year}のAI予想の答え合わせ", f"{hl.split('（')[0]}・全頭の評価点と着順", "race"))
+    if hub := _hub_col(slug, year):
+        sub = (("結果と払戻・" + ("AI予想の答え合わせ・" if res.get("p") else "") + "過去10年の傾向") if res
+               else "日程・出走馬・過去10年の傾向。AI予想もここに載る")
+        out.append((f"/column/{hub}/", f"{name}{year}の特集まとめ", sub, "hub"))
+    if nxt := _hub_col(slug, str(int(year) + 1)):
+        out.append((f"/column/{nxt}/", f"{name}{int(year) + 1}の特集まとめ", "次の開催の日程と見どころ", "hubnext"))
+    if _has_graded(slug):
+        out.append((f"/graded/{slug}/", f"{name}の傾向と過去のAI予想", "このレースのAI予想と結果を年ごとにまとめたページ", "graded"))
     return out
 
 
@@ -1141,12 +1179,22 @@ def today_mini(where: str) -> str:
             f"<a href='/' data-ns='{_B.esc(where)}-top' data-ns-to='today'>印と買い目を見る</a></p>")
 
 
-def mid_line(where: str, slug: str | None = None) -> str:
-    """記事の途中（データを読み終えたあたり）に置く1行。下の「次に見る」まで読まずに帰る人が多いため。"""
+def mid_line(where: str, slug: str | None = None, kekka_year: str = "", kekka_name: str = "") -> str:
+    """記事の途中（データを読み終えたあたり）に置く1行。下の「次に見る」まで読まずに帰る人が多いため。
+    「過去の結果」の記事（kekka_year を渡す）は、今日のAI予想・今週末のまとめではなく、同じレースへ（2026-12-11）。"""
     if _B is None:
         return ""
     B, esc = _B, _B.esc
     w = esc(where) + "-mid"
+    if kekka_year and slug and (ks := kekka_links(slug, kekka_year, kekka_name)):
+        t = target(slug)
+        pred = bool(t) and t[0] == "pred"
+        lead = ("このレースのAI予想を公開中" if pred else "このレースをAIはどう予想した？" if ks[0][3] == "race" else "このレースのAI予想と特集")
+        links = [f"<a href='{B.race_path(t[1], t[2])}' data-ns='{w}' data-ns-to='race'>{esc(t[3])}のAI予想（公開中）</a>"] if pred else []
+        short = {"race": lambda hd, sb: sb.split("・")[0] + "｜答え合わせ", "graded": lambda hd, sb: "傾向と過去のAI予想"}
+        links += [f"<a href='{h}' data-ns='{w}' data-ns-to='{to}'>{esc(short.get(to, lambda hd, sb: hd.replace('の特集まとめ', 'の特集'))(hd, sb))}</a>"
+                  for h, hd, sb, to in ks[:3]]
+        return f"<p class='notice nmini nmid'><b>{esc(lead)}</b>　" + "　".join(links) + "</p>"
     race = ""
     if slug and (t := target(slug)) and t[0] == "pred":
         race = f"<a href='{B.race_path(t[1], t[2])}' data-ns='{w}' data-ns-to='race'>{esc(t[3])}のAI予想（公開中）</a>　"
@@ -1171,8 +1219,10 @@ def _buy_guide_btn(slug: str, where: str) -> str:
               "ネット投票の種類と始め方・20歳から" if local else "ネット投票・競馬場・ウインズでの買い方・20歳から", where, "howtobuy")
 
 
-def next_card(where: str, slug: str | None = None, race: tuple | None = None, here_graded: bool = False) -> str:
-    """ページの下（馬のページは上）に置く「次に見る」。race=(日付, 予想) を渡せばそのレースへ、slug なら重賞の今年のレースへ。"""
+def next_card(where: str, slug: str | None = None, race: tuple | None = None, here_graded: bool = False,
+              kekka_year: str = "", kekka_name: str = "") -> str:
+    """ページの下（馬のページは上）に置く「次に見る」。race=(日付, 予想) を渡せばそのレースへ、slug なら重賞の今年のレースへ。
+    「過去の結果」の記事（kekka_year を渡す）は、レースが遠くても同じレースの答え合わせ・特集・重賞ページへ（2026-12-11）。"""
     if _B is None:
         return ""
     B, esc = _B, _B.esc
@@ -1185,6 +1235,14 @@ def next_card(where: str, slug: str | None = None, race: tuple | None = None, he
         else:
             btns = _a(B.race_path(d, p), f"{day_jp(d)} {name}の結果とAIの予想", "AIの◎は何着だったか・回顧", where, "race", main=True)
         btns += _weekend_btn(where)
+    elif slug and kekka_year and (ks := kekka_links(slug, kekka_year, kekka_name)):
+        t = target(slug)
+        if t and t[0] == "pred":
+            btns = _race_btns(t[1], t[2], t[3], where)
+        elif t and t[0] == "sched":
+            note = f"<p class='meta'>{esc(day_jp(t[1]))}の{esc(t[3])}のAI予想は、{esc(publish_when(t[1], slug))}（枠順の確定後）。</p>"
+        first = not btns
+        btns += "".join(_a(h, hd, sb, where, to, main=first and i == 0) for i, (h, hd, sb, to) in enumerate(ks))
     elif slug and (t := target(slug)):
         kind, d, obj, name = t
         if kind == "pred":

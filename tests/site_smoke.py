@@ -610,7 +610,7 @@ def check_local_pr(site: Path) -> list[str]:
 def check_year_list_links(site: Path) -> list[str]:
     """年のG1一覧：このサイトが予想したレースの行に、答え合わせへのリンク（クリックを数える印つき）があり、リンク先のページがある。"""
     out = []
-    for f in sorted((site / "column").glob("year*-g1-kekka/index.html")):
+    for f in sorted([*(site / "column").glob("year*-g1-kekka/index.html"), *(site / "column").glob("year*-juusho-kekka/index.html")]):
         t = f.read_text(encoding="utf-8")
         links = re.findall(r"<a class='ailink' href='([^']+)' data-ns='yearlist' data-ns-to='(race|hub)'", t)
         if f.parent.name == "year2026-g1-kekka" and not links:
@@ -645,12 +645,29 @@ def check_new_lists(site: Path) -> list[str]:
     return out
 
 
+def check_kekka_same_race(site: Path) -> list[str]:
+    """past-results-links：重賞の「過去の結果」の記事は、途中の1行と「次に見る」で同じレースへ案内する（今日のAI予想は勧めない）。今年の答え合わせがあれば「次に見る」の先頭。"""
+    out = []
+    for f in sorted(site.glob("column/*-kako-kekka/index.html")):
+        s = f.read_text(encoding="utf-8")
+        box = re.search(r"<section class='card nstep'>.*?</section>", s, re.S)
+        mid = re.search(r"<p class='notice nmini nmid'>.*?</p>", s, re.S)
+        for what, m in (("次に見る", box), ("途中の1行", mid)):
+            if m and re.search(r"data-ns-to='(?:race|hub|hubnext|graded)'", m.group(0)) and "data-ns-to='today'" in m.group(0):
+                out.append(f"{f.parent.name}: {what}に、同じレースの入口と「今日のAI予想」が並んでいる")
+        rb = re.search(r"<a href='([^']+)' data-ns='resbox'", s)
+        first = re.search(r"<a class='nbtn main' href='([^']+)'", box.group(0)) if box else None
+        if rb and not (first and first.group(1) == rb.group(1)):
+            out.append(f"{f.parent.name}: 今年の答え合わせ（{rb.group(1)}）が「次に見る」の先頭に無い")
+    return out
+
+
 CHECKS = [check_footer_helpline, check_no_webfont, check_race_names, check_gensen_zero_day, check_noindex_sitemap,
           check_google_scope, check_removed_sitemap, check_sitemap_pages_are_indexable, check_feed, check_build_stats, check_even_badge, check_strategy_baseline,
           check_buy_guide_link, check_win5, check_kekka_pages, check_hub_order, check_top_rollover, check_no_bars,
           check_internal_links, check_keisan_tools, check_payout_table, check_cancelled_races, check_legacy_html,
           check_skip_rows, check_headline_numbers, check_local_pr, check_year_list_links,
-          check_new_lists]
+          check_new_lists, check_kekka_same_race]
 
 
 def main() -> int:

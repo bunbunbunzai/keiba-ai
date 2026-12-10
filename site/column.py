@@ -826,8 +826,8 @@ def build(write, page, jsonld, base_url: str, site_name: str, stats_from: str, t
             body_md = kekka_after(body_md, str(c["year"]))
         body_html = add_toc(render(subst(body_md, v), tables), after=1 if kekka else 0)
         body_html = link_horses(body_html, HORSE_NAMES, lambda nm: f"/horse/{_B.extra.short_id(nm)}/")
-        if (ym := re.fullmatch(r"year(\d{4})-g1-kekka", c["slug"])):  # 年のG1一覧：レースごとに、AI予想の答え合わせ・特集への入口
-            body_html = weekly.year_ai_links(body_html, ym.group(1))
+        if (ym := re.fullmatch(r"year(\d{4})-(g1|juusho)-kekka", c["slug"])):  # 年の一覧：レースごとに、AI予想の答え合わせ・特集への入口
+            body_html = weekly.year_ai_links(body_html, ym.group(1), g1_only=ym.group(2) == "g1")
         if c.get("_kekka"):  # レースが終わったら、今年の着順と払戻を冒頭に（検索で探されるのは「結果・配当」）
             body_html = weekly.result_box(c["race"], str(c["year"]), full=True) + body_html
         auto_c = c.get("auto") == "true"
@@ -864,7 +864,10 @@ def build(write, page, jsonld, base_url: str, site_name: str, stats_from: str, t
         ns_where = "feature" if c.get("series") in FEATURE_IDS else "gdata" if c.get("series") == "gdata" else "column"
         ns_top = weekly.next_mini(ns_where, rslug) if rslug else ("" if auto_c or c["draft"] else weekly.today_mini(ns_where))
         hub_top = hub_after = ""
-        ns_box = "" if auto_c else weekly.next_card(ns_where, slug=rslug)
+        # 「過去の結果」の記事は、レースが遠い時期も同じレース（その年の答え合わせ・特集・重賞ページ）へ。今日のAI予想は勧めない（2026-12-11）
+        ky = next((x for x in (str(c.get("year") or ""), str(c.get("race_date") or "")[:4], str(c.get("series") or "")[-4:])
+                   if len(x) == 4 and x.isdigit()), "") if kekka else ""
+        ns_box = "" if auto_c else weekly.next_card(ns_where, slug=rslug, kekka_year=ky, kekka_name=c.get("race_name") or "")
         # 特集まとめ（〇〇2026-guide）には、JRA発表の馬の表（枠順・出走馬・出走予定馬・特別登録馬のうち新しいもの）を自動で差し込む。
         # 位置は「レースの基本情報」のすぐ後（2つ目の見出しの前）。登録の発表前は何も出さない。
         # レースが終わったら、表の代わりに結果の箱（上位5頭・払戻・AIの◎の着順）を記事の冒頭に出す
@@ -900,7 +903,7 @@ def build(write, page, jsonld, base_url: str, site_name: str, stats_from: str, t
             h2s = [m.start() for m in re.finditer(r"<h2[ >]", body_html)]
             if len(h2s) >= 4:
                 k = h2s[(len(h2s) + 1) // 2]
-                body_html = body_html[:k] + weekly.mid_line(ns_where, rslug) + body_html[k:]
+                body_html = body_html[:k] + weekly.mid_line(ns_where, rslug, kekka_year=ky, kekka_name=c.get("race_name") or "") + body_html[k:]
         sm = re.search(r"<h2[^>]*>(?:出典|参考|参考にした資料)[^<]*</h2>", body_html)
         if ns_box and sm:
             body_html = body_html[:sm.start()] + ns_box + body_html[sm.start():]
