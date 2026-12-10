@@ -403,6 +403,7 @@ FEATURE_SERIES = [
     ("arima2026", "特集：有馬記念2026", "12月27日（日）中山芝2500m。ファン投票の日程と過去の1位馬の成績、過去の全着順から見た人気・枠・年齢・騎手の傾向をまとめている。"),
     ("tdt2026", "特集：東京大賞典2026", "12月29日（火）大井ダート2000m。地方競馬のGI。過去10年の勝ち馬と人気、前哨戦の結果をまとめている。"),
     ("year2026", "特集：2026年の重賞を振り返る", "2026年のJRAの重賞の結果を、G1の全結果・高配当・騎手・調教師・人気の傾向などに分けてJRA公式の成績から集計している。レースが終わるたびに自動で更新する。"),
+    ("g1nen", "年ごとのG1 全レース結果", "終わった年のJRAのG1全レースの結果を、1年1本にまとめている。勝ち馬・2着・3着・人気・騎手・配当。"),
     ("g1kiroku", "G1の記録（2006年以降）", "JRAの平地のG1を、2006年以降の全着順（JRA公式の成績）から集計した記録集。荒れるG1・堅いG1、高配当、騎手・調教師のランキング、連覇、年齢、牝馬の記録。"),
     ("umadata", "競走馬のデータ（毛色・名前・セリ）", "JRAで走っている3歳以上の馬の競走馬情報を1頭ずつ調べて、毛色の割合、馬名の付け方と冠名、セリで取引された馬の成績を数えた。"),
     ("jbc2026", "特集：JBC2026（金沢・門別）", "11月3日に行われたJBC4競走の結果と、このサイトのAI予想の振り返り。"),
@@ -593,6 +594,12 @@ def _hidden_gdata(c: dict) -> bool:
     y = int(re.sub(r"\D", "", str(c.get("year") or c.get("race_date") or ""))[:4] or 0)
     g = (ys.get(y) or {}).get("grade") or next((r.get("grade") for _, r in sorted(ys.items(), reverse=True) if r.get("grade")), "")
     return g not in ("G1", "J・G1")
+
+
+def _hidden_flag(c: dict) -> bool:
+    """頭書きに google: off と書いた記事も Google にだけ載せない（2026-12-08〜。年の一覧など、Google に載せるかを12月下旬に決める記事。
+    書くのは scraper/year_cols.py の GOOGLE_OFF）。"""
+    return str(c.get("google") or "").strip().lower() == "off"
 
 
 def columns() -> list[dict]:
@@ -925,7 +932,7 @@ def build(write, page, jsonld, base_url: str, site_name: str, stats_from: str, t
                     "<p class='meta'>公開", f"<picture>{src}<img class='hero' src='/assets/{hero}.jpg' alt='' width='1200' height='800' fetchpriority='high'></picture><p class='meta'>公開", 1)
             ld["image"] = base_url + og_img
         html_ = html_.replace("<!--hero-->", "")  # 見出し画像が無い記事
-        hide = c["draft"] or _hidden_gdata(c) or _hidden_hub(c)
+        hide = c["draft"] or _hidden_gdata(c) or _hidden_hub(c) or _hidden_flag(c)
         if hide and not c["draft"]:
             BING_EXTRA[path] = mod_iso  # Googleにだけ載せないが、Bingなどには更新を知らせる
         write(path, page(f"{title} | {site_name}", html_, path, desc=desc, noindex=True if c["draft"] else ("google" if hide else False),
