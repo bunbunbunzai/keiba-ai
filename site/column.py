@@ -579,6 +579,8 @@ def subst(s: str, v: dict) -> str:
     return re.sub(r"\{\{([^{}\n]+?)\}\}", lambda m: v.get(m.group(1).strip(), m.group(0)), s)
 
 
+# コラムの下の「このサイトについて」に入れる、このサイトの成績の数字（HTML。build.py の site_record_html が入れる。2026-12-11〜）
+SITE_RECORD = ""
 BING_EXTRA: dict[str, str] = {}  # Googleにだけ載せない記事（G2・G3の重賞データ記事）のパス → 更新日。build.py が IndexNow 用の一覧に足す
 
 
@@ -926,8 +928,8 @@ def build(write, page, jsonld, base_url: str, site_name: str, stats_from: str, t
                  + main_html + "</article>" + ns_box
                  + "<section class='card'><h2>このサイトについて</h2>"
                  + ("<div class='zkfoot'><img class='zk' src='/assets/zk-normal.png' alt='全頭くん' width='64' height='64' loading='lazy'><p>" if (ROOT / "site" / "assets" / "zk-normal.png").exists() else "<p>")
-                 + "AIが中央・地方の全レースを毎日予想し、外れも含めた全成績を公開している。案内役は公式キャラの全頭くん。"
-                 "<a href='/'>今日の予想</a>・<a href='/results/'>成績</a>・<a href='/about/'>予想の方法</a></p>"
+                 + "AIが中央・地方の全レースを毎日予想し、外れも含めた全成績を公開している。" + SITE_RECORD + "案内役は公式キャラの全頭くん。"
+                 "<a href='/'>今日の予想</a>・<a href='/results/'>成績</a>・<a href='/limits/'>AI予想の実力と限界</a>・<a href='/about/'>予想の方法</a></p>"
                  + ("</div>" if (ROOT / "site" / "assets" / "zk-normal.png").exists() else "")
                  + "<p class='meta'>馬券の購入は20歳から。予想は的中や利益を保証するものではない。</p></section>"
                  + (_league_link(c) if auto_c else "")
