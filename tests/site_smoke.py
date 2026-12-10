@@ -295,7 +295,7 @@ def check_strategy_baseline(site: Path) -> list[str]:
     if not m:
         return ["strategy/：「1番人気を買うだけ」との比較の欄が無い"]
     t = text_of(m.group(1))
-    return [f"strategy/：比較の欄に「{w}」が無い" for w in ("1番人気の複勝", "1番人気の単勝", "このサイトの買い目") if w not in t]
+    return [f"strategy/：比較の欄に「{w}」が無い" for w in ("1・2番人気のワイド", "1番人気の複勝", "1番人気の単勝", "このサイトの買い目") if w not in t]
 
 
 def check_buy_guide_link(site: Path) -> list[str]:

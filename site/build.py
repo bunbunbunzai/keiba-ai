@@ -2039,7 +2039,8 @@ def _period_html(rows: list[dict], venue_of_race: dict, full: bool) -> str:
 
 
 def baseline_section(by_date: dict) -> str:
-    """買い方別のページ：「1番人気の馬を買うだけ」の回収率と、このサイトの買い目を同じレースで比べる（2026-11-26〜）。
+    """買い方別のページ：「人気どおりに買うだけ」の回収率と、このサイトの買い目を同じレースで比べる（2026-11-26〜）。
+    12/12から1・2番人気のワイドも並べ、サイトが買わなかった（AIと人気の見立てが割れた）レースは比べない。
     人気は発走の約8分前に記録した単勝の人気（data/final_odds）。記録が無いレースと、払戻が無効のレースは比べない。"""
     rows = []
     days = [d for d in sorted(by_date) if d >= RULE_FROM]
@@ -2057,21 +2058,25 @@ def baseline_section(by_date: dict) -> str:
         return ""
     last = max(r["d"] for r in rows if r["pop"] and (r["payouts"] or {}).get("複勝"))  # 比べた最後の日（今日の分は人気の記録がまだ無いことが多い）
     # スマホでは表の右側が隠れるので、このサイトの買い目を左に置く
-    trs = "".join(f"<tr><td>{lab}</td><td><b>{x['site']:.1f}%</b></td><td>{x['fuku']:.1f}%</td><td>{x['tan']:.1f}%</td><td>{x['n']}</td>"
+    trs = "".join(f"<tr><td>{lab}</td><td><b>{x['site']:.1f}%</b></td><td>{x['wide']:.1f}%</td><td>{x['fuku']:.1f}%</td><td>{x['tan']:.1f}%</td><td>{x['n']}</td>"
                   f"<td>{round(x['same'] / x['n'] * 100)}%</td></tr>"
                   for key, lab in (("all", "全体"), ("jra", "中央"), ("nar", "地方")) if (x := b.get(key)))
     a = b["all"]
-    gap = a["site"] - max(a["fuku"], a["tan"])
-    verdict = (f"この期間は、このサイトの買い目（{a['site']:.1f}%）が、1番人気を買うだけの回収率を{gap:.1f}ポイント上回っている。" if gap > 0 else
-               f"この期間は、このサイトの買い目（{a['site']:.1f}%）が、1番人気を買うだけの回収率（複勝{a['fuku']:.1f}%・単勝{a['tan']:.1f}%）に届いていない。")
-    return (f"<section class='card' id='baseline'><h2>比べる基準：1番人気を買うだけなら</h2>"
-            f"<p>{int(RULE_FROM[4:6])}月{int(RULE_FROM[6:8])}日〜{int(last[4:6])}月{int(last[6:8])}日の{a['n']}レースで、1番人気の馬を100円ずつ買った場合と、"
-            f"このサイトの買い目の回収率を、同じレースで比べた。{esc(verdict)}</p>"
-            "<div class='scroll'><table><thead><tr><th>区分</th><th>このサイトの買い目</th><th>1番人気の複勝</th><th>1番人気の単勝</th><th>レース数</th><th>◎が1番人気</th></tr></thead>"
+    # 同じ券種の基準（12/12からはワイド、それまでは1番人気の単勝・複勝の高いほう）と比べる
+    same_kind = a["wide"] if RULE_FROM >= strategy._BT.WIDE_FROM else max(a["fuku"], a["tan"])
+    kind_txt = "1・2番人気のワイド" if RULE_FROM >= strategy._BT.WIDE_FROM else "1番人気の単勝・複勝"
+    gap = a["site"] - same_kind
+    verdict = (f"この期間は、このサイトの買い目（{a['site']:.1f}%）が、{kind_txt}を買うだけの回収率（{same_kind:.1f}%）を{gap:.1f}ポイント上回っている。" if gap > 0 else
+               f"この期間は、このサイトの買い目（{a['site']:.1f}%）が、{kind_txt}を買うだけの回収率（{same_kind:.1f}%）に届いていない。")
+    return (f"<section class='card' id='baseline'><h2>比べる基準：人気どおりに買うなら</h2>"
+            f"<p>{int(RULE_FROM[4:6])}月{int(RULE_FROM[6:8])}日〜{int(last[4:6])}月{int(last[6:8])}日の{a['n']}レースで、人気どおりに100円ずつ買った場合"
+            f"（1・2番人気のワイド、1番人気の複勝・単勝）と、このサイトの買い目の回収率を、同じレースで比べた。{esc(verdict)}</p>"
+            "<div class='scroll'><table><thead><tr><th>区分</th><th>このサイトの買い目</th><th>1・2番人気のワイド</th><th>1番人気の複勝</th><th>1番人気の単勝</th><th>レース数</th><th>◎が1番人気</th></tr></thead>"
             f"<tbody>{trs}</tbody></table></div>"
             "<p class='meta'>人気は発走の約8分前に記録した単勝の人気で、最終の人気と少し違うことがある（記録が無いレースは比べていない）。"
-            "単勝・複勝は売上の2割ほどが差し引かれてから払い戻されるので、1番人気を買い続けても回収率はふつう100%に届かない。"
-            "AIの予想に意味があるかは、まずこの基準を上回れるかで見られる。</p></section>")
+            "このサイトが買わなかったレース（AIと人気の見立てが割れたレースなど）は比べていない。"
+            "単勝・複勝は売上の2割ほど、ワイドは2割強が差し引かれてから払い戻されるので、人気どおりに買い続けても回収率はふつう100%に届かない。"
+            "1番人気の複勝は当たりやすく戻りもいいが、予想をしなくても買える。AIの予想に意味があるかは、同じ券種の基準を上回れるかで見られる。</p></section>")
 
 
 def roi_phrase(t: dict, tn: dict) -> str:

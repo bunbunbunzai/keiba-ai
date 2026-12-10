@@ -100,27 +100,34 @@ def dir_stats(root: Path) -> dict:
 
 
 def favorite_baseline(rows: Iterable[dict]) -> dict:
-    """「直前の1番人気をそのまま買った場合」と、サイトの買い目を同じレースで比べる。
+    """「直前の人気どおりに買った場合」と、サイトの買い目を同じレースで比べる（1番人気の複勝・単勝、1・2番人気のワイド）。
     rows の各要素：pop（馬番→人気）、payouts（結果の払戻）、stake・ret（サイトの買い目の購入額と払戻）、honmei（◎の馬番）、jra（中央か）。
-    人気が無いレースと、複勝の払戻がまだ無いレースは数えない。
-    戻り値：{"all" | "jra" | "nar": {"n", "fuku", "tan", "site", "same"}}（回収率は%、0件の区分は入れない）。"""
+    人気が無いレース、複勝の払戻がまだ無いレース、サイトが買わなかった（購入額0円）レースは数えない（12/12から、
+    AIと人気の見立てが割れたレースは買わないので、基準も買ったレースだけで比べる）。
+    戻り値：{"all" | "jra" | "nar": {"n", "fuku", "tan", "wide", "site", "same"}}（回収率は%、0件の区分は入れない）。"""
     acc: dict[str, dict] = {}
     for r in rows:
-        fav = next((str(k) for k, v in (r.get("pop") or {}).items() if v == 1), None)
+        pop = {str(k): v for k, v in (r.get("pop") or {}).items()}
+        fav = next((k for k, v in pop.items() if v == 1), None)
+        sec = next((k for k, v in pop.items() if v == 2), None)
         pay = r.get("payouts") or {}
-        if fav is None or not pay.get("複勝"):
+        if fav is None or not pay.get("複勝") or not int(r.get("stake") or 0):
             continue
         fuku = sum(x["yen"] for x in pay.get("複勝", []) if str(x["combo"]) == fav)
         tan = sum(x["yen"] for x in pay.get("単勝", []) if str(x["combo"]) == fav)
+        pair = "-".join(sorted((fav, sec), key=int)) if sec is not None else None
+        wide = sum(x["yen"] for x in pay.get("ワイド", []) if pair and "-".join(sorted(str(x["combo"]).split("-"), key=int)) == pair)
         for key in ("all", "jra" if r.get("jra") else "nar"):
-            a = acc.setdefault(key, {"n": 0, "fuku": 0, "tan": 0, "stake": 0, "ret": 0, "same": 0})
+            a = acc.setdefault(key, {"n": 0, "fuku": 0, "tan": 0, "wide": 0, "stake": 0, "ret": 0, "same": 0})
             a["n"] += 1
             a["fuku"] += fuku
             a["tan"] += tan
+            a["wide"] += wide
             a["stake"] += int(r.get("stake") or 0)
             a["ret"] += int(r.get("ret") or 0)
             a["same"] += str(r.get("honmei")) == fav
     return {k: {"n": a["n"], "fuku": round(a["fuku"] / a["n"], 1), "tan": round(a["tan"] / a["n"], 1),
+                "wide": round(a["wide"] / a["n"], 1),
                 "site": round(a["ret"] / a["stake"] * 100, 1) if a["stake"] else 0.0, "same": a["same"]}
             for k, a in acc.items()}
 
