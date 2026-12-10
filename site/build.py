@@ -39,6 +39,7 @@ import weekly
 import glossdata
 import sitekit
 import keisan
+import jitsuryoku  # AI予想の実力と限界・重賞の成績の数字（2026-12-11〜）
 import ippen as IPPEN  # scraper/（strategy が sys.path に入れる）
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -483,7 +484,7 @@ def page(title: str, body: str, path: str, desc: str = "", noindex: bool | str =
 <p>出走表や結果など正式な情報は、各主催者の発表をご確認ください。成績は、すべての買い目を1点100円ずつ買ったとして計算しています。</p>
 <p class="support">このサイトは個人が運営しています。サーバー代やX投稿のAPI代の支援は <a href="{OFUSE_URL}" target="_blank" rel="noopener">OFUSE（投げ銭・ファンレター）</a> から。支援の有無で予想の内容や公開範囲は変わりません。</p>
 <p class="sns">重賞の予想と大きな的中は <a href="{X_URL}" target="_blank" rel="noopener me">X（@zentou_log）</a> でも配信中</p>
-<p class="sitemap-links"><a href="/graded/">重賞</a>　<a href="/review/">重賞回顧</a>　<a href="/monthly/">月次レポート</a>　<a href="/days/">過去の予想</a>　<a href="/furusato/">馬のふるさと納税</a>　{VS_FOOT}<a href="/strategy/">買い方別の回収率</a>　{WIN5_FOOT}<a href="/venue/">競馬場別</a>　<a href="/about/">予想の方法</a>　<a href="/ippen/">実験中の狙い馬</a>　<a href="/course/">コース別</a>　<a href="/jockey/">騎手別</a>　<a href="/horse/">馬別</a>　<a href="/column/">コラム</a>　<a href="/glossary/">用語集</a>　<a href="/keisan/">馬券の計算ツール</a>　<a href="/limits/">AI予想の限界</a>　<a href="/changelog/">更新履歴</a></p>
+<p class="sitemap-links"><a href="/graded/">重賞</a>　<a href="/review/">重賞回顧</a>　<a href="/monthly/">月次レポート</a>　<a href="/days/">過去の予想</a>　<a href="/furusato/">馬のふるさと納税</a>　{VS_FOOT}<a href="/strategy/">買い方別の回収率</a>　{WIN5_FOOT}<a href="/venue/">競馬場別</a>　<a href="/about/">予想の方法</a>　<a href="/ippen/">実験中の狙い馬</a>　<a href="/course/">コース別</a>　<a href="/jockey/">騎手別</a>　<a href="/horse/">馬別</a>　<a href="/column/">コラム</a>　<a href="/glossary/">用語集</a>　<a href="/keisan/">馬券の計算ツール</a>　<a href="/limits/">AI予想の実力と限界</a>　<a href="/changelog/">更新履歴</a></p>
 <p class="prefs"><button type="button" class="theme" data-mode="auto">表示：自動</button></p>
 <p><a href="/operator/">運営者情報</a>　<a href="/privacy/">プライバシーポリシー</a>　<a href="/contact/">お問い合わせ</a></p>
 </footer>
@@ -1918,6 +1919,82 @@ def rule_label() -> str:
     return f"{int(RULE_FROM[4:6])}月{int(RULE_FROM[6:8])}日〜"
 
 
+def stats_table(groups: dict, label: str, raw: bool = False) -> str:
+    """成績の表（区分・レース・回収率・的中率・◎の勝率・◎の3着内率）。groups：区分 → totals の形。"""
+    body = "".join(f"<tr><td>{k if raw else esc(k)}</td><td>{v['n']}</td><td>{v['roi']}</td><td>{v['hit']}</td><td>{v['win']}</td><td>{v['top3']}</td></tr>"
+                   for k, v in groups.items())
+    return (f"<table><thead><tr><th>{label}</th><th>レース</th><th>回収率</th><th>的中率</th><th>◎の勝率</th><th>◎の3着内率</th></tr></thead>"
+            f"<tbody>{body}</tbody></table>")
+
+
+RACE_CLASS: dict[str, str] = {}  # レースID → 「G1」「中央の重賞」「地方の重賞」「重賞以外」（build() が入れる。成績ページの重賞の表に使う）
+
+
+def race_class(p: dict) -> str:
+    g = extra.grade_of(p.get("_race") or {}, p.get("race_name") or (p.get("_race") or {}).get("race_name") or (p.get("_race") or {}).get("title_text") or "")
+    if not g:
+        return "重賞以外"
+    if str(g) in jitsuryoku.G1_GRADES:
+        return "G1"
+    jra = venue_of(p) in JRA_VENUES or str(p.get("race_id", "")).startswith("jra")
+    return "中央の重賞" if jra else "地方の重賞"
+
+
+def graded_section(rows: list[dict]) -> str:
+    """成績ページの「重賞の成績」（全期間。2026-12-11〜）。G1（Jpn1・J・G1 を含む）・中央の重賞・地方の重賞・重賞以外。"""
+    by = defaultdict(list)
+    for r in rows:
+        by[RACE_CLASS.get(r["race_id"], "重賞以外")].append(r)
+    groups = {k: totals(by[k]) for k in ("G1", "中央の重賞", "地方の重賞", "重賞以外") if by.get(k)}
+    if not groups:
+        return ""
+    return ("<section class='card' id='graded'><h2>重賞の成績（全期間）</h2>"
+            "<p>重賞だけを取り出した成績。G1にはダートグレードのJpn1と障害のJ・G1も入れている。地方の重賞は各地の格付け（SⅠ〜SⅢなど）を含む。</p>"
+            f"<div class='scroll'>{stats_table(groups, '区分')}</div>"
+            "<p class='meta'>買い目を出したレースだけ（見送りは含まない）。レース数が少ない区分は、高配当が1回出るだけで回収率が大きく動く。"
+            "重賞ごとの予想と結果は<a href='/graded/'>重賞一覧</a>へ。</p></section>")
+
+
+def jitsuryoku_rows(by_date: dict) -> list[dict]:
+    """AI予想の実力と限界（/limits/）に使う、レースごとの行（site/jitsuryoku.py の形）。結果が出たレースだけ（取りやめは除く）。
+    数えるのは成績の記録（results_ledger.csv）と同じレース（10/26〜・買い目あり）と、見送りのレース。1番人気は発走の約8分前の記録（data/final_odds。11/11〜）。"""
+    out = []
+    for d in sorted(by_date):
+        if d < STATS_FROM:  # 成績ページと同じく、毎日の自動予想を始めた日から（試運転の分は数えない）
+            continue
+        for p in by_date[d]:
+            res = p.get("_result") or {}
+            if not res.get("rows") or cancelled(p):
+                continue
+            skip = p.get("confidence") == "見送り"
+            sc = scored(p) or {}
+            if not skip and not int(sc.get("stake") or 0):  # 買い目が無い（印だけ）・採点が無いレースは、成績の記録と同じく数えない
+                continue
+            r = p.get("_race") or {}
+            fo = load_json(ROOT / "data" / "final_odds" / d / f"{p['race_id']}.json") or {}
+            out.append({"d": d, "jra": venue_of(p) in JRA_VENUES or str(p.get("race_id", "")).startswith("jra"),
+                        "surface": str(r.get("surface") or "")[:1],
+                        "grade": extra.grade_of(r, p.get("race_name") or r.get("race_name") or r.get("title_text") or ""),
+                        "skip": skip, "honmei": (p.get("marks") or {}).get("◎"),
+                        "fin": {x.get("number"): x.get("finish") for x in res["rows"] if x.get("number") is not None},
+                        "pop": fo.get("popularity"), "scores": {e.get("number"): e.get("score") for e in p.get("horses") or []},
+                        "stake": 0 if skip else int(sc.get("stake") or 0), "ret": 0 if skip else int(sc.get("return") or 0)})
+    return out
+
+
+def site_record_html(t: dict, rows: list[dict], asof: str) -> str:
+    """コラムの下の「このサイトについて」に入れる、このサイトの成績の数字（2026-12-11〜）。
+    成績ページ（/results/ の全体と「重賞の成績」）と同じ記録・同じ数え方で、組み立てのたびに計算する。rows は成績の記録（ledger）。"""
+    below = "（100%には届いていない）" if t["stake"] and t["ret"] < t["stake"] else ""
+    s = f"{asof}までに{t['n']:,}レースを予想して、◎が3着以内に入った割合は{t['top3']}、買い目どおりに買った回収率は{t['roi']}{below}。"
+    graded = [r for r in rows if RACE_CLASS.get(r["race_id"], "重賞以外") != "重賞以外"]
+    g1 = [r for r in graded if RACE_CLASS.get(r["race_id"]) == "G1"]
+    if graded:
+        s += (f"重賞は{len(graded)}レースで◎の3着内率{totals(graded)['top3']}"
+              + (f"、G1は{len(g1)}レースで◎が3着以内に{sum(r['honmei_finish'] in ('1', '2', '3') for r in g1)}回。" if g1 else "。"))
+    return esc(s)
+
+
 def _period_html(rows: list[dict], venue_of_race: dict, full: bool) -> str:
     """成績ページの1期間ぶん（KPI・推移・自信度別・場別・月別・券種別・日別）。"""
     by_day = defaultdict(list)
@@ -1932,11 +2009,7 @@ def _period_html(rows: list[dict], venue_of_race: dict, full: bool) -> str:
         cum.append(100 * cr / cs if cs else 100)
     t = totals(rows)
 
-    def table(groups: dict, label: str, raw: bool = False) -> str:
-        body = "".join(f"<tr><td>{k if raw else esc(k)}</td><td>{v['n']}</td><td>{v['roi']}</td><td>{v['hit']}</td><td>{v['win']}</td><td>{v['top3']}</td></tr>"
-                       for k, v in groups.items())
-        return (f"<table><thead><tr><th>{label}</th><th>レース</th><th>回収率</th><th>的中率</th><th>◎の勝率</th><th>◎の3着内率</th></tr></thead>"
-                f"<tbody>{body}</tbody></table>")
+    table = stats_table
 
     daily = {fmt_date(d): totals(by_day[d]) for d in sorted(by_day, reverse=True)}
     by_month = defaultdict(list)
@@ -2040,6 +2113,7 @@ def results_page(rows: list[dict], venue_of_race: dict) -> str:
 <p class="meta">今のルール：◎と自信度は補正勝率（単勝オッズとAIの評価を合わせた勝つ確率）で決め、買い目は◎の単勝か複勝の1点。ルールを変えた経緯は<a href="/changelog/">更新履歴</a>へ。</p>
 <div class="period" data-p="now"><h2 class="ph">今のルール（{rule_label()}）</h2>{_period_html(now_rows, venue_of_race, False)}</div>
 <div class="period" data-p="all"><h2 class="ph">全期間</h2>{_period_html(rows, venue_of_race, True)}</div>
+{graded_section(rows)}
 <section class="card gensen-box" id="gensen"><h2>厳選レース（自信度A）</h2><p>◎の{term('adjpct', '補正勝率')}が50%以上のレースを「厳選」とし、{int(GENSEN_FROM[4:6])}月{int(GENSEN_FROM[6:8])}日から成績を別に出している。買い目は他のレースと同じ◎の単勝か複勝1点。全体の1割ほどのレースに絞った場合の成績が分かる。</p>
 {gensen_table()}{gensen_chart()}<p class="meta">{esc(gensen_line())}</p></section>
 <p class="meta">買い方を変えた場合の回収率は<a href="/strategy/">買い方別</a>、成績に数えない実験は<a href="/ippen/">実験中の狙い馬</a>、コースごとの成績と傾向は<a href="/course/">コース別</a>、騎手ごとは<a href="/jockey/">騎手別</a>、重賞は<a href="/graded/">重賞一覧</a>へ。</p>
@@ -2397,7 +2471,7 @@ ABOUT = f"""<h1>予想の方法</h1>{banner("about")}
 <li>状態・ローテ（×1）：間隔、休み明け、馬体重</li></ul>
 <p class="meta">配点は2026年11月10日に変えた（それまでは、能力×3・条件適性×2・展開利×2・状態×1・人的×1）。実際の着順をよく説明していた軸を重くした。</p></section>
 <section class="card"><h2>印・自信度・買い目</h2><p>印は◎（本命）〇（対抗）▲（単穴）△（連下）☆（穴）。2026年11月10日からは、本命（◎）と自信度を「補正勝率」で決めている。補正勝率は、単勝オッズ（世の中の評価）とAIの評価点を合わせて計算した勝つ確率で、過去約740レースではオッズだけ・AIの評価だけのどちらよりも着順をよく当てた。◎は補正勝率1位の馬で、自信度はA（◎の補正勝率50%以上）・B（35〜49%）・C（35%未満）・見送りの4段階。AIが自分の評価だけで選んだ1位（評価点1位）が◎と違うときは、レースページに「AIの評価点1位」として表示している。評価点の配点は、実績で着順を説明していた割合に合わせて、能力を最も重く、次に騎手・厩舎の最近の成績を重く見ている。AIの想定勝率に単勝オッズを掛けた「妙味」は参考として表示している。判断材料が足りないレースは「見送り」にして買い目を出さない。買い目は◎の単複1点だけ（2026年11月11日から）：1〜2番人気は複勝、3〜5番人気は単勝、6番人気以下は買わない（印だけ）。発走の90〜22分前にオッズを見て決め直すので、単勝と複勝が入れ替わることがある。それまでは自信度Aのレースで3連複フォーメーション（◎→〇▲→印全部）も買っていたが、約800レースで比べると、平均の回収率は◎の単複1点とほぼ同じで、数件の大当たりを除くと単複のほうが13ポイント高かった。自信度Aのレースは「厳選」として成績を別に出している。馬連・馬単・3連単・ワイド・3連複は使わない。</p></section>
-<section class="card"><h2>当たらないこともある</h2><p>回収率は100%を下回っている。どこが弱いか、数字をどう見るかは<a href="/limits/">AI予想の限界と注意点</a>に正直に書いている。</p></section>
+<section class="card"><h2>当たらないこともある</h2><p>回収率は100%を下回っている。どこが弱いか、数字をどう見るかは<a href="/limits/">AI予想の実力と限界</a>に、全レースの記録で正直にまとめている。</p></section>
 <section class="card support-box"><h2>運営を支援する</h2><p>予想・集計・SNS投稿はすべて自動で動いていますが、サーバー代などの運営費は個人で負担しています。応援してもよいと思ったら、<a href="{OFUSE_URL}" target="_blank" rel="noopener">OFUSE（オフセ）</a>からファンレターと一緒に支援できます（コンビニ・PayPay・クレジットカード対応）。支援の有無で予想の内容や公開範囲は変わりません。</p><p><a class="btn" href="{OFUSE_URL}" target="_blank" rel="noopener">OFUSEで応援する</a></p></section>
 <section class="card"><h2>よくある質問</h2>
 <h3>回収率はどう計算していますか</h3><p>すべての買い目を1点100円ずつ買ったとして、「払戻の合計÷購入額の合計」で計算しています。外れたレースも除外しません。</p>
@@ -2638,19 +2712,84 @@ def furusato_line(where: str = "") -> str:
             "引退した競走馬の支援（1,000円〜）、競馬場の指定席、名馬のグッズ。今年の分は12月31日まで。</p>")
 
 
-def limits_page(t: dict, worst_venue: tuple[str, str] | None) -> str:
-    wv = f"場別では{esc(worst_venue[0])}が最も悪く（回収率{esc(worst_venue[1])}）、" if worst_venue else ""
-    body = f"""<p class='crumb'><a href='/'>トップ</a> › AI予想の限界と注意点</p><h1>AI予想の限界と注意点</h1>{banner('limits')}
-{zk_art('study', f"<p class='answer'>このサイトの予想は、現時点で馬券の収支をプラスにできていない。累計回収率は{esc(t['roi'])}（{esc(t['n'])}レース）で、100%を下回っている。読む前に知っておいてほしいことをまとめた。</p>")}
-<section class='card'><h2>当たっている部分と、当たっていない部分</h2>
-<p>◎の馬は{esc(t['top3'])}の確率で3着以内に入り、◎の複勝だけなら回収率は80%前後になる。つまり「本命の選び方」は大きくは外していない。一方で、相手の選び方と買い目の組み方で取りこぼしが多く、全体の回収率を下げている。{wv}人気薄を強く評価しすぎる傾向（AIの見立てがオッズより強気なレースほど回収率が低い）もある。詳しくは<a href='/strategy/'>買い方別の回収率</a>で毎日更新している。</p></section>
-<section class='card'><h2>AIが苦手なこと</h2>
+def limits_page(t: dict, worst_venue: tuple[str, str] | None, jrows: list[dict]) -> str:
+    """AI予想の実力と限界（/limits/。2026-12-11 に作り直し）。数字は全レースの記録から組み立てのたびに計算する（site/jitsuryoku.py）。
+    それまでは本文が短く、「◎の複勝だけなら80%前後」など手で書いた数字が古くなっていた。"""
+    P = jitsuryoku.pct
+    now = [r for r in jrows if r["d"] >= RULE_FROM]
+    since = f"{int(RULE_FROM[4:6])}月{int(RULE_FROM[6:8])}日"
+    fav = jitsuryoku.compare_favorite(now)
+    ai = jitsuryoku.compare_ai_top(now)
+    sk = jitsuryoku.skip_stats(jrows)
+    seg = jitsuryoku.segments(jrows)
+    a = fav.get("all")
+    below = t["stake"] and t["ret"] < t["stake"]
+    lead = (f"このサイトの予想は、{'現時点で馬券の収支をプラスにできていない' if below else '今のところ収支はプラス'}（全期間{t['n']:,}レースで累計回収率{t['roi']}）。"
+            f"一方で、◎の馬が3着以内に入った割合は{t['top3']}。")
+    if a and a["n"]:
+        lead += f"{since}からの{a['n']:,}レースでは、◎の3着内率{P(a['hon_top3'], a['n'])}に対して、同じレースの1番人気は{P(a['fav_top3'], a['n'])}だった。"
+    lead += "どこが当たっていて、どこが当たっていないかを、全レースの記録で正直にまとめた。"
+
+    def fav_row(lab: str, x: dict, same: bool = True) -> str:
+        return (f"<tr><td>{lab}</td><td>{x['n']:,}</td><td>{P(x['hon_win'], x['n'])}</td><td><b>{P(x['hon_top3'], x['n'])}</b></td>"
+                f"<td>{P(x['fav_win'], x['n'])}</td><td>{P(x['fav_top3'], x['n'])}</td><td>{P(x['same'], x['n']) if same else '―'}</td></tr>")
+    fav_html = ""
+    if a and a["n"]:
+        d = a["diff"]
+        trs = "".join(fav_row(lab, fav[k]) for k, lab in (("all", "全体"), ("jra", "中央"), ("nar", "地方")) if fav.get(k))
+        if d["n"]:
+            trs += fav_row("◎が1番人気でないレース", {**d, "same": 0}, same=False)
+        if d["n"]:
+            cmp_ = "下回っている" if d["hon_top3"] < d["fav_top3"] else ("上回っている" if d["hon_top3"] > d["fav_top3"] else "同じ")
+            note = (f"◎を1番人気以外の馬にしたレース（{d['n']:,}レース）では、◎の3着内率は{P(d['hon_top3'], d['n'])}で、"
+                    f"そのレースの1番人気（{P(d['fav_top3'], d['n'])}）を{cmp_}。"
+                    + ("人気と違う馬を本命にして当てるのは、まだできていない。" if cmp_ == "下回っている" else ""))
+        else:
+            note = ""
+        fav_html = (f"<section class='card'><h2>◎と1番人気を比べる</h2><p>{since}から、同じレースの1番人気と◎の着順を比べた（{a['n']:,}レース）。"
+                    f"◎が1番人気だったのは{P(a['same'], a['n'])}。{esc(note)}</p>"
+                    "<div class='scroll'><table><thead><tr><th>区分</th><th>レース</th><th>◎の勝率</th><th>◎の3着内率</th><th>1番人気の勝率</th><th>1番人気の3着内率</th><th>◎が1番人気</th></tr></thead>"
+                    f"<tbody>{trs}</tbody></table></div>"
+                    "<p class='meta'>人気は発走の約8分前に記録した単勝の人気で、最終の人気と少し違うことがある（記録が無いレースは比べていない）。"
+                    "見送りのレースと、◎が取消・除外になったレースは含まない。馬券の回収率の比べ方は<a href='/strategy/#baseline'>買い方別</a>にある。</p></section>")
+    ai_html = ""
+    if ai["n"]:
+        better = ai["hon_top3"] > ai["ai_top3"]
+        ai_html = (f"<section class='card'><h2>AIの評価だけの1位と、オッズを合わせた◎</h2>"
+                   f"<p>{since}から、◎はAIの評価点と単勝オッズ（世の中の見立て）を合わせた{term('adjpct', '補正勝率')}で決めている。"
+                   f"{ai['races']:,}レースのうち{ai['n']:,}レースで、AIの評価点が最も高い馬と◎が違った。そのレースの成績は次のとおり。"
+                   f"{'AIの評価だけで本命を決めるより、オッズを合わせたほうが当たっている。' if better else 'この期間は、オッズを合わせた◎が、AIの評価だけの1位より当たっていない。'}</p>"
+                   "<div class='scroll'><table><thead><tr><th>本命の決め方</th><th>レース</th><th>勝率</th><th>3着内率</th></tr></thead><tbody>"
+                   f"<tr><td>AIの評価点だけの1位</td><td>{ai['n']:,}</td><td>{P(ai['ai_win'], ai['n'])}</td><td>{P(ai['ai_top3'], ai['n'])}</td></tr>"
+                   f"<tr><td>◎（オッズを合わせた1位）</td><td>{ai['n']:,}</td><td>{P(ai['hon_win'], ai['n'])}</td><td><b>{P(ai['hon_top3'], ai['n'])}</b></td></tr>"
+                   "</tbody></table></div><p class='meta'>評価点の1位が同点で2頭以上いたレース、見送りのレースは含まない。2頭が同じ馬だったレースは比べていない。</p></section>")
+    skip_html = ""
+    if sk["skip"]["n"]:
+        x, y = sk["skip"], sk["bought"]
+        skip_html = (f"<section class='card'><h2>見送りにしたレース</h2><p>判断の材料が足りないとして買い目を出さなかった「見送り」は{x['n']:,}レース。"
+                     f"その場合も◎は付けて着順を記録していて、3着内率は{P(x['top3'], x['n'])}だった（買い目を出したレースは{P(y['top3'], y['n'])}）。"
+                     f"{'見送りの判断は、当たりにくいレースをおおむね避けられている。' if x['top3'] * y['n'] < y['top3'] * x['n'] else 'この期間は、見送りにしたレースのほうが◎がよく当たっていた。'}</p></section>")
+    segs = [(lab, v) for lab, v in seg if v["n"]]
+    seg_html = ""
+    if segs:
+        trs = "".join(f"<tr><td>{esc(lab)}</td><td>{v['n']:,}</td><td>{P(v['win'], v['n'])}</td><td>{P(v['top3'], v['n'])}</td><td>{v['roi']}</td></tr>" for lab, v in segs)
+        wv = f"場別では{esc(worst_venue[0])}が最も悪い（回収率{esc(worst_venue[1])}）。" if worst_venue else ""
+        seg_html = ("<section class='card'><h2>レースの種類ごと</h2>"
+                    f"<p>{wv}場ごと・自信度ごとの成績は<a href='/results/'>成績</a>、重賞だけの成績は<a href='/results/#graded'>成績の「重賞の成績」</a>にある。</p>"
+                    "<div class='scroll'><table><thead><tr><th>区分</th><th>レース</th><th>◎の勝率</th><th>◎の3着内率</th><th>回収率</th></tr></thead>"
+                    f"<tbody>{trs}</tbody></table></div><p class='meta'>全期間（10/26〜）。見送りは含まない。回収率は買い目どおりに各点100円で買った場合。重賞と重賞以外は、中央・地方の両方を含む。</p></section>")
+    body = (f"<p class='crumb'><a href='/'>トップ</a> › AI予想の実力と限界</p><h1>AI予想の実力と限界</h1>{banner('limits')}"
+            + zk_art('study', f"<p class='answer'>{esc(lead)}</p>")
+            + fav_html + ai_html + skip_html + seg_html
+            + """<section class='card'><h2>AIが苦手なこと</h2>
 <ul><li>通過順や脚質のデータが取れないレース（ばんえい競馬など）。</li><li>転入初戦や休み明けなど、近走データが足りない馬。これらは「見送り」にしている。</li><li>当日の馬場の急変、出遅れ、不利などの偶然。予想は発走20分前以降は変えない。</li><li>前日夜に出す予想。オッズが出ていない時点で本命を決めるため、当日に出した予想より成績が悪い。2026年11月7日からは、当日朝にその日のオッズで見直している。</li><li>オッズが締め切り直前に大きく動くレース。予想に使うのは予想を出した時点のオッズで、最終オッズとは違う。</li></ul></section>
 <section class='card'><h2>この数字の見方</h2>
-<ul><li>回収率は、外れたレースも除外せず、すべての買い目を1点100円ずつ買ったとして計算している。都合のいい期間だけを切り取っていない。</li><li>レース数が少ない（目安50レース未満）数字は、高配当が1回出ただけで大きく動くので、参考程度に。</li><li>予想のルールは成績を見て変えることがある。変更は<a href='/changelog/'>更新履歴</a>に残す。</li></ul></section>
-<section class='card'><h2>お願い</h2><p>予想は情報提供であり、的中や利益を保証しない。馬券はご自身の判断と責任で、無理のない金額で。20歳未満の方は馬券を購入できない。</p></section>"""
-    return page(f"AI予想の限界と注意点 | {SITE_NAME}", body, "/limits/",
-                desc=f"競馬全頭ログのAI予想が当たっていない部分、苦手なレース、数字の見方。累計回収率{t['roi']}（{t['n']}レース）の時点での正直な説明。")
+<ul><li>どの数字も、外れたレースを除外せずに数えている。回収率は、すべての買い目を1点100円ずつ買ったとして計算している。都合のいい期間だけを切り取っていない。</li><li>レース数が少ない（目安50レース未満）数字は、高配当が1回出ただけで大きく動くので、参考程度に。</li><li>数字は全レースの記録から毎日計算し直している。記録はCSVで<a href='/data/results_ledger.csv' download>ダウンロード</a>できる。</li><li>◎が取消・除外になったレースは、このページの表（1番人気との比較・見送り・レースの種類ごと）では数えていない。そのため、<a href='/results/'>成績</a>の数字と少し違うことがある。</li><li>予想のルールは成績を見て変えることがある。変更は<a href='/changelog/'>更新履歴</a>に残す。</li></ul></section>
+<section class='card'><h2>お願い</h2><p>予想は情報提供であり、的中や利益を保証しない。馬券はご自身の判断と責任で、無理のない金額で。20歳未満の方は馬券を購入できない。</p></section>""")
+    desc = (f"競馬全頭ログのAI予想を全{t['n']:,}レースの記録で検証。◎の3着内率{t['top3']}"
+            + (f"、同じレースの1番人気は{P(a['fav_top3'], a['n'])}" if a and a["n"] else "")
+            + f"。AIの評価だけの1位との比較、見送りにしたレース、苦手なレースの種類。累計回収率{t['roi']}。")
+    return page(f"AI予想の実力と限界｜◎と1番人気の比較・見送り・苦手なレース | {SITE_NAME}", body, "/limits/", desc=desc)
 
 
 SITE_CHANGES = [
@@ -3250,6 +3389,8 @@ def build() -> None:
         (BING_ONLY if day_hidden(d) else lastmod)[day_path(d)] = f"{d[:4]}-{d[4:6]}-{d[6:8]}"
     # トップ：今日（無ければ最新日）を中心に
     led = ledger()
+    RACE_CLASS.clear(); RACE_CLASS.update({p["race_id"]: race_class(p) for d in by_date for p in by_date[d]})
+    JROWS = jitsuryoku_rows(by_date)  # AI予想の実力と限界・重賞の成績・コラムの「このサイトについて」の数字
     t = totals(led)
     tn_ = totals([r for r in led if r["date"] >= RULE_FROM])
     main_d = today if today in by_date else (dates[0] if dates else None)
@@ -3392,7 +3533,7 @@ def build() -> None:
     if FURUSATO.get("items"):
         write("/furusato/", furusato_page())
     _meiba_mod = meiba_pages() if MEIBA.get("items") else {}
-    write("/limits/", limits_page(t, (VENUE_NAME.get(_wv[0], _wv[0]), roi_txt(_wv[1][0], _wv[1][1])) if _wv else None))
+    write("/limits/", limits_page(t, (VENUE_NAME.get(_wv[0], _wv[0]), roi_txt(_wv[1][0], _wv[1][1])) if _wv else None, JROWS))
     write("/changelog/", changelog_page())
     write("/contact/", page(f"お問い合わせ | {SITE_NAME}", f"<p class='crumb'><a href='/'>トップ</a> › お問い合わせ</p>" + CONTACT, "/contact/",
                             desc="競馬全頭ログへのお問い合わせフォーム。予想やデータについてのご意見、不具合の報告、広告掲載・取材のご相談。"))
@@ -3403,6 +3544,7 @@ def build() -> None:
     write("/privacy/", page(f"プライバシーポリシー | {SITE_NAME}", PRIVACY, "/privacy/", desc=f"{SITE_NAME}のプライバシーポリシー。アクセス解析・広告（Google AdSense）・アフィリエイト・お問い合わせ・全頭くんへの質問で扱う情報と、その使い方。Cookieの使い方と、アクセス解析やパーソナライズ広告を止める方法も載せている。"))
     today_iso = now.strftime("%Y-%m-%d")
     column.HORSE_NAMES = LINK_HORSES
+    column.SITE_RECORD = site_record_html(t, led, fmt_date(max(r["date"] for r in led)) if led else "")
     lastmod.update(column.build(write, page, jsonld, BASE_URL, SITE_NAME, STATS_FROM, today_iso))
     lastmod.update(weekly.build_page(by_date))
     if LEAGUE_URL:  # 「AI vs あなた」月間ランキング（一般公開までは noindex・ナビに載せない）
@@ -3494,7 +3636,7 @@ def build() -> None:
                     if any(c.get("series") == sid or c.get("series") in column.FEATURE_GROUP.get(sid, ()) for c in _cols))
     _data = "".join(f"- [{c['title']}]({BASE_URL}/column/{c['slug']}/)\n" for c in _cols if c.get("series") in ("g1kiroku", "year2026", "g1nen", "umadata"))
     _more = (f"\n## 調べもの\n\n- [競馬用語集]({BASE_URL}/glossary/)：馬券・レース・展開の言葉の意味\n- [競馬場ガイド]({BASE_URL}/venue/)：中央・地方の競馬場ごとのAI予想の成績と当日の傾向\n"
-             f"- [コース別のデータ]({BASE_URL}/course/)\n- [騎手別のデータ]({BASE_URL}/jockey/)\n- [AI予想の限界と注意点]({BASE_URL}/limits/)\n"
+             f"- [コース別のデータ]({BASE_URL}/course/)\n- [騎手別のデータ]({BASE_URL}/jockey/)\n- [AI予想の実力と限界]({BASE_URL}/limits/)：◎と1番人気の比較・見送りにしたレース・苦手なレースの種類\n"
              f"- [馬券の計算ツール]({BASE_URL}/keisan/)：点数計算・合成オッズ・期待値・AI予想の回収率シミュレーター・収支ノート・競馬の税金（一時所得）の目安\n"
              + (f"\n## 特集\n\n{_feat}" if _feat else "") + (f"\n## データ記事\n\n{_data}" if _data else ""))
     (OUT / "llms.txt").write_text(

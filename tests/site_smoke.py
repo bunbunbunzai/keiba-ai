@@ -188,6 +188,28 @@ def check_removed_sitemap(site: Path) -> list[str]:
     return out
 
 
+def check_own_numbers(site: Path) -> list[str]:
+    """このサイトにしか無い数字が出ている（2026-12-11〜）：AI予想の実力と限界に1番人気との比較・レースの種類ごとの表、
+    成績に重賞の成績、特集まとめ・過去の結果の「このサイトについて」にレース数と◎の3着内率。"""
+    out = []
+    s = read(site, "limits/index.html")
+    if "◎と1番人気を比べる" not in s or "1番人気の3着内率" not in s:
+        out.append("/limits/：◎と1番人気を比べる表が無い")
+    if "レースの種類ごと" not in s or "中央・芝" not in s:
+        out.append("/limits/：レースの種類ごとの表が無い")
+    if "80%前後" in s:
+        out.append("/limits/：手で書いた古い数字（80%前後）が残っている")
+    if "id='graded'" not in read(site, "results/index.html"):
+        out.append("/results/：重賞の成績（id='graded'）が無い")
+    cols = sorted(site.glob("column/*-kako-kekka/index.html"))[:3] + sorted(site.glob("column/*20[0-9][0-9]-guide/index.html"))[:3]
+    for f in cols:
+        t = f.read_text(encoding="utf-8")
+        if not re.search(r"このサイトについて</h2>.*?[0-9,]+レースを予想して、◎が3着以内に入った割合は[0-9.]+%", t, re.S):
+            out.append(f"/{f.parent.relative_to(site).as_posix()}/：「このサイトについて」にこのサイトの成績の数字が無い")
+            break
+    return out
+
+
 def check_sitemap_pages_are_indexable(site: Path) -> list[str]:
     """ふだんのサイトマップに載せたページは、検索に載せない設定になっていない（抜き取り）。"""
     locs = sitemap_locs(read(site, "sitemap.xml") or "<urlset/>")
@@ -663,7 +685,7 @@ def check_kekka_same_race(site: Path) -> list[str]:
 
 
 CHECKS = [check_footer_helpline, check_no_webfont, check_race_names, check_gensen_zero_day, check_noindex_sitemap,
-          check_google_scope, check_removed_sitemap, check_sitemap_pages_are_indexable, check_feed, check_build_stats, check_even_badge, check_strategy_baseline,
+          check_google_scope, check_removed_sitemap, check_own_numbers, check_sitemap_pages_are_indexable, check_feed, check_build_stats, check_even_badge, check_strategy_baseline,
           check_buy_guide_link, check_win5, check_kekka_pages, check_hub_order, check_top_rollover, check_no_bars,
           check_internal_links, check_keisan_tools, check_payout_table, check_cancelled_races, check_legacy_html,
           check_skip_rows, check_headline_numbers, check_local_pr, check_year_list_links,
