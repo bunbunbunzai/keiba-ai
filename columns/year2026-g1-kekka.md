@@ -3,7 +3,7 @@ title: 2026年のJRA G1 全レース結果一覧｜勝ち馬・人気・騎手�
 description: 2026年のJRAのG1全24レースの結果を、勝ち馬・2着・3着・人気・騎手・単勝と3連単の配当で一覧にした。12月6日までに20レースが終わり、1番人気の勝ちは11レース。
 lead: 2026年のJRAのG1は、12月6日までに20レースが終わった。1番人気の勝ちは11レース。G1を2勝以上したのはクロワデュノール（2勝）、ロブチェン（2勝）。3連単の最高配当はスプリンターズステークスの46万2,120円。
 date: 2026-11-20
-updated: 2026-12-06
+updated: 2026-12-11
 draft: false
 order: 1
 series: year2026
@@ -64,6 +64,8 @@ hero: g-turf-winter
 
 ## あわせて読みたい
 
+- [2026年の重賞（G1・G2・G3）の全結果](/column/year2026-juusho-kekka/)
+- 過去の年のG1：[2025年](/column/year2025-g1-kekka/)・[2024年](/column/year2024-g1-kekka/)・[2023年](/column/year2023-g1-kekka/)
 - [重賞の高配当ランキング](/column/year2026-kouhaitou/)
 - [重賞の騎手ランキング](/column/year2026-kishu/)
 - [重賞の1番人気の成績](/column/year2026-ninki/)

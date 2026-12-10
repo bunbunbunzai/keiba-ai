@@ -1046,7 +1046,9 @@ def publish_when(d: str, slug: str = "") -> str:
     ほかは金・土の10:38の回（明日と明後日の分）から。だから土曜のレースは金曜、日曜・月曜（祝日）のレースは2日前の昼から前日の夜までに出る。"""
     prev = _dt(d) - timedelta(days=1)
     first, tm = _pred_first(d, _waku_kind(slug, d) if slug else "")
-    if first.date() >= prev.date():
+    if first.date() > prev.date():  # レースの日になっても予想がまだ（_pred_first が今日の昼にした）：冒頭の箱と同じく今日の昼
+        return f"{day_jp(first.strftime('%Y%m%d'))}の{tm}に公開予定"
+    if first.date() == prev.date():
         return f"{day_jp(prev.strftime('%Y%m%d'))}の昼〜夜に公開予定"
     return f"{day_jp(first.strftime('%Y%m%d'))}の{tm}〜{day_jp(prev.strftime('%Y%m%d'))}の夜に公開予定"
 

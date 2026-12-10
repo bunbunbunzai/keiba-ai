@@ -106,6 +106,18 @@ def test_thursday_passed_falls_back_to_today():
         assert W.publish_when("20261206", "champions-cup") == "12月5日（土）の昼〜夜に公開予定"
 
 
+def test_race_day_without_prediction_says_today():
+    # レースの日になっても予想がまだのとき（前の晩の回が失敗したなど）：冒頭の箱は「今日の昼から」なのに、
+    # 文は前の日の「昼〜夜に公開予定」のままだった（12/24〜29の日付で組み立てて見つけた。2026-12-11）
+    with at("20261227"):
+        assert W._hub_days("arima-kinen", "20261227", True)["AI予想"] == ("20261227", "昼から")
+        assert W.publish_when("20261227", "arima-kinen") == "12月27日（日）の昼に公開予定"
+    with at("20261226"):
+        assert W.publish_when("20261226", "hopeful-stakes") == "12月26日（土）の昼に公開予定"
+    with at("20261226"):  # 前の日（日曜のレース）はこれまでどおり
+        assert W.publish_when("20261227", "arima-kinen") == "12月26日（土）の昼〜夜に公開予定"
+
+
 def test_without_slug_is_as_before():
     with at("20261201"):
         assert W.publish_when("20261206") == "12月4日（金）の昼〜12月5日（土）の夜に公開予定"

@@ -577,11 +577,38 @@ def check_year_list_links(site: Path) -> list[str]:
     return out
 
 
+def check_new_lists(site: Path) -> list[str]:
+    """year-lists：いちばん新しい年の「G1 全レース結果一覧」（検索からの入口で1位のページ）は Google に載せたままで、
+    同じ年の重賞の全結果の一覧へリンクしている。年の一覧（重賞の全結果・終わった年のG1）は、Google に載せない設定とサイトマップがそろっている
+    （載せないならサイトマップに無い、載せるならある。どちらにするかは scraper/year_cols.py の GOOGLE_OFF）。2026-12-08〜。"""
+    pages = sorted(site.glob("column/year[0-9][0-9][0-9][0-9]-g1-kekka/index.html"))
+    if not pages:  # 記事を下げたときは、この点検の対象から外れるだけ（公開を止めない）
+        return []
+    out = []
+    locs = set(sitemap_locs(read(site, "sitemap.xml") or "<urlset/>"))
+    y = max(int(f.parent.name[4:8]) for f in pages)
+    cur = site / "column" / f"year{y}-g1-kekka" / "index.html"
+    s = cur.read_text(encoding="utf-8")
+    if GOOGLE_NOINDEX in s[:3000] or f"{BASE}/column/year{y}-g1-kekka/" not in locs:
+        out.append(f"/column/year{y}-g1-kekka/：検索からの入口のページが、Google に載せない設定になっているか、サイトマップに無い")
+    if f"/column/year{y}-juusho-kekka/" not in s:
+        out.append(f"/column/year{y}-g1-kekka/：同じ年の重賞の全結果の一覧へのリンクが無い")
+    for f in pages + sorted(site.glob("column/year[0-9][0-9][0-9][0-9]-juusho-kekka/index.html")):
+        if f == cur:
+            continue
+        rel = f"/column/{f.parent.name}/"
+        hidden = GOOGLE_NOINDEX in f.read_text(encoding="utf-8")[:3000]
+        if hidden == (BASE + rel in locs):
+            out.append(f"{rel}：Google に載せない設定とサイトマップがそろっていない（{'載せない設定なのにサイトマップにある' if hidden else '載せる設定なのにサイトマップに無い'}）")
+    return out
+
+
 CHECKS = [check_footer_helpline, check_no_webfont, check_race_names, check_gensen_zero_day, check_noindex_sitemap,
           check_sitemap_pages_are_indexable, check_feed, check_build_stats, check_even_badge, check_strategy_baseline,
           check_buy_guide_link, check_win5, check_kekka_pages, check_hub_order, check_top_rollover, check_no_bars,
           check_internal_links, check_keisan_tools, check_payout_table, check_cancelled_races, check_legacy_html,
-          check_skip_rows, check_headline_numbers, check_local_pr, check_year_list_links]
+          check_skip_rows, check_headline_numbers, check_local_pr, check_year_list_links,
+          check_new_lists]
 
 
 def main() -> int:
