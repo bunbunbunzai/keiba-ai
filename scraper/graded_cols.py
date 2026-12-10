@@ -1,7 +1,8 @@
 """重賞の「過去20年データ記事」を自動で作る（集計だけで作り、AIは呼ばない）。
 
 元データは graded_hist.py が集めた data/graded_hist/<年>.json（JRA公式の全着順・払戻）。
-今日から --days 日以内に行われる JRA のG1（J・G1を含む）について、レースごとに4本の記事を columns/ に書く（2026-11-20からG1だけ。G2・G3は --slug で指定したときだけ）：
+今日から --days 日以内に行われる JRA の重賞について、columns/ に記事を書く。今年と来年の重賞の一覧から拾うので、1月のレースも12月のうちに書ける。
+G1（J・G1を含む）はレースごとに下の4〜5本。G2・G3は「過去の結果」の1本だけ（2026-11-20〜12-07 はG1だけだった。--slug で指定したときは全部）：
 
   <slug>-kako-kekka.md    過去20年の結果一覧（勝ち馬・2〜3着・配当・共通点）
   <slug>-ninki-waku.md    人気・枠順・脚質の傾向
@@ -13,6 +14,7 @@
 
   python graded_cols.py --days 16
   python graded_cols.py --slug fukushima-kinen --force
+  python graded_cols.py --days 35 --today 20261220 --dry   # 日付を決めて、書く記事だけを見る
 """
 from __future__ import annotations
 
