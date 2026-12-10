@@ -695,6 +695,9 @@ def check_kaime_rule(site: Path) -> list[str]:
     for rel in ("about/index.html", "glossary/index.html"):
         if "ワイド◎-〇" not in text_of(read(site, rel)):
             out.append(f"{rel}：今の買い目（ワイド◎-〇）の説明が無い")
+    g = re.search(r'<section class="card gensen-box" id="gensen">(.*?)</section>', read(site, "results/index.html"), re.S)
+    if g and "数え直" not in text_of(g.group(1)):
+        out.append("results/：厳選の成績を買い目の切り替えで数え直したことが書かれていない（厳選自体は11月11日から）")
     for rel in ("about/index.html", "results/index.html", "strategy/index.html", "index.html", "llms.txt"):
         t = re.sub(r"\s+", " ", text_of(read(site, rel)))
         for sent in re.split(r"[。\n]", t):

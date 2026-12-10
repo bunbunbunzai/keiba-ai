@@ -1476,9 +1476,14 @@ def plain_line(p: dict) -> str:
     for b in bets:
         if b["type"] not in kinds:
             kinds.append(b["type"])
-    bt = "・".join(kinds) + f"で{len(bets)}点" if bets else "買い目なし"
+    if bets:
+        bt = "買い目は" + "・".join(kinds) + f"で{len(bets)}点（各100円）"
+    elif p.get("bet_note") == strategy._BT.SPLIT_NOTE:
+        bt = "買い目は出していない（AIと人気の見立てが割れたため）"
+    else:
+        bt = "買い目は出していない"
     return (f"<p class='plain'>一言でいうと：本命は<b>◎{hon} {esc(horse_name(p, hon))}</b>" + (f"、相手は{esc(rest)}" if rest else "")
-            + f"。買い目は{esc(bt)}（各100円）。自信度{esc(p.get('confidence'))}。</p>")
+            + f"。{esc(bt)}。自信度{esc(p.get('confidence'))}。</p>")
 
 
 def race_item(date: str, p: dict) -> str:
@@ -2142,7 +2147,7 @@ def results_page(rows: list[dict], venue_of_race: dict) -> str:
 <div class="period" data-p="now"><h2 class="ph">今のルール（{rule_label()}）</h2>{_period_html(now_rows, venue_of_race, False)}</div>
 <div class="period" data-p="all"><h2 class="ph">全期間</h2>{_period_html(rows, venue_of_race, True)}</div>
 {graded_section(rows)}
-<section class="card gensen-box" id="gensen"><h2>厳選レース（自信度A）</h2><p>◎の{term('adjpct', '補正勝率')}が50%以上のレースを「厳選」とし、{int(GENSEN_FROM[4:6])}月{int(GENSEN_FROM[6:8])}日から成績を別に出している。買い目は他のレースと同じワイド◎-〇の1点。全体の1割ほどのレースに絞った場合の成績が分かる。</p>
+<section class="card gensen-box" id="gensen"><h2>厳選レース（自信度A）</h2><p>◎の{term('adjpct', '補正勝率')}が50%以上のレースを「厳選」とし、{int(HONMEI_FROM[4:6])}月{int(HONMEI_FROM[6:8])}日から成績を別に出している（買い目をワイド◎-〇に変えた{int(GENSEN_FROM[4:6])}月{int(GENSEN_FROM[6:8])}日から数え直した）。買い目は他のレースと同じワイド◎-〇の1点。全体の1割ほどのレースに絞った場合の成績が分かる。</p>
 {gensen_table()}{gensen_chart()}<p class="meta">{esc(gensen_line())}</p></section>
 <p class="meta">買い方を変えた場合の回収率は<a href="/strategy/">買い方別</a>、成績に数えない実験は<a href="/ippen/">実験中の狙い馬</a>、コースごとの成績と傾向は<a href="/course/">コース別</a>、騎手ごとは<a href="/jockey/">騎手別</a>、重賞は<a href="/graded/">重賞一覧</a>へ。</p>
 <p class="meta">毎日の自動予想を始めた2026年10月26日以降のレースが対象。買い目を出さなかった「見送り」のレースは含まない。全予想の記録（CSV）は<a href="/data/results_ledger.csv" download>ダウンロード</a>でき、<a href="{REPO}/blob/main/results_ledger.csv">GitHub</a>でも公開している。</p>"""
