@@ -437,7 +437,8 @@ def sim_faq(span: str, n: int, rule_md: str) -> list[tuple[str, str]]:
     return [
         ("どんなデータで計算している？", f"このサイトが公開してきたAI予想（{span}・{n:,}レース）と、確定した結果・払戻金。"
                                     "予想は発走の20分前までに決めたもので、結果を見てから書き換えたものは無い。"),
-        ("「今のルール」とは？", f"◎を、AIの評価とオッズを合わせた「補正勝率」で決め、買い目を◎の単勝か複勝の1点にした{rule_md}からの期間。それより前は◎の決め方が違う。"),
+        ("「今のルール」とは？", f"◎を、AIの評価とオッズを合わせた「補正勝率」で決めるようにした{rule_md}からの期間。それより前は◎の決め方が違う。"
+                              "サイトの買い目は12月12日からワイド◎-〇の1点に変えたが、このシミュレーターは◎の単勝・複勝で計算するので影響しない。"),
         ("オッズはいつのもの？", "予想に使った単勝オッズで、最終オッズとは違う。オッズでしぼる条件も、このオッズで判定している。"),
         ("過去の回収率が高い条件を買えば勝てる？", "そうとは限らない。条件を細かくしぼるほどレース数が減り、たまたまの大当たりで回収率が高く見えやすい。"
                                           "「払戻の大きい3件を除いた回収率」とレース数も、あわせて見てほしい。"),
@@ -649,7 +650,7 @@ def build_pages(B, by_date: dict) -> dict[str, str]:
     src = f"/keisan/sim.json?v={hashlib.md5(js.encode('utf-8')).hexdigest()[:8]}"
     span = f"{data['from'][:4]}年{_md(data['from'])}〜{_md(data['to'])}" if data.get("from") else ""
     bands = odds_band_stats(by_date, since)
-    tbl = sim_table(data.get("rows") or [], B.RULE_FROM)
+    tbl = sim_table(data.get("rows") or [], B.HONMEI_FROM)
     ex = ichiji(2000000, 500000)
     examples = {
         TENSU: f"例：3連単ボックス5頭＝{sitekit.box_points('3連単', 5)}点",
@@ -663,7 +664,7 @@ def build_pages(B, by_date: dict) -> dict[str, str]:
     B.write(TENSU, tensu_page(B))
     B.write(ODDS, odds_page(B))
     B.write(EV, ev_page(B, bands, span))
-    B.write(SIM, sim_page(B, data, src, span, B.RULE_FROM))
+    B.write(SIM, sim_page(B, data, src, span, B.HONMEI_FROM))
     B.write(SHUSHI, shushi_page(B))
     B.write(ZEIKIN, zeikin_page(B))
     data_day = f"{data['to'][:4]}-{data['to'][4:6]}-{data['to'][6:8]}" if data.get("to") else UPDATED

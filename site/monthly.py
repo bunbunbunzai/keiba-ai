@@ -97,7 +97,7 @@ def build_pages(B, by_date: dict, led: list[dict], venue_of_race: dict, today: s
             ta = B.totals([r for r in nrows if r["confidence"] == "A"])
             rr = (f"<tr><td>今のルールの全レース</td><td>{tn['n']}</td><td>{tn['roi']}</td><td>{tn['hit']}</td><td>{tn['top3']}</td></tr>"
                   f"<tr><td>うち厳選レース（自信度A）</td><td>{ta['n']}</td><td>{ta['roi'] if ta['n'] else '―'}</td><td>{ta['hit']}</td><td>{ta['top3']}</td></tr>")
-            rule_html = (f"<section class='card gensen-box'><h2>今のルールと厳選レース</h2><p>{esc(B.rule_label())}のレース（◎は補正勝率、買い目は◎の単勝か複勝1点）。"
+            rule_html = (f"<section class='card gensen-box'><h2>今のルールと厳選レース</h2><p>{esc(B.rule_label())}のレース（◎は補正勝率、買い目はワイド◎-〇の1点。AIと人気の見立てが割れたレースは買わない）。"
                          f"厳選レースは◎の補正勝率が50%以上のレース。</p><div class='scroll'><table><thead><tr><th>区分</th><th>レース</th><th>回収率</th><th>的中率</th><th>◎の3着内率</th></tr></thead>"
                          f"<tbody>{rr}</tbody></table></div><p class='meta'>累計は<a href='/results/#gensen'>成績ページ</a>へ。</p></section>")
         top_html = ""
