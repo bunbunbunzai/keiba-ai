@@ -1,6 +1,6 @@
 {
  "date": "20261210",
- "updated": "2026-12-10 16:48",
+ "updated": "2026-12-10 16:51",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -1509,6 +1509,20 @@
    "venue": "船橋",
    "race_no": 8,
    "post_time": "18:25",
+   "number": 6,
+   "name": "ジェットスピード",
+   "types": [
+    "aitop"
+   ],
+   "odds": 5.9,
+   "popularity": 2
+  },
+  {
+   "race_id": "202612101914090408",
+   "results_key": "202612101914090408",
+   "venue": "船橋",
+   "race_no": 8,
+   "post_time": "18:25",
    "number": 7,
    "name": "ゾディアックレーヴ",
    "types": [
@@ -1609,6 +1623,20 @@
    "popularity": 11
   },
   {
+   "race_id": "202612101914090409",
+   "results_key": "202612101914090409",
+   "venue": "船橋",
+   "race_no": 9,
+   "post_time": "18:55",
+   "number": 7,
+   "name": "フルールマジック",
+   "types": [
+    "aitop"
+   ],
+   "odds": 11.9,
+   "popularity": 6
+  },
+  {
    "race_id": "202612102433180410",
    "results_key": "202612102433180410",
    "venue": "名古屋",
@@ -1649,6 +1677,20 @@
    },
    "odds": 4.6,
    "popularity": 3
+  },
+  {
+   "race_id": "202612102433180410",
+   "results_key": "202612102433180410",
+   "venue": "名古屋",
+   "race_no": 10,
+   "post_time": "19:25",
+   "number": 9,
+   "name": "エイシンガウディ",
+   "types": [
+    "aitop"
+   ],
+   "odds": 4.4,
+   "popularity": 2
   },
   {
    "race_id": "202612102433180410",
@@ -1920,18 +1962,18 @@
    "popularity": 2
   },
   {
-   "race_id": "202612102433180412",
-   "results_key": "202612102433180412",
-   "venue": "名古屋",
-   "race_no": 12,
-   "post_time": "20:35",
-   "number": 8,
-   "name": "ナガノキングダイヤ",
+   "race_id": "202612101914090411",
+   "results_key": "202612101914090411",
+   "venue": "船橋",
+   "race_no": 11,
+   "post_time": "20:15",
+   "number": 11,
+   "name": "ピーチピーチ",
    "types": [
     "aitop"
    ],
-   "odds": 2.6,
-   "popularity": 1
+   "odds": 6.7,
+   "popularity": 3
   },
   {
    "race_id": "202612101914090412",
