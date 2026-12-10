@@ -565,11 +565,23 @@ def check_local_pr(site: Path) -> list[str]:
     return out
 
 
+def check_year_list_links(site: Path) -> list[str]:
+    """年のG1一覧：このサイトが予想したレースの行に、答え合わせへのリンク（クリックを数える印つき）があり、リンク先のページがある。"""
+    out = []
+    for f in sorted((site / "column").glob("year*-g1-kekka/index.html")):
+        t = f.read_text(encoding="utf-8")
+        links = re.findall(r"<a class='ailink' href='([^']+)' data-ns='yearlist' data-ns-to='(race|hub)'", t)
+        if f.parent.name == "year2026-g1-kekka" and not links:
+            out.append(f"year-list：{f.parent.name} に、AI予想の答え合わせ・特集へのリンクが1つも無い")
+        out += [f"year-list：{f.parent.name} のリンク先 {h} のページが無い" for h, _ in links if not page_file(site, BASE + h).exists()]
+    return out
+
+
 CHECKS = [check_footer_helpline, check_no_webfont, check_race_names, check_gensen_zero_day, check_noindex_sitemap,
           check_sitemap_pages_are_indexable, check_feed, check_build_stats, check_even_badge, check_strategy_baseline,
           check_buy_guide_link, check_win5, check_kekka_pages, check_hub_order, check_top_rollover, check_no_bars,
           check_internal_links, check_keisan_tools, check_payout_table, check_cancelled_races, check_legacy_html,
-          check_skip_rows, check_headline_numbers, check_local_pr]
+          check_skip_rows, check_headline_numbers, check_local_pr, check_year_list_links]
 
 
 def main() -> int:

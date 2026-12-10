@@ -803,6 +803,8 @@ def build(write, page, jsonld, base_url: str, site_name: str, stats_from: str, t
             body_md = kekka_after(body_md, str(c["year"]))
         body_html = add_toc(render(subst(body_md, v), tables), after=1 if kekka else 0)
         body_html = link_horses(body_html, HORSE_NAMES, lambda nm: f"/horse/{_B.extra.short_id(nm)}/")
+        if (ym := re.fullmatch(r"year(\d{4})-g1-kekka", c["slug"])):  # 年のG1一覧：レースごとに、AI予想の答え合わせ・特集への入口
+            body_html = weekly.year_ai_links(body_html, ym.group(1))
         if c.get("_kekka"):  # レースが終わったら、今年の着順と払戻を冒頭に（検索で探されるのは「結果・配当」）
             body_html = weekly.result_box(c["race"], str(c["year"]), full=True) + body_html
         auto_c = c.get("auto") == "true"

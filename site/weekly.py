@@ -663,13 +663,64 @@ def result_box(slug: str, year: str, full: bool = False) -> str:
     if hl:
         sc = B.scored(p)
         bet = ("買い目は的中（払戻" + f"{sc['return']:,}" + "円）。") if sc and sc.get("return") else ("買い目は不的中。" if sc else "")
-        ai = f"<p>このサイトの{esc(hl)}。{esc(bet)}<a href='{B.race_path(d, p)}'>AI予想の答え合わせ（全頭の評価点と着順）を見る</a></p>"
+        ai = f"<p>このサイトの{esc(hl)}。{esc(bet)}<a href='{B.race_path(d, p)}' data-ns='resbox' data-ns-to='race'>AI予想の答え合わせ（全頭の評価点と着順）を見る</a></p>"
     return (f"<section class='card' id='result'><h2>{esc(res['name'])}{year}の結果</h2>"
             f"<p>{esc(day_jp(d))}に{esc(res['venue'])}競馬場の{esc(res['course'])}で行われ、{esc(who(rows[0]))}が勝った。"
             f"2着は{esc(who(rows[1]))}、3着は{esc(who(rows[2]))}。</p>"
             "<div class='scroll'><table class='ent nfix'><thead><tr><th>着順</th><th>馬番</th><th>馬名</th><th>人気</th><th>騎手</th></tr></thead>"
             f"<tbody>{trs}</tbody></table></div>" + (f"<p>払戻（100円あたり）：{esc(pays)}。</p>" if pays else "") + ai
             + "<p class='meta'>出典：JRAのレース結果。</p></section>")
+
+
+def _g1_slug(d: str, cell: str) -> str:
+    """その日のJRAのG1（障害のJ・G1を含む）のレースの記号。同じ日に2つあるときは、表のレース名で選ぶ。無ければ空。"""
+    y = int(d[:4])
+    c = [(s, r) for s, ys in _K.items() for r in [ys.get(y)] if r and r.get("date") == d
+         and str(r.get("grade") or "").replace("・", "").replace("J", "").strip().upper() == "G1"]
+    if len(c) > 1:
+        nm = cell.replace(" ", "").replace("　", "")
+        c = [(s, r) for s, r in c if nm in ((r.get("name") or "").replace(" ", ""), (r.get("abbr") or "").replace(" ", ""))] or c[:0]
+    return c[0][0] if len(c) == 1 else ""
+
+
+def year_ai_links(body_html: str, year: str) -> str:
+    """「〇年のG1 全レース結果一覧」の表に、同じレースの入口を足す（2026-12-11）。
+    この一覧は検索・AIからの入口でいちばん人が来るのに、置いていた案内は「今日のAI予想」で、結果を調べに来た人の用件と合っていなかった
+    （11/26〜12/10 で 88人・入口のクリック3回）。終わったレースには「AIの◎は〇着・答え合わせ」、これからのレースには特集かAI予想へのリンクを、
+    レース名の欄に出す。このサイトが予想していないレース（公開前の分）には何も足さない。"""
+    if _B is None or not year.isdigit():
+        return body_html
+    B, esc = _B, _B.esc
+
+    def done(m):
+        d = f"{year}{int(m.group(2)):02d}{int(m.group(3)):02d}"
+        slug = _g1_slug(d, m.group(5))
+        res = _result_of(slug, year) if slug else None
+        hl = _hon_line(res) if res and res["date"] == d else ""
+        if not hl:
+            return m.group(0)
+        return (f"{m.group(1)}{m.group(4)}{m.group(5)}<br><a class='ailink' href='{B.race_path(d, res['p'])}' data-ns='yearlist' data-ns-to='race'>"
+                f"{esc(hl.split('（')[0])}｜答え合わせ</a></td>")
+
+    def coming(m):
+        d = f"{year}{int(m.group(2)):02d}{int(m.group(3)):02d}"
+        slug = _g1_slug(d, m.group(5))
+        if not slug or d < TODAY:
+            return m.group(0)
+        t = target(slug)
+        if t and t[0] == "pred" and t[1] == d:
+            href, txt, to = B.race_path(d, t[2]), "AI予想を公開中", "race"
+        elif _hub_col(slug, year):
+            href, txt, to = f"/column/{_hub_col(slug, year)}/", f"特集を見る（AI予想は{int(d[4:6])}/{int(d[6:8])}の前日までに公開）", "hub"
+        else:
+            return m.group(0)
+        return (f"{m.group(1)}{m.group(4)}{m.group(5)}<br><a class='ailink' href='{href}' data-ns='yearlist' data-ns-to='{to}'>{esc(txt)}</a></td>")
+
+    out = re.sub(r"(<tr>\s*<td[^>]*>(\d{1,2})/(\d{1,2})</td>\s*)(<td[^>]*>)([^<]+)</td>", done, body_html)
+    out = re.sub(r"(<tr>\s*<td[^>]*>(\d{1,2})月(\d{1,2})日[^<]*</td>\s*)(<td[^>]*>)([^<]+)</td>", coming, out)
+    if out != body_html and "class='ailink'" in out:
+        out = out.replace("</h2>", "</h2><p class='meta'>レース名の下のリンクから、このサイトのAIがそのレースをどう予想したか（◎の着順と全頭の評価）を見られる。</p>", 1)
+    return out
 
 
 def _pred_since(p: dict, d: str) -> str:
@@ -1334,6 +1385,7 @@ def build_page(by_date: dict) -> dict[str, str]:
 
 
 CSS = """
+.ailink{font-size:12px;font-weight:700;white-space:nowrap}
 .hubremind{margin:8px 0 0;font-size:13px;line-height:1.6;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}.hubremind span{color:var(--mut);width:100%}
 .hubremind a{display:inline-block;border:1px solid var(--acc);border-radius:999px;padding:6px 12px;text-decoration:none;color:var(--acc);background:var(--panel);font-weight:700}
 .nmid{margin:18px 0}.nmid a{white-space:nowrap}
