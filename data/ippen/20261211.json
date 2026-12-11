@@ -1,6 +1,6 @@
 {
  "date": "20261211",
- "updated": "2026-12-11 12:51",
+ "updated": "2026-12-11 13:02",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -417,7 +417,8 @@
    "number": 5,
    "name": "フェルアフリーゼ",
    "types": [
-    "layoff"
+    "layoff",
+    "letdown"
    ],
    "gap_days": 112,
    "last": {
@@ -426,8 +427,8 @@
     "field": 11,
     "popularity": 1
    },
-   "odds": null,
-   "popularity": null
+   "odds": 16.0,
+   "popularity": 5
   },
   {
    "race_id": "202612112433180505",
@@ -447,8 +448,8 @@
     "field": 12,
     "popularity": 8
    },
-   "odds": null,
-   "popularity": null
+   "odds": 32.1,
+   "popularity": 8
   },
   {
    "race_id": "202612112218160201",
