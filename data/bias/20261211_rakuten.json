@@ -1,6 +1,6 @@
 {
  "date": "20261211",
- "updated": "2026-12-11 13:55",
+ "updated": "2026-12-11 14:03",
  "bias": {
   "名古屋ダ": {
    "judgement": "先行有利",
@@ -16,7 +16,7 @@
    "horses": 6
   },
   "園田ダ": {
-   "judgement": "先行有利",
+   "judgement": "先行有利・外",
    "confidence": "強",
    "races": [
     1,
@@ -24,12 +24,13 @@
     3,
     4,
     5,
-    6
+    6,
+    7
    ],
-   "front_share": 0.92,
-   "inner_share": 0.17,
-   "outer_share": 0.42,
-   "horses": 12
+   "front_share": 0.93,
+   "inner_share": 0.14,
+   "outer_share": 0.5,
+   "horses": 14
   }
  }
 }
