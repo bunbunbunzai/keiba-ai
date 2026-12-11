@@ -1,6 +1,6 @@
 {
  "date": "20261211",
- "updated": "2026-12-11 15:28",
+ "updated": "2026-12-11 16:20",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -925,7 +925,7 @@
     "field": 12,
     "popularity": 12
    },
-   "odds": 15.1,
+   "odds": 13.8,
    "popularity": 3
   },
   {
@@ -946,8 +946,8 @@
     "field": 13,
     "popularity": 7
    },
-   "odds": 25.4,
-   "popularity": 7
+   "odds": 20.4,
+   "popularity": 5
   },
   {
    "race_id": "202612112218160205",
@@ -967,8 +967,8 @@
     "field": 12,
     "popularity": 7
    },
-   "odds": null,
-   "popularity": null
+   "odds": 3.4,
+   "popularity": 2
   },
   {
    "race_id": "202612111914090506",
@@ -988,8 +988,29 @@
     "field": 10,
     "popularity": 8
    },
-   "odds": null,
-   "popularity": null
+   "odds": 131.9,
+   "popularity": 12
+  },
+  {
+   "race_id": "202612111914090506",
+   "results_key": "202612111914090506",
+   "venue": "船橋",
+   "race_no": 6,
+   "post_time": "17:20",
+   "number": 4,
+   "name": "プラウドパーク",
+   "types": [
+    "letdown"
+   ],
+   "gap_days": 35,
+   "last": {
+    "date": "2026-11-06",
+    "finish": 7,
+    "field": 12,
+    "popularity": 1
+   },
+   "odds": 9.6,
+   "popularity": 4
   },
   {
    "race_id": "202612111914090506",
@@ -1009,8 +1030,29 @@
     "field": 12,
     "popularity": 3
    },
-   "odds": null,
-   "popularity": null
+   "odds": 6.4,
+   "popularity": 3
+  },
+  {
+   "race_id": "202612112218160206",
+   "results_key": "202612112218160206",
+   "venue": "金沢",
+   "race_no": 6,
+   "post_time": "17:40",
+   "number": 3,
+   "name": "ファイヤーナイフ",
+   "types": [
+    "letdown"
+   ],
+   "gap_days": 31,
+   "last": {
+    "date": "2026-11-10",
+    "finish": 10,
+    "field": 10,
+    "popularity": 1
+   },
+   "odds": 50.1,
+   "popularity": 8
   },
   {
    "race_id": "202612112218160206",
@@ -1021,7 +1063,8 @@
    "number": 7,
    "name": "メイショウピュルテ",
    "types": [
-    "rebound"
+    "rebound",
+    "letdown"
    ],
    "gap_days": 28,
    "last": {
@@ -1030,8 +1073,8 @@
     "field": 9,
     "popularity": 3
    },
-   "odds": null,
-   "popularity": null
+   "odds": 8.3,
+   "popularity": 4
   },
   {
    "race_id": "202612111914090507",
@@ -1051,8 +1094,8 @@
     "field": 10,
     "popularity": 4
    },
-   "odds": null,
-   "popularity": null
+   "odds": 30.4,
+   "popularity": 7
   },
   {
    "race_id": "202612112433180511",
@@ -1072,8 +1115,29 @@
     "field": 12,
     "popularity": 11
    },
-   "odds": null,
-   "popularity": null
+   "odds": 68.2,
+   "popularity": 11
+  },
+  {
+   "race_id": "202612112433180511",
+   "results_key": "202612112433180511",
+   "venue": "名古屋",
+   "race_no": 11,
+   "post_time": "18:05",
+   "number": 11,
+   "name": "ピコレーヴ",
+   "types": [
+    "letdown"
+   ],
+   "gap_days": 14,
+   "last": {
+    "date": "2026-11-27",
+    "finish": 7,
+    "field": 12,
+    "popularity": 1
+   },
+   "odds": 6.4,
+   "popularity": 4
   },
   {
    "race_id": "202612112218160207",
@@ -1093,8 +1157,8 @@
     "field": 7,
     "popularity": 5
    },
-   "odds": null,
-   "popularity": null
+   "odds": 12.6,
+   "popularity": 3
   },
   {
    "race_id": "202612112218160207",
@@ -1114,8 +1178,29 @@
     "field": 9,
     "popularity": 6
    },
-   "odds": null,
-   "popularity": null
+   "odds": 30.0,
+   "popularity": 6
+  },
+  {
+   "race_id": "202612112218160207",
+   "results_key": "202612112218160207",
+   "venue": "金沢",
+   "race_no": 7,
+   "post_time": "18:15",
+   "number": 7,
+   "name": "カシスピーチ",
+   "types": [
+    "letdown"
+   ],
+   "gap_days": 15,
+   "last": {
+    "date": "2026-11-26",
+    "finish": 6,
+    "field": 7,
+    "popularity": 1
+   },
+   "odds": 48.0,
+   "popularity": 7
   },
   {
    "race_id": "202612111914090508",
@@ -1135,8 +1220,8 @@
     "field": 12,
     "popularity": 6
    },
-   "odds": null,
-   "popularity": null
+   "odds": 2.1,
+   "popularity": 1
   },
   {
    "race_id": "202612111914090508",
@@ -1156,8 +1241,8 @@
     "field": 10,
     "popularity": 4
    },
-   "odds": null,
-   "popularity": null
+   "odds": 8.2,
+   "popularity": 4
   },
   {
    "race_id": "202612112433180512",
@@ -1177,8 +1262,8 @@
     "field": 12,
     "popularity": 8
    },
-   "odds": null,
-   "popularity": null
+   "odds": 8.7,
+   "popularity": 6
   },
   {
    "race_id": "202612112218160208",
@@ -1198,8 +1283,8 @@
     "field": 9,
     "popularity": 5
    },
-   "odds": null,
-   "popularity": null
+   "odds": 20.2,
+   "popularity": 4
   },
   {
    "race_id": "202612111914090509",
@@ -1219,8 +1304,8 @@
     "field": 14,
     "popularity": 13
    },
-   "odds": null,
-   "popularity": null
+   "odds": 38.0,
+   "popularity": 10
   },
   {
    "race_id": "202612111914090509",
@@ -1240,8 +1325,8 @@
     "field": 18,
     "popularity": 16
    },
-   "odds": null,
-   "popularity": null
+   "odds": 19.6,
+   "popularity": 7
   },
   {
    "race_id": "202612111914090509",
@@ -1261,8 +1346,8 @@
     "field": 8,
     "popularity": 2
    },
-   "odds": null,
-   "popularity": null
+   "odds": 10.9,
+   "popularity": 4
   },
   {
    "race_id": "202612111914090509",
@@ -1282,8 +1367,8 @@
     "field": 14,
     "popularity": 4
    },
-   "odds": null,
-   "popularity": null
+   "odds": 3.0,
+   "popularity": 1
   },
   {
    "race_id": "202612112218160209",
@@ -1303,8 +1388,8 @@
     "field": 9,
     "popularity": 5
    },
-   "odds": null,
-   "popularity": null
+   "odds": 6.0,
+   "popularity": 4
   },
   {
    "race_id": "202612112218160209",
@@ -1324,8 +1409,8 @@
     "field": 10,
     "popularity": 5
    },
-   "odds": null,
-   "popularity": null
+   "odds": 21.0,
+   "popularity": 7
   },
   {
    "race_id": "202612112218160209",
@@ -1345,8 +1430,8 @@
     "field": 10,
     "popularity": 4
    },
-   "odds": null,
-   "popularity": null
+   "odds": 15.7,
+   "popularity": 6
   },
   {
    "race_id": "202612112218160209",
@@ -1357,7 +1442,8 @@
    "number": 6,
    "name": "エルオレンス",
    "types": [
-    "rebound"
+    "rebound",
+    "letdown"
    ],
    "gap_days": 45,
    "last": {
@@ -1366,8 +1452,8 @@
     "field": 9,
     "popularity": 2
    },
-   "odds": null,
-   "popularity": null
+   "odds": 26.2,
+   "popularity": 10
   },
   {
    "race_id": "202612111914090510",
@@ -1387,8 +1473,8 @@
     "field": 12,
     "popularity": 8
    },
-   "odds": null,
-   "popularity": null
+   "odds": 6.3,
+   "popularity": 2
   },
   {
    "race_id": "202612111914090510",
@@ -1408,8 +1494,8 @@
     "field": 13,
     "popularity": 2
    },
-   "odds": null,
-   "popularity": null
+   "odds": 9.1,
+   "popularity": 4
   },
   {
    "race_id": "202612111914090510",
@@ -1429,8 +1515,8 @@
     "field": 10,
     "popularity": 4
    },
-   "odds": null,
-   "popularity": null
+   "odds": 12.7,
+   "popularity": 6
   },
   {
    "race_id": "202612111914090510",
@@ -1450,8 +1536,8 @@
     "field": 13,
     "popularity": 5
    },
-   "odds": null,
-   "popularity": null
+   "odds": 21.1,
+   "popularity": 8
   },
   {
    "race_id": "202612111914090510",
@@ -1471,8 +1557,8 @@
     "field": 14,
     "popularity": 5
    },
-   "odds": null,
-   "popularity": null
+   "odds": 34.8,
+   "popularity": 12
   },
   {
    "race_id": "202612112218160210",
@@ -1492,8 +1578,8 @@
     "field": 9,
     "popularity": 7
    },
-   "odds": null,
-   "popularity": null
+   "odds": 22.3,
+   "popularity": 9
   },
   {
    "race_id": "202612112218160210",
@@ -1513,8 +1599,8 @@
     "field": 11,
     "popularity": 9
    },
-   "odds": null,
-   "popularity": null
+   "odds": 7.7,
+   "popularity": 4
   },
   {
    "race_id": "202612111914090511",
@@ -1534,8 +1620,8 @@
     "field": 13,
     "popularity": 9
    },
-   "odds": null,
-   "popularity": null
+   "odds": 19.9,
+   "popularity": 7
   },
   {
    "race_id": "202612111914090511",
@@ -1555,8 +1641,8 @@
     "field": 12,
     "popularity": 8
    },
-   "odds": null,
-   "popularity": null
+   "odds": 18.1,
+   "popularity": 6
   },
   {
    "race_id": "202612112218160211",
@@ -1576,8 +1662,8 @@
     "field": 9,
     "popularity": 8
    },
-   "odds": null,
-   "popularity": null
+   "odds": 12.3,
+   "popularity": 3
   },
   {
    "race_id": "202612112218160211",
@@ -1597,8 +1683,8 @@
     "field": 11,
     "popularity": 10
    },
-   "odds": null,
-   "popularity": null
+   "odds": 28.8,
+   "popularity": 7
   },
   {
    "race_id": "202612112218160211",
@@ -1618,8 +1704,8 @@
     "field": 10,
     "popularity": 10
    },
-   "odds": null,
-   "popularity": null
+   "odds": 86.6,
+   "popularity": 11
   },
   {
    "race_id": "202612111914090512",
@@ -1639,8 +1725,8 @@
     "field": 13,
     "popularity": null
    },
-   "odds": null,
-   "popularity": null
+   "odds": 10.1,
+   "popularity": 5
   },
   {
    "race_id": "202612111914090512",
@@ -1652,7 +1738,8 @@
    "name": "チャプリ",
    "types": [
     "layoff",
-    "rebound"
+    "rebound",
+    "letdown"
    ],
    "gap_days": 165,
    "last": {
@@ -1661,8 +1748,8 @@
     "field": 9,
     "popularity": 2
    },
-   "odds": null,
-   "popularity": null
+   "odds": 23.3,
+   "popularity": 11
   },
   {
    "race_id": "202612111914090512",
@@ -1682,8 +1769,8 @@
     "field": 14,
     "popularity": 8
    },
-   "odds": null,
-   "popularity": null
+   "odds": 16.9,
+   "popularity": 9
   }
  ]
 }
