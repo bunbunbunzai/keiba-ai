@@ -1,6 +1,6 @@
 {
  "date": "20261211",
- "updated": "2026-12-11 14:06",
+ "updated": "2026-12-11 14:13",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -616,7 +616,8 @@
    "number": 3,
    "name": "シャインモノリス",
    "types": [
-    "rebound"
+    "rebound",
+    "letdown"
    ],
    "gap_days": 14,
    "last": {
@@ -625,8 +626,8 @@
     "field": 12,
     "popularity": 3
    },
-   "odds": null,
-   "popularity": null
+   "odds": 85.8,
+   "popularity": 11
   },
   {
    "race_id": "202612112433180507",
@@ -637,7 +638,9 @@
    "number": 6,
    "name": "トレジャービート",
    "types": [
-    "rebound"
+    "rebound",
+    "letdown",
+    "aitop"
    ],
    "gap_days": 14,
    "last": {
@@ -646,8 +649,8 @@
     "field": 12,
     "popularity": 2
    },
-   "odds": null,
-   "popularity": null
+   "odds": 8.5,
+   "popularity": 5
   },
   {
    "race_id": "202612112433180507",
@@ -667,8 +670,8 @@
     "field": 12,
     "popularity": 5
    },
-   "odds": null,
-   "popularity": null
+   "odds": 13.5,
+   "popularity": 10
   },
   {
    "race_id": "202612112433180507",
@@ -688,8 +691,8 @@
     "field": 12,
     "popularity": 5
    },
-   "odds": null,
-   "popularity": null
+   "odds": 11.2,
+   "popularity": 9
   },
   {
    "race_id": "202612112726200311",
