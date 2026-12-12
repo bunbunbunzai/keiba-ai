@@ -1,6 +1,6 @@
 {
  "date": "20261212",
- "updated": "2026-12-12 19:20",
+ "updated": "2026-12-12 19:26",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -1573,7 +1573,8 @@
    "name": "ジェイホース",
    "types": [
     "rebound",
-    "letdown"
+    "letdown",
+    "aitop"
    ],
    "gap_days": 20,
    "last": {
@@ -1582,7 +1583,7 @@
     "field": 9,
     "popularity": 1
    },
-   "odds": 5.5,
+   "odds": 7.4,
    "popularity": 4
   },
   {
@@ -1603,8 +1604,8 @@
     "field": 9,
     "popularity": 7
    },
-   "odds": 9.2,
-   "popularity": 5
+   "odds": 14.6,
+   "popularity": 6
   },
   {
    "race_id": "202612120304180412",
@@ -1624,8 +1625,8 @@
     "field": 9,
     "popularity": 3
    },
-   "odds": 11.7,
-   "popularity": 7
+   "odds": 14.0,
+   "popularity": 5
   },
   {
    "race_id": "202612123230150411",
@@ -1702,22 +1703,8 @@
     "field": 9,
     "popularity": 9
    },
-   "odds": 19.7,
-   "popularity": 10
-  },
-  {
-   "race_id": "202612123129110512",
-   "results_key": "202612123129110512",
-   "venue": "高知",
-   "race_no": 12,
-   "post_time": "20:50",
-   "number": 4,
-   "name": "カズラポニアン",
-   "types": [
-    "aitop"
-   ],
-   "odds": 6.9,
-   "popularity": 2
+   "odds": 17.0,
+   "popularity": 8
   },
   {
    "race_id": "202612123129110512",
@@ -1737,8 +1724,8 @@
     "field": 12,
     "popularity": 1
    },
-   "odds": 2.6,
-   "popularity": 1
+   "odds": 4.7,
+   "popularity": 2
   },
   {
    "race_id": "202612123129110512",
@@ -1758,8 +1745,8 @@
     "field": 11,
     "popularity": 7
    },
-   "odds": 7.1,
-   "popularity": 3
+   "odds": 8.0,
+   "popularity": 5
   }
  ]
 }
