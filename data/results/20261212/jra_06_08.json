@@ -1,0 +1,233 @@
+{
+ "rows": [
+  {
+   "finish": "1",
+   "frame": 8,
+   "number": 11,
+   "name": "ユアフェリシティ",
+   "time": "1:51.2",
+   "margin": "",
+   "last3f": 37.8,
+   "odds": 2.7,
+   "corners": "2-1-1-1",
+   "popularity": 1
+  },
+  {
+   "finish": "2",
+   "frame": 5,
+   "number": 6,
+   "name": "ユイノマチブセ",
+   "time": "1:51.2",
+   "margin": "クビ",
+   "last3f": 37.8,
+   "odds": 35.2,
+   "corners": "1-1-1-1",
+   "popularity": 9
+  },
+  {
+   "finish": "3",
+   "frame": 6,
+   "number": 8,
+   "name": "ヴァズレーヌ",
+   "time": "1:51.7",
+   "margin": "3馬身",
+   "last3f": 37.4,
+   "odds": 34.5,
+   "corners": "10-10-10-9",
+   "popularity": 8
+  },
+  {
+   "finish": "4",
+   "frame": 1,
+   "number": 1,
+   "name": "ホレーショ",
+   "time": "1:51.8",
+   "margin": "1/2馬身",
+   "last3f": 37.9,
+   "odds": 5.3,
+   "corners": "8-7-7-6",
+   "popularity": 3
+  },
+  {
+   "finish": "5",
+   "frame": 7,
+   "number": 9,
+   "name": "ローズマイスター",
+   "time": "1:52.3",
+   "margin": "3馬身",
+   "last3f": 38.4,
+   "odds": 6.6,
+   "corners": "7-7-7-6",
+   "popularity": 4
+  },
+  {
+   "finish": "6",
+   "frame": 3,
+   "number": 3,
+   "name": "ブレードサクセス",
+   "time": "1:52.4",
+   "margin": "クビ",
+   "last3f": 38.8,
+   "odds": 38.4,
+   "corners": "6-5-5-3",
+   "popularity": 11
+  },
+  {
+   "finish": "7",
+   "frame": 5,
+   "number": 5,
+   "name": "ホウオウフェイント",
+   "time": "1:52.7",
+   "margin": "2馬身",
+   "last3f": 39.1,
+   "odds": 94.1,
+   "corners": "4-3-5-3",
+   "popularity": 12
+  },
+  {
+   "finish": "8",
+   "frame": 4,
+   "number": 4,
+   "name": "ストロングエース",
+   "time": "1:52.8",
+   "margin": "1/2馬身",
+   "last3f": 38.2,
+   "odds": 36.7,
+   "corners": "12-11-12-11",
+   "popularity": 10
+  },
+  {
+   "finish": "9",
+   "frame": 8,
+   "number": 12,
+   "name": "ピコシー",
+   "time": "1:52.9",
+   "margin": "1/2馬身",
+   "last3f": 39.4,
+   "odds": 14.3,
+   "corners": "2-3-3-3",
+   "popularity": 6
+  },
+  {
+   "finish": "10",
+   "frame": 7,
+   "number": 10,
+   "name": "ミヤジテン",
+   "time": "1:53.0",
+   "margin": "クビ",
+   "last3f": 39.5,
+   "odds": 23.1,
+   "corners": "8-9-3-6",
+   "popularity": 7
+  },
+  {
+   "finish": "11",
+   "frame": 6,
+   "number": 7,
+   "name": "ファルコンミノル",
+   "time": "1:53.1",
+   "margin": "1/2馬身",
+   "last3f": 39.1,
+   "odds": 10.2,
+   "corners": "4-5-7-9",
+   "popularity": 5
+  },
+  {
+   "finish": "12",
+   "frame": 2,
+   "number": 2,
+   "name": "クリムゾンリーフ",
+   "time": "1:54.5",
+   "margin": "8馬身",
+   "last3f": 40.1,
+   "odds": 4.6,
+   "corners": "11-11-10-11",
+   "popularity": 2
+  }
+ ],
+ "payouts": {
+  "単勝": [
+   {
+    "combo": "11",
+    "yen": 270,
+    "pop": 1
+   }
+  ],
+  "複勝": [
+   {
+    "combo": "11",
+    "yen": 160,
+    "pop": 1
+   },
+   {
+    "combo": "6",
+    "yen": 1310,
+    "pop": 11
+   },
+   {
+    "combo": "8",
+    "yen": 650,
+    "pop": 8
+   }
+  ],
+  "枠連": [
+   {
+    "combo": "5-8",
+    "yen": 4660,
+    "pop": 14
+   }
+  ],
+  "馬連": [
+   {
+    "combo": "6-11",
+    "yen": 6610,
+    "pop": 22
+   }
+  ],
+  "ワイド": [
+   {
+    "combo": "8-11",
+    "yen": 1200,
+    "pop": 14
+   },
+   {
+    "combo": "6-11",
+    "yen": 2950,
+    "pop": 32
+   },
+   {
+    "combo": "6-8",
+    "yen": 18000,
+    "pop": 59
+   }
+  ],
+  "馬単": [
+   {
+    "combo": "11-6",
+    "yen": 9600,
+    "pop": 35
+   }
+  ],
+  "3連複": [
+   {
+    "combo": "6-8-11",
+    "yen": 42180,
+    "pop": 99
+   }
+  ],
+  "3連単": [
+   {
+    "combo": "11-6-8",
+    "yen": 127280,
+    "pop": 376
+   }
+  ]
+ },
+ "source": "jra",
+ "fetched_from": "yahoo",
+ "date": "20261212",
+ "venue_code": "06",
+ "race_no": 8,
+ "url": "https://sports.yahoo.co.jp/keiba/race/result/2606050308",
+ "title": "中山8R 結果"
+}

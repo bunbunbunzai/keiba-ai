@@ -1,0 +1,209 @@
+{
+ "rows": [
+  {
+   "finish": "1",
+   "frame": 2,
+   "number": 2,
+   "name": "ブルースプリング",
+   "time": "1:26.5",
+   "margin": "",
+   "last3f": 38.6,
+   "odds": 6.3,
+   "corners": "3-4",
+   "popularity": 2
+  },
+  {
+   "finish": "2",
+   "frame": 3,
+   "number": 3,
+   "name": "ジーティーイーリス",
+   "time": "1:26.7",
+   "margin": "1 1/2馬身",
+   "last3f": 39.1,
+   "odds": 1.6,
+   "corners": "1-1",
+   "popularity": 1
+  },
+  {
+   "finish": "3",
+   "frame": 8,
+   "number": 10,
+   "name": "シーオーツー",
+   "time": "1:26.9",
+   "margin": "3/4馬身",
+   "last3f": 39.1,
+   "odds": 64.8,
+   "corners": "3-3",
+   "popularity": 9
+  },
+  {
+   "finish": "4",
+   "frame": 7,
+   "number": 8,
+   "name": "レジシア",
+   "time": "1:27.7",
+   "margin": "5馬身",
+   "last3f": 38.8,
+   "odds": 6.9,
+   "corners": "8-9",
+   "popularity": 3
+  },
+  {
+   "finish": "5",
+   "frame": 5,
+   "number": 5,
+   "name": "アンセスター",
+   "time": "1:27.9",
+   "margin": "1馬身",
+   "last3f": 39.1,
+   "odds": 20.5,
+   "corners": "8-7",
+   "popularity": 6
+  },
+  {
+   "finish": "6",
+   "frame": 1,
+   "number": 1,
+   "name": "ローザセレステ",
+   "time": "1:27.9",
+   "margin": "クビ",
+   "last3f": 38.7,
+   "odds": 6.9,
+   "corners": "10-10",
+   "popularity": 3
+  },
+  {
+   "finish": "7",
+   "frame": 6,
+   "number": 6,
+   "name": "アサカラゴキゲン",
+   "time": "1:28.0",
+   "margin": "1/2馬身",
+   "last3f": 39.4,
+   "odds": 28.4,
+   "corners": "7-7",
+   "popularity": 7
+  },
+  {
+   "finish": "8",
+   "frame": 4,
+   "number": 4,
+   "name": "タガノシンフォニー",
+   "time": "1:28.1",
+   "margin": "クビ",
+   "last3f": 40.2,
+   "odds": 29.2,
+   "corners": "3-4",
+   "popularity": 8
+  },
+  {
+   "finish": "9",
+   "frame": 7,
+   "number": 7,
+   "name": "エイヨーベルベット",
+   "time": "1:28.7",
+   "margin": "3 1/2馬身",
+   "last3f": 40.5,
+   "odds": 132.3,
+   "corners": "6-4",
+   "popularity": 10
+  },
+  {
+   "finish": "10",
+   "frame": 8,
+   "number": 9,
+   "name": "メイショウエポワス",
+   "time": "1:28.8",
+   "margin": "1/2馬身",
+   "last3f": 41.2,
+   "odds": 15.7,
+   "corners": "1-1",
+   "popularity": 5
+  }
+ ],
+ "payouts": {
+  "単勝": [
+   {
+    "combo": "2",
+    "yen": 630,
+    "pop": 2
+   }
+  ],
+  "複勝": [
+   {
+    "combo": "2",
+    "yen": 170,
+    "pop": 3
+   },
+   {
+    "combo": "3",
+    "yen": 110,
+    "pop": 1
+   },
+   {
+    "combo": "10",
+    "yen": 780,
+    "pop": 9
+   }
+  ],
+  "枠連": [
+   {
+    "combo": "2-3",
+    "yen": 620,
+    "pop": 3
+   }
+  ],
+  "馬連": [
+   {
+    "combo": "2-3",
+    "yen": 640,
+    "pop": 3
+   }
+  ],
+  "ワイド": [
+   {
+    "combo": "2-3",
+    "yen": 290,
+    "pop": 3
+   },
+   {
+    "combo": "3-10",
+    "yen": 1500,
+    "pop": 18
+   },
+   {
+    "combo": "2-10",
+    "yen": 3950,
+    "pop": 32
+   }
+  ],
+  "馬単": [
+   {
+    "combo": "2-3",
+    "yen": 1810,
+    "pop": 7
+   }
+  ],
+  "3連複": [
+   {
+    "combo": "2-3-10",
+    "yen": 8700,
+    "pop": 30
+   }
+  ],
+  "3連単": [
+   {
+    "combo": "2-3-10",
+    "yen": 41710,
+    "pop": 127
+   }
+  ]
+ },
+ "source": "jra",
+ "fetched_from": "yahoo",
+ "date": "20261212",
+ "venue_code": "09",
+ "race_no": 6,
+ "url": "https://sports.yahoo.co.jp/keiba/race/result/2609050306",
+ "title": "阪神6R 結果"
+}

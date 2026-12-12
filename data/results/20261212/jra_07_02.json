@@ -1,0 +1,245 @@
+{
+ "rows": [
+  {
+   "finish": "1",
+   "frame": 8,
+   "number": 12,
+   "name": "カンレイスター",
+   "time": "1:11.6",
+   "margin": "",
+   "last3f": 36.9,
+   "odds": 5.2,
+   "corners": "2-2",
+   "popularity": 3
+  },
+  {
+   "finish": "2",
+   "frame": 6,
+   "number": 9,
+   "name": "セヴェンヌ",
+   "time": "1:11.7",
+   "margin": "3/4馬身",
+   "last3f": 36.6,
+   "odds": 9.6,
+   "corners": "5-5",
+   "popularity": 6
+  },
+  {
+   "finish": "3",
+   "frame": 4,
+   "number": 5,
+   "name": "ミエスタ",
+   "time": "1:11.8",
+   "margin": "クビ",
+   "last3f": 37.4,
+   "odds": 5.9,
+   "corners": "1-1",
+   "popularity": 4
+  },
+  {
+   "finish": "4",
+   "frame": 5,
+   "number": 7,
+   "name": "キンダープンシュ",
+   "time": "1:12.0",
+   "margin": "1 1/4馬身",
+   "last3f": 37.1,
+   "odds": 3.1,
+   "corners": "3-2",
+   "popularity": 1
+  },
+  {
+   "finish": "5",
+   "frame": 6,
+   "number": 8,
+   "name": "クレマチス",
+   "time": "1:12.0",
+   "margin": "アタマ",
+   "last3f": 36.2,
+   "odds": 22.2,
+   "corners": "10-10",
+   "popularity": 7
+  },
+  {
+   "finish": "6",
+   "frame": 2,
+   "number": 2,
+   "name": "ララバッカナール",
+   "time": "1:12.4",
+   "margin": "2 1/2馬身",
+   "last3f": 37.0,
+   "odds": 3.8,
+   "corners": "7-7",
+   "popularity": 2
+  },
+  {
+   "finish": "7",
+   "frame": 8,
+   "number": 13,
+   "name": "セガンティーニ",
+   "time": "1:12.6",
+   "margin": "1 1/2馬身",
+   "last3f": 37.7,
+   "odds": 44.2,
+   "corners": "3-4",
+   "popularity": 8
+  },
+  {
+   "finish": "8",
+   "frame": 5,
+   "number": 6,
+   "name": "カフェノワール",
+   "time": "1:12.7",
+   "margin": "1/2馬身",
+   "last3f": 37.1,
+   "odds": 9.3,
+   "corners": "8-8",
+   "popularity": 5
+  },
+  {
+   "finish": "9",
+   "frame": 1,
+   "number": 1,
+   "name": "アリアス",
+   "time": "1:13.3",
+   "margin": "3 1/2馬身",
+   "last3f": 37.1,
+   "odds": 260.1,
+   "corners": "13-13",
+   "popularity": 13
+  },
+  {
+   "finish": "10",
+   "frame": 4,
+   "number": 4,
+   "name": "アルバニー",
+   "time": "1:13.4",
+   "margin": "3/4馬身",
+   "last3f": 38.2,
+   "odds": 225.7,
+   "corners": "5-6",
+   "popularity": 12
+  },
+  {
+   "finish": "11",
+   "frame": 7,
+   "number": 11,
+   "name": "キュールエサクラコ",
+   "time": "1:14.4",
+   "margin": "6馬身",
+   "last3f": 38.5,
+   "odds": 140.6,
+   "corners": "10-11",
+   "popularity": 10
+  },
+  {
+   "finish": "12",
+   "frame": 7,
+   "number": 10,
+   "name": "ゴッドレイ",
+   "time": "1:14.7",
+   "margin": "1 1/2馬身",
+   "last3f": 38.8,
+   "odds": 99.7,
+   "corners": "10-11",
+   "popularity": 9
+  },
+  {
+   "finish": "13",
+   "frame": 3,
+   "number": 3,
+   "name": "オースミライト",
+   "time": "1:14.9",
+   "margin": "1 1/2馬身",
+   "last3f": 39.3,
+   "odds": 202.2,
+   "corners": "8-8",
+   "popularity": 11
+  }
+ ],
+ "payouts": {
+  "単勝": [
+   {
+    "combo": "12",
+    "yen": 520,
+    "pop": 3
+   }
+  ],
+  "複勝": [
+   {
+    "combo": "12",
+    "yen": 180,
+    "pop": 4
+   },
+   {
+    "combo": "9",
+    "yen": 270,
+    "pop": 6
+   },
+   {
+    "combo": "5",
+    "yen": 170,
+    "pop": 3
+   }
+  ],
+  "枠連": [
+   {
+    "combo": "6-8",
+    "yen": 1820,
+    "pop": 10
+   }
+  ],
+  "馬連": [
+   {
+    "combo": "9-12",
+    "yen": 3300,
+    "pop": 15
+   }
+  ],
+  "ワイド": [
+   {
+    "combo": "5-12",
+    "yen": 450,
+    "pop": 3
+   },
+   {
+    "combo": "9-12",
+    "yen": 1000,
+    "pop": 15
+   },
+   {
+    "combo": "5-9",
+    "yen": 1330,
+    "pop": 17
+   }
+  ],
+  "馬単": [
+   {
+    "combo": "12-9",
+    "yen": 4850,
+    "pop": 27
+   }
+  ],
+  "3連複": [
+   {
+    "combo": "5-9-12",
+    "yen": 4560,
+    "pop": 19
+   }
+  ],
+  "3連単": [
+   {
+    "combo": "12-9-5",
+    "yen": 26730,
+    "pop": 108
+   }
+  ]
+ },
+ "source": "jra",
+ "fetched_from": "yahoo",
+ "date": "20261212",
+ "venue_code": "07",
+ "race_no": 2,
+ "url": "https://sports.yahoo.co.jp/keiba/race/result/2607040302",
+ "title": "中京2R 結果"
+}

@@ -1,0 +1,221 @@
+{
+ "rows": [
+  {
+   "finish": "1",
+   "frame": 8,
+   "number": 11,
+   "name": "ガリアルダ",
+   "time": "2:02.0",
+   "margin": "",
+   "last3f": 34.9,
+   "odds": 4.2,
+   "corners": "1-1-1-1",
+   "popularity": 2
+  },
+  {
+   "finish": "2",
+   "frame": 5,
+   "number": 5,
+   "name": "メイショウジェード",
+   "time": "2:02.1",
+   "margin": "1/2馬身",
+   "last3f": 34.2,
+   "odds": 5.0,
+   "corners": "8-8-9-8",
+   "popularity": 3
+  },
+  {
+   "finish": "3",
+   "frame": 8,
+   "number": 10,
+   "name": "アーケントレイル",
+   "time": "2:02.2",
+   "margin": "1馬身",
+   "last3f": 34.8,
+   "odds": 26.4,
+   "corners": "3-3-3-4",
+   "popularity": 7
+  },
+  {
+   "finish": "4",
+   "frame": 6,
+   "number": 6,
+   "name": "アルデオリエンス",
+   "time": "2:02.4",
+   "margin": "1馬身",
+   "last3f": 34.8,
+   "odds": 9.5,
+   "corners": "9-9-6-6",
+   "popularity": 6
+  },
+  {
+   "finish": "5",
+   "frame": 1,
+   "number": 1,
+   "name": "トロカアニマダ",
+   "time": "2:02.4",
+   "margin": "ハナ",
+   "last3f": 34.2,
+   "odds": 5.3,
+   "corners": "10-11-11-11",
+   "popularity": 4
+  },
+  {
+   "finish": "6",
+   "frame": 7,
+   "number": 9,
+   "name": "マンナット",
+   "time": "2:02.4",
+   "margin": "ハナ",
+   "last3f": 35.2,
+   "odds": 6.0,
+   "corners": "2-2-2-2",
+   "popularity": 5
+  },
+  {
+   "finish": "7",
+   "frame": 4,
+   "number": 4,
+   "name": "ロマノヴェリテ",
+   "time": "2:02.5",
+   "margin": "3/4馬身",
+   "last3f": 34.8,
+   "odds": 81.0,
+   "corners": "4-4-6-8",
+   "popularity": 10
+  },
+  {
+   "finish": "8",
+   "frame": 3,
+   "number": 3,
+   "name": "ヒアカムズザサン",
+   "time": "2:02.8",
+   "margin": "2馬身",
+   "last3f": 34.9,
+   "odds": 121.8,
+   "corners": "7-7-9-10",
+   "popularity": 11
+  },
+  {
+   "finish": "9",
+   "frame": 2,
+   "number": 2,
+   "name": "ドーンレーサー",
+   "time": "2:03.2",
+   "margin": "2 1/2馬身",
+   "last3f": 35.8,
+   "odds": 34.7,
+   "corners": "10-9-3-4",
+   "popularity": 8
+  },
+  {
+   "finish": "10",
+   "frame": 6,
+   "number": 7,
+   "name": "ナオミガサイキョウ",
+   "time": "2:03.3",
+   "margin": "1/2馬身",
+   "last3f": 35.8,
+   "odds": 57.0,
+   "corners": "6-6-6-6",
+   "popularity": 9
+  },
+  {
+   "finish": "11",
+   "frame": 7,
+   "number": 8,
+   "name": "フランソワーズ",
+   "time": "2:03.3",
+   "margin": "ハナ",
+   "last3f": 36.0,
+   "odds": 3.9,
+   "corners": "4-4-3-2",
+   "popularity": 1
+  }
+ ],
+ "payouts": {
+  "単勝": [
+   {
+    "combo": "11",
+    "yen": 420,
+    "pop": 2
+   }
+  ],
+  "複勝": [
+   {
+    "combo": "11",
+    "yen": 190,
+    "pop": 4
+   },
+   {
+    "combo": "5",
+    "yen": 170,
+    "pop": 2
+   },
+   {
+    "combo": "10",
+    "yen": 490,
+    "pop": 7
+   }
+  ],
+  "枠連": [
+   {
+    "combo": "5-8",
+    "yen": 1200,
+    "pop": 6
+   }
+  ],
+  "馬連": [
+   {
+    "combo": "5-11",
+    "yen": 1250,
+    "pop": 6
+   }
+  ],
+  "ワイド": [
+   {
+    "combo": "5-11",
+    "yen": 430,
+    "pop": 4
+   },
+   {
+    "combo": "5-10",
+    "yen": 1250,
+    "pop": 16
+   },
+   {
+    "combo": "10-11",
+    "yen": 1430,
+    "pop": 17
+   }
+  ],
+  "馬単": [
+   {
+    "combo": "11-5",
+    "yen": 2300,
+    "pop": 7
+   }
+  ],
+  "3連複": [
+   {
+    "combo": "5-10-11",
+    "yen": 7170,
+    "pop": 26
+   }
+  ],
+  "3連単": [
+   {
+    "combo": "11-5-10",
+    "yen": 29660,
+    "pop": 118
+   }
+  ]
+ },
+ "source": "jra",
+ "fetched_from": "yahoo",
+ "date": "20261212",
+ "venue_code": "09",
+ "race_no": 9,
+ "url": "https://sports.yahoo.co.jp/keiba/race/result/2609050309",
+ "title": "阪神9R 結果"
+}
