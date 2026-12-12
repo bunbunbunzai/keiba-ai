@@ -59,18 +59,37 @@ def get(sess: PoliteSession, path: str) -> str:
 
 
 # ---------- その日の開催 ----------
-def meetings(sess: PoliteSession, target: str) -> list[str]:
-    """対象日の開催（8桁：年・場・回・日目）。まず取得済みの出馬表から、無ければトップページから。"""
+CODES = {v: k for k, v in VENUES.items()}
+
+
+def try_get(sess: PoliteSession, path: str) -> str | None:
+    """まだ無いページはスポーツナビが 500（エラーページ）を返すことがあるので、そのときは None。"""
+    try:
+        return get(sess, path)
+    except Exception as e:  # noqa: BLE001
+        print(f"{path}: 開けず（{e}）", flush=True)
+        return None
+
+
+def parse_monthly(html: str, target: str) -> set[str]:
+    """月ごとの日程（/schedule/monthly/）から、対象日の開催（8桁）。先の日はリンクが無く
+    「19日（土） 5回中山5日」と文字だけなので、場名・回・日目からIDを組み立てる。"""
     ids = set()
-    for f in (DATA_DIR / "races" / target).glob("jra_*.json"):
-        y = json.loads(f.read_text(encoding="utf-8")).get("yahoo_id") or ""
-        if len(y) == 10:
-            ids.add(y[:8])
-    if ids:
-        return sorted(ids)
+    day = int(target[6:])
+    for td in _soup(html).select("td.hr-tableSchedule__data--date"):
+        t = _t(td)
+        m = re.match(r"(\d{1,2})日", t)
+        mm = re.search(r"(\d+)回(\D+?)(\d+)日", t)
+        if not m or int(m.group(1)) != day or not mm or mm.group(2) not in CODES:
+            continue
+        ids.add(f"{target[2:4]}{CODES[mm.group(2)]}{int(mm.group(1)):02d}{int(mm.group(3)):02d}")
+    return ids
+
+
+def parse_top(html: str, target: str) -> set[str]:
+    ids = set()
     iso = f"{target[:4]}-{target[4:6]}-{target[6:]}"
-    s = _soup(get(sess, "/"))
-    for tb in s.find_all("table"):
+    for tb in _soup(html).find_all("table"):
         cur = None  # 日付のセルは rowspan で下の行にもかかる
         for tr in tb.find_all("tr"):
             t = tr.find("time", attrs={"datetime": True})
@@ -82,6 +101,25 @@ def meetings(sess: PoliteSession, target: str) -> list[str]:
                 m = re.search(r"/race/list/(\d{8})", a["href"])
                 if m:
                     ids.add(m.group(1))
+    return ids
+
+
+def meetings(sess: PoliteSession, target: str) -> list[str]:
+    """対象日の開催（8桁：年・場・回・日目）。取得済みの出馬表 → トップページ → 月ごとの日程 の順に探す。"""
+    ids = set()
+    for f in (DATA_DIR / "races" / target).glob("jra_*.json"):
+        y = json.loads(f.read_text(encoding="utf-8")).get("yahoo_id") or ""
+        if len(y) == 10:
+            ids.add(y[:8])
+    if ids:
+        return sorted(ids)
+    top = try_get(sess, "/")
+    if top:
+        ids |= parse_top(top, target)
+    if not ids:
+        mon = try_get(sess, f"/schedule/monthly/?year={int(target[:4])}&month={int(target[4:6])}")
+        if mon:
+            ids |= parse_monthly(mon, target)
     return sorted(ids)
 
 
@@ -319,30 +357,38 @@ def with_local(h: dict, runs: list[dict], target: str) -> list[dict]:
     return sorted(out, key=lambda r: _ymd(r.get("date")), reverse=True)
 
 
+LAST = {"scheduled": 0}  # 直前の cards で見つけた開催の数（出馬表がまだ出ていない開催も数える）
+
+
 def cards(target: str, past: int = 5, max_races: int = 99) -> tuple[int, int, list[str]]:
-    """出馬表を書く。戻り値：(書いたレース数, 開催数, 馬が0頭のレース)。past=0 なら近走は前回分を引き継ぐ
-    （前回分が無いレースだけ近走のページも取る）。"""
+    """出馬表を書く。戻り値：(書いたレース数, 出馬表が出ていた開催の数, 馬が0頭のレース)。
+    past=0 なら近走は前回分を引き継ぐ（前回分が無いレースだけ近走のページも取る）。
+    出馬表がまだ出ていない開催（見出しだけで馬が0頭・ページが無い）は数えない（異常ではない）。"""
     sess = session()
     meets = meetings(sess, target)
-    written, empty = 0, []
+    LAST["scheduled"] = len(meets)
+    written, empty, published = 0, [], 0
     for mid in meets:
         venue = VENUES.get(mid[2:4], mid[2:4])
+        got, blank = 0, []
         for rno in range(1, 13)[:max_races]:
             yid = f"{mid}{rno:02d}"
-            html = get(sess, f"/race/denma/{yid}")
-            race = parse_card(html)
+            html = try_get(sess, f"/race/denma/{yid}")
+            race = parse_card(html) if html else None
             if not race:
-                if rno == 1:
+                if html and rno == 1:
                     save_raw("yahoo_denma", target, yid, html)
-                break
+                if got or rno == 1:
+                    break
+                continue
             if race.get("date") and race["date"].replace("-", "") != target:
                 print(f"{yid}: 日付が違う（{race['date']}）")
                 break
             rid = f"jra_{target}_{race.get('venue') or venue}_{rno:02d}"
             if not race["horses"]:
-                save_raw("yahoo_denma", target, yid, html)
-                empty.append(rid)
+                blank.append((rid, yid, html))
                 continue
+            got += 1
             prev_f = DATA_DIR / "races" / target / f"{rid}.json"
             prev = {}
             if prev_f.exists():
@@ -353,9 +399,9 @@ def cards(target: str, past: int = 5, max_races: int = 99) -> tuple[int, int, li
                     old = prev.get(h["number"], {})
                     h["profile"], h["past"] = h.get("profile") or old.get("profile"), old.get("past")
             else:
-                ph = get(sess, f"/race/denma/{yid}?detail=1")
+                ph = try_get(sess, f"/race/denma/{yid}?detail=1") or ""
                 runs = parse_past(ph)
-                if rno == 1:
+                if rno == 1 and ph:
                     save_raw("yahoo_denma_detail", target, yid, ph)
                 for h in race["horses"]:
                     old = prev.get(h["number"], {})
@@ -364,7 +410,56 @@ def cards(target: str, past: int = 5, max_races: int = 99) -> tuple[int, int, li
             race.update(race_id=rid, source="jra", fetched_from="yahoo", yahoo_id=yid)
             save_json(f"races/{target}/{rid}.json", race)
             written += 1
-    return written, len(meets), empty
+        if got:
+            published += 1
+            for rid, yid, html in blank:  # ほかのレースは出ているのに馬が0頭 → 異常として数える
+                save_raw("yahoo_denma", target, yid, html)
+                empty.append(rid)
+        else:
+            print(f"{mid}: 出馬表はまだ出ていない")
+    return written, published, empty
+
+
+# ---------- 重賞の枠順（jra_waku の代わり） ----------
+GRADED = ("G1", "G2", "G3", "J・G1", "J・G2", "J・G3")
+
+
+def graded_cards(target: str) -> list[dict]:
+    """対象日の中央の重賞の出馬表（近走なし）。重賞の場と数は data/graded_hist の日程から。
+    重賞はたいてい11Rなので、11R→10R→12R→9R…の順に見て、その場の重賞が見つかったら止める。
+    馬が0頭（出馬表がまだ出ていない）のレースは返さない。"""
+    need: dict[str, int] = {}
+    f = DATA_DIR / "graded_hist" / f"{target[:4]}.json"
+    for r in (json.loads(f.read_text(encoding="utf-8")).get("races") or []) if f.exists() else []:
+        if r.get("date") == target and r.get("venue"):
+            need[r["venue"]] = need.get(r["venue"], 0) + 1
+    if not need:
+        return []
+    sess = session()
+    out = []
+    for mid in meetings(sess, target):
+        venue = VENUES.get(mid[2:4])
+        if venue not in need:
+            continue
+        found = 0
+        for rno in (11, 10, 12, 9, 8, 7, 6, 5, 4, 3, 2, 1):
+            html = try_get(sess, f"/race/denma/{mid}{rno:02d}")
+            race = parse_card(html) if html else None
+            if not race:
+                if rno == 11:
+                    break  # 開催のページが無い
+                continue
+            if race.get("grade") not in GRADED:
+                continue
+            found += 1
+            race.update(yahoo_id=f"{mid}{rno:02d}", venue=race.get("venue") or venue)
+            if race["horses"]:
+                out.append(race)
+            else:
+                print(f"{venue}{rno}R {race.get('race_name')}: 出馬表はまだ出ていない")
+            if found >= need[venue]:
+                break
+    return out
 
 
 # ---------- 結果 ----------
@@ -449,7 +544,9 @@ def results(target: str) -> int:
         out_f = DATA_DIR / "results" / target / f"jra_{vc}_{rno:02d}.json"
         if has_full_jra_result(out_f):
             continue
-        html = get(sess, f"/race/result/{yid}")
+        html = try_get(sess, f"/race/result/{yid}")
+        if not html:
+            continue
         res = parse_result(html)
         if not res["payouts"]:
             continue  # まだ確定していない（結果ページの代わりに出馬表が出る）

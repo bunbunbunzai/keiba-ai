@@ -230,7 +230,7 @@ def cached_result(sess: PoliteSession, url: str) -> str | None:
     return html
 
 
-LAST = {"pages": 0, "empty": []}   # 直前の run の開催ページ数と、馬が0頭だったレース（取得の検査用）
+LAST = {"pages": 0, "empty": [], "yahoo_why": None}   # 直前の run の開催ページ数と、馬が0頭だったレース（取得の検査用）
 
 
 def verdict(expected: int, pages: int, written: int, empty: int) -> str | None:
@@ -245,6 +245,22 @@ def verdict(expected: int, pages: int, written: int, empty: int) -> str | None:
     return None
 
 
+def yahoo_check(target: str, scheduled: int, written: int) -> str | None:
+    """スポーツナビから取ったときの追加の点検。今日・明日の分は、土日なのに開催が見つからない、
+    または開催があるのに出馬表を1件も書けなかったら異常とする（先の日付は、出馬表がまだ無いのが普通）。"""
+    from datetime import datetime, timedelta, timezone
+
+    now = datetime.now(timezone(timedelta(hours=9)))
+    if target not in (now.strftime("%Y%m%d"), (now + timedelta(days=1)).strftime("%Y%m%d")):
+        return None
+    if scheduled and not written:
+        return f"スポーツナビの日程に開催が{scheduled}件あるのに、出馬表を1件も書けなかった"
+    d = datetime.strptime(target, "%Y%m%d")
+    if not scheduled and d.weekday() >= 5 and not (target[4:] >= "1229" or target[4:] <= "0104"):
+        return "土日なのに、スポーツナビで開催が見つからなかった（トップページと月ごとの日程の形が変わった可能性）"
+    return None
+
+
 def run(target: str, past: int = 5, max_horses: int = 10_000) -> int:
     sess = PoliteSession(min_interval=3.0, encoding="shift_jis")
     try:
@@ -254,7 +270,7 @@ def run(target: str, past: int = 5, max_horses: int = 10_000) -> int:
         print(f"JRAの出馬表を開けず（{e}）。スポーツナビから取る", flush=True)
         import yahoo_jra
         written, meets, empty = yahoo_jra.cards(target, past)
-        LAST.update(pages=meets, empty=empty)
+        LAST.update(pages=meets, empty=empty, yahoo_why=yahoo_check(target, yahoo_jra.LAST["scheduled"], written))
         return written
     LAST.update(pages=len(pages), empty=[])
     n_horse = 0
@@ -320,7 +336,7 @@ if __name__ == "__main__":
     expected = len(list((DATA_DIR / "races" / a.date).glob("jra_*.json")))
     written = run(a.date, a.past, a.max_horses)
     print("JRA races written:", written, "pages:", LAST["pages"], "empty:", LAST["empty"])
-    why = verdict(expected, LAST["pages"], written, len(LAST["empty"]))
+    why = verdict(expected, LAST["pages"], written, len(LAST["empty"])) or LAST.get("yahoo_why")
     if why:
         print("::error::中央の出馬表の取得が不完全:", why)
         raise SystemExit(1)

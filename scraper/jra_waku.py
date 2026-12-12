@@ -73,12 +73,22 @@ def run(days: int, probe: bool) -> int:
                 print(f"{d}: 出馬表の一覧を開けず（{e}）" + ("。1分後にやり直す" if attempt == 0 else ""))
                 if attempt == 0:
                     time.sleep(60)
+        batches = []
         if pages is None:
-            continue
-        if not pages:
+            # JRAが 403 を返し続けることがある（2026-12-11夕方から）。そのときはスポーツナビの出馬表から重賞だけ取る
+            import yahoo_jra
+            print(f"{d}: スポーツナビから取る", flush=True)
+            races = yahoo_jra.graded_cards(d)
+            if not races:
+                print(f"{d}: 出馬表はまだ出ていない（スポーツナビ）")
+            batches.append(races)
+            src = "yahoo"
+        elif not pages:
             print(f"{d}: 出馬表はまだ出ていない")
             continue
-        for path, cname in pages:
+        else:
+            src = "jra"
+        for path, cname in pages or []:
             try:
                 html = open_action(sess, path, cname)
             except Exception as e:  # noqa: BLE001
@@ -89,24 +99,25 @@ def run(days: int, probe: bool) -> int:
                 save_raw("jra_waku", today, re.sub(r"[^0-9A-Za-z]", "_", cname), html)
             if not races:
                 print(f"{cname}: 表を読めず（data/raw に保存）")
-            for r in races:
-                if r.get("grade") not in GRADES or not r.get("horses") or (r.get("date") or "").replace("-", "") != d:
-                    continue
-                hs = [{k: h.get(k) for k in KEEP} for h in r["horses"]]
-                numbered = all(h.get("number") for h in hs)
-                key = f"{d}_{r.get('venue') or 'X'}_{r['race_no']:02d}"
-                f = DATA_DIR / "waku" / f"{key}.json"
-                old = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
-                body = {"date": d, **{k: r.get(k) for k in RACE_KEYS}, "numbered": numbered, "field": len(hs), "horses": hs, "source": "jra"}
-                if old and {k: v for k, v in old.items() if k != "fetched"} == body:
-                    print(f"{key}: 変わらず")
-                    continue
-                if old.get("numbered") and not numbered:
-                    print(f"{key}: 馬番の無い表なので上書きしない（枠順は取得済み）")
-                    continue
-                save_json(f"waku/{key}.json", {"fetched": now.strftime("%Y-%m-%d %H:%M"), **body})
-                saved += 1
-                print(f"{key}: {r.get('race_name')}（{r.get('grade')}） {len(hs)}頭・{'枠順あり' if numbered else '馬番なし'}")
+            batches.append(races)
+        for r in (r for races in batches for r in races):
+            if r.get("grade") not in GRADES or not r.get("horses") or (r.get("date") or "").replace("-", "") != d:
+                continue
+            hs = [{k: h.get(k) for k in KEEP} for h in r["horses"]]
+            numbered = all(h.get("number") for h in hs)
+            key = f"{d}_{r.get('venue') or 'X'}_{r['race_no']:02d}"
+            f = DATA_DIR / "waku" / f"{key}.json"
+            old = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+            body = {"date": d, **{k: r.get(k) for k in RACE_KEYS}, "numbered": numbered, "field": len(hs), "horses": hs, "source": src}
+            if old and {k: v for k, v in old.items() if k != "fetched"} == body:
+                print(f"{key}: 変わらず")
+                continue
+            if old.get("numbered") and not numbered:
+                print(f"{key}: 馬番の無い表なので上書きしない（枠順は取得済み）")
+                continue
+            save_json(f"waku/{key}.json", {"fetched": now.strftime("%Y-%m-%d %H:%M"), **body})
+            saved += 1
+            print(f"{key}: {r.get('race_name')}（{r.get('grade')}） {len(hs)}頭・{'枠順あり' if numbered else '馬番なし'}")
     old_day = (now - timedelta(days=7)).strftime("%Y%m%d")
     for f in (DATA_DIR / "waku").glob("*.json"):
         if f.stem[:8] < old_day:
