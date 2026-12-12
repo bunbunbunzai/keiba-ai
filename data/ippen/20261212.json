@@ -1,6 +1,6 @@
 {
  "date": "20261212",
- "updated": "2026-12-12 16:27",
+ "updated": "2026-12-12 16:52",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -1127,6 +1127,34 @@
    "popularity": 8
   },
   {
+   "race_id": "202612120304180409",
+   "results_key": "202612120304180409",
+   "venue": "帯広ば",
+   "race_no": 9,
+   "post_time": "18:25",
+   "number": 6,
+   "name": "イワキオーカン",
+   "types": [
+    "aitop"
+   ],
+   "odds": 7.7,
+   "popularity": 6
+  },
+  {
+   "race_id": "202612123230150408",
+   "results_key": "202612123230150408",
+   "venue": "佐賀",
+   "race_no": 8,
+   "post_time": "18:35",
+   "number": 5,
+   "name": "グランブーケ",
+   "types": [
+    "aitop"
+   ],
+   "odds": 16.1,
+   "popularity": 3
+  },
+  {
    "race_id": "202612123230150408",
    "results_key": "202612123230150408",
    "venue": "佐賀",
@@ -1238,6 +1266,20 @@
    "venue": "帯広ば",
    "race_no": 10,
    "post_time": "18:55",
+   "number": 8,
+   "name": "クロカゲパワー",
+   "types": [
+    "aitop"
+   ],
+   "odds": 39.2,
+   "popularity": 9
+  },
+  {
+   "race_id": "202612120304180410",
+   "results_key": "202612120304180410",
+   "venue": "帯広ば",
+   "race_no": 10,
+   "post_time": "18:55",
    "number": 9,
    "name": "シンエイハリアー",
    "types": [
@@ -1252,6 +1294,20 @@
    },
    "odds": 39.2,
    "popularity": 9
+  },
+  {
+   "race_id": "202612123230150409",
+   "results_key": "202612123230150409",
+   "venue": "佐賀",
+   "race_no": 9,
+   "post_time": "19:05",
+   "number": 4,
+   "name": "ハクアイタワー",
+   "types": [
+    "aitop"
+   ],
+   "odds": 14.6,
+   "popularity": 3
   },
   {
    "race_id": "202612123230150409",
@@ -1429,6 +1485,20 @@
    "venue": "佐賀",
    "race_no": 10,
    "post_time": "19:35",
+   "number": 2,
+   "name": "ラブミーナッソー",
+   "types": [
+    "aitop"
+   ],
+   "odds": 8.8,
+   "popularity": 4
+  },
+  {
+   "race_id": "202612123230150410",
+   "results_key": "202612123230150410",
+   "venue": "佐賀",
+   "race_no": 10,
+   "post_time": "19:35",
    "number": 4,
    "name": "ヘルト",
    "types": [
@@ -1495,7 +1565,8 @@
    "number": 3,
    "name": "ジェイホース",
    "types": [
-    "rebound"
+    "rebound",
+    "aitop"
    ],
    "gap_days": 20,
    "last": {
@@ -1555,6 +1626,20 @@
    "venue": "佐賀",
    "race_no": 11,
    "post_time": "20:10",
+   "number": 2,
+   "name": "イナフセド",
+   "types": [
+    "aitop"
+   ],
+   "odds": 4.6,
+   "popularity": 3
+  },
+  {
+   "race_id": "202612123230150411",
+   "results_key": "202612123230150411",
+   "venue": "佐賀",
+   "race_no": 11,
+   "post_time": "20:10",
    "number": 7,
    "name": "テイエムランウェイ",
    "types": [
@@ -1569,6 +1654,20 @@
     "popularity": 3
    },
    "odds": 8.4,
+   "popularity": 4
+  },
+  {
+   "race_id": "202612123230150412",
+   "results_key": "202612123230150412",
+   "venue": "佐賀",
+   "race_no": 12,
+   "post_time": "20:40",
+   "number": 6,
+   "name": "ステレオプシス",
+   "types": [
+    "aitop"
+   ],
+   "odds": 13.5,
    "popularity": 4
   },
   {
@@ -1612,6 +1711,20 @@
    },
    "odds": 19.7,
    "popularity": 10
+  },
+  {
+   "race_id": "202612123129110512",
+   "results_key": "202612123129110512",
+   "venue": "高知",
+   "race_no": 12,
+   "post_time": "20:50",
+   "number": 4,
+   "name": "カズラポニアン",
+   "types": [
+    "aitop"
+   ],
+   "odds": 6.9,
+   "popularity": 2
   },
   {
    "race_id": "202612123129110512",
