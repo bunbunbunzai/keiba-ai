@@ -450,10 +450,13 @@ def build_pages(B, by_date: dict, today: str) -> dict[str, str]:
         et = weekly.entries_title(slug)
         ph = graded_phase(B, slug, name, g, et, bool(weekly.GDATA.get(slug)))
         h1 = ph["h1"] if ph else (et[0] + "と傾向（" + g + "）" if et else name + "の傾向とレースガイド（" + g + "）")
+        nx = _next(slug)
+        # 冒頭の箱が公開予定の日を出しているときは、末尾の一般的な案内（前日夜または当日昼）を出さない（2つの言い方が食い違うため。2026-12-13）
+        tail = "" if "公開予定" in nx else "<p class='meta'>このレースのAI予想（全頭の評価点・印・買い目）は、レースの前日夜または当日昼にこのページに追加される。</p>"
         body = (f"<p class='crumb'><a href='/'>トップ</a> › <a href='/graded/'>重賞</a> › {esc(name)}</p>"
                 f"<h1>{esc(h1)}</h1><p class='answer'>{esc(gd.get('lead', ''))}</p>"
-                + _next(slug) + weekly.pre_eval_section(slug) + weekly.live_section(slug) + feature_notice(esc, name, feats) + gdata_notice(esc, slug) + race_guide_html(B, slug, show_lead=not gd.get("lead"))
-                + "<p class='meta'>このレースのAI予想（全頭の評価点・印・買い目）は、レースの前日夜または当日昼にこのページに追加される。</p>")
+                + nx + weekly.pre_eval_section(slug) + weekly.live_section(slug) + feature_notice(esc, name, feats) + gdata_notice(esc, slug) + race_guide_html(B, slug, show_lead=not gd.get("lead"))
+                + tail)
         body += B.aff_line(aff_kind(g, venue))
         body += B.share_links(B.BASE_URL + path, f"{name}の傾向とレースガイド（{g}）", f"競馬全頭ログ,{name.replace('(', '').replace(')', '')}")
         ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [

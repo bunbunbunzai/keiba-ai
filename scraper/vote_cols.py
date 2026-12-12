@@ -106,10 +106,10 @@ def block(name: str, table: bool = True) -> str:
 
 
 NOTE = ("> 成績はJRAの重賞だけを数えている。海外や地方のレース、重賞でないレースは入っていない。"
-        "引退・休養・次に走るレースは各陣営の発表で変わるので、投票の前にJRAの投票サイトで選べる馬かどうかを確かめてほしい。\n")
+        "引退・休養・次に走るレースは各陣営の発表で変わる。有馬記念に出る馬は12月24日（木）に決まる。\n")
 LINKS = """## 関連する記事
 
-- [有馬記念ファン投票2026：日程・投票方法と、過去10年の1位馬の成績](/column/arima2026-fan-vote/)
+- [有馬記念ファン投票2026の最終結果と、過去10年の1位馬の成績](/column/arima2026-fan-vote/)
 - [4歳以上の有力馬：今年のG1で3着以内に入った馬](/column/arima2026-vote-koba/)
 - [3歳の有力馬：ダービー馬・菊花賞馬・牝馬のG1馬](/column/arima2026-vote-3sai/)
 - [昨年の投票上位20頭は今年どうだったか](/column/arima2026-vote-kyonen/)
@@ -119,13 +119,19 @@ LINKS = """## 関連する記事
 """
 SRC = """## 出典
 
-- 各馬の成績：JRA公式の重賞成績ページ（[有馬記念 2025年の成績](https://www.jra.go.jp/datafile/seiseki/g1/arima/result/arima2025.html)、[天皇賞(秋) 2026年の成績](https://www.jra.go.jp/datafile/seiseki/g1/akiten/result/akiten2026.html) ほか各レースの成績）をこのサイトで集計
+- 各馬の成績：JRA公式の重賞成績ページ（[有馬記念 2025年の成績](https://www.jra.go.jp/datafile/seiseki/g1/arima/result/arima2025.html)、[天皇賞(秋) 2026年の成績](https://www.jra.go.jp/datafile/seiseki/g1/akiten/result/akiten2026.html)、[ジャパンカップ 2026年の成績](https://www.jra.go.jp/datafile/seiseki/g1/jc/result/jc2026.html) ほか各レースの成績）をこのサイトで集計
 - 昨年のファン投票の順位と票数：JRA公式「[有馬記念ファン投票 最終結果発表（2025年12月11日）](https://jra.jp/news/202512/121107.html)」
 - 今年のファン投票：JRA公式「[有馬記念ファン投票スタート（2026年11月19日）](https://www.jra.go.jp/news/202611/111904.html)」
 """
 
 
+# 投票の締め切り（12/6）と最終結果（12/10）のあとの案内。記事の冒頭に出す（2026-12-13〜。作り直しても消えないようにここで足す）
+CLOSED = ("> 投票は締め切られた。最終結果（12月10日発表）は1位ダノンデサイル（62万8,118票）。"
+          "上位20頭は「[有馬記念ファン投票2026 最終結果](/column/arima2026-fan-vote/)」へ。\n\n")
+
+
 def write(slug, title, desc, lead, order, body):
+    body = CLOSED + body
     fm = (f"---\ntitle: {title}\ndescription: {desc}\nlead: {lead}\ndate: {PUBLISHED}\n" + (f"updated: {TODAY}\n" if TODAY > PUBLISHED else "")
           + f"draft: false\norder: {order}\nseries: arima2026\nhero: col-arima-vote\n---\n")
     links = "\n".join(l for l in LINKS.splitlines() if f"/column/{slug}/" not in l)
@@ -133,12 +139,18 @@ def write(slug, title, desc, lead, order, body):
     print(slug, len(body))
 
 
+def foreign(a) -> bool:
+    """海外の厩舎の馬（調教師名が「F.グラファール」「J&Tゴスデン」の形）。ファン投票の対象外なので紹介しない（2026-12-13〜。JCの1・2着）。"""
+    t = a.get("trainer") or ""
+    return "." in t or "&" in t or "＆" in t
+
+
 def g1_top3(cond):
     """今年の芝1800m以上のG1で3着以内に入った馬（条件つき）。成績の良い順。"""
     sc = defaultdict(int)
     for n, rs in RUNS.items():
         for a in this_year(n):
-            if a["grade"] == "G1" and a["surface"] == "芝" and a["dist"] >= 1800 and ran(a) and a["fin"] <= 3 and cond(a):
+            if a["grade"] == "G1" and a["surface"] == "芝" and a["dist"] >= 1800 and ran(a) and a["fin"] <= 3 and cond(a) and not foreign(a):
                 sc[n] += 4 - a["fin"]
     return sorted(sc, key=lambda n: -sc[n])
 

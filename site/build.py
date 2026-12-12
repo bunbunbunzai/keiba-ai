@@ -1197,6 +1197,12 @@ def race_page(date: str, p: dict, prev_next: tuple) -> str:
                 head_extra="".join(jsonld(x) for x in ld), og_image=race_og(date, p), hidden=race_hidden_since(date, p) if hide else None)
 
 
+ARIMA_TEXT = "ファン投票の最終結果（1位ダノンデサイル）と、過去の全着順から見た人気・枠・年齢・騎手の傾向。AI予想は12月24日（木）の夜から。"
+# いちばん近い特集とは別に、期間中はずっと出す特集：(表示を始める日, 表示する最終日, リンク, 見出し, 説明)。
+# 有馬記念は年でいちばん検索されるレースなのに、上の「最初に当てはまる1つ」だと前の週のG1に隠れてレースの日まで出なかった（2026-12-13）
+FEATURES_PINNED = [
+    ("20261201", "20261227", "/column/arima2026-guide/", "特集：有馬記念2026（12月27日）", ARIMA_TEXT),
+]
 FEATURES = [  # トップに出す特集（期間限定）：(表示する最終日, リンク, 見出し, 説明)。日付の近い順に並べ、最初に当てはまる1つを出す
     ("20261115", "/column/eliza2026-guide/", "特集：エリザベス女王杯2026（11月15日）",
      "過去10年の全着順から、人気・枠・年齢・騎手の傾向と今年の出走馬をまとめた。"),
@@ -1212,8 +1218,7 @@ FEATURES = [  # トップに出す特集（期間限定）：(表示する最終
      "今年の2歳重賞の結果と、過去10年の人気・枠・騎手の傾向、勝ち馬の一覧、登録馬をまとめた。"),
     ("20261226", "/column/hopeful2026-guide/", "特集：ホープフルステークス・中山大障害2026（12月26日）",
      "2歳の中距離G1と障害のG1。今年の重賞の結果と、過去10年の傾向・勝ち馬・登録馬をまとめた。"),
-    ("20261227", "/column/arima2026-guide/", "特集：有馬記念2026（12月27日）",
-     "ファン投票の日程と過去の1位馬の成績、過去の全着順から見た人気・枠・年齢・騎手の傾向をまとめた。"),
+    ("20261227", "/column/arima2026-guide/", "特集：有馬記念2026（12月27日）", ARIMA_TEXT),
     ("20261229", "/column/tokyo-daishoten2026-guide/", "特集：東京大賞典2026（12月29日）",
      "オメガパフュームの4連覇、2025年の地方馬の優勝など、過去10年の勝ち馬と前哨戦の結果をまとめた。"),
     # 2027年（日付はJRAが発表した2027年の重賞の一覧による。特集まとめは scraper/g1_hub_cols.py がレースの約5か月前から作る）
@@ -1248,12 +1253,18 @@ FEATURE_HUBS = (("2027", "/column/g1-nittei-2027/", "2027年のG1日程を見る
 
 
 def feature_banner() -> str:
+    _ok = lambda href: (ROOT / "columns" / (href.strip("/").split("/")[-1] + ".md")).exists()
+    out, shown = "", set()
     for last, href, title, text in FEATURES:
-        if TODAY <= last and (ROOT / "columns" / (href.strip("/").split("/")[-1] + ".md")).exists():
+        if TODAY <= last and _ok(href):
             hub = next((f"　<a href='{h}'>{esc(t)}</a>" for y, h, t in FEATURE_HUBS
-                        if last[:4] == y and (ROOT / "columns" / (h.strip("/").split("/")[-1] + ".md")).exists()), "")
-            return f"<p class='notice feature'><a href='{href}'><b>{esc(title)}</b></a>　{esc(text)}{hub}</p>"
-    return ""
+                        if last[:4] == y and _ok(h)), "")
+            out, shown = f"<p class='notice feature'><a href='{href}'><b>{esc(title)}</b></a>　{esc(text)}{hub}</p>", {href}
+            break
+    for first, last, href, title, text in FEATURES_PINNED:
+        if first <= TODAY <= last and href not in shown and _ok(href):
+            out += f"<p class='notice feature'><a href='{href}'><b>{esc(title)}</b></a>　{esc(text)}</p>"
+    return out
 
 
 def payout_html(p: dict, hits) -> str:
