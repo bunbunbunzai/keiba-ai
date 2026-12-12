@@ -1,6 +1,6 @@
 {
  "date": "20261212",
- "updated": "2026-12-12 14:20",
+ "updated": "2026-12-12 14:26",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -297,7 +297,8 @@
    "number": 1,
    "name": "ディオネダイヤ",
    "types": [
-    "rebound"
+    "rebound",
+    "letdown"
    ],
    "gap_days": 20,
    "last": {
@@ -306,8 +307,8 @@
     "field": 9,
     "popularity": 3
    },
-   "odds": null,
-   "popularity": null
+   "odds": 13.6,
+   "popularity": 7
   },
   {
    "race_id": "202612120304180404",
@@ -327,8 +328,8 @@
     "field": 10,
     "popularity": 9
    },
-   "odds": null,
-   "popularity": null
+   "odds": 18.1,
+   "popularity": 8
   },
   {
    "race_id": "202612120304180404",
@@ -339,7 +340,8 @@
    "number": 6,
    "name": "ジェイノヒメ",
    "types": [
-    "rebound"
+    "rebound",
+    "letdown"
    ],
    "gap_days": 14,
    "last": {
@@ -348,8 +350,8 @@
     "field": 8,
     "popularity": 3
    },
-   "odds": null,
-   "popularity": null
+   "odds": 10.8,
+   "popularity": 5
   },
   {
    "race_id": "202612120304180405",
