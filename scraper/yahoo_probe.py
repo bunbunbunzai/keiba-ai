@@ -20,10 +20,13 @@ JST = timezone(timedelta(hours=9))
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--race", action="append", default=[], help="10桁のレースID（年・場・回・日目・R）")
+    ap.add_argument("--path", action="append", default=[], help="/keiba/ より後ろのパス（例 /schedule/monthly/?year=2026&month=12）")
     a = ap.parse_args()
     today = datetime.now(JST).strftime("%Y%m%d")
     sess = PoliteSession(min_interval=5.0)
     urls = [("top", f"{BASE}/")]
+    for pth in a.path:
+        urls.append(("path_" + pth, BASE + pth))
     for rid in a.race:
         urls += [
             (f"denma_{rid}", f"{BASE}/race/denma/{rid}"),
