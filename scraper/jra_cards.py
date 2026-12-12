@@ -247,7 +247,15 @@ def verdict(expected: int, pages: int, written: int, empty: int) -> str | None:
 
 def run(target: str, past: int = 5, max_horses: int = 10_000) -> int:
     sess = PoliteSession(min_interval=3.0, encoding="shift_jis")
-    pages = find_all_race_pages(sess, target)
+    try:
+        pages = find_all_race_pages(sess, target)
+    except Exception as e:  # noqa: BLE001
+        # JRAが 403 を返し続けることがある（2026-12-11夕方から）。そのときはスポーツナビ（Yahoo!）から同じ形で取る
+        print(f"JRAの出馬表を開けず（{e}）。スポーツナビから取る", flush=True)
+        import yahoo_jra
+        written, meets, empty = yahoo_jra.cards(target, past)
+        LAST.update(pages=meets, empty=empty)
+        return written
     LAST.update(pages=len(pages), empty=[])
     n_horse = 0
     written = 0

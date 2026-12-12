@@ -78,7 +78,13 @@ def drop_cache(url: str) -> None:
 def jra(target: str) -> int:
     sess = PoliteSession(min_interval=3.0, encoding="shift_jis")
     path, cname = ENTRY["result"]
-    top = open_action(sess, path, cname)
+    try:
+        top = open_action(sess, path, cname)
+    except Exception as e:  # noqa: BLE001
+        # JRAが 403 を返し続けることがある（2026-12-11夕方から）。そのときはスポーツナビ（Yahoo!）から同じ形で取る
+        print(f"JRAの結果を開けず（{e}）。スポーツナビから取る", flush=True)
+        import yahoo_jra
+        return yahoo_jra.results(target)
     lists = [(p, c) for p, c, _ in actions(top) if c.startswith("pw01srl") and target in c]
     n = 0
     for p, c in lists:

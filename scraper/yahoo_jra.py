@@ -1,0 +1,389 @@
+"""中央（JRA）の出馬表・近走・オッズ・結果を、スポーツナビ（Yahoo!）競馬から取る。
+
+JRAのサイトが 2026-12-11 夕方から GitHub Actions に 403 を返し続けているための代わりの取得元。
+jra_cards.run / results.jra が JRA から取れなかったときに呼ばれ、同じ形のファイルを書く：
+  data/races/<日付>/jra_<日付>_<場名>_<R2桁>.json   （jra_cards と同じ）
+  data/results/<日付>/jra_<場コード>_<R2桁>.json      （results.jra と同じ）
+
+レースIDは10桁：年2桁・場コード2桁（JRAと同じ。05東京 06中山 09阪神…）・回2桁・日目2桁・R2桁。
+  出馬表  /keiba/race/denma/<ID>          （枠・馬番・馬名・性齢・騎手・斤量・厩舎・馬体重・人気と単勝オッズ）
+  近走    /keiba/race/denma/<ID>?detail=1 （前走〜5前走：日付・場・距離・馬場・着順・頭数・馬番・人気・体重・騎手・斤量・タイム・上がり・通過順・1着馬（2着馬）との差）
+  結果    /keiba/race/result/<ID>         （着順・タイム・着差・上がり・単勝オッズ・払戻・コーナー通過順）
+その日の開催（回・日目）はトップページの「<time datetime=日付>」の行から取る。
+
+使い方（試し）：python yahoo_jra.py --date 20261213 [--past 0] [--results] [--races 2]
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+
+from bs4 import BeautifulSoup
+
+from common import DATA_DIR, PoliteSession, save_json, save_raw
+
+BASE = "https://sports.yahoo.co.jp/keiba"
+VENUES = {"01": "札幌", "02": "函館", "03": "福島", "04": "新潟", "05": "東京",
+          "06": "中山", "07": "中京", "08": "京都", "09": "阪神", "10": "小倉"}
+GRADE = {"GI": "G1", "GII": "G2", "GIII": "G3", "J・GI": "J・G1", "J・GII": "J・G2", "J・GIII": "J・G3",
+         "JGI": "J・G1", "JGII": "J・G2", "JGIII": "J・G3", "L": "L"}
+SURF = {"芝": "芝", "ダート": "ダ", "ダ": "ダ", "障害": "障", "障": "障"}
+
+
+def _t(el) -> str:
+    return " ".join(el.get_text(" ", strip=True).split()) if el else ""
+
+
+def _num(s, cast=float):
+    m = re.search(r"-?\d+(?:\.\d+)?", (s or "").replace(",", ""))
+    return cast(m.group()) if m else None
+
+
+def _soup(html: str) -> BeautifulSoup:
+    s = BeautifulSoup(html, "html.parser")
+    for x in s(["script", "style", "noscript", "svg"]):
+        x.decompose()
+    return s
+
+
+def session() -> PoliteSession:
+    return PoliteSession(min_interval=3.0)
+
+
+def get(sess: PoliteSession, path: str) -> str:
+    r = sess.get(BASE + path)
+    if not r.encoding or r.encoding.lower() == "iso-8859-1":
+        r.encoding = "utf-8"
+    return r.text
+
+
+# ---------- その日の開催 ----------
+def meetings(sess: PoliteSession, target: str) -> list[str]:
+    """対象日の開催（8桁：年・場・回・日目）。まず取得済みの出馬表から、無ければトップページから。"""
+    ids = set()
+    for f in (DATA_DIR / "races" / target).glob("jra_*.json"):
+        y = json.loads(f.read_text(encoding="utf-8")).get("yahoo_id") or ""
+        if len(y) == 10:
+            ids.add(y[:8])
+    if ids:
+        return sorted(ids)
+    iso = f"{target[:4]}-{target[4:6]}-{target[6:]}"
+    s = _soup(get(sess, "/"))
+    for tb in s.find_all("table"):
+        cur = None  # 日付のセルは rowspan で下の行にもかかる
+        for tr in tb.find_all("tr"):
+            t = tr.find("time", attrs={"datetime": True})
+            if t:
+                cur = t["datetime"]
+            if cur != iso:
+                continue
+            for a in tr.select('a[href*="/race/list/"]'):
+                m = re.search(r"/race/list/(\d{8})", a["href"])
+                if m:
+                    ids.add(m.group(1))
+    return sorted(ids)
+
+
+# ---------- 出馬表 ----------
+def parse_header(s: BeautifulSoup) -> dict | None:
+    box = s.select_one(".hr-predictRaceInfo")
+    if not box:
+        return None
+    r: dict = {"race_no": _num(_t(box.select_one(".hr-predictRaceInfo__raceNumber")), int)}
+    dates = [_t(x) for x in box.select(".hr-predictRaceInfo__date .hr-predictRaceInfo__text")]
+    for x in dates:
+        if m := re.search(r"(\d{4})年(\d{1,2})月(\d{1,2})日", x):
+            r["date"] = f"{m.group(1)}-{int(m.group(2)):02d}-{int(m.group(3)):02d}"
+        elif m := re.fullmatch(r"\d+回(\D+?)\d+日", x):
+            r["meeting"], r["venue"] = x, m.group(1)
+        elif m := re.search(r"(\d{1,2}):(\d{2})発走", x):
+            r["post_time"] = f"{int(m.group(1)):02d}:{m.group(2)}"
+    title = box.select_one(".hr-predictRaceInfo__title")
+    if title:
+        lab = title.select_one(".hr-label")
+        g = _t(lab)
+        if lab:
+            lab.extract()
+        r["race_name"] = _t(title)
+        r["grade"] = GRADE.get(g.replace(" ", ""), g or None)
+    st = [_t(x) for x in box.select(".hr-predictRaceInfo__status .hr-predictRaceInfo__text")]
+    cond = []
+    for x in st:
+        if m := re.match(r"(芝|ダート|障害)\S*\s*([\d,]+)m", x):
+            r["surface"], r["distance"], r["course_text"] = SURF[m.group(1)], int(m.group(2).replace(",", "")), x
+        elif x.startswith("天気"):
+            r["weather"] = x.replace("天気：", "").strip()
+        elif x.startswith("馬場"):
+            r["track"] = x.replace("馬場：", "").strip()
+        elif not x.startswith("本賞金"):
+            cond.append(x)
+    r["title_text"] = " ".join(cond)
+    r["header_text"] = " ".join(dates + [r.get("race_name") or "", r.get("grade") or ""] + st)
+    return r
+
+
+def pedigree(td) -> dict:
+    """「父：○ 母：○ (母父：○)」→ jra_cards の profile と同じキー。"""
+    out = {}
+    for p in td.find_all("p"):
+        m = re.match(r"\(?(父|母|母父)：\s*(.*?)\)?$", _t(p))
+        if m and m.group(2):
+            out[{"母父": "母の父"}.get(m.group(1), m.group(1))] = m.group(2).strip()
+    return out
+
+
+def parse_card(html: str) -> dict | None:
+    s = _soup(html)
+    r = parse_header(s)
+    if not r:
+        return None
+    horses = []
+    t = next((t for t in s.find_all("table") if "人気" in _t(t.find("tr"))), None)
+    for tr in t.find_all("tr")[1:] if t else []:
+        tds = tr.find_all("td")
+        if len(tds) < 8:
+            continue
+        a = tds[2].find("a")
+        bw = _t(tds[-2])
+        m = re.match(r"(\d+)\s*\(([^)]*)\)", bw)
+        od = _t(tds[-1])
+        mo = re.search(r"\(\s*([\d.]+)\s*\)", od)
+        horses.append({
+            "frame": _num(_t(tds[0]), int),
+            "number": _num(_t(tds[1]), int),
+            "name": _t(a) if a else _t(tds[2]).split(" ")[0],
+            "yahoo_horse": (re.search(r"/horse/(\d+)", a["href"]).group(1) if a and re.search(r"/horse/(\d+)", a["href"]) else None),
+            "body_weight": int(m.group(1)) if m else None,
+            "body_weight_change": f"({m.group(2)})" if m else None,
+            "sex_age": _t(tds[2].find("p")).split("/")[0],
+            "weight": _num(_t(tds[3].find("p"))),
+            "jockey": _t(tds[3].find("a")) or _t(tds[3]).split(" ")[0],
+            "trainer": _t(tds[4].find("a")),
+            "odds": float(mo.group(1)) if mo else None,
+            "popularity": _num(od.split("(")[0], int) if mo else None,
+            "profile": pedigree(tds[5]),
+        })
+    r["horses"] = horses
+    r["field"] = len(horses)
+    return r
+
+
+def parse_past(html: str) -> dict[int, list[dict]]:
+    """近走（?detail=1）。馬番 → 前走から順の近走。"""
+    s = _soup(html)
+    tabs = s.find_all("table")
+    fix = next((t for t in tabs if "hr-tableScrollFix" in (t.get("class") or [])), None)
+    scr = next((t for t in tabs if "hr-tableScroll" in (t.get("class") or [])), None)
+    if not fix or not scr:
+        return {}
+    nums = [_num(_t(tr.select_one(".hr-denma__number")), int) for tr in fix.find_all("tr")[1:]]
+    out = {}
+    for n, tr in zip(nums, scr.find_all("tr")[1:]):
+        runs = []
+        for td in tr.select("td.hr-tableScroll__data--race"):
+            ps = td.find_all("p", recursive=False)
+            if not ps:
+                continue
+            d0 = [_t(x) for x in ps[0].find_all("span")]
+            m = re.match(r"(\d{4})/(\d{1,2})/(\d{1,2})", d0[0] if d0 else "")
+            if not m:
+                continue
+            course = _t(ps[1]) if len(ps) > 1 else ""
+            mc = re.match(r"(芝|ダート|ダ|障害|障)\S*?(\d+)m\s*(\S*)", course)
+            race = td.select_one(".hr-denma__race")
+            fin = _t(race.select_one(".hr-denma__arrival")) if race else ""
+            ra = race.find("a") if race else None
+            grade = _t(race.select_one(".hr-label")) if race else ""
+            info = next((p for p in ps if p.select_one(".hr-denma__horseWeight")), None)
+            it = _t(info) if info else ""
+            bw = _t(info.select_one(".hr-denma__horseWeight")) if info else ""
+            jp = td.select_one(".hr-denma__jockey")
+            tp = td.select_one(".hr-denma__data--time")
+            tl = _t(tp.parent) if tp else ""
+            wp = td.select_one(".hr-denma__wHorse")
+            mm = re.search(r"\(\s*([-+]?[\d.]+)\s*\)", _t(wp)) if wp else None
+            pas = _t(td.select_one(".hr-denma__passing"))
+            l3 = re.search(r"\s(\d{2}\.\d)\b", tl)
+            runs.append({
+                "date": f"{m.group(1)}年{int(m.group(2))}月{int(m.group(3))}日",
+                "venue": d0[1] if len(d0) > 1 else None,
+                "race_name": " ".join(x for x in (_t(ra), grade) if x) or None,
+                "surface": SURF.get(mc.group(1)) if mc else None,
+                "distance": int(mc.group(2)) if mc else None,
+                "track": (mc.group(3) or None) if mc else None,
+                "field": _num(re.search(r"(\d+)頭", it).group(1), int) if re.search(r"(\d+)頭", it) else None,
+                "number": _num(re.search(r"(\d+)番", it).group(1), int) if re.search(r"(\d+)番", it) else None,
+                "popularity": _num(re.search(r"(\d+)人気", it).group(1), int) if re.search(r"(\d+)人気", it) else None,
+                "finish": fin or None,
+                "jockey": _t(jp.find("a")) if jp else None,
+                "weight": _num(re.search(r"\(([\d.]+)\)", _t(jp)).group(1)) if jp and re.search(r"\(([\d.]+)\)", _t(jp)) else None,
+                "body_weight": _num(bw.split("(")[0], int) if bw else None,
+                "time": _t(tp) or None,
+                "last3f": float(l3.group(1)) if l3 else None,
+                "corners": "-".join(str(int(x)) for x in re.findall(r"\d+", pas)) or None,
+                # 1着なら2着馬との差（マイナス）、それ以外は1着馬との差。JRAの「馬身」ではなく秒
+                "margin": f"{mm.group(1).lstrip('+')}秒" if mm else None,
+                "opponent": _t(wp.find("a")) if wp and wp.find("a") else None,
+                "result_url": None,
+            })
+        out[n] = runs
+    return out
+
+
+def cards(target: str, past: int = 5, max_races: int = 99) -> tuple[int, int, list[str]]:
+    """出馬表を書く。戻り値：(書いたレース数, 開催数, 馬が0頭のレース)。past=0 なら近走は前回分を引き継ぐ
+    （前回分が無いレースだけ近走のページも取る）。"""
+    sess = session()
+    meets = meetings(sess, target)
+    written, empty = 0, []
+    for mid in meets:
+        venue = VENUES.get(mid[2:4], mid[2:4])
+        for rno in range(1, 13)[:max_races]:
+            yid = f"{mid}{rno:02d}"
+            html = get(sess, f"/race/denma/{yid}")
+            race = parse_card(html)
+            if not race:
+                if rno == 1:
+                    save_raw("yahoo_denma", target, yid, html)
+                break
+            if race.get("date") and race["date"].replace("-", "") != target:
+                print(f"{yid}: 日付が違う（{race['date']}）")
+                break
+            rid = f"jra_{target}_{race.get('venue') or venue}_{rno:02d}"
+            if not race["horses"]:
+                save_raw("yahoo_denma", target, yid, html)
+                empty.append(rid)
+                continue
+            prev_f = DATA_DIR / "races" / target / f"{rid}.json"
+            prev = {}
+            if prev_f.exists():
+                prev = {h["number"]: h for h in json.loads(prev_f.read_text(encoding="utf-8")).get("horses", [])}
+            have_past = prev and all(prev.get(h["number"], {}).get("past") is not None for h in race["horses"])
+            if past == 0 and have_past:
+                for h in race["horses"]:
+                    old = prev.get(h["number"], {})
+                    h["profile"], h["past"] = h.get("profile") or old.get("profile"), old.get("past")
+            else:
+                ph = get(sess, f"/race/denma/{yid}?detail=1")
+                runs = parse_past(ph)
+                if rno == 1:
+                    save_raw("yahoo_denma_detail", target, yid, ph)
+                for h in race["horses"]:
+                    old = prev.get(h["number"], {})
+                    h["profile"] = h.get("profile") or old.get("profile")
+                    h["past"] = runs.get(h["number"], [])[: max(past, 5)]
+            race.update(race_id=rid, source="jra", fetched_from="yahoo", yahoo_id=yid)
+            save_json(f"races/{target}/{rid}.json", race)
+            written += 1
+    return written, len(meets), empty
+
+
+# ---------- 結果 ----------
+def corner_positions(text: str) -> dict[int, int]:
+    """'(*1,14)2,9(5,11)-6' → 馬番: 位置。かっこ内は同じ位置、位置は前にいる頭数＋1。"""
+    pos, ahead = {}, 0
+    for grp in re.findall(r"\([^)]*\)|\d+", text.replace("*", "")):
+        ns = [int(x) for x in re.findall(r"\d+", grp)]
+        for n in ns:
+            pos[n] = ahead + 1
+        ahead += len(ns)
+    return pos
+
+
+def parse_result(html: str) -> dict:
+    s = _soup(html)
+    pay: dict = {}
+    for t in s.find_all("table"):
+        if "hr-tableLeftTop" not in (t.get("class") or []):
+            continue
+        kind = None
+        for tr in t.find_all("tr"):
+            th = tr.find("th")
+            if th and th.get("rowspan"):
+                kind = _t(th)
+            tds = tr.find_all("td")
+            if kind and len(tds) >= 3 and _num(_t(tds[1]), int):
+                pay.setdefault(kind, []).append({"combo": _t(tds[0]).replace(" ", ""), "yen": _num(_t(tds[1]), int),
+                                                 "pop": _num(_t(tds[2]), int)})
+    corners: list[dict[int, int]] = []
+    rows = []
+    for t in s.find_all("table"):
+        head = _t(t.find("tr"))
+        if head.startswith("コーナー"):
+            for tr in t.find_all("tr")[1:]:
+                tds = tr.find_all("td")
+                if len(tds) >= 2:
+                    corners.append(corner_positions(tds[1].get_text("", strip=True)))
+        elif head.startswith("着順") and "馬番" in head:
+            for tr in t.find_all("tr")[1:]:
+                tds = tr.find_all("td")
+                if len(tds) < 8:
+                    continue
+                tm = tds[4]
+                mp = tm.find("p")
+                margin = _t(mp) if mp else ""
+                if mp:
+                    mp.extract()
+                odp = tds[7].find("p")
+                rows.append({
+                    "finish": _t(tds[0]),
+                    "frame": _num(_t(tds[1]), int),
+                    "number": _num(_t(tds[2]), int),
+                    "name": _t(tds[3].find("a")),
+                    "time": _t(tm) or None,
+                    "margin": "" if margin in ("-", "") else margin,
+                    "last3f": _num(_t(tds[5])),
+                    "odds": _num(_t(odp)) if odp else None,
+                })
+    for r in rows:
+        r["corners"] = "-".join(str(c[r["number"]]) for c in corners if r["number"] in c)
+    # 人気は結果ページに出ない（「-」）ので、単勝オッズの低い順で付ける（同じオッズは同じ人気）
+    ods = sorted(r["odds"] for r in rows if r.get("odds"))
+    for r in rows:
+        r["popularity"] = (ods.index(r["odds"]) + 1) if r.get("odds") else None
+    return {"rows": rows, "payouts": pay}
+
+
+def results(target: str) -> int:
+    from results import _jra_progress, _jra_rows_full, has_full_jra_result, has_payouts
+
+    sess = session()
+    n = 0
+    files = {}
+    for f in (DATA_DIR / "races" / target).glob("jra_*.json"):
+        d = json.loads(f.read_text(encoding="utf-8"))
+        if d.get("yahoo_id"):
+            files[d["yahoo_id"]] = d
+    ids = sorted(files) or [f"{m}{r:02d}" for m in meetings(sess, target) for r in range(1, 13)]
+    for yid in ids:
+        vc, rno = yid[2:4], int(yid[8:10])
+        out_f = DATA_DIR / "results" / target / f"jra_{vc}_{rno:02d}.json"
+        if has_full_jra_result(out_f):
+            continue
+        html = get(sess, f"/race/result/{yid}")
+        res = parse_result(html)
+        if not res["payouts"]:
+            continue  # まだ確定していない（結果ページの代わりに出馬表が出る）
+        if has_payouts(out_f) and not _jra_rows_full(res["rows"]):
+            prev = _jra_progress(json.loads(out_f.read_text(encoding="utf-8")).get("rows") or [])
+            if _jra_progress(res["rows"]) <= prev:
+                continue
+        res.update(source="jra", fetched_from="yahoo", date=target, venue_code=vc, race_no=rno,
+                   url=f"{BASE}/race/result/{yid}", title=f"{VENUES.get(vc, vc)}{rno}R 結果")
+        save_json(f"results/{target}/jra_{vc}_{rno:02d}.json", res)
+        n += 1
+    return n
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--date", required=True)
+    ap.add_argument("--past", type=int, default=5)
+    ap.add_argument("--races", type=int, default=99)
+    ap.add_argument("--results", action="store_true")
+    a = ap.parse_args()
+    if a.results:
+        print("yahoo results:", results(a.date))
+    else:
+        print("yahoo cards (written, meetings, empty):", cards(a.date, a.past, a.races))
