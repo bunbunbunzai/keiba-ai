@@ -2,7 +2,183 @@
  "source": "rakuten",
  "date": "20261212",
  "race_id": "202612123230150407",
- "tries": 1,
- "payouts": {},
- "rows": []
+ "tries": 3,
+ "payouts": {
+  "単勝": [
+   {
+    "combo": "9",
+    "yen": 110
+   }
+  ],
+  "馬単": [
+   {
+    "combo": "9-8",
+    "yen": 2810
+   }
+  ],
+  "複勝": [
+   {
+    "combo": "9",
+    "yen": 110
+   },
+   {
+    "combo": "8",
+    "yen": 660
+   },
+   {
+    "combo": "1",
+    "yen": 410
+   }
+  ],
+  "ワイド": [
+   {
+    "combo": "8-9",
+    "yen": 710
+   },
+   {
+    "combo": "1-9",
+    "yen": 380
+   },
+   {
+    "combo": "1-8",
+    "yen": 3880
+   }
+  ],
+  "枠連": [
+   {
+    "combo": "7-8",
+    "yen": 350
+   }
+  ],
+  "3連複": [
+   {
+    "combo": "1-8-9",
+    "yen": 5130
+   }
+  ],
+  "3連単": [
+   {
+    "combo": "9-8-1",
+    "yen": 11330
+   }
+  ],
+  "馬連": [
+   {
+    "combo": "8-9",
+    "yen": 1590
+   }
+  ]
+ },
+ "rows": [
+  {
+   "finish": "1",
+   "frame": 8,
+   "number": 9,
+   "name": "ダイメイミラクル",
+   "time": "1:24.7",
+   "margin": "",
+   "pos4": null,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "2",
+   "frame": 7,
+   "number": 8,
+   "name": "オグリマックイーン",
+   "time": "1:25.4",
+   "margin": "４",
+   "pos4": null,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "3",
+   "frame": 1,
+   "number": 1,
+   "name": "サンライズグレート",
+   "time": "1:25.6",
+   "margin": "１",
+   "pos4": null,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "4",
+   "frame": 3,
+   "number": 3,
+   "name": "ブリージョドラード",
+   "time": "1:25.7",
+   "margin": "１／２",
+   "pos4": null,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "5",
+   "frame": 8,
+   "number": 10,
+   "name": "シュライバー",
+   "time": "1:26.1",
+   "margin": "２",
+   "pos4": null,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "6",
+   "frame": 5,
+   "number": 5,
+   "name": "フクライキリシマ",
+   "time": "1:26.1",
+   "margin": "クビ",
+   "pos4": null,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "7",
+   "frame": 7,
+   "number": 7,
+   "name": "デルマツリダシ",
+   "time": "1:26.2",
+   "margin": "１／２",
+   "pos4": null,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "8",
+   "frame": 6,
+   "number": 6,
+   "name": "アイアムイブシギン",
+   "time": "1:26.3",
+   "margin": "クビ",
+   "pos4": null,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "9",
+   "frame": 2,
+   "number": 2,
+   "name": "モスコビウム",
+   "time": "1:26.4",
+   "margin": "１／２",
+   "pos4": null,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "10",
+   "frame": 4,
+   "number": 4,
+   "name": "オスマン",
+   "time": "1:26.4",
+   "margin": "クビ",
+   "pos4": null,
+   "last3f": null,
+   "popularity": null
+  }
+ ]
 }
