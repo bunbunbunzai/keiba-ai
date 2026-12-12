@@ -130,7 +130,7 @@ class _Src(str):
 
     def format(self, y):  # noqa: A003
         own = [r["abbr"] for r in load(int(y)) if r.get("src") == "yahoo"]
-        more = f"\n- {'・'.join(own)}は、JRAの成績ページを読めなかったため、スポーツナビの確定結果を使っている" if own else ""
+        more = f"\n- 集めた成績のうち、{'・'.join(own)}は、JRAの成績ページを読めなかったため、スポーツナビの確定結果を使っている" if own else ""
         return str.format(self, y=y) + more
 
 
