@@ -1,6 +1,6 @@
 {
  "date": "20261213",
- "updated": "2026-12-13 07:38",
+ "updated": "2026-12-13 08:18",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -26,7 +26,7 @@
     "field": 16,
     "popularity": 6
    },
-   "odds": 9.7,
+   "odds": 9.5,
    "popularity": 5
   },
   {
@@ -40,7 +40,7 @@
    "types": [
     "aitop"
    ],
-   "odds": 7.4,
+   "odds": 7.8,
    "popularity": 3
   },
   {
@@ -54,7 +54,7 @@
    "types": [
     "aitop"
    ],
-   "odds": 3.8,
+   "odds": 3.3,
    "popularity": 2
   },
   {
@@ -75,7 +75,7 @@
     "field": 16,
     "popularity": 1
    },
-   "odds": 6.1,
+   "odds": 6.0,
    "popularity": 2
   },
   {
@@ -96,8 +96,8 @@
     "field": 12,
     "popularity": 8
    },
-   "odds": 21.7,
-   "popularity": 11
+   "odds": 22.2,
+   "popularity": 10
   },
   {
    "race_id": "jra_20261213_中京_02",
@@ -117,8 +117,8 @@
     "field": 16,
     "popularity": 3
    },
-   "odds": 18.4,
-   "popularity": 10
+   "odds": 22.4,
+   "popularity": 11
   },
   {
    "race_id": "jra_20261213_中山_02",
@@ -138,7 +138,7 @@
     "field": 11,
     "popularity": 8
    },
-   "odds": 148.6,
+   "odds": 150.6,
    "popularity": 16
   },
   {
@@ -159,7 +159,7 @@
     "field": 16,
     "popularity": 4
    },
-   "odds": 35.4,
+   "odds": 29.5,
    "popularity": 11
   },
   {
@@ -180,8 +180,8 @@
     "field": 16,
     "popularity": 2
    },
-   "odds": 20.6,
-   "popularity": 9
+   "odds": 16.2,
+   "popularity": 8
   },
   {
    "race_id": "jra_20261213_中京_03",
@@ -201,8 +201,8 @@
     "field": 14,
     "popularity": 3
    },
-   "odds": 5.6,
-   "popularity": 2
+   "odds": 5.5,
+   "popularity": 3
   },
   {
    "race_id": "jra_20261213_中京_03",
@@ -222,7 +222,7 @@
     "field": 16,
     "popularity": 3
    },
-   "odds": 13.4,
+   "odds": 10.6,
    "popularity": 6
   },
   {
@@ -243,7 +243,7 @@
     "field": 16,
     "popularity": 14
    },
-   "odds": 90.2,
+   "odds": 73.4,
    "popularity": 15
   },
   {
@@ -264,8 +264,8 @@
     "field": 15,
     "popularity": 3
    },
-   "odds": 58.4,
-   "popularity": 10
+   "odds": 40.6,
+   "popularity": 9
   },
   {
    "race_id": "jra_20261213_中山_03",
@@ -285,7 +285,7 @@
     "field": 8,
     "popularity": 2
    },
-   "odds": 37.6,
+   "odds": 30.2,
    "popularity": 8
   },
   {
@@ -306,8 +306,29 @@
     "field": 14,
     "popularity": 12
    },
-   "odds": 23.5,
-   "popularity": 7
+   "odds": 24.5,
+   "popularity": 8
+  },
+  {
+   "race_id": "jra_20261213_阪神_03",
+   "results_key": "jra_09_03",
+   "venue": "阪神",
+   "race_no": 3,
+   "post_time": "11:00",
+   "number": 5,
+   "name": "ダディーズレガリア",
+   "types": [
+    "letdown"
+   ],
+   "gap_days": 20,
+   "last": {
+    "date": "2026年11月23日",
+    "finish": 15,
+    "field": 17,
+    "popularity": 3
+   },
+   "odds": 14.5,
+   "popularity": 4
   },
   {
    "race_id": "jra_20261213_阪神_03",
@@ -348,7 +369,7 @@
     "field": 13,
     "popularity": 10
    },
-   "odds": 29.1,
+   "odds": 28.6,
    "popularity": 9
   },
   {
@@ -369,8 +390,8 @@
     "field": 11,
     "popularity": 7
    },
-   "odds": 79.0,
-   "popularity": 12
+   "odds": 75.8,
+   "popularity": 14
   },
   {
    "race_id": "jra_20261213_中山_04",
@@ -383,7 +404,7 @@
    "types": [
     "aitop"
    ],
-   "odds": 9.7,
+   "odds": 7.4,
    "popularity": 4
   },
   {
@@ -404,7 +425,7 @@
     "field": 14,
     "popularity": 3
    },
-   "odds": 6.1,
+   "odds": 5.0,
    "popularity": 2
   },
   {
@@ -425,7 +446,7 @@
     "field": 15,
     "popularity": 15
    },
-   "odds": 17.8,
+   "odds": 16.8,
    "popularity": 6
   },
   {
@@ -447,8 +468,8 @@
     "field": 16,
     "popularity": 3
    },
-   "odds": 22.7,
-   "popularity": 7
+   "odds": 22.1,
+   "popularity": 8
   },
   {
    "race_id": "jra_20261213_阪神_04",
@@ -468,7 +489,7 @@
     "field": 13,
     "popularity": 8
    },
-   "odds": 25.7,
+   "odds": 26.1,
    "popularity": 6
   },
   {
@@ -510,8 +531,8 @@
     "field": 18,
     "popularity": 14
    },
-   "odds": 32.9,
-   "popularity": 10
+   "odds": 22.5,
+   "popularity": 9
   },
   {
    "race_id": "jra_20261213_中京_07",
@@ -531,7 +552,7 @@
     "field": 18,
     "popularity": 8
    },
-   "odds": 15.0,
+   "odds": 15.9,
    "popularity": 9
   },
   {
@@ -574,7 +595,7 @@
     "field": 16,
     "popularity": 12
    },
-   "odds": 6.3,
+   "odds": 5.3,
    "popularity": 2
   },
   {
@@ -595,8 +616,8 @@
     "field": 16,
     "popularity": 9
    },
-   "odds": 14.8,
-   "popularity": 8
+   "odds": 14.9,
+   "popularity": 7
   },
   {
    "race_id": "jra_20261213_中京_07",
@@ -616,7 +637,7 @@
     "field": 15,
     "popularity": 6
    },
-   "odds": 7.0,
+   "odds": 5.5,
    "popularity": 3
   },
   {
@@ -637,7 +658,7 @@
     "field": 12,
     "popularity": 4
    },
-   "odds": 89.9,
+   "odds": 98.0,
    "popularity": 15
   },
   {
@@ -658,8 +679,8 @@
     "field": 9,
     "popularity": 6
    },
-   "odds": 6.7,
-   "popularity": 4
+   "odds": 7.6,
+   "popularity": 5
   },
   {
    "race_id": "jra_20261213_中山_07",
@@ -679,7 +700,7 @@
     "field": 13,
     "popularity": 1
    },
-   "odds": 3.7,
+   "odds": 4.2,
    "popularity": 1
   },
   {
@@ -700,8 +721,8 @@
     "field": 9,
     "popularity": 7
    },
-   "odds": 27.7,
-   "popularity": 10
+   "odds": 29.2,
+   "popularity": 11
   },
   {
    "race_id": "jra_20261213_中山_07",
@@ -721,7 +742,7 @@
     "field": 11,
     "popularity": 7
    },
-   "odds": 70.3,
+   "odds": 90.8,
    "popularity": 14
   },
   {
@@ -785,7 +806,7 @@
     "field": 16,
     "popularity": 10
    },
-   "odds": 89.2,
+   "odds": 93.0,
    "popularity": 16
   },
   {
@@ -806,7 +827,7 @@
     "field": 18,
     "popularity": 3
    },
-   "odds": 10.1,
+   "odds": 11.1,
    "popularity": 6
   },
   {
@@ -827,7 +848,7 @@
     "field": 18,
     "popularity": 1
    },
-   "odds": 4.4,
+   "odds": 4.3,
    "popularity": 1
   },
   {
@@ -848,8 +869,8 @@
     "field": 14,
     "popularity": 8
    },
-   "odds": 50.8,
-   "popularity": 14
+   "odds": 31.0,
+   "popularity": 10
   },
   {
    "race_id": "jra_20261213_阪神_07",
@@ -869,7 +890,7 @@
     "field": 16,
     "popularity": 4
    },
-   "odds": 55.8,
+   "odds": 57.5,
    "popularity": 15
   },
   {
@@ -891,8 +912,8 @@
     "field": 16,
     "popularity": 7
    },
-   "odds": 48.7,
-   "popularity": 13
+   "odds": 54.1,
+   "popularity": 14
   },
   {
    "race_id": "jra_20261213_中京_08",
@@ -913,8 +934,8 @@
     "field": 18,
     "popularity": 11
    },
-   "odds": 38.8,
-   "popularity": 14
+   "odds": 37.4,
+   "popularity": 13
   },
   {
    "race_id": "jra_20261213_中京_08",
@@ -935,8 +956,8 @@
     "field": 13,
     "popularity": 4
    },
-   "odds": 19.5,
-   "popularity": 9
+   "odds": 14.5,
+   "popularity": 7
   },
   {
    "race_id": "jra_20261213_中京_08",
@@ -956,8 +977,8 @@
     "field": 16,
     "popularity": 9
    },
-   "odds": 82.4,
-   "popularity": 18
+   "odds": 49.5,
+   "popularity": 17
   },
   {
    "race_id": "jra_20261213_中京_08",
@@ -977,7 +998,7 @@
     "field": 17,
     "popularity": 14
    },
-   "odds": 3.4,
+   "odds": 3.7,
    "popularity": 1
   },
   {
@@ -998,7 +1019,7 @@
     "field": 16,
     "popularity": 4
    },
-   "odds": 42.6,
+   "odds": 43.0,
    "popularity": 15
   },
   {
@@ -1019,8 +1040,8 @@
     "field": 18,
     "popularity": 4
    },
-   "odds": 10.0,
-   "popularity": 4
+   "odds": 6.6,
+   "popularity": 2
   },
   {
    "race_id": "jra_20261213_中京_08",
@@ -1040,8 +1061,8 @@
     "field": 16,
     "popularity": 15
    },
-   "odds": 36.5,
-   "popularity": 13
+   "odds": 27.0,
+   "popularity": 10
   },
   {
    "race_id": "jra_20261213_中京_08",
@@ -1062,7 +1083,7 @@
     "field": 9,
     "popularity": 6
    },
-   "odds": 62.3,
+   "odds": 45.3,
    "popularity": 16
   },
   {
@@ -1083,8 +1104,8 @@
     "field": 18,
     "popularity": 14
    },
-   "odds": 15.0,
-   "popularity": 7
+   "odds": 17.8,
+   "popularity": 9
   },
   {
    "race_id": "jra_20261213_中京_08",
@@ -1104,8 +1125,8 @@
     "field": 16,
     "popularity": 13
    },
-   "odds": 64.8,
-   "popularity": 17
+   "odds": 60.4,
+   "popularity": 18
   },
   {
    "race_id": "jra_20261213_中山_08",
@@ -1125,8 +1146,8 @@
     "field": 12,
     "popularity": 6
    },
-   "odds": 62.3,
-   "popularity": 11
+   "odds": 68.7,
+   "popularity": 12
   },
   {
    "race_id": "jra_20261213_中山_08",
@@ -1146,8 +1167,8 @@
     "field": 11,
     "popularity": 7
    },
-   "odds": 5.9,
-   "popularity": 4
+   "odds": 5.0,
+   "popularity": 3
   },
   {
    "race_id": "jra_20261213_中山_08",
@@ -1169,7 +1190,7 @@
     "field": 11,
     "popularity": 2
    },
-   "odds": 9.5,
+   "odds": 8.8,
    "popularity": 5
   },
   {
@@ -1191,8 +1212,8 @@
     "field": 16,
     "popularity": 2
    },
-   "odds": 3.9,
-   "popularity": 1
+   "odds": 4.7,
+   "popularity": 2
   },
   {
    "race_id": "jra_20261213_中山_08",
@@ -1212,8 +1233,8 @@
     "field": 16,
     "popularity": 2
    },
-   "odds": 19.5,
-   "popularity": 6
+   "odds": 19.6,
+   "popularity": 7
   },
   {
    "race_id": "202612130304180501",
@@ -1254,8 +1275,8 @@
     "field": 16,
     "popularity": 12
    },
-   "odds": 49.7,
-   "popularity": 16
+   "odds": 44.7,
+   "popularity": 15
   },
   {
    "race_id": "jra_20261213_阪神_08",
@@ -1275,7 +1296,7 @@
     "field": 16,
     "popularity": 2
    },
-   "odds": 7.5,
+   "odds": 7.9,
    "popularity": 3
   },
   {
@@ -1296,8 +1317,8 @@
     "field": 16,
     "popularity": 16
    },
-   "odds": 22.5,
-   "popularity": 9
+   "odds": 28.3,
+   "popularity": 12
   },
   {
    "race_id": "jra_20261213_阪神_08",
@@ -1317,8 +1338,8 @@
     "field": 16,
     "popularity": 2
    },
-   "odds": 35.4,
-   "popularity": 14
+   "odds": 33.0,
+   "popularity": 13
   },
   {
    "race_id": "jra_20261213_阪神_08",
@@ -1339,8 +1360,8 @@
     "field": 16,
     "popularity": 1
    },
-   "odds": 4.4,
-   "popularity": 1
+   "odds": 4.5,
+   "popularity": 2
   },
   {
    "race_id": "jra_20261213_阪神_08",
@@ -1360,7 +1381,7 @@
     "field": 15,
     "popularity": 7
    },
-   "odds": 24.4,
+   "odds": 25.3,
    "popularity": 11
   },
   {
@@ -1381,8 +1402,8 @@
     "field": 13,
     "popularity": 2
    },
-   "odds": 18.6,
-   "popularity": 9
+   "odds": 15.6,
+   "popularity": 7
   },
   {
    "race_id": "jra_20261213_中京_09",
@@ -1403,7 +1424,7 @@
     "field": 12,
     "popularity": 4
    },
-   "odds": 23.7,
+   "odds": 26.5,
    "popularity": 12
   },
   {
@@ -1424,7 +1445,7 @@
     "field": 17,
     "popularity": 16
    },
-   "odds": 4.8,
+   "odds": 6.1,
    "popularity": 2
   },
   {
@@ -1445,8 +1466,8 @@
     "field": null,
     "popularity": null
    },
-   "odds": 17.7,
-   "popularity": 8
+   "odds": 19.0,
+   "popularity": 10
   },
   {
    "race_id": "jra_20261213_中京_09",
@@ -1466,8 +1487,8 @@
     "field": 15,
     "popularity": 4
    },
-   "odds": 16.3,
-   "popularity": 7
+   "odds": 17.2,
+   "popularity": 9
   },
   {
    "race_id": "jra_20261213_中京_09",
@@ -1487,7 +1508,7 @@
     "field": 18,
     "popularity": 12
    },
-   "odds": 33.2,
+   "odds": 39.3,
    "popularity": 15
   },
   {
@@ -1509,7 +1530,7 @@
     "field": 16,
     "popularity": 3
    },
-   "odds": 26.6,
+   "odds": 31.3,
    "popularity": 14
   },
   {
@@ -1530,7 +1551,7 @@
     "field": 16,
     "popularity": 8
    },
-   "odds": 39.8,
+   "odds": 44.5,
    "popularity": 16
   },
   {
@@ -1551,8 +1572,8 @@
     "field": 12,
     "popularity": 11
    },
-   "odds": 21.0,
-   "popularity": 11
+   "odds": 19.2,
+   "popularity": 10
   },
   {
    "race_id": "jra_20261213_中山_09",
@@ -1572,7 +1593,7 @@
     "field": 14,
     "popularity": 9
    },
-   "odds": 21.1,
+   "odds": 24.0,
    "popularity": 12
   },
   {
@@ -1593,7 +1614,7 @@
     "field": 11,
     "popularity": 10
    },
-   "odds": 36.5,
+   "odds": 41.2,
    "popularity": 14
   },
   {
@@ -1614,8 +1635,8 @@
     "field": 14,
     "popularity": 5
    },
-   "odds": 12.5,
-   "popularity": 7
+   "odds": 10.2,
+   "popularity": 6
   },
   {
    "race_id": "jra_20261213_中山_09",
@@ -1635,7 +1656,7 @@
     "field": 11,
     "popularity": 8
    },
-   "odds": 8.7,
+   "odds": 8.8,
    "popularity": 4
   },
   {
@@ -1656,7 +1677,7 @@
     "field": 17,
     "popularity": 10
    },
-   "odds": 29.1,
+   "odds": 33.8,
    "popularity": 13
   },
   {
@@ -1677,7 +1698,7 @@
     "field": 15,
     "popularity": 4
    },
-   "odds": 20.9,
+   "odds": 19.5,
    "popularity": 5
   },
   {
@@ -1699,8 +1720,8 @@
     "field": 18,
     "popularity": 13
    },
-   "odds": 25.5,
-   "popularity": 7
+   "odds": 30.7,
+   "popularity": 8
   },
   {
    "race_id": "jra_20261213_阪神_09",
@@ -1720,7 +1741,7 @@
     "field": 14,
     "popularity": 8
    },
-   "odds": 41.2,
+   "odds": 38.7,
    "popularity": 9
   },
   {
@@ -1741,7 +1762,7 @@
     "field": 16,
     "popularity": 16
    },
-   "odds": 24.8,
+   "odds": 25.1,
    "popularity": 6
   },
   {
@@ -1762,7 +1783,7 @@
     "field": 12,
     "popularity": 3
    },
-   "odds": 18.4,
+   "odds": 17.5,
    "popularity": 4
   },
   {
@@ -1867,7 +1888,7 @@
     "field": 14,
     "popularity": 6
    },
-   "odds": 27.5,
+   "odds": 31.2,
    "popularity": 11
   },
   {
@@ -1888,7 +1909,7 @@
     "field": 9,
     "popularity": 1
    },
-   "odds": 4.9,
+   "odds": 5.2,
    "popularity": 2
   },
   {
@@ -1909,7 +1930,7 @@
     "field": 13,
     "popularity": 4
    },
-   "odds": 24.7,
+   "odds": 21.7,
    "popularity": 10
   },
   {
@@ -1931,8 +1952,8 @@
     "field": 13,
     "popularity": 7
    },
-   "odds": 40.3,
-   "popularity": 12
+   "odds": 38.4,
+   "popularity": 13
   },
   {
    "race_id": "jra_20261213_中山_10",
@@ -1952,7 +1973,7 @@
     "field": 13,
     "popularity": 7
    },
-   "odds": 16.0,
+   "odds": 15.0,
    "popularity": 6
   },
   {
@@ -1974,7 +1995,7 @@
     "field": 15,
     "popularity": 2
    },
-   "odds": 9.5,
+   "odds": 9.7,
    "popularity": 5
   },
   {
@@ -1988,7 +2009,7 @@
    "types": [
     "aitop"
    ],
-   "odds": 5.3,
+   "odds": 5.0,
    "popularity": 2
   },
   {
@@ -2009,8 +2030,8 @@
     "field": 15,
     "popularity": 9
    },
-   "odds": 31.5,
-   "popularity": 9
+   "odds": 36.6,
+   "popularity": 12
   },
   {
    "race_id": "202612133129110601",
@@ -2093,7 +2114,7 @@
     "field": 15,
     "popularity": 5
    },
-   "odds": 19.6,
+   "odds": 15.6,
    "popularity": 7
   },
   {
@@ -2135,8 +2156,8 @@
     "field": 13,
     "popularity": 11
    },
-   "odds": 21.0,
-   "popularity": 8
+   "odds": 24.4,
+   "popularity": 9
   },
   {
    "race_id": "202612132218160304",
@@ -2177,8 +2198,8 @@
     "field": 18,
     "popularity": 10
    },
-   "odds": 7.6,
-   "popularity": 5
+   "odds": 7.9,
+   "popularity": 6
   },
   {
    "race_id": "jra_20261213_中京_11",
@@ -2198,8 +2219,8 @@
     "field": 15,
     "popularity": 9
    },
-   "odds": 31.7,
-   "popularity": 10
+   "odds": 24.9,
+   "popularity": 9
   },
   {
    "race_id": "jra_20261213_中京_11",
@@ -2219,7 +2240,7 @@
     "field": 17,
     "popularity": 4
    },
-   "odds": 3.6,
+   "odds": 3.9,
    "popularity": 1
   },
   {
@@ -2261,7 +2282,7 @@
     "field": 16,
     "popularity": 11
    },
-   "odds": 78.2,
+   "odds": 87.0,
    "popularity": 16
   },
   {
@@ -2282,8 +2303,8 @@
     "field": 16,
     "popularity": 4
    },
-   "odds": 34.4,
-   "popularity": 11
+   "odds": 27.1,
+   "popularity": 9
   },
   {
    "race_id": "jra_20261213_中山_11",
@@ -2303,7 +2324,7 @@
     "field": 16,
     "popularity": 2
    },
-   "odds": 3.3,
+   "odds": 3.1,
    "popularity": 1
   },
   {
@@ -2324,7 +2345,7 @@
     "field": 16,
     "popularity": 3
    },
-   "odds": 21.4,
+   "odds": 22.8,
    "popularity": 8
   },
   {
@@ -2345,7 +2366,7 @@
     "field": 16,
     "popularity": 13
    },
-   "odds": 64.0,
+   "odds": 64.8,
    "popularity": 14
   },
   {
@@ -2366,7 +2387,7 @@
     "field": 16,
     "popularity": 2
    },
-   "odds": 10.6,
+   "odds": 11.3,
    "popularity": 5
   },
   {
@@ -2387,7 +2408,7 @@
     "field": 16,
     "popularity": 8
    },
-   "odds": 54.7,
+   "odds": 59.2,
    "popularity": 13
   },
   {
@@ -2408,7 +2429,7 @@
     "field": 18,
     "popularity": 14
    },
-   "odds": 76.6,
+   "odds": 78.2,
    "popularity": 15
   },
   {
@@ -2429,7 +2450,7 @@
     "field": 12,
     "popularity": 3
    },
-   "odds": 13.2,
+   "odds": 15.1,
    "popularity": 6
   },
   {
@@ -2513,7 +2534,7 @@
     "field": 9,
     "popularity": 1
    },
-   "odds": 2.6,
+   "odds": 2.7,
    "popularity": 1
   },
   {
@@ -2556,7 +2577,7 @@
     "field": 8,
     "popularity": 3
    },
-   "odds": 249.2,
+   "odds": 247.1,
    "popularity": 18
   },
   {
@@ -2577,7 +2598,7 @@
     "field": 9,
     "popularity": 3
    },
-   "odds": 98.9,
+   "odds": 100.9,
    "popularity": 14
   },
   {
@@ -2619,7 +2640,7 @@
     "field": 11,
     "popularity": 7
    },
-   "odds": 3.3,
+   "odds": 4.0,
    "popularity": 1
   },
   {
@@ -2640,8 +2661,8 @@
     "field": 14,
     "popularity": 1
    },
-   "odds": 20.4,
-   "popularity": 7
+   "odds": 19.7,
+   "popularity": 8
   },
   {
    "race_id": "jra_20261213_中京_12",
@@ -2661,7 +2682,7 @@
     "field": 18,
     "popularity": 15
    },
-   "odds": 46.4,
+   "odds": 57.2,
    "popularity": 14
   },
   {
@@ -2682,8 +2703,8 @@
     "field": 14,
     "popularity": 7
    },
-   "odds": 8.2,
-   "popularity": 4
+   "odds": 8.8,
+   "popularity": 6
   },
   {
    "race_id": "jra_20261213_中京_12",
@@ -2703,7 +2724,7 @@
     "field": 18,
     "popularity": 13
    },
-   "odds": 26.9,
+   "odds": 36.1,
    "popularity": 11
   },
   {
@@ -2724,7 +2745,7 @@
     "field": 16,
     "popularity": 11
    },
-   "odds": 24.7,
+   "odds": 29.0,
    "popularity": 10
   },
   {
@@ -2787,8 +2808,8 @@
     "field": 16,
     "popularity": 6
    },
-   "odds": 20.4,
-   "popularity": 10
+   "odds": 19.1,
+   "popularity": 9
   },
   {
    "race_id": "jra_20261213_中山_12",
@@ -2808,8 +2829,8 @@
     "field": 18,
     "popularity": 6
    },
-   "odds": 12.5,
-   "popularity": 6
+   "odds": 14.1,
+   "popularity": 7
   },
   {
    "race_id": "jra_20261213_中山_12",
@@ -2829,7 +2850,7 @@
     "field": 16,
     "popularity": 5
    },
-   "odds": 6.2,
+   "odds": 6.6,
    "popularity": 3
   },
   {
@@ -2850,7 +2871,7 @@
     "field": 15,
     "popularity": 7
    },
-   "odds": 87.5,
+   "odds": 110.8,
    "popularity": 15
   },
   {
@@ -2892,8 +2913,8 @@
     "field": 16,
     "popularity": 11
    },
-   "odds": 25.3,
-   "popularity": 12
+   "odds": 24.3,
+   "popularity": 10
   },
   {
    "race_id": "202612133230150503",
@@ -2934,8 +2955,8 @@
     "field": 10,
     "popularity": 8
    },
-   "odds": 7.3,
-   "popularity": 4
+   "odds": 9.2,
+   "popularity": 5
   },
   {
    "race_id": "jra_20261213_阪神_12",
@@ -2955,8 +2976,8 @@
     "field": 18,
     "popularity": 1
    },
-   "odds": 10.6,
-   "popularity": 5
+   "odds": 9.1,
+   "popularity": 4
   },
   {
    "race_id": "jra_20261213_阪神_12",
@@ -2976,8 +2997,8 @@
     "field": 14,
     "popularity": 7
    },
-   "odds": 28.9,
-   "popularity": 10
+   "odds": 20.0,
+   "popularity": 9
   },
   {
    "race_id": "202612132218160305",
