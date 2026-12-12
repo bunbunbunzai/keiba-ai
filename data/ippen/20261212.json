@@ -1,6 +1,6 @@
 {
  "date": "20261212",
- "updated": "2026-12-12 10:48",
+ "updated": "2026-12-12 14:18",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -93,6 +93,20 @@
    "popularity": null
   },
   {
+   "race_id": "202612123230150401",
+   "results_key": "202612123230150401",
+   "venue": "佐賀",
+   "race_no": 1,
+   "post_time": "14:45",
+   "number": 5,
+   "name": "レディボンボン",
+   "types": [
+    "aitop"
+   ],
+   "odds": 5.3,
+   "popularity": 2
+  },
+  {
    "race_id": "202612123129110501",
    "results_key": "202612123129110501",
    "venue": "高知",
@@ -110,8 +124,8 @@
     "field": 10,
     "popularity": 6
    },
-   "odds": 13.0,
-   "popularity": 4
+   "odds": 9.2,
+   "popularity": 6
   },
   {
    "race_id": "202612120304180403",
@@ -131,8 +145,29 @@
     "field": 10,
     "popularity": 9
    },
-   "odds": null,
-   "popularity": null
+   "odds": 15.9,
+   "popularity": 9
+  },
+  {
+   "race_id": "202612120304180403",
+   "results_key": "202612120304180403",
+   "venue": "帯広ば",
+   "race_no": 3,
+   "post_time": "15:10",
+   "number": 6,
+   "name": "ツカサブルージェイ",
+   "types": [
+    "letdown"
+   ],
+   "gap_days": 21,
+   "last": {
+    "date": "2026-11-21",
+    "finish": 7,
+    "field": 10,
+    "popularity": 3
+   },
+   "odds": 15.1,
+   "popularity": 8
   },
   {
    "race_id": "202612120304180403",
@@ -152,8 +187,8 @@
     "field": 10,
     "popularity": 10
    },
-   "odds": null,
-   "popularity": null
+   "odds": 20.2,
+   "popularity": 10
   },
   {
    "race_id": "202612123230150402",
@@ -215,8 +250,8 @@
     "field": 14,
     "popularity": null
    },
-   "odds": 4.0,
-   "popularity": 1
+   "odds": 6.5,
+   "popularity": 4
   },
   {
    "race_id": "202612123129110502",
@@ -236,8 +271,22 @@
     "field": 10,
     "popularity": 10
    },
-   "odds": null,
-   "popularity": null
+   "odds": 38.2,
+   "popularity": 8
+  },
+  {
+   "race_id": "202612123129110502",
+   "results_key": "202612123129110502",
+   "venue": "高知",
+   "race_no": 2,
+   "post_time": "15:35",
+   "number": 9,
+   "name": "アトリエ",
+   "types": [
+    "aitop"
+   ],
+   "odds": 5.4,
+   "popularity": 3
   },
   {
    "race_id": "202612120304180404",
