@@ -1,6 +1,6 @@
 {
  "date": "20261212",
- "updated": "2026-12-12 18:45",
+ "updated": "2026-12-12 18:57",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -1466,7 +1466,8 @@
    "number": 6,
    "name": "ジェイエクスプレス",
    "types": [
-    "rebound"
+    "rebound",
+    "letdown"
    ],
    "gap_days": 21,
    "last": {
@@ -1475,8 +1476,8 @@
     "field": 10,
     "popularity": 1
    },
-   "odds": 6.5,
-   "popularity": 3
+   "odds": 7.4,
+   "popularity": 5
   },
   {
    "race_id": "202612120304180411",
@@ -1496,8 +1497,8 @@
     "field": 10,
     "popularity": 5
    },
-   "odds": 11.9,
-   "popularity": 7
+   "odds": 15.4,
+   "popularity": 10
   },
   {
    "race_id": "202612123230150410",
@@ -1552,7 +1553,7 @@
    "types": [
     "aitop"
    ],
-   "odds": 4.1,
+   "odds": 4.3,
    "popularity": 3
   },
   {
@@ -1573,8 +1574,8 @@
     "field": 12,
     "popularity": 11
    },
-   "odds": 27.9,
-   "popularity": 7
+   "odds": 25.5,
+   "popularity": 6
   },
   {
    "race_id": "202612120304180412",
