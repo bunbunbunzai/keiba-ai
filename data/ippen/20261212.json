@@ -1,6 +1,6 @@
 {
  "date": "20261212",
- "updated": "2026-12-12 17:10",
+ "updated": "2026-12-12 18:32",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -1257,8 +1257,8 @@
     "field": 9,
     "popularity": 8
    },
-   "odds": 21.7,
-   "popularity": 8
+   "odds": 8.1,
+   "popularity": 5
   },
   {
    "race_id": "202612120304180410",
@@ -1271,8 +1271,8 @@
    "types": [
     "aitop"
    ],
-   "odds": 39.2,
-   "popularity": 9
+   "odds": 15.2,
+   "popularity": 7
   },
   {
    "race_id": "202612120304180410",
@@ -1292,8 +1292,8 @@
     "field": 9,
     "popularity": 5
    },
-   "odds": 39.2,
-   "popularity": 9
+   "odds": 7.8,
+   "popularity": 4
   },
   {
    "race_id": "202612123230150409",
@@ -1378,11 +1378,31 @@
    "venue": "高知",
    "race_no": 9,
    "post_time": "19:15",
+   "number": 1,
+   "name": "メンヒ",
+   "types": [
+    "letdown"
+   ],
+   "gap_days": 14,
+   "last": {
+    "date": "2026-11-28",
+    "finish": 7,
+    "field": 12,
+    "popularity": 3
+   },
+   "odds": 19.3,
+   "popularity": 7
+  },
+  {
+   "race_id": "202612123129110509",
+   "results_key": "202612123129110509",
+   "venue": "高知",
+   "race_no": 9,
+   "post_time": "19:15",
    "number": 3,
    "name": "メイショウハボマイ",
    "types": [
-    "rebound",
-    "letdown"
+    "rebound"
    ],
    "gap_days": 14,
    "last": {
@@ -1391,8 +1411,8 @@
     "field": 12,
     "popularity": 3
    },
-   "odds": 12.6,
-   "popularity": 7
+   "odds": 3.7,
+   "popularity": 2
   },
   {
    "race_id": "202612123129110509",
@@ -1412,8 +1432,8 @@
     "field": 12,
     "popularity": 10
    },
-   "odds": 22.9,
-   "popularity": 9
+   "odds": 49.5,
+   "popularity": 10
   },
   {
    "race_id": "202612123129110509",
@@ -1434,7 +1454,7 @@
     "field": 9,
     "popularity": 2
    },
-   "odds": 10.5,
+   "odds": 16.5,
    "popularity": 6
   },
   {
@@ -1455,7 +1475,7 @@
     "field": 10,
     "popularity": 1
    },
-   "odds": 6.0,
+   "odds": 6.5,
    "popularity": 3
   },
   {
@@ -1476,8 +1496,8 @@
     "field": 10,
     "popularity": 5
    },
-   "odds": 12.0,
-   "popularity": 6
+   "odds": 11.9,
+   "popularity": 7
   },
   {
    "race_id": "202612123230150410",
@@ -1541,6 +1561,20 @@
    "venue": "高知",
    "race_no": 10,
    "post_time": "19:45",
+   "number": 3,
+   "name": "フォレストゲート",
+   "types": [
+    "aitop"
+   ],
+   "odds": 4.1,
+   "popularity": 3
+  },
+  {
+   "race_id": "202612123129110510",
+   "results_key": "202612123129110510",
+   "venue": "高知",
+   "race_no": 10,
+   "post_time": "19:45",
    "number": 8,
    "name": "ブリックバーン",
    "types": [
@@ -1553,8 +1587,8 @@
     "field": 12,
     "popularity": 11
    },
-   "odds": 13.3,
-   "popularity": 3
+   "odds": 27.9,
+   "popularity": 7
   },
   {
    "race_id": "202612120304180412",
