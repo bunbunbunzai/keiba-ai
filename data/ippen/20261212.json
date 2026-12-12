@@ -1,6 +1,6 @@
 {
  "date": "20261212",
- "updated": "2026-12-12 14:56",
+ "updated": "2026-12-12 15:01",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -455,8 +455,8 @@
     "field": 11,
     "popularity": 3
    },
-   "odds": null,
-   "popularity": null
+   "odds": 5.1,
+   "popularity": 2
   },
   {
    "race_id": "202612123230150404",
@@ -477,8 +477,30 @@
     "field": 11,
     "popularity": 4
    },
-   "odds": null,
-   "popularity": null
+   "odds": 29.2,
+   "popularity": 8
+  },
+  {
+   "race_id": "202612123230150404",
+   "results_key": "202612123230150404",
+   "venue": "佐賀",
+   "race_no": 4,
+   "post_time": "16:25",
+   "number": 6,
+   "name": "ハガクレノハタ",
+   "types": [
+    "letdown",
+    "aitop"
+   ],
+   "gap_days": 13,
+   "last": {
+    "date": "2026-11-29",
+    "finish": 6,
+    "field": 11,
+    "popularity": 3
+   },
+   "odds": 8.0,
+   "popularity": 4
   },
   {
    "race_id": "202612123129110504",
