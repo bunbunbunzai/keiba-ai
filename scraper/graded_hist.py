@@ -454,6 +454,14 @@ def main() -> None:
             html = sess.get(LIST.format(y=y)).text
         except Exception as e:  # noqa: BLE001
             print("list error", y, e, flush=True)
+            # JRAを読めない間は、終わった重賞の成績を取得済みの結果から埋める（今年だけ。2026-12-13）
+            if y == now.year and cur.get("races"):
+                import graded_own
+                n = graded_own.fill(cur["races"], load_year(y - 1).get("races", []), now.strftime("%Y%m%d"), slug_for=slug_for)
+                if n:
+                    cur["updated"] = now.strftime("%Y-%m-%d %H:%M")
+                    save_year(cur)
+                print(y, "JRAを読めず、取得済みの結果から埋めた重賞:", n, flush=True)
             continue
         listed = parse_list(html, y)
         if a.sample:
@@ -463,11 +471,12 @@ def main() -> None:
         if not listed:
             print("list empty", y, flush=True)
             continue
+        import graded_own
         old = {(r["date"], r["abbr"]): r for r in cur.get("races", [])}
         races = []
         for r in listed:
             o = old.get((r["date"], r["abbr"]))
-            if o and o.get("rows") and o.get("pay"):
+            if graded_own.keep_old(o, r["url"]):
                 races.append({**o, **{k: r[k] for k in ("grade", "venue", "cond", "course", "surface", "distance") if r.get(k)}})
                 continue
             if r["url"] and time.monotonic() < deadline and not (a.sample and fetched >= 2):
@@ -482,6 +491,8 @@ def main() -> None:
                         print("parse incomplete", y, r["abbr"], len(p["rows"]), list(p["pay"]), r["url"], flush=True)
                 except Exception as e:  # noqa: BLE001
                     print("result error", r["abbr"], e, flush=True)
+            if o and o.get("rows") and not r.get("rows"):
+                r = {**o, **{k: v for k, v in r.items() if v}}  # 公式を取り直せなかったら、前に埋めた成績を残す
             r["name"], r["slug"] = slug_for(r.get("title", ""), r["abbr"], r["venue"])
             races.append(r)
         done = all(r.get("rows") and r.get("pay") for r in races if r.get("url"))

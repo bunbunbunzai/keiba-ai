@@ -474,8 +474,16 @@ def corner_positions(text: str) -> dict[int, int]:
     return pos
 
 
+def corners_of(finish: str, number, corners: list[dict[int, int]]) -> str:
+    """通過順（例 "4-4-4-3"）。スポーツナビは取消・除外の馬の馬番も最後尾に並べるので、走っていない馬には付けない。"""
+    if finish in ("取消", "除外"):
+        return ""
+    return "-".join(str(c[number]) for c in corners if number in c)
+
+
 def parse_result(html: str) -> dict:
     s = _soup(html)
+    hdr = parse_header(s) or {}
     pay: dict = {}
     for t in s.find_all("table"):
         if "hr-tableLeftTop" not in (t.get("class") or []):
@@ -509,6 +517,13 @@ def parse_result(html: str) -> dict:
                 if mp:
                     mp.extract()
                 odp = tds[7].find("p")
+                # 性齢・騎手・斤量・調教師（重賞の成績を埋めるのに使う。scraper/graded_own.py）
+                sa = tds[3].get_text("|", strip=True).split("|")
+                jk = tds[6].get_text("|", strip=True).split("|")
+                rider = {"sex_age": sa[1].split("/")[0] if len(sa) > 1 else None,
+                         "jockey": _t(tds[6].find("a")) or (jk[0] if jk else None),
+                         "weight": _num(jk[-1]) if len(jk) > 1 else None,
+                         "trainer": _t(tds[8]) if len(tds) > 8 else None}
                 rows.append({
                     "finish": _t(tds[0]),
                     "frame": _num(_t(tds[1]), int),
@@ -518,14 +533,21 @@ def parse_result(html: str) -> dict:
                     "margin": "" if margin in ("-", "") else margin,
                     "last3f": _num(_t(tds[5])),
                     "odds": _num(_t(odp)) if odp else None,
+                    **rider,
                 })
     for r in rows:
-        r["corners"] = "-".join(str(c[r["number"]]) for c in corners if r["number"] in c)
+        r["corners"] = corners_of(r["finish"], r["number"], corners)
     # 人気は結果ページに出ない（「-」）ので、単勝オッズの低い順で付ける（同じオッズは同じ人気）
     ods = sorted(r["odds"] for r in rows if r.get("odds"))
     for r in rows:
         r["popularity"] = (ods.index(r["odds"]) + 1) if r.get("odds") else None
-    return {"rows": rows, "payouts": pay}
+    info = {k: hdr.get(k) for k in ("race_name", "grade", "venue", "surface", "distance", "weather", "track")}
+    return {"rows": rows, "payouts": pay, **info}
+
+
+def lacks_riders(rows: list) -> bool:
+    """騎手・調教師の列が無い結果（2026-12-13 の朝までに保存したもの）。"""
+    return bool(rows) and not all(r.get("jockey") and r.get("trainer") for r in rows)
 
 
 def results(target: str) -> int:
@@ -542,7 +564,7 @@ def results(target: str) -> int:
     for yid in ids:
         vc, rno = yid[2:4], int(yid[8:10])
         out_f = DATA_DIR / "results" / target / f"jra_{vc}_{rno:02d}.json"
-        if has_full_jra_result(out_f):
+        if has_full_jra_result(out_f) and not lacks_riders(json.loads(out_f.read_text(encoding="utf-8")).get("rows") or []):
             continue
         html = try_get(sess, f"/race/result/{yid}")
         if not html:

@@ -47,3 +47,24 @@ def test_unknown_phase_fails():
 def test_bad_date_fails():
     assert plan("night", "2026-11-28")[0] != 0
     assert plan("night", "20261131")[0] != 0
+
+
+def test_backup_that_starts_many_hours_late_is_marked_stale():
+    # 2026-12-12：10:47 の昼の予備が14時間遅れて翌1:06に始まり、次の日の「昼」として動いた（結果の取得・完了印・ライブ集計の起動）
+    code, out = plan(schedule="47 1 * * *", now="2026-12-13 01:06")
+    assert code == 0 and out["stale"] == "1"
+    assert plan(schedule="17 13 * * *", now="2026-12-12 15:35")[1]["stale"] == "1"   # 夜の予備が17時間遅れ
+    assert plan(schedule="51 22 * * *", now="2026-12-12 20:59")[1]["stale"] == "1"   # 朝の予備が13時間遅れ
+
+
+def test_backup_within_five_hours_is_not_stale():
+    assert "stale" not in plan(schedule="47 1 * * *", now="2026-12-12 12:10")[1]
+    assert "stale" not in plan(schedule="17 13 * * *", now="2026-12-13 02:30")[1]   # 夜の予備は0時をまたいでも動かす
+    assert "stale" not in plan(schedule="17 13 * * *", now="2026-12-13 05:30")[1]   # 朝6時までは前日の夜の回として動く
+    assert plan(schedule="17 13 * * *", now="2026-12-13 06:30")[1]["stale"] == "1"
+    assert "stale" not in plan(schedule="41 9 * * *", now="2026-12-13 05:30")[1]
+    assert plan(schedule="41 9 * * *", now="2026-12-13 11:49")[1]["stale"] == "1"    # 夕方の予備が17時間遅れ
+
+
+def test_manual_start_is_never_stale():
+    assert "stale" not in plan("noon", now="2026-12-13 01:06")[1]

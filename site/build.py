@@ -2161,7 +2161,7 @@ def results_page(rows: list[dict], venue_of_race: dict) -> str:
 <section class="card gensen-box" id="gensen"><h2>厳選レース（自信度A）</h2><p>◎の{term('adjpct', '補正勝率')}が50%以上のレースを「厳選」とし、{int(HONMEI_FROM[4:6])}月{int(HONMEI_FROM[6:8])}日から成績を別に出している（買い目をワイド◎-〇に変えた{int(GENSEN_FROM[4:6])}月{int(GENSEN_FROM[6:8])}日から数え直した）。買い目は他のレースと同じワイド◎-〇の1点。全体の1割ほどのレースに絞った場合の成績が分かる。</p>
 {gensen_table()}{gensen_chart()}<p class="meta">{esc(gensen_line())}</p></section>
 <p class="meta">買い方を変えた場合の回収率は<a href="/strategy/">買い方別</a>、成績に数えない実験は<a href="/ippen/">実験中の狙い馬</a>、コースごとの成績と傾向は<a href="/course/">コース別</a>、騎手ごとは<a href="/jockey/">騎手別</a>、重賞は<a href="/graded/">重賞一覧</a>へ。</p>
-<p class="meta">毎日の自動予想を始めた2026年10月26日以降のレースが対象。買い目を出さなかった「見送り」のレースは含まない。全予想の記録（CSV）は<a href="/data/results_ledger.csv" download>ダウンロード</a>でき、<a href="{REPO}/blob/main/results_ledger.csv">GitHub</a>でも公開している。</p>"""
+<p class="meta">毎日の自動予想を始めた2026年10月26日以降のレースが対象。買い目を出さなかった「見送り」のレースは含まない。{esc(sitekit.no_forecast_note(sitekit.no_forecast_days(ROOT)))}全予想の記録（CSV）は<a href="/data/results_ledger.csv" download>ダウンロード</a>でき、<a href="{REPO}/blob/main/results_ledger.csv">GitHub</a>でも公開している。</p>"""
     ld = {"@context": "https://schema.org", "@type": "Dataset", "name": f"{SITE_NAME} AI競馬予想 全成績",
           "description": "日本の競馬（JRA・地方）全レースのAI予想と結果・回収率の記録（買い目を1点100円ずつ買った計算）",
           "url": BASE_URL + "/results/", "license": "https://creativecommons.org/licenses/by/4.0/",
@@ -2837,6 +2837,8 @@ def limits_page(t: dict, worst_venue: tuple[str, str] | None, jrows: list[dict])
 
 
 SITE_CHANGES = [
+    ("2026-12-13", "12月12日（土）の中央競馬36レースは、出馬表を取得できず予想を出せなかった。成績のページにそのことを書いた（この日の中央のレースは成績に入っていない）。"
+                   "重賞の結果の一覧は、JRAの成績ページを読めない間は別の取得元の確定結果から作り、出典にそのレース名を書く。"),
     ("2026-12-11", "買い目を12月12日からワイド◎-〇の1点にしたのに合わせて、サイトの説明を直した。買い方別のページの「比べる基準」に、"
                    "人気どおりに買った場合として「1・2番人気のワイド」を足した（サイトが買わなかったレースは比べない）。"
                    "レースページの「相手を絡めるなら（参考）」は「ほかの組み合わせ（参考）」にし、買い目と同じ組み合わせを出さないようにした。"

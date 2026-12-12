@@ -418,3 +418,23 @@ def copy_page(out: Path, src: str, dst: str) -> bool:
         return False
     (out / dst.lstrip("/")).write_text(f.read_text(encoding="utf-8"), encoding="utf-8")
     return True
+
+
+# ---- 中央の予想を出せなかった日（2026-12-13）----
+def no_forecast_days(root: Path) -> list[tuple[str, int]]:
+    """中央の結果はあるのに、中央の予想が1つも無い日：[(日付, レース数)]。
+    2026-12-12 は、JRAに出馬表の自動取得を断られて中央の予想を出せなかった（結果は後から別の取得元で入れた）。"""
+    out = []
+    for dd in sorted((root / "data" / "results").glob("2*")):
+        n = len(list(dd.glob("jra_*.json")))
+        if n and not any((root / "predictions" / dd.name).glob("jra_*.json")):
+            out.append((dd.name, n))
+    return out
+
+
+def no_forecast_note(days: list[tuple[str, int]]) -> str:
+    """成績ページに出す1行。予想を出せなかった日を隠さない。"""
+    if not days:
+        return ""
+    ds = "、".join(f"{md_wd(d)}の中央競馬{n}レース" for d, n in days)
+    return f"{ds}は、出馬表を取得できず予想を出せなかった。この中央のレースは成績には入っていない。"

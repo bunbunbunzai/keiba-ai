@@ -124,7 +124,17 @@ def asof(rs: list[dict]) -> str:
 
 CAUTION = "> 数字はJRA公式の成績から集計した。年の途中の集計なので、残りのレースで変わる。馬券は20歳から購入できる。"
 CAUTION_CLOSED = "> 数字はJRA公式の成績から集計した。馬券は20歳から購入できる。"
-SRC = "- JRA公式「{y}年 重賞競走一覧」の各レースの成績（このサイトが集めたJRAの重賞の全着順）"
+class _Src(str):
+    """出典の行。JRAの成績ページを読めずに取得済みの結果から埋めたレース（scraper/graded_own.py。src: yahoo）があれば、
+    どのレースかを1行足す（2026-12-13。JRAの成績を読めるようになれば公式のものに置き換わり、この行は消える）。"""
+
+    def format(self, y):  # noqa: A003
+        own = [r["abbr"] for r in load(int(y)) if r.get("src") == "yahoo"]
+        more = f"\n- {'・'.join(own)}は、JRAの成績ページを読めなかったため、スポーツナビの確定結果を使っている" if own else ""
+        return str.format(self, y=y) + more
+
+
+SRC = _Src("- JRA公式「{y}年 重賞競走一覧」の各レースの成績（このサイトが集めたJRAの重賞の全着順）")
 
 
 def front(slug: str, order: int, title: str, desc: str, lead: str, hero: str, year: int) -> dict:

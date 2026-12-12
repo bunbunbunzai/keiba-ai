@@ -218,3 +218,26 @@ def test_copy_page_writes_the_same_html(tmp_path):
 def test_copy_page_missing_source(tmp_path):
     assert sitekit.copy_page(tmp_path, "/results/", "results.html") is False
     assert not (tmp_path / "results.html").exists()
+
+
+# ---- 中央の予想を出せなかった日（2026-12-13）----
+def _touch(p):
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text("{}", encoding="utf-8")
+
+
+def test_days_with_central_results_but_no_forecast(tmp_path):
+    # 12/12：JRAに出馬表の取得を断られ、中央36レースの予想を出せなかった。結果だけが後から入っている
+    for i in range(1, 4):
+        _touch(tmp_path / "data" / "results" / "20261212" / f"jra_06_{i:02d}.json")
+    _touch(tmp_path / "data" / "results" / "20261212" / "rakuten_x.json")
+    _touch(tmp_path / "data" / "results" / "20261206" / "jra_06_01.json")
+    _touch(tmp_path / "predictions" / "20261206" / "jra_20261206_中山_01.json")
+    _touch(tmp_path / "predictions" / "20261212" / "202612120304180401.json")
+    assert sitekit.no_forecast_days(tmp_path) == [("20261212", 3)]
+
+
+def test_no_forecast_note_names_the_day_and_says_it_is_not_counted():
+    s = sitekit.no_forecast_note([("20261212", 36)])
+    assert "12月12日（土）" in s and "36レース" in s and "成績には入っていない" in s
+    assert sitekit.no_forecast_note([]) == ""

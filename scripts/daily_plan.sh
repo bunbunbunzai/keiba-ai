@@ -7,6 +7,7 @@
 set -eu
 PHASE="${1:-}"; D="${2:-}"; SCHED="${3:-}"
 now() { if [ -n "${NOW_EPOCH:-}" ]; then TZ=Asia/Tokyo date -d "@$NOW_EPOCH" "$@"; else TZ=Asia/Tokyo date "$@"; fi; }
+nowu() { if [ -n "${NOW_EPOCH:-}" ]; then date -u -d "@$NOW_EPOCH" "$@"; else date -u "$@"; fi; }
 if [ -z "$PHASE" ]; then
   case "$SCHED" in
     "7 8 * * *"|"41 9 * * *") PHASE=eve ;;
@@ -30,6 +31,15 @@ if [ -z "$D" ]; then
 fi
 if ! [[ "$D" =~ ^[0-9]{8}$ ]] || [ "$(date -d "$D" +%Y%m%d 2>/dev/null)" != "$D" ]; then
   echo "::error::日付は YYYYMMDD の実在する日（指定: $D）" >&2; exit 1
+fi
+# 予備の回（schedule）が指定の時刻から5時間（夕方・夜の回は翌朝6時ごろ）より遅れて始まったら stale=1 を出す（daily.yml は何もせずに終わる）。
+# GitHub の時刻指定が13〜17時間遅れ、朝の予備が夜に、昼の予備が翌日の未明に「その日の回」として動いていた（2026-12-12）
+if [ -z "${1:-}" ] && [[ "$SCHED" =~ ^([0-9]+)\ ([0-9]+)\  ]]; then
+  NOWM=$(( 10#$(nowu +%H) * 60 + 10#$(nowu +%M) ))
+  LATE=$(( (NOWM - (BASH_REMATCH[2] * 60 + BASH_REMATCH[1]) + 1440) % 1440 ))
+  # 夕方・夜の回は、0時を過ぎても朝6時までは本来の開催日として動かせる（上の対象日の決め方）ので、そこまでは待つ
+  case "$PHASE" in eve) LIMIT=660 ;; night) LIMIT=450 ;; *) LIMIT=300 ;; esac
+  if [ "$LATE" -gt "$LIMIT" ]; then echo "stale=1"; fi
 fi
 echo "phase=$PHASE"
 echo "date=$D"

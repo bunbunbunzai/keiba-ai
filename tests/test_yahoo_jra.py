@@ -79,3 +79,26 @@ def test_unpublished_day_is_not_an_error(monkeypatch, tmp_path):
     monkeypatch.setattr(y, "get", fake)
     assert y.cards("20261220", 5) == (0, 0, [])
     assert y.LAST["scheduled"] == 3
+
+
+def test_result_keeps_rider_trainer_and_race_header():
+    # 重賞の成績（data/graded_hist）を JRA の代わりにここから埋めるのに使う（2026-12-13）
+    res = y.parse_result(page("result_2606050311"))
+    w = res["rows"][0]
+    assert (w["sex_age"], w["jockey"], w["weight"], w["trainer"]) == ("牝3", "T.マーカンド", 55.0, "宮田 敬介")
+    assert (res["race_name"], res["venue"], res["surface"], res["distance"]) == ("常総ステークス", "中山", "芝", 1800)
+    assert (res["weather"], res["track"], res["grade"]) == ("晴", "良", None)
+
+
+def test_scratched_horses_get_no_corner_positions():
+    # スポーツナビの通過順は、取消・除外の馬の馬番も最後尾に並べる。走っていない馬に通過順を付けない
+    cs = [{1: 7, 3: 1}, {1: 7, 3: 2}]
+    assert y.corners_of("除外", 1, cs) == "" and y.corners_of("取消", 1, cs) == ""
+    assert y.corners_of("中止", 1, cs) == "7-7" and y.corners_of("1", 3, cs) == "1-2"
+
+
+def test_results_saved_before_the_rider_columns_are_fetched_again():
+    # 12/13 の朝までに保存した結果には騎手・調教師が無い。重賞の成績を埋められないので、次の取得で取り直す
+    assert y.lacks_riders([{"finish": "1", "number": 9}])
+    assert not y.lacks_riders([{"finish": "1", "number": 9, "jockey": "T.マーカンド", "trainer": "宮田 敬介"}])
+    assert not y.lacks_riders([])
