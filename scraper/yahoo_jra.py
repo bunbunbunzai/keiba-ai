@@ -231,6 +231,94 @@ def parse_past(html: str) -> dict[int, list[dict]]:
     return out
 
 
+# ---------- 地方・海外の近走を補う ----------
+_LOCAL: dict | None = None
+
+
+def _ymd(s) -> str:
+    m = re.match(r"(\d{4})\D(\d{1,2})\D(\d{1,2})", str(s or ""))
+    return f"{m.group(1)}-{int(m.group(2)):02d}-{int(m.group(3)):02d}" if m else ""
+
+
+def local_index() -> dict:
+    """取得済みの地方（楽天）の出馬表から、馬名 → 出走（日付順）。"""
+    global _LOCAL
+    if _LOCAL is None:
+        _LOCAL = {}
+        for f in (DATA_DIR / "races").glob("*/[0-9]*.json"):
+            try:
+                d = json.loads(f.read_text(encoding="utf-8"))
+            except Exception:  # noqa: BLE001
+                continue
+            for h in d.get("horses") or []:
+                if h.get("name"):
+                    _LOCAL.setdefault(h["name"], []).append((d.get("date") or "", f, d, h))
+    return _LOCAL
+
+
+def _sec(m, fin) -> str | None:
+    """楽天の着差（秒）を、スポーツナビと同じ「1着ならマイナス」の秒差の書き方にする。"""
+    if m in (None, ""):
+        return None
+    try:
+        v = float(m)
+    except (TypeError, ValueError):
+        return str(m)
+    return f"{-v if str(fin) == '1' and v > 0 else v}秒"
+
+
+def _len(m) -> str | None:
+    """楽天の結果の着差（「２」「1/2」「クビ」）。数字だけなら馬身を付ける。"""
+    import unicodedata
+    t = unicodedata.normalize("NFKC", str(m or "")).strip()
+    if not t:
+        return None
+    return f"{t}馬身" if re.fullmatch(r"[\d./ ]+", t) else t
+
+
+def local_runs(h: dict, target: str) -> list[dict]:
+    """スポーツナビの近走はJRAのレースだけなので、地方から来た馬は、このリポジトリが取った地方の出馬表
+    （その馬が最後に走った地方のレースと、そこに載っていた近走）と結果から、地方・海外の近走を補う。"""
+    iso = f"{target[:4]}-{target[4:6]}-{target[6:]}"
+    apps = sorted(x for x in local_index().get(h["name"], []) if x[0] and x[0] < iso)
+    if not apps:
+        return []
+    date, f, race, lh = apps[-1]
+    sire = (h.get("profile") or {}).get("父")
+    if sire and lh.get("sire") and sire != lh["sire"]:
+        return []  # 同名の別の馬
+    runs = []
+    rf = DATA_DIR / "results" / f.parent.name / f.name
+    row = {}
+    if rf.exists():
+        row = next((r for r in json.loads(rf.read_text(encoding="utf-8")).get("rows") or []
+                    if r.get("number") == lh.get("number")), {})
+    if row.get("finish"):
+        runs.append({"date": date, "venue": race.get("venue"), "race_name": race.get("race_name"),
+                     "surface": race.get("surface"), "distance": race.get("distance"), "track": None,
+                     "field": race.get("field"), "number": lh.get("number"),
+                     "popularity": row.get("popularity") or lh.get("popularity"), "finish": row["finish"],
+                     "jockey": lh.get("jockey"), "weight": lh.get("weight"), "body_weight": None,
+                     "time": row.get("time"), "last3f": row.get("last3f"), "corners": None,
+                     "margin": _len(row.get("margin")), "opponent": None, "result_url": None, "from": "rakuten"})
+    for p in lh.get("past") or []:
+        q = {k: p.get(k) for k in ("date", "venue", "race_name", "surface", "distance", "track", "field", "popularity",
+                                   "finish", "jockey", "weight", "body_weight", "time", "last3f", "corners", "opponent")}
+        q.update(date=_ymd(p.get("date")), margin=_sec(p.get("margin"), p.get("finish")), result_url=None, **{"from": "rakuten"})
+        runs.append(q)
+    return runs
+
+
+def with_local(h: dict, runs: list[dict], target: str) -> list[dict]:
+    """スポーツナビの近走に地方・海外の近走を足し、新しい順に並べる（同じ日はスポーツナビ側を使う）。"""
+    extra = local_runs(h, target)
+    if not extra:
+        return runs
+    seen = {_ymd(r.get("date")) for r in runs}
+    out = runs + [r for r in extra if r.get("date") and r["date"] not in seen]
+    return sorted(out, key=lambda r: _ymd(r.get("date")), reverse=True)
+
+
 def cards(target: str, past: int = 5, max_races: int = 99) -> tuple[int, int, list[str]]:
     """出馬表を書く。戻り値：(書いたレース数, 開催数, 馬が0頭のレース)。past=0 なら近走は前回分を引き継ぐ
     （前回分が無いレースだけ近走のページも取る）。"""
@@ -272,7 +360,7 @@ def cards(target: str, past: int = 5, max_races: int = 99) -> tuple[int, int, li
                 for h in race["horses"]:
                     old = prev.get(h["number"], {})
                     h["profile"] = h.get("profile") or old.get("profile")
-                    h["past"] = runs.get(h["number"], [])[: max(past, 5)]
+                    h["past"] = with_local(h, runs.get(h["number"], []), target)[: max(past, 5)]
             race.update(race_id=rid, source="jra", fetched_from="yahoo", yahoo_id=yid)
             save_json(f"races/{target}/{rid}.json", race)
             written += 1
