@@ -1,6 +1,6 @@
 {
  "date": "20261212",
- "updated": "2026-12-12 14:30",
+ "updated": "2026-12-12 14:42",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -145,8 +145,8 @@
     "field": 10,
     "popularity": 9
    },
-   "odds": 15.9,
-   "popularity": 9
+   "odds": 19.6,
+   "popularity": 10
   },
   {
    "race_id": "202612120304180403",
@@ -166,8 +166,8 @@
     "field": 10,
     "popularity": 3
    },
-   "odds": 15.1,
-   "popularity": 8
+   "odds": 16.9,
+   "popularity": 9
   },
   {
    "race_id": "202612120304180403",
@@ -187,8 +187,8 @@
     "field": 10,
     "popularity": 10
    },
-   "odds": 20.2,
-   "popularity": 10
+   "odds": 10.6,
+   "popularity": 8
   },
   {
    "race_id": "202612123230150402",
@@ -250,7 +250,7 @@
     "field": 14,
     "popularity": null
    },
-   "odds": 6.5,
+   "odds": 15.6,
    "popularity": 4
   },
   {
@@ -271,7 +271,7 @@
     "field": 10,
     "popularity": 10
    },
-   "odds": 38.2,
+   "odds": 75.0,
    "popularity": 8
   },
   {
@@ -285,7 +285,7 @@
    "types": [
     "aitop"
    ],
-   "odds": 5.4,
+   "odds": 10.2,
    "popularity": 3
   },
   {
@@ -366,6 +366,27 @@
    ],
    "odds": 5.0,
    "popularity": 3
+  },
+  {
+   "race_id": "202612123129110503",
+   "results_key": "202612123129110503",
+   "venue": "高知",
+   "race_no": 3,
+   "post_time": "16:05",
+   "number": 8,
+   "name": "ダノンルミエール",
+   "types": [
+    "letdown"
+   ],
+   "gap_days": 13,
+   "last": {
+    "date": "2026-11-29",
+    "finish": 6,
+    "field": 11,
+    "popularity": 3
+   },
+   "odds": 55.8,
+   "popularity": 10
   },
   {
    "race_id": "202612120304180405",
