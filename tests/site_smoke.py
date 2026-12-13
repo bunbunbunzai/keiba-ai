@@ -210,6 +210,22 @@ def check_own_numbers(site: Path) -> list[str]:
     return out
 
 
+def check_chatgpt_column(site: Path) -> list[str]:
+    """コラム「ChatGPTやClaudeで競馬予想はできる？」に、◎と1番人気を比べた表が数字入りで出ている（2026-12-13〜）。"""
+    s = read(site, "column/chatgpt-keiba-yosou/index.html")
+    if not s:
+        return ["/column/chatgpt-keiba-yosou/：ページが無い"]
+    out = []
+    if "{{" in s:
+        out.append("/column/chatgpt-keiba-yosou/：{{...}} が置き換わらずに残っている")
+    m = re.search(r"AIの本命は、1番人気より当たるのか</h2>(.*?)<h2", s, re.S)
+    if not m:
+        out.append("/column/chatgpt-keiba-yosou/：「AIの本命は、1番人気より当たるのか」の節が無い")
+    elif len(re.findall(r"<td>[0-9.]+%</td>", m.group(1))) < 6:
+        out.append("/column/chatgpt-keiba-yosou/：比べる表に数字が入っていない")
+    return out
+
+
 def check_sitemap_pages_are_indexable(site: Path) -> list[str]:
     """ふだんのサイトマップに載せたページは、検索に載せない設定になっていない（抜き取り）。"""
     locs = sitemap_locs(read(site, "sitemap.xml") or "<urlset/>")
@@ -737,7 +753,7 @@ def check_uiux_1213(site: Path) -> list[str]:
 
 
 CHECKS = [check_uiux_1213, check_kaime_rule, check_footer_helpline, check_no_webfont, check_race_names, check_gensen_zero_day, check_noindex_sitemap,
-          check_google_scope, check_removed_sitemap, check_own_numbers, check_sitemap_pages_are_indexable, check_feed, check_build_stats, check_even_badge, check_strategy_baseline,
+          check_google_scope, check_removed_sitemap, check_own_numbers, check_chatgpt_column, check_sitemap_pages_are_indexable, check_feed, check_build_stats, check_even_badge, check_strategy_baseline,
           check_buy_guide_link, check_win5, check_kekka_pages, check_hub_order, check_top_rollover, check_no_bars,
           check_internal_links, check_keisan_tools, check_payout_table, check_cancelled_races, check_legacy_html,
           check_skip_rows, check_headline_numbers, check_local_pr, check_year_list_links,

@@ -158,3 +158,23 @@ def graded_summary(rows: Iterable[dict]) -> dict:
     s = _sum(gr)
     g1 = _sum([r for r in gr if str(r.get("grade")) in G1_GRADES])
     return {**s, "g1_n": g1["n"], "g1_top3": g1["top3"]}
+
+
+def column_vars(now_rows: Iterable[dict], all_rows: Iterable[dict], since: str) -> dict[str, str]:
+    """コラムの本文に差し込む数字（{{jt:...}}。2026-12-13〜）。/limits/ と同じ数え方・同じ期間。
+    now_rows：◎の決め方が今と同じ期間（since〈YYYYMMDD〉から）のレース。all_rows：全期間（見送りの数字に使う）。
+    データが無くてもキーは必ず全部返す（本文に {{...}} がそのまま出ないように）。"""
+    now_rows, all_rows = list(now_rows), list(all_rows)
+    a = compare_favorite(now_rows).get("all") or _box()
+    d = a["diff"]
+    ai = compare_ai_top(now_rows)
+    sk = skip_stats(all_rows)
+    return {
+        "jt:since": f"{int(since[4:6])}月{int(since[6:8])}日",
+        "jt:fav_n": f"{a['n']:,}", "jt:hon_top3": pct(a["hon_top3"], a["n"]), "jt:fav_top3": pct(a["fav_top3"], a["n"]),
+        "jt:same": pct(a["same"], a["n"]),
+        "jt:diff_n": f"{d['n']:,}", "jt:diff_hon_top3": pct(d["hon_top3"], d["n"]), "jt:diff_fav_top3": pct(d["fav_top3"], d["n"]),
+        "jt:ai_n": f"{ai['n']:,}", "jt:ai_top3": pct(ai["ai_top3"], ai["n"]), "jt:ai_hon_top3": pct(ai["hon_top3"], ai["n"]),
+        "jt:skip_n": f"{sk['skip']['n']:,}", "jt:skip_top3": pct(sk["skip"]["top3"], sk["skip"]["n"]),
+        "jt:bought_top3": pct(sk["bought"]["top3"], sk["bought"]["n"]),
+    }

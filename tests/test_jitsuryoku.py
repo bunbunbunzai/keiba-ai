@@ -93,3 +93,35 @@ def test_graded_summary_counts_g1_including_jpn1_and_jg1():
 
 def test_pct_format_matches_the_site():
     assert J.pct(1, 3) == "33.3%" and J.pct(0, 0) == "―"
+
+
+# ---- コラムの本文に差し込む数字（{{jt:...}}。2026-12-13）----
+def test_column_vars_gives_the_favorite_comparison_as_text():
+    v = J.column_vars(ROWS, ROWS, "20261111")
+    a = J.compare_favorite(ROWS)["all"]
+    assert v["jt:since"] == "11月11日"
+    assert v["jt:fav_n"] == f"{a['n']:,}"
+    assert v["jt:hon_top3"] == J.pct(a["hon_top3"], a["n"])
+    assert v["jt:fav_top3"] == J.pct(a["fav_top3"], a["n"])
+    assert v["jt:same"] == J.pct(a["same"], a["n"])
+    d = a["diff"]
+    assert v["jt:diff_n"] == f"{d['n']:,}"
+    assert v["jt:diff_hon_top3"] == J.pct(d["hon_top3"], d["n"])
+    assert v["jt:diff_fav_top3"] == J.pct(d["fav_top3"], d["n"])
+
+
+def test_column_vars_gives_ai_top_and_skip_numbers():
+    rows = [row(1, {1: "1", 2: "5"}, {"1": 1, "2": 2}, {1: 30, 2: 34}),   # AIの評価点1位は2番（5着）、◎は1番（1着）
+            row(2, {1: "2", 2: "1"}, {"1": 1, "2": 2}, {1: 30, 2: 34}),   # 2頭が同じ：比べない
+            row(1, {1: "4"}, {"1": 1}, skip=True)]                         # 見送り：◎は4着
+    v = J.column_vars(rows, rows, "20261111")
+    assert v["jt:ai_n"] == "1" and v["jt:ai_top3"] == "0.0%" and v["jt:ai_hon_top3"] == "100.0%"
+    assert v["jt:skip_n"] == "1" and v["jt:skip_top3"] == "0.0%" and v["jt:bought_top3"] == "100.0%"
+
+
+def test_column_vars_never_leaves_a_key_out_when_there_is_no_data():
+    v = J.column_vars([], [], "20261111")
+    for k in ("fav_n", "hon_top3", "fav_top3", "same", "diff_n", "diff_hon_top3", "diff_fav_top3",
+              "ai_n", "ai_top3", "ai_hon_top3", "skip_n", "skip_top3", "bought_top3", "since"):
+        assert f"jt:{k}" in v
+    assert v["jt:fav_n"] == "0" and v["jt:hon_top3"] == "―"
