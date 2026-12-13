@@ -1,6 +1,6 @@
 {
  "date": "20261213",
- "updated": "2026-12-13 14:02",
+ "updated": "2026-12-13 14:07",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -2591,7 +2591,8 @@
    "number": 1,
    "name": "ユメニシキ",
    "types": [
-    "rebound"
+    "rebound",
+    "letdown"
    ],
    "gap_days": 15,
    "last": {
@@ -2600,8 +2601,22 @@
     "field": 10,
     "popularity": 3
    },
-   "odds": null,
-   "popularity": null
+   "odds": 15.1,
+   "popularity": 7
+  },
+  {
+   "race_id": "202612130304180504",
+   "results_key": "202612130304180504",
+   "venue": "帯広ば",
+   "race_no": 4,
+   "post_time": "15:35",
+   "number": 4,
+   "name": "ツカサドジャース",
+   "types": [
+    "aitop"
+   ],
+   "odds": 8.0,
+   "popularity": 4
   },
   {
    "race_id": "202612130304180504",
@@ -2621,8 +2636,29 @@
     "field": 10,
     "popularity": 9
    },
-   "odds": null,
-   "popularity": null
+   "odds": 11.8,
+   "popularity": 5
+  },
+  {
+   "race_id": "202612130304180504",
+   "results_key": "202612130304180504",
+   "venue": "帯広ば",
+   "race_no": 4,
+   "post_time": "15:35",
+   "number": 8,
+   "name": "キョウエイブラック",
+   "types": [
+    "letdown"
+   ],
+   "gap_days": 15,
+   "last": {
+    "date": "2026-11-28",
+    "finish": 6,
+    "field": 10,
+    "popularity": 2
+   },
+   "odds": 30.2,
+   "popularity": 9
   },
   {
    "race_id": "jra_20261213_阪神_11",
