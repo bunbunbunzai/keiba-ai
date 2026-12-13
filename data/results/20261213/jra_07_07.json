@@ -1,0 +1,176 @@
+{
+ "rows": [
+  {
+   "finish": "1",
+   "frame": 8,
+   "number": 10,
+   "name": "ルシタニア",
+   "time": "1:53.6",
+   "margin": "",
+   "last3f": null,
+   "odds": 6.0,
+   "sex_age": "せん4",
+   "jockey": "松本 大輝",
+   "weight": 58.0,
+   "trainer": "武 幸四郎",
+   "corners": "",
+   "popularity": 2
+  },
+  {
+   "finish": "2",
+   "frame": 7,
+   "number": 8,
+   "name": "タイセイレグノ",
+   "time": null,
+   "margin": "1/2馬身",
+   "last3f": null,
+   "odds": 4.8,
+   "sex_age": "せん4",
+   "jockey": "角田 大和",
+   "weight": 58.0,
+   "trainer": "浜田 多実雄",
+   "corners": "",
+   "popularity": 1
+  },
+  {
+   "finish": "3",
+   "frame": 5,
+   "number": 5,
+   "name": "スターエンブレム",
+   "time": null,
+   "margin": "3 1/2馬身",
+   "last3f": null,
+   "odds": 7.2,
+   "sex_age": "牡4",
+   "jockey": "石神 深道",
+   "weight": 56.0,
+   "trainer": "林 徹",
+   "corners": "",
+   "popularity": 3
+  },
+  {
+   "finish": "4",
+   "frame": 6,
+   "number": 7,
+   "name": "ムーランオランジュ",
+   "time": null,
+   "margin": "1/2馬身",
+   "last3f": null,
+   "odds": 17.1,
+   "sex_age": "牡3",
+   "jockey": "河原田 菜々",
+   "weight": 54.0,
+   "trainer": "小崎 憲",
+   "corners": "",
+   "popularity": 4
+  },
+  {
+   "finish": "5",
+   "frame": 4,
+   "number": 4,
+   "name": "ソルインフィニティ",
+   "time": null,
+   "margin": "アタマ",
+   "last3f": null,
+   "odds": 24.1,
+   "sex_age": "牝3",
+   "jockey": "森田 誠也",
+   "weight": 52.0,
+   "trainer": "武 幸四郎",
+   "corners": "",
+   "popularity": 5
+  }
+ ],
+ "payouts": {
+  "単勝": [
+   {
+    "combo": "10",
+    "yen": 600,
+    "pop": null
+   }
+  ],
+  "複勝": [
+   {
+    "combo": "10",
+    "yen": 210,
+    "pop": null
+   },
+   {
+    "combo": "8",
+    "yen": 180,
+    "pop": null
+   },
+   {
+    "combo": "5",
+    "yen": 200,
+    "pop": null
+   }
+  ],
+  "枠連": [
+   {
+    "combo": "7-8",
+    "yen": 550,
+    "pop": null
+   }
+  ],
+  "馬連": [
+   {
+    "combo": "8-10",
+    "yen": 1340,
+    "pop": null
+   }
+  ],
+  "ワイド": [
+   {
+    "combo": "5-8",
+    "yen": 810,
+    "pop": null
+   },
+   {
+    "combo": "5-10",
+    "yen": 800,
+    "pop": null
+   },
+   {
+    "combo": "8-10",
+    "yen": 480,
+    "pop": null
+   }
+  ],
+  "馬単": [
+   {
+    "combo": "10-8",
+    "yen": 2810,
+    "pop": null
+   }
+  ],
+  "3連複": [
+   {
+    "combo": "5-8-10",
+    "yen": 4780,
+    "pop": null
+   }
+  ],
+  "3連単": [
+   {
+    "combo": "10-8-5",
+    "yen": 22940,
+    "pop": null
+   }
+  ]
+ },
+ "race_name": "サラ系3歳上500万円以下",
+ "grade": null,
+ "venue": "中京",
+ "surface": "ダ",
+ "distance": 1800,
+ "weather": "曇",
+ "track": "稍重",
+ "source": "jra",
+ "fetched_from": "yahoo",
+ "date": "20261213",
+ "venue_code": "07",
+ "race_no": 7,
+ "url": "https://sports.yahoo.co.jp/keiba/race/result/2607040407",
+ "title": "中京7R 結果"
+}
