@@ -1,6 +1,6 @@
 {
  "date": "20261213",
- "updated": "2026-12-13 10:57",
+ "updated": "2026-12-13 12:33",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -756,7 +756,7 @@
     "field": 16,
     "popularity": 16
    },
-   "odds": 1.7,
+   "odds": 1.0,
    "popularity": 1
   },
   {
@@ -777,8 +777,22 @@
     "field": 10,
     "popularity": 7
    },
-   "odds": 22.4,
+   "odds": 26.3,
    "popularity": 5
+  },
+  {
+   "race_id": "jra_20261213_阪神_07",
+   "results_key": "jra_09_07",
+   "venue": "阪神",
+   "race_no": 7,
+   "post_time": "13:20",
+   "number": 2,
+   "name": "シャンパンライフ",
+   "types": [
+    "aitop"
+   ],
+   "odds": 6.8,
+   "popularity": 3
   },
   {
    "race_id": "jra_20261213_阪神_07",
@@ -1236,6 +1250,27 @@
    "venue": "帯広ば",
    "race_no": 1,
    "post_time": "13:45",
+   "number": 1,
+   "name": "ジェイノウンカイ",
+   "types": [
+    "letdown"
+   ],
+   "gap_days": 20,
+   "last": {
+    "date": "2026-11-23",
+    "finish": 6,
+    "field": 10,
+    "popularity": 2
+   },
+   "odds": 10.8,
+   "popularity": 6
+  },
+  {
+   "race_id": "202612130304180501",
+   "results_key": "202612130304180501",
+   "venue": "帯広ば",
+   "race_no": 1,
+   "post_time": "13:45",
    "number": 7,
    "name": "アンペラール",
    "types": [
@@ -1248,8 +1283,8 @@
     "field": 10,
     "popularity": 6
    },
-   "odds": null,
-   "popularity": null
+   "odds": 8.4,
+   "popularity": 4
   },
   {
    "race_id": "jra_20261213_阪神_08",
@@ -1292,6 +1327,20 @@
    },
    "odds": 7.7,
    "popularity": 3
+  },
+  {
+   "race_id": "jra_20261213_阪神_08",
+   "results_key": "jra_09_08",
+   "venue": "阪神",
+   "race_no": 8,
+   "post_time": "13:50",
+   "number": 3,
+   "name": "オプティモ",
+   "types": [
+    "aitop"
+   ],
+   "odds": 12.4,
+   "popularity": 6
   },
   {
    "race_id": "jra_20261213_阪神_08",
@@ -2047,6 +2096,20 @@
    },
    "odds": 4.8,
    "popularity": 3
+  },
+  {
+   "race_id": "202612133129110601",
+   "results_key": "202612133129110601",
+   "venue": "高知",
+   "race_no": 1,
+   "post_time": "14:55",
+   "number": 2,
+   "name": "デスティネーション",
+   "types": [
+    "aitop"
+   ],
+   "odds": 10.9,
+   "popularity": 6
   },
   {
    "race_id": "202612130304180503",
@@ -3479,6 +3542,20 @@
    "popularity": null
   },
   {
+   "race_id": "202612133129110607",
+   "results_key": "202612133129110607",
+   "venue": "高知",
+   "race_no": 7,
+   "post_time": "18:10",
+   "number": 2,
+   "name": "アスクドゥラメンテ",
+   "types": [
+    "aitop"
+   ],
+   "odds": 11.4,
+   "popularity": 6
+  },
+  {
    "race_id": "202612132218160308",
    "results_key": "202612132218160308",
    "venue": "金沢",
@@ -3499,6 +3576,20 @@
    },
    "odds": 7.2,
    "popularity": 4
+  },
+  {
+   "race_id": "202612132218160308",
+   "results_key": "202612132218160308",
+   "venue": "金沢",
+   "race_no": 8,
+   "post_time": "18:15",
+   "number": 7,
+   "name": "チョメチョメ",
+   "types": [
+    "aitop"
+   ],
+   "odds": 11.2,
+   "popularity": 7
   },
   {
    "race_id": "202612132218160308",
