@@ -1,14 +1,14 @@
 {
  "date": "20261213",
- "updated": "2026-12-13 15:11",
+ "updated": "2026-12-13 15:18",
  "races_total": 80,
- "races_scored": 36,
- "stake": 1900,
- "return": 860,
- "roi": 45.3,
- "hit_races": 5,
- "honmei_win": 9,
- "honmei_top3": 19,
+ "races_scored": 38,
+ "stake": 2100,
+ "return": 970,
+ "roi": 46.2,
+ "hit_races": 6,
+ "honmei_win": 10,
+ "honmei_top3": 20,
  "races": [
   {
    "race_id": "202612130304180501",
@@ -80,14 +80,31 @@
    "race_id": "202612130304180503",
    "confidence": "C",
    "honmei": 2,
-   "honmei_finish": null,
-   "top3": [],
+   "honmei_finish": "7",
+   "top3": [
+    8,
+    5,
+    9
+   ],
    "stake": 0,
    "return": 0,
    "hit_return": 0,
    "refund": 0,
    "hit_count": 0,
-   "placings": [],
+   "placings": [
+    [
+     1,
+     8
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     3,
+     9
+    ]
+   ],
    "roi": null,
    "hits": [],
    "voided": false
@@ -231,7 +248,21 @@
   },
   {
    "race_id": "202612132218160304",
-   "status": "結果未取得"
+   "confidence": "A",
+   "honmei": 6,
+   "honmei_finish": null,
+   "top3": [],
+   "stake": 100,
+   "return": 110,
+   "hit_return": 110,
+   "refund": 0,
+   "hit_count": 1,
+   "placings": [],
+   "roi": 110.0,
+   "hits": [
+    "ワイド 6-8 110円"
+   ],
+   "voided": false
   },
   {
    "race_id": "202612132218160305",
@@ -257,14 +288,31 @@
    "race_id": "202612133129110601",
    "confidence": "C",
    "honmei": 8,
-   "honmei_finish": null,
-   "top3": [],
+   "honmei_finish": "1",
+   "top3": [
+    8,
+    5,
+    1
+   ],
    "stake": 0,
    "return": 0,
    "hit_return": 0,
    "refund": 0,
    "hit_count": 0,
-   "placings": [],
+   "placings": [
+    [
+     1,
+     8
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     3,
+     1
+    ]
+   ],
    "roi": null,
    "hits": [],
    "voided": false
@@ -1340,7 +1388,36 @@
   },
   {
    "race_id": "jra_20261213_阪神_10",
-   "status": "結果未取得"
+   "confidence": "C",
+   "honmei": 9,
+   "honmei_finish": "5",
+   "top3": [
+    10,
+    4,
+    6
+   ],
+   "stake": 100,
+   "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     10
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     6
+    ]
+   ],
+   "roi": 0.0,
+   "hits": [],
+   "voided": false
   },
   {
    "race_id": "jra_20261213_阪神_11",
