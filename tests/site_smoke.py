@@ -210,6 +210,12 @@ def check_own_numbers(site: Path) -> list[str]:
     return out
 
 
+def check_rank_link(site: Path) -> list[str]:
+    """フッターに、にほんブログ村（競馬予想）のランキングのリンクがある（2026-12-13〜。外すと順位のポイントが入らなくなる）。"""
+    s = read(site, "index.html")
+    return [] if "horserace.blogmura.com/keiba_yosou/ranking/in?p_cid=11221381" in s else ["トップ：にほんブログ村のランキングのリンクが無い"]
+
+
 def check_chatgpt_column(site: Path) -> list[str]:
     """コラム「ChatGPTやClaudeで競馬予想はできる？」に、◎と1番人気を比べた表が数字入りで出ている（2026-12-13〜）。"""
     s = read(site, "column/chatgpt-keiba-yosou/index.html")
@@ -753,7 +759,7 @@ def check_uiux_1213(site: Path) -> list[str]:
 
 
 CHECKS = [check_uiux_1213, check_kaime_rule, check_footer_helpline, check_no_webfont, check_race_names, check_gensen_zero_day, check_noindex_sitemap,
-          check_google_scope, check_removed_sitemap, check_own_numbers, check_chatgpt_column, check_sitemap_pages_are_indexable, check_feed, check_build_stats, check_even_badge, check_strategy_baseline,
+          check_google_scope, check_removed_sitemap, check_own_numbers, check_chatgpt_column, check_rank_link, check_sitemap_pages_are_indexable, check_feed, check_build_stats, check_even_badge, check_strategy_baseline,
           check_buy_guide_link, check_win5, check_kekka_pages, check_hub_order, check_top_rollover, check_no_bars,
           check_internal_links, check_keisan_tools, check_payout_table, check_cancelled_races, check_legacy_html,
           check_skip_rows, check_headline_numbers, check_local_pr, check_year_list_links,

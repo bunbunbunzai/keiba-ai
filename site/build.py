@@ -49,6 +49,8 @@ SITE_NAME = "競馬全頭ログ"
 X_URL = "https://x.com/zentou_log"
 IG_URL = "https://www.instagram.com/zentou_log/"
 OFUSE_URL = "https://ofuse.me/zentou_log"
+# にほんブログ村（競馬予想）のランキング。このリンクが押されると順位のポイントになる（2026-12-13 登録。p_cid はこのサイトの番号）
+BLOGMURA_URL = "https://horserace.blogmura.com/keiba_yosou/ranking/in?p_cid=11221381"
 CONTACT_MAIL = "keibalog.kouho@gmail.com"
 GA_ID = "G-MFLTSL1RVP"
 ADSENSE_PUB = "ca-pub-2715397557499691"
@@ -508,6 +510,7 @@ def page(title: str, body: str, path: str, desc: str = "", noindex: bool | str =
 <p>出走表や結果など正式な情報は、各主催者の発表をご確認ください。成績は、すべての買い目を1点100円ずつ買ったとして計算しています。</p>
 <p class="support">このサイトは個人が運営しています。サーバー代やX投稿のAPI代の支援は <a href="{OFUSE_URL}" target="_blank" rel="noopener">OFUSE（投げ銭・ファンレター）</a> から。支援の有無で予想の内容や公開範囲は変わりません。</p>
 <p class="sns">重賞の予想と大きな的中は <a href="{X_URL}" target="_blank" rel="noopener me">X（@zentou_log）</a> でも配信中</p>
+<p class="rank">ランキング参加中：<a href="{BLOGMURA_URL}" target="_blank" rel="noopener">にほんブログ村 競馬予想</a></p>
 {footer_nav()}
 <p class="prefs"><button type="button" class="theme" data-mode="auto">表示：自動</button></p>
 </footer>
