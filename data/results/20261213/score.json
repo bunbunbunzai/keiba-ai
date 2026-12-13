@@ -1,11 +1,11 @@
 {
  "date": "20261213",
- "updated": "2026-12-13 13:37",
+ "updated": "2026-12-13 13:40",
  "races_total": 80,
- "races_scored": 22,
- "stake": 1200,
+ "races_scored": 23,
+ "stake": 1300,
  "return": 470,
- "roi": 39.2,
+ "roi": 36.2,
  "hit_races": 3,
  "honmei_win": 5,
  "honmei_top3": 12,
@@ -452,7 +452,36 @@
   },
   {
    "race_id": "jra_20261213_中京_08",
-   "status": "結果未取得"
+   "confidence": "C",
+   "honmei": 8,
+   "honmei_finish": null,
+   "top3": [
+    14,
+    2,
+    6
+   ],
+   "stake": 100,
+   "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     14
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     6
+    ]
+   ],
+   "roi": 0.0,
+   "hits": [],
+   "voided": false
   },
   {
    "race_id": "jra_20261213_中京_09",
