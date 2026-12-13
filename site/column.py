@@ -443,6 +443,46 @@ def register_auto_hubs(cols: list[dict] | None = None) -> tuple[str, ...]:
     return got
 
 
+# レースの名前と結びつかない特集の、行事の（最後の）日。コラムの一覧の並びに使う
+FEATURE_DAY = {"aki2026": "20261227", "jbc2026": "20261103"}
+
+
+def _pub_day(c: dict) -> str:
+    return re.sub(r"\D", "", str(c.get("date") or ""))[:8]
+
+
+def _inv(d: str) -> str:
+    """日付（YYYYMMDD）を、新しいほど前に並ぶキーにする。"""
+    return str(99999999 - int(d or 0))
+
+
+def newest_first(cols) -> list[dict]:
+    """公開日の新しい順（同じ日は、あとから足した記事＝order の大きいほうを先に）。"""
+    return sorted(cols, key=lambda c: (_pub_day(c), int(c.get("order") or 0)), reverse=True)
+
+
+def index_sections(pub: list[dict], tk: str) -> list[tuple[str, str, str, list[dict]]]:
+    """コラムの一覧（/column/）の特集の見出しを、新しい順に並べる：[(series, 見出し, 説明, 記事)]。tk は今日（YYYYMMDD）。
+    1. これから行われるレースの特集（日付の近い順）
+    2. レースの日が無い特集（記録集・年のまとめなど）は、記事を出した日の新しい順
+    3. 終わったレースの特集（新しい順）
+    見出しの中：特集の記事は順番（order）どおり。まとめて出す特集まとめは、これからのレースを近い順、終わったレースは新しい順。"""
+    import weekly  # noqa: PLC0415
+    out = []
+    for i, (sid, head, note) in enumerate(FEATURE_SERIES):
+        feats = sorted((c for c in pub if c.get("series") == sid), key=lambda c: int(c.get("order") or 0))
+        grp = sorted((c for c in pub if c.get("series") in FEATURE_GROUP.get(sid, ())),
+                     key=lambda c: (0, c.get("race_date", "")) if c.get("race_date", "") >= tk else (1, _inv(c.get("race_date", ""))))
+        d = "" if sid in FEATURE_GROUP else (FEATURE_DAY.get(sid) or weekly.hub_date(sid) or next((c.get("race_date") for c in feats if c.get("race_date")), ""))
+        feats += grp
+        if d:
+            key = (0, d) if d >= tk else (2, _inv(d))
+        else:
+            key = (1, _inv(max((_pub_day(c) for c in feats), default="")))
+        out.append((key, i, (sid, head, note, feats)))
+    return [t for _, _, t in sorted(out, key=lambda x: (x[0], x[1]))]
+
+
 def _hidden_hub(c: dict) -> bool:
     """Googleに載せない特集まとめ：G1以外の重賞の、自動で作った特集まとめ（2026-11-26〜）。
     Bingの検索とAIの回答の入口にするためのページで、Googleには量産と見られないよう、重賞のデータ記事と同じく noindex にしてサイトマップから外す。"""
@@ -972,15 +1012,11 @@ def build(write, page, jsonld, base_url: str, site_name: str, stats_from: str, t
             return f"<ul class='cols'>{''.join(lis)}</ul>"
         return (f"<ul class='cols'>{''.join(lis[:n])}</ul><details class='more'><summary>残りの{len(lis) - n}本を見る</summary>"
                 f"<ul class='cols'>{''.join(lis[n:])}</ul></details>")
-    items = clip([_li(c) for c in pub if c.get("auto") != "true" and c.get("series") not in ("weekly", "guide", "gdata") + FEATURE_IDS], 10)
+    items = clip([_li(c) for c in newest_first(c for c in pub if c.get("auto") != "true" and c.get("series") not in ("weekly", "guide", "gdata") + FEATURE_IDS)], 10)
     items = items if "<li" in items else ""
     feat_items = ""
     jumps = []  # 一覧の上に並べる、各見出しへのジャンプ
-    for sid, head, note in FEATURE_SERIES:
-        feats = sorted((c for c in pub if c.get("series") == sid), key=lambda c: int(c.get("order") or 0))
-        # まとめて出すシリーズ（2027年の特集まとめ）：これからのレースを日付の近い順に、終わったレースはそのあとに
-        grp = sorted((c for c in pub if c.get("series") in FEATURE_GROUP.get(sid, ())), key=lambda c: (c.get("race_date", "") < _tk, c.get("race_date", "")))
-        feats += grp
+    for sid, head, note, feats in index_sections(pub, _tk):
         if feats:
             feat_items += (f"<h2 id='{sid}'>{esc(head)}</h2><p class='meta'>{esc(note)}</p>"
                            + clip([_li(c) for c in feats], 5))
