@@ -92,6 +92,11 @@ AFF_SAIKYO_IMG = "https://www20.a8.net/svt/bgt?aid=261005787593&wid=001&eno=01&m
 AFF_SAIKYO_PX = "https://www10.a8.net/0.gif?a8mat=4BE9CR+9T22IA+47AY+601S1"
 AFF_SAIKYO_TXT_URL = "https://px.a8.net/svt/ejp?a8mat=4BE9CR+9T22IA+47AY+61Z82"
 AFF_SAIKYO_TXT_PX = "https://www14.a8.net/0.gif?a8mat=4BE9CR+9T22IA+47AY+61Z82"
+# 日本旅行「赤い風船」（アクセストレード。2026-12-13 提携）。リンクコードは管理画面のものをそのまま使う（アクセストレードは改変禁止。文言も素材のまま）
+AFF_NTA_YADO = ('<a href="https://h.accesstrade.net/sp/cc?rk=0100pqw800p1zg" rel="nofollow" referrerpolicy="no-referrer-when-downgrade">宿泊予約 赤い風船'
+                '<img src="https://h.accesstrade.net/sp/rr?rk=0100pqw800p1zg" width="1" height="1" border="0" alt=""></a>')
+AFF_NTA_JR = ('<a href="https://h.accesstrade.net/sp/cc?rk=0100ocb900p1zg" rel="nofollow" referrerpolicy="no-referrer-when-downgrade">セットでお得！日本旅行の「新幹線+宿泊」セットプラン'
+              '<img src="https://h.accesstrade.net/sp/rr?rk=0100ocb900p1zg" width="1" height="1" border="0" alt=""></a>')
 
 
 # 押しやすさ：小さな文字リンク（パンくず・フッター・出典の一覧）に、指で押せる高さを持たせる
@@ -188,6 +193,14 @@ def aff_rakuten(kind: str = "race", banner: bool = True) -> str:
         return (f"<div class='aff affbox'><span class='pr'>PR</span><p>この場の馬券は{a}（地方競馬全場・登録無料）でネット購入できる。</p>{aff_rakuten_banner()}</div>")
     return (f"<div class='aff affbox'><span class='pr'>PR</span><p>地方競馬の馬券をネットで買うなら{a}。全15場（ばんえい含む）に対応し、登録無料。楽天銀行なら入出金が即時で、購入額に応じて楽天ポイントが貯まる。</p>"
             f"{aff_rakuten_banner()}</div>")
+def aff_travel(venue: str = "") -> str:
+    """競馬場へ現地で観に行く人向けの宿・新幹線＋宿の案内（日本旅行。2026-12-13）。競馬場ページ・G1の特集まとめ・競馬場観戦ガイドに置く。
+    venue：競馬場の名前（「中山」など）。空なら場を名指ししない文にする。クリックの計測は外側の data-aff で取る（リンクコードには手を入れない）。"""
+    where = f"{venue}競馬場へ" if venue else "競馬場へ"
+    return (f"<div class='aff affbox afftravel'><span class='pr'>PR</span><p>{where}遠くから観に行くなら、宿と、新幹線と宿のセットは日本旅行で予約できる。</p>"
+            f"<p class='afftx'><span data-aff='nta-yado'>{AFF_NTA_YADO}</span><span data-aff='nta-jr'>{AFF_NTA_JR}</span></p></div>")
+
+
 def aff_line(kind: str = "jra") -> str:
     """重賞ページ・特集まとめ・用語集に置く1行のPR（2026-11-24。それまでは地方のレースページと一部のコラムにしか無く、人が来るページに導線が無かった）。
     jra：中央の重賞（競馬最強の法則WEB）、nar：地方の重賞（楽天競馬）、gloss：用語集（楽天競馬）。"""
@@ -2324,6 +2337,7 @@ def venue_pages(by_date: dict, led: list[dict], venue_of_race: dict) -> dict[str
                 (f"<div class='kpis'><div><b>{t['n']}</b><span>予想したレース</span></div><div><b>{t['roi']}</b><span>回収率</span></div>"
                  f"<div><b>{t['hit']}</b><span>的中率</span></div><div><b>{t['top3']}</b><span>◎の3着内率</span></div></div>" if items else "")  # まだ1レースも予想していない場には出さない
                 + (aff_rakuten('venue') if slug not in JRA_VENUE_SLUGS else "")
+                + aff_travel(name)
                 + (furusato_line('venue') if slug == 'ooi' and any('大井競馬場' in it['title'] for it in furusato_items('visit')) else "")
                 + sitekit.faq_html(faq, f"{name}競馬のよくある質問")
                 + venue_guide_html(slug)
@@ -3004,7 +3018,7 @@ CSS = """.ask .alog{margin-top:10px}.ask .qa{border-top:1px solid var(--line);pa
 @media (max-width:520px){.card.askpop{left:8px;right:8px;width:auto;max-width:none;bottom:92px;max-height:68vh}}
 @media (prefers-reduced-motion:no-preference){.askpop.open{animation:zkup .18s ease-out}@keyframes zkup{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}}
 .aff{font-size:13px;color:var(--mut);margin:10px 0 0;padding:8px 10px;border:1px dashed var(--line);background:var(--bg)}.aff a{color:var(--acc);font-weight:700}.pr{display:inline-block;font-size:10px;border:1px solid var(--mut);border-radius:2px;padding:0 4px;margin-right:6px;vertical-align:middle;color:var(--mut)}
-.affbox{margin:24px 0}.affbox.affrace{margin:12px 0 0}.affbox .pr{margin-bottom:6px}.affbn{display:block;max-width:100%}.affbn.pc{display:none}@media (min-width:800px){.affbn.pc{display:block}.affbn.sp{display:none}}.affbox p{margin:0 0 8px;font-size:14px;color:var(--fg)}.affbox img{max-width:100%;height:auto;display:block}
+.affbox{margin:24px 0}.affbox.affrace{margin:12px 0 0}.affbox .pr{margin-bottom:6px}.affbn{display:block;max-width:100%}.affbn.pc{display:none}@media (min-width:800px){.affbn.pc{display:block}.affbn.sp{display:none}}.affbox p{margin:0 0 8px;font-size:14px;color:var(--fg)}.affbox img{max-width:100%;height:auto;display:block}.affbox .afftx{margin:0}.affbox .afftx span{display:block;margin:4px 0}.affbox .afftx img{display:inline;width:1px;height:1px}
 :root{--on-acc:#fff;--bg:#f2f3f0;--panel:#fff;--fg:#17201b;--mut:#5f6761;--line:#d9dcd6;--rule:#17201b;--acc:#146b45;--acc-soft:#e3efe8;--hit:#c0122d;--hit-soft:#fbe9ec;--tg:#8a6100;--miss:#7a807b;--card:var(--panel);--won:var(--hit-soft)}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#141614;--panel:#1c1f1c;--fg:#ecefe9;--mut:#a4aba5;--line:#343934;--rule:#ecefe9;--acc:#6cc497;--on-acc:#0f1a14;--acc-soft:#1f2e26;--hit:#ff7b8c;--hit-soft:#3a2126;--tg:#d9a93a;--miss:#8b918c}}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
@@ -3218,8 +3232,8 @@ function ga(n,p){try{if(window.gtag)gtag('event',n,p||{})}catch(e){}}
 document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;var h=a.href||'';
  if(a.closest('.share')){ga('share',{method:/line/.test(h)?'line':'x',page:location.pathname});return;}
  if(/x\\.com\\/zentou_log|instagram\\.com\\/zentou_log/.test(h)){ga('sns_follow',{network:/instagram/.test(h)?'instagram':'x'});return;}
- if(a.dataset.aff){var pp=location.pathname,pt=/^[/]\\d{4}[/]\\d\\d[/]\\d\\d[/][^/]+[/]/.test(pp)?'race':/^[/]venue[/]/.test(pp)?'venue':/^[/]graded[/]/.test(pp)?'graded':/^[/]glossary[/]/.test(pp)?'glossary':/^[/]column[/].*-guide[/]/.test(pp)?'hub':/^[/]column[/]/.test(pp)?'column':pp==='/'?'top':'other';
-  ga('affiliate_click',{program:a.dataset.aff,page:pp,placement:pt});ga('aff_click_'+pt,{program:a.dataset.aff,page:pp});}});
+ var af=(a.closest('[data-aff]')||a).dataset.aff;if(af){var pp=location.pathname,pt=/^[/]\\d{4}[/]\\d\\d[/]\\d\\d[/][^/]+[/]/.test(pp)?'race':/^[/]venue[/]/.test(pp)?'venue':/^[/]graded[/]/.test(pp)?'graded':/^[/]glossary[/]/.test(pp)?'glossary':/^[/]column[/].*-guide[/]/.test(pp)?'hub':/^[/]column[/]/.test(pp)?'column':pp==='/'?'top':'other';
+  ga('affiliate_click',{program:af,page:pp,placement:pt});ga('aff_click_'+pt,{program:af,page:pp});}});
 (function(){var p=location.pathname,best=null;document.querySelectorAll('header nav a').forEach(function(a){var h=a.getAttribute('href');if(h==='/'?(p==='/'||/^[/]\\d{4}[/]/.test(p)):p.indexOf(h)===0){if(!best||h.length>best.getAttribute('href').length)best=a;}});if(best)best.classList.add('on');})();
 (function(){var f=document.querySelector('.srch'),inp=f&&f.querySelector('input'),box=f&&f.querySelector('.sres'),idx=null,t;
  function norm(x){return (x||'').normalize('NFKC').replace(/[\\s　]/g,'').toLowerCase();}
