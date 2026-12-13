@@ -13,6 +13,7 @@ def test_travel_box_has_pr_mark_and_untouched_code():
     # アクセストレードのリンクコードは改変禁止：管理画面のコードがそのまま入っていること
     assert build.AFF_NTA_YADO in h and build.AFF_NTA_JR in h
     assert "data-aff='nta-yado'" in h and "data-aff='nta-jr'" in h
+    assert build.AFF_TOKUP in h and "data-aff='tokup'" in h  # 特P（A8）
 
 
 def test_travel_only_on_g1_hubs():
