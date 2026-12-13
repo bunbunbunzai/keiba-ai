@@ -1,0 +1,176 @@
+{
+ "rows": [
+  {
+   "finish": "1",
+   "frame": 2,
+   "number": 4,
+   "name": "ホールドザデイ",
+   "time": "1:48.3",
+   "margin": "",
+   "last3f": null,
+   "odds": 2.3,
+   "sex_age": "牝3",
+   "jockey": "横山 和生",
+   "weight": 55.0,
+   "trainer": "田中 勝春",
+   "corners": "",
+   "popularity": 1
+  },
+  {
+   "finish": "2",
+   "frame": 7,
+   "number": 13,
+   "name": "マカレイ",
+   "time": null,
+   "margin": "クビ",
+   "last3f": null,
+   "odds": 8.0,
+   "sex_age": "牝3",
+   "jockey": "戸崎 圭太",
+   "weight": 55.0,
+   "trainer": "上原 博之",
+   "corners": "",
+   "popularity": 2
+  },
+  {
+   "finish": "3",
+   "frame": 3,
+   "number": 6,
+   "name": "リスレジャンデール",
+   "time": null,
+   "margin": "3/4馬身",
+   "last3f": null,
+   "odds": 8.7,
+   "sex_age": "牝3",
+   "jockey": "三浦 皇成",
+   "weight": 55.0,
+   "trainer": "栗田 徹",
+   "corners": "",
+   "popularity": 3
+  },
+  {
+   "finish": "4",
+   "frame": 1,
+   "number": 2,
+   "name": "トレベルオール",
+   "time": null,
+   "margin": "クビ",
+   "last3f": null,
+   "odds": 22.5,
+   "sex_age": "牡5",
+   "jockey": "大野 拓弥",
+   "weight": 58.0,
+   "trainer": "辻 哲英",
+   "corners": "",
+   "popularity": 4
+  },
+  {
+   "finish": "5",
+   "frame": 8,
+   "number": 16,
+   "name": "シックスパック",
+   "time": null,
+   "margin": "クビ",
+   "last3f": null,
+   "odds": 69.4,
+   "sex_age": "牡4",
+   "jockey": "丹内 祐次",
+   "weight": 58.0,
+   "trainer": "戸田 博文",
+   "corners": "",
+   "popularity": 5
+  }
+ ],
+ "payouts": {
+  "単勝": [
+   {
+    "combo": "4",
+    "yen": 230,
+    "pop": null
+   }
+  ],
+  "複勝": [
+   {
+    "combo": "4",
+    "yen": 160,
+    "pop": null
+   },
+   {
+    "combo": "13",
+    "yen": 250,
+    "pop": null
+   },
+   {
+    "combo": "6",
+    "yen": 240,
+    "pop": null
+   }
+  ],
+  "枠連": [
+   {
+    "combo": "2-7",
+    "yen": 780,
+    "pop": null
+   }
+  ],
+  "馬連": [
+   {
+    "combo": "4-13",
+    "yen": 2190,
+    "pop": null
+   }
+  ],
+  "ワイド": [
+   {
+    "combo": "4-6",
+    "yen": 600,
+    "pop": null
+   },
+   {
+    "combo": "4-13",
+    "yen": 1010,
+    "pop": null
+   },
+   {
+    "combo": "6-13",
+    "yen": 1120,
+    "pop": null
+   }
+  ],
+  "馬単": [
+   {
+    "combo": "4-13",
+    "yen": 3780,
+    "pop": null
+   }
+  ],
+  "3連複": [
+   {
+    "combo": "4-6-13",
+    "yen": 4760,
+    "pop": null
+   }
+  ],
+  "3連単": [
+   {
+    "combo": "4-13-6",
+    "yen": 24680,
+    "pop": null
+   }
+  ]
+ },
+ "race_name": "サラ系3歳上500万円以下",
+ "grade": null,
+ "venue": "中山",
+ "surface": "芝",
+ "distance": 1800,
+ "weather": "雨",
+ "track": "良",
+ "source": "jra",
+ "fetched_from": "yahoo",
+ "date": "20261213",
+ "venue_code": "06",
+ "race_no": 12,
+ "url": "https://sports.yahoo.co.jp/keiba/race/result/2606050412",
+ "title": "中山12R 結果"
+}
