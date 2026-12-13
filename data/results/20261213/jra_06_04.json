@@ -21,7 +21,7 @@
    "frame": 7,
    "number": 7,
    "name": "プレミアブルー",
-   "time": null,
+   "time": "3:17.4",
    "margin": "7馬身",
    "last3f": null,
    "odds": 22.1,
@@ -30,14 +30,14 @@
    "weight": 60.0,
    "trainer": "菊川 正達",
    "corners": "",
-   "popularity": 5
+   "popularity": 6
   },
   {
    "finish": "3",
    "frame": 1,
    "number": 1,
    "name": "シークレットキー",
-   "time": null,
+   "time": "3:17.4",
    "margin": "クビ",
    "last3f": null,
    "odds": 10.4,
@@ -46,14 +46,14 @@
    "weight": 60.0,
    "trainer": "井上 智史",
    "corners": "",
-   "popularity": 4
+   "popularity": 5
   },
   {
    "finish": "4",
    "frame": 4,
    "number": 4,
    "name": "グランドカリナン",
-   "time": null,
+   "time": "3:17.9",
    "margin": "3馬身",
    "last3f": null,
    "odds": 2.9,
@@ -69,7 +69,7 @@
    "frame": 6,
    "number": 6,
    "name": "ドゥラエテルノ",
-   "time": null,
+   "time": "3:18.0",
    "margin": "3/4馬身",
    "last3f": null,
    "odds": 9.2,
@@ -78,7 +78,71 @@
    "weight": 60.0,
    "trainer": "武 幸四郎",
    "corners": "",
+   "popularity": 4
+  },
+  {
+   "finish": "6",
+   "frame": 2,
+   "number": 2,
+   "name": "フレイムジョーカー",
+   "time": "3:18.7",
+   "margin": "4馬身",
+   "last3f": null,
+   "odds": 4.0,
+   "sex_age": "牡7",
+   "jockey": "上野 翔",
+   "weight": 60.0,
+   "trainer": "岩戸 孝樹",
+   "corners": "",
    "popularity": 3
+  },
+  {
+   "finish": "7",
+   "frame": 8,
+   "number": 9,
+   "name": "セイウンヤオヨロズ",
+   "time": "3:19.6",
+   "margin": "5馬身",
+   "last3f": null,
+   "odds": 65.9,
+   "sex_age": "牡3",
+   "jockey": "大江原 圭",
+   "weight": 58.0,
+   "trainer": "上原 博之",
+   "corners": "",
+   "popularity": 8
+  },
+  {
+   "finish": "8",
+   "frame": 8,
+   "number": 8,
+   "name": "シャイニースイフト",
+   "time": "3:23.4",
+   "margin": "大差",
+   "last3f": null,
+   "odds": 139.4,
+   "sex_age": "牡6",
+   "jockey": "水沼 元輝",
+   "weight": 57.0,
+   "trainer": "菊川 正達",
+   "corners": "",
+   "popularity": 9
+  },
+  {
+   "finish": "9",
+   "frame": 5,
+   "number": 5,
+   "name": "ナファロア",
+   "time": "3:25.7",
+   "margin": "大差",
+   "last3f": null,
+   "odds": 50.1,
+   "sex_age": "せん5",
+   "jockey": "伴 啓太",
+   "weight": 60.0,
+   "trainer": "菊沢 隆徳",
+   "corners": "",
+   "popularity": 7
   }
  ],
  "payouts": {
@@ -86,76 +150,76 @@
    {
     "combo": "3",
     "yen": 260,
-    "pop": null
+    "pop": 1
    }
   ],
   "複勝": [
    {
     "combo": "3",
     "yen": 150,
-    "pop": null
+    "pop": 2
    },
    {
     "combo": "7",
     "yen": 300,
-    "pop": null
+    "pop": 6
    },
    {
     "combo": "1",
     "yen": 170,
-    "pop": null
+    "pop": 4
    }
   ],
   "枠連": [
    {
     "combo": "3-7",
     "yen": 2340,
-    "pop": null
+    "pop": 10
    }
   ],
   "馬連": [
    {
     "combo": "3-7",
     "yen": 2020,
-    "pop": null
+    "pop": 10
    }
   ],
   "ワイド": [
    {
     "combo": "1-3",
     "yen": 410,
-    "pop": null
-   },
-   {
-    "combo": "1-7",
-    "yen": 1260,
-    "pop": null
+    "pop": 4
    },
    {
     "combo": "3-7",
     "yen": 590,
-    "pop": null
+    "pop": 9
+   },
+   {
+    "combo": "1-7",
+    "yen": 1260,
+    "pop": 14
    }
   ],
   "馬単": [
    {
     "combo": "3-7",
     "yen": 2860,
-    "pop": null
+    "pop": 13
    }
   ],
   "3連複": [
    {
     "combo": "1-3-7",
     "yen": 3150,
-    "pop": null
+    "pop": 12
    }
   ],
   "3連単": [
    {
     "combo": "3-7-1",
     "yen": 12050,
-    "pop": null
+    "pop": 49
    }
   ]
  },
