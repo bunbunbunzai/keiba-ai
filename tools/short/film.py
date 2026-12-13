@@ -72,9 +72,11 @@ with sync_playwright() as p:
     if not stills:
         tmp = out[:-4] + '.part.mp4'
         ff = subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','image2pipe','-framerate','30','-c:v','mjpeg','-i','-','-c:v','libx264','-crf','18','-preset','veryfast','-pix_fmt','yuv420p','-r','30',tmp], stdin=subprocess.PIPE)
-    n = 0; tail = None
+    n = 0; tail = None; calls = []
     while True:
         pg.evaluate('__step(1000/30)'); n += 1
+        _c = pg.evaluate("document.querySelector('.rsim-call').innerText")
+        if not calls or calls[-1][1] != _c: calls.append((n, _c))
         if stills:
             if n in (60, 330, 560): pg.screenshot(path=f'still_{n}.jpg', type='jpeg', quality=88)
         else:
@@ -89,5 +91,6 @@ with sync_playwright() as p:
         ff.stdin.close(); rc = ff.wait()
         if rc == 0: os.replace(tmp, out)
         print('ffmpeg', rc)
+    import json; open('calls.json','w').write(json.dumps(calls, ensure_ascii=False))
     print('frames', n, round(n/30,1), 's'); print(pg.evaluate("document.querySelector('.rsim-res').innerText")[:200])
     b.close()
