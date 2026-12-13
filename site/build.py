@@ -193,12 +193,19 @@ def aff_rakuten(kind: str = "race", banner: bool = True) -> str:
         return (f"<div class='aff affbox'><span class='pr'>PR</span><p>この場の馬券は{a}（地方競馬全場・登録無料）でネット購入できる。</p>{aff_rakuten_banner()}</div>")
     return (f"<div class='aff affbox'><span class='pr'>PR</span><p>地方競馬の馬券をネットで買うなら{a}。全15場（ばんえい含む）に対応し、登録無料。楽天銀行なら入出金が即時で、購入額に応じて楽天ポイントが貯まる。</p>"
             f"{aff_rakuten_banner()}</div>")
+# 特P（駐車場の予約。A8.net、2026-12-13 提携・素材ID 016）。リンクコードは管理画面のもの
+AFF_TOKUP = ('<a href="https://px.a8.net/svt/ejp?a8mat=4BIPQ3+E1H1DE+43U8+C03K2" rel="nofollow">パーキング予約なら特P（とくぴー）</a>'
+             '<img border="0" width="1" height="1" src="https://www16.a8.net/0.gif?a8mat=4BIPQ3+E1H1DE+43U8+C03K2" alt="">')
+
+
 def aff_travel(venue: str = "") -> str:
-    """競馬場へ現地で観に行く人向けの宿・新幹線＋宿の案内（日本旅行。2026-12-13）。競馬場ページ・G1の特集まとめ・競馬場観戦ガイドに置く。
+    """競馬場へ現地で観に行く人向けの宿・新幹線＋宿（日本旅行）と駐車場の予約（特P）の案内（2026-12-13）。競馬場ページ・G1の特集まとめ・競馬場観戦ガイドに置く。
     venue：競馬場の名前（「中山」など）。空なら場を名指ししない文にする。クリックの計測は外側の data-aff で取る（リンクコードには手を入れない）。"""
     where = f"{venue}競馬場へ" if venue else "競馬場へ"
     return (f"<div class='aff affbox afftravel'><span class='pr'>PR</span><p>{where}遠くから観に行くなら、宿と、新幹線と宿のセットは日本旅行で予約できる。</p>"
-            f"<p class='afftx'><span data-aff='nta-yado'>{AFF_NTA_YADO}</span><span data-aff='nta-jr'>{AFF_NTA_JR}</span></p></div>")
+            f"<p class='afftx'><span data-aff='nta-yado'>{AFF_NTA_YADO}</span><span data-aff='nta-jr'>{AFF_NTA_JR}</span></p>"
+            f"<p>車で行くなら、駐車場の予約サービスで、近くの駐車場を前もって探して予約できる。</p>"
+            f"<p class='afftx'><span data-aff='tokup'>{AFF_TOKUP}</span></p></div>")
 
 
 def aff_line(kind: str = "jra") -> str:
@@ -3018,7 +3025,7 @@ CSS = """.ask .alog{margin-top:10px}.ask .qa{border-top:1px solid var(--line);pa
 @media (max-width:520px){.card.askpop{left:8px;right:8px;width:auto;max-width:none;bottom:92px;max-height:68vh}}
 @media (prefers-reduced-motion:no-preference){.askpop.open{animation:zkup .18s ease-out}@keyframes zkup{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}}
 .aff{font-size:13px;color:var(--mut);margin:10px 0 0;padding:8px 10px;border:1px dashed var(--line);background:var(--bg)}.aff a{color:var(--acc);font-weight:700}.pr{display:inline-block;font-size:10px;border:1px solid var(--mut);border-radius:2px;padding:0 4px;margin-right:6px;vertical-align:middle;color:var(--mut)}
-.affbox{margin:24px 0}.affbox.affrace{margin:12px 0 0}.affbox .pr{margin-bottom:6px}.affbn{display:block;max-width:100%}.affbn.pc{display:none}@media (min-width:800px){.affbn.pc{display:block}.affbn.sp{display:none}}.affbox p{margin:0 0 8px;font-size:14px;color:var(--fg)}.affbox img{max-width:100%;height:auto;display:block}.affbox .afftx{margin:0}.affbox .afftx span{display:block;margin:4px 0}.affbox .afftx img{display:inline;width:1px;height:1px}
+.affbox{margin:24px 0}.affbox.affrace{margin:12px 0 0}.affbox .pr{margin-bottom:6px}.affbn{display:block;max-width:100%}.affbn.pc{display:none}@media (min-width:800px){.affbn.pc{display:block}.affbn.sp{display:none}}.affbox p{margin:0 0 8px;font-size:14px;color:var(--fg)}.affbox img{max-width:100%;height:auto;display:block}.affbox .afftx{margin:0 0 8px}.affbox .afftx:last-child{margin:0}.affbox .afftx span{display:block;margin:4px 0}.affbox .afftx img{display:inline;width:1px;height:1px}
 :root{--on-acc:#fff;--bg:#f2f3f0;--panel:#fff;--fg:#17201b;--mut:#5f6761;--line:#d9dcd6;--rule:#17201b;--acc:#146b45;--acc-soft:#e3efe8;--hit:#c0122d;--hit-soft:#fbe9ec;--tg:#8a6100;--miss:#7a807b;--card:var(--panel);--won:var(--hit-soft)}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#141614;--panel:#1c1f1c;--fg:#ecefe9;--mut:#a4aba5;--line:#343934;--rule:#ecefe9;--acc:#6cc497;--on-acc:#0f1a14;--acc-soft:#1f2e26;--hit:#ff7b8c;--hit-soft:#3a2126;--tg:#d9a93a;--miss:#8b918c}}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
