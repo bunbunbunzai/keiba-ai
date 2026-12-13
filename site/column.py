@@ -795,9 +795,10 @@ def build(write, page, jsonld, base_url: str, site_name: str, stats_from: str, t
     try:
         tables["aff_rakuten"] = __import__("build").aff_rakuten("column")
         tables["aff_saikyo"] = __import__("build").aff_saikyo()
+        tables["aff_travel"] = __import__("build").aff_travel()  # 競馬場へ観に行く人向け（日本旅行）。場を名指ししない文
         tables["aff_nar"] = __import__("build").aff_line("nar")  # 特集まとめの「よくある質問」（地方のレース）の中に置くPR
     except Exception:  # noqa: BLE001
-        tables["aff_rakuten"] = tables["aff_saikyo"] = tables["aff_nar"] = ""
+        tables["aff_rakuten"] = tables["aff_saikyo"] = tables["aff_nar"] = tables["aff_travel"] = ""
     # 特集まとめ（〇〇2026-guide）の題名・説明文は、レースの進み具合（出走予定馬→出走馬→枠順→AI予想→結果）で変える。
     # 一覧や関連記事の題名もそろうように、ここで書き換えておく
     import weekly  # noqa: PLC0415
@@ -974,6 +975,7 @@ def build(write, page, jsonld, base_url: str, site_name: str, stats_from: str, t
                  + "<p class='meta'>馬券の購入は20歳から。予想は的中や利益を保証するものではない。</p></section>"
                  + (_league_link(c) if auto_c else "")
                  + _aff_for(c, tables)
+                 + _travel_for(c)
                  + _B.share_links(base_url + path, title)
                  + related)
         hero = hero_c(c)
@@ -1077,6 +1079,25 @@ def _league_link(c: dict) -> str:
 
 
 _JRA_VENUES = ("札幌", "函館", "福島", "新潟", "東京", "中山", "中京", "京都", "阪神", "小倉")
+
+
+def _travel_for(c: dict) -> str:
+    """G1 の特集まとめの末尾に置く、競馬場へ観に行く人向けのPR（日本旅行。2026-12-13）。本文に {{aff_travel}} がある記事には足さない。
+    場は front matter の race_venue、無ければリードの「〇〇競馬場」から取る。取れなければ出さない。"""
+    if not re.search(r"\d{4}-guide$", c.get("slug", "")) or "{aff_travel" in c.get("body", ""):
+        return ""
+    if not re.search(r"G1|GI(?!I)", (c.get("race_grade") or "") + (c.get("description") or "")):
+        return ""
+    v = c.get("race_venue") or ""
+    if not v:
+        m = re.search(r"([一-龥]{2,3})競馬場", c.get("lead") or "")
+        v = m.group(1) if m else ""
+    if not v:
+        return ""
+    try:
+        return __import__("build").aff_travel(v)
+    except Exception:  # noqa: BLE001
+        return ""
 
 
 def _aff_for(c: dict, tables: dict) -> str:
