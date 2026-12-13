@@ -1,0 +1,176 @@
+{
+ "rows": [
+  {
+   "finish": "1",
+   "frame": 6,
+   "number": 10,
+   "name": "メイショウアボット",
+   "time": "1:24.5",
+   "margin": "",
+   "last3f": null,
+   "odds": 3.9,
+   "sex_age": "牡4",
+   "jockey": "今村 聖奈",
+   "weight": 56.0,
+   "trainer": "武 幸四郎",
+   "corners": "1-1",
+   "popularity": 2
+  },
+  {
+   "finish": "2",
+   "frame": 3,
+   "number": 4,
+   "name": "タガノシルフィー",
+   "time": null,
+   "margin": "4馬身",
+   "last3f": null,
+   "odds": 3.0,
+   "sex_age": "牝3",
+   "jockey": "角田 大和",
+   "weight": 55.0,
+   "trainer": "石橋 守",
+   "corners": "6-5",
+   "popularity": 1
+  },
+  {
+   "finish": "3",
+   "frame": 7,
+   "number": 13,
+   "name": "コーシューパンジャ",
+   "time": null,
+   "margin": "クビ",
+   "last3f": null,
+   "odds": 11.9,
+   "sex_age": "牡4",
+   "jockey": "小崎 綾也",
+   "weight": 58.0,
+   "trainer": "相沢 郁",
+   "corners": "12-12",
+   "popularity": 5
+  },
+  {
+   "finish": "4",
+   "frame": 7,
+   "number": 12,
+   "name": "レピュニット",
+   "time": null,
+   "margin": "1/2馬身",
+   "last3f": null,
+   "odds": 7.5,
+   "sex_age": "牡3",
+   "jockey": "柴田 裕一郎",
+   "weight": 55.0,
+   "trainer": "宮田 敬介",
+   "corners": "9-9",
+   "popularity": 3
+  },
+  {
+   "finish": "5",
+   "frame": 6,
+   "number": 11,
+   "name": "バケラッタ",
+   "time": null,
+   "margin": "クビ",
+   "last3f": null,
+   "odds": 7.5,
+   "sex_age": "牡3",
+   "jockey": "鮫島 克駿",
+   "weight": 57.0,
+   "trainer": "河嶋 宏樹",
+   "corners": "6-7",
+   "popularity": 3
+  }
+ ],
+ "payouts": {
+  "単勝": [
+   {
+    "combo": "10",
+    "yen": 390,
+    "pop": null
+   }
+  ],
+  "複勝": [
+   {
+    "combo": "10",
+    "yen": 160,
+    "pop": null
+   },
+   {
+    "combo": "4",
+    "yen": 140,
+    "pop": null
+   },
+   {
+    "combo": "13",
+    "yen": 250,
+    "pop": null
+   }
+  ],
+  "枠連": [
+   {
+    "combo": "3-6",
+    "yen": 500,
+    "pop": null
+   }
+  ],
+  "馬連": [
+   {
+    "combo": "4-10",
+    "yen": 950,
+    "pop": null
+   }
+  ],
+  "ワイド": [
+   {
+    "combo": "4-10",
+    "yen": 400,
+    "pop": null
+   },
+   {
+    "combo": "4-13",
+    "yen": 800,
+    "pop": null
+   },
+   {
+    "combo": "10-13",
+    "yen": 720,
+    "pop": null
+   }
+  ],
+  "馬単": [
+   {
+    "combo": "10-4",
+    "yen": 1560,
+    "pop": null
+   }
+  ],
+  "3連複": [
+   {
+    "combo": "4-10-13",
+    "yen": 3350,
+    "pop": null
+   }
+  ],
+  "3連単": [
+   {
+    "combo": "10-4-13",
+    "yen": 11640,
+    "pop": null
+   }
+  ]
+ },
+ "race_name": "サラ系3歳上500万円以下",
+ "grade": null,
+ "venue": "中京",
+ "surface": "ダ",
+ "distance": 1400,
+ "weather": "曇",
+ "track": "稍重",
+ "source": "jra",
+ "fetched_from": "yahoo",
+ "date": "20261213",
+ "venue_code": "07",
+ "race_no": 3,
+ "url": "https://sports.yahoo.co.jp/keiba/race/result/2607040403",
+ "title": "中京3R 結果"
+}
