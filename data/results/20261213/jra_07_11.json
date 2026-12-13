@@ -1,0 +1,176 @@
+{
+ "rows": [
+  {
+   "finish": "1",
+   "frame": 7,
+   "number": 8,
+   "name": "ノクナレア",
+   "time": "1:08.8",
+   "margin": "",
+   "last3f": null,
+   "odds": 4.0,
+   "sex_age": "牝4",
+   "jockey": "荻野 琢真",
+   "weight": 56.0,
+   "trainer": "今野 貞一",
+   "corners": "",
+   "popularity": 1
+  },
+  {
+   "finish": "2",
+   "frame": 6,
+   "number": 7,
+   "name": "クロナ",
+   "time": null,
+   "margin": "1馬身",
+   "last3f": null,
+   "odds": 37.1,
+   "sex_age": "牡3",
+   "jockey": "長岡 禎仁",
+   "weight": 57.0,
+   "trainer": "高橋 亮",
+   "corners": "",
+   "popularity": 4
+  },
+  {
+   "finish": "3",
+   "frame": 4,
+   "number": 4,
+   "name": "コスモアディラート",
+   "time": null,
+   "margin": "1/2馬身",
+   "last3f": null,
+   "odds": 24.2,
+   "sex_age": "牡8",
+   "jockey": "国分 優作",
+   "weight": 58.0,
+   "trainer": "和田 正一郎",
+   "corners": "",
+   "popularity": 3
+  },
+  {
+   "finish": "4",
+   "frame": 3,
+   "number": 3,
+   "name": "メイショウピース",
+   "time": null,
+   "margin": "アタマ",
+   "last3f": null,
+   "odds": 12.7,
+   "sex_age": "牝6",
+   "jockey": "丸山 元気",
+   "weight": 56.0,
+   "trainer": "高橋 亮",
+   "corners": "",
+   "popularity": 2
+  },
+  {
+   "finish": "5",
+   "frame": 2,
+   "number": 2,
+   "name": "トールキン",
+   "time": null,
+   "margin": "クビ",
+   "last3f": null,
+   "odds": 41.1,
+   "sex_age": "牡6",
+   "jockey": "亀田 温心",
+   "weight": 58.0,
+   "trainer": "橋田 宜長",
+   "corners": "",
+   "popularity": 5
+  }
+ ],
+ "payouts": {
+  "単勝": [
+   {
+    "combo": "8",
+    "yen": 400,
+    "pop": null
+   }
+  ],
+  "複勝": [
+   {
+    "combo": "8",
+    "yen": 180,
+    "pop": null
+   },
+   {
+    "combo": "7",
+    "yen": 770,
+    "pop": null
+   },
+   {
+    "combo": "4",
+    "yen": 470,
+    "pop": null
+   }
+  ],
+  "枠連": [
+   {
+    "combo": "6-7",
+    "yen": 1820,
+    "pop": null
+   }
+  ],
+  "馬連": [
+   {
+    "combo": "7-8",
+    "yen": 7100,
+    "pop": null
+   }
+  ],
+  "ワイド": [
+   {
+    "combo": "4-7",
+    "yen": 6760,
+    "pop": null
+   },
+   {
+    "combo": "4-8",
+    "yen": 1570,
+    "pop": null
+   },
+   {
+    "combo": "7-8",
+    "yen": 2280,
+    "pop": null
+   }
+  ],
+  "馬単": [
+   {
+    "combo": "8-7",
+    "yen": 9820,
+    "pop": null
+   }
+  ],
+  "3連複": [
+   {
+    "combo": "4-7-8",
+    "yen": 43340,
+    "pop": null
+   }
+  ],
+  "3連単": [
+   {
+    "combo": "8-7-4",
+    "yen": 183000,
+    "pop": null
+   }
+  ]
+ },
+ "race_name": "知立ステークス",
+ "grade": null,
+ "venue": "中京",
+ "surface": "芝",
+ "distance": 1200,
+ "weather": "曇",
+ "track": "良",
+ "source": "jra",
+ "fetched_from": "yahoo",
+ "date": "20261213",
+ "venue_code": "07",
+ "race_no": 11,
+ "url": "https://sports.yahoo.co.jp/keiba/race/result/2607040411",
+ "title": "中京11R 結果"
+}
