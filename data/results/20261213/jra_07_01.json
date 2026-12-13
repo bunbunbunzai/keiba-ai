@@ -1,0 +1,176 @@
+{
+ "rows": [
+  {
+   "finish": "1",
+   "frame": 5,
+   "number": 7,
+   "name": "パクスフェリーチェ",
+   "time": "1:57.5",
+   "margin": "",
+   "last3f": null,
+   "odds": 3.2,
+   "sex_age": "牝2",
+   "jockey": "西塚 洸二",
+   "weight": 55.0,
+   "trainer": "角田 晃一",
+   "corners": "",
+   "popularity": 1
+  },
+  {
+   "finish": "2",
+   "frame": 8,
+   "number": 12,
+   "name": "ミール",
+   "time": null,
+   "margin": "アタマ",
+   "last3f": null,
+   "odds": 4.3,
+   "sex_age": "牝2",
+   "jockey": "鮫島 克駿",
+   "weight": 55.0,
+   "trainer": "高橋 一哉",
+   "corners": "",
+   "popularity": 2
+  },
+  {
+   "finish": "3",
+   "frame": 5,
+   "number": 6,
+   "name": "ハタシロサクラ",
+   "time": null,
+   "margin": "2 1/2馬身",
+   "last3f": null,
+   "odds": 7.8,
+   "sex_age": "牝2",
+   "jockey": "角田 大和",
+   "weight": 55.0,
+   "trainer": "角田 晃一",
+   "corners": "",
+   "popularity": 3
+  },
+  {
+   "finish": "4",
+   "frame": 2,
+   "number": 2,
+   "name": "ドッカイッチャッテ",
+   "time": null,
+   "margin": "1馬身",
+   "last3f": null,
+   "odds": 18.5,
+   "sex_age": "牝2",
+   "jockey": "長岡 禎仁",
+   "weight": 55.0,
+   "trainer": "深山 雅史",
+   "corners": "",
+   "popularity": 5
+  },
+  {
+   "finish": "5",
+   "frame": 7,
+   "number": 10,
+   "name": "ヴェールネージュ",
+   "time": null,
+   "margin": "クビ",
+   "last3f": null,
+   "odds": 12.4,
+   "sex_age": "牝2",
+   "jockey": "小崎 綾也",
+   "weight": 55.0,
+   "trainer": "伊坂 重信",
+   "corners": "",
+   "popularity": 4
+  }
+ ],
+ "payouts": {
+  "単勝": [
+   {
+    "combo": "7",
+    "yen": 320,
+    "pop": null
+   }
+  ],
+  "複勝": [
+   {
+    "combo": "7",
+    "yen": 160,
+    "pop": null
+   },
+   {
+    "combo": "12",
+    "yen": 150,
+    "pop": null
+   },
+   {
+    "combo": "6",
+    "yen": 230,
+    "pop": null
+   }
+  ],
+  "枠連": [
+   {
+    "combo": "5-8",
+    "yen": 880,
+    "pop": null
+   }
+  ],
+  "馬連": [
+   {
+    "combo": "7-12",
+    "yen": 1750,
+    "pop": null
+   }
+  ],
+  "ワイド": [
+   {
+    "combo": "6-7",
+    "yen": 450,
+    "pop": null
+   },
+   {
+    "combo": "6-12",
+    "yen": 1130,
+    "pop": null
+   },
+   {
+    "combo": "7-12",
+    "yen": 660,
+    "pop": null
+   }
+  ],
+  "馬単": [
+   {
+    "combo": "7-12",
+    "yen": 3360,
+    "pop": null
+   }
+  ],
+  "3連複": [
+   {
+    "combo": "6-7-12",
+    "yen": 3930,
+    "pop": null
+   }
+  ],
+  "3連単": [
+   {
+    "combo": "7-12-6",
+    "yen": 21300,
+    "pop": null
+   }
+  ]
+ },
+ "race_name": "サラ系2歳未勝利",
+ "grade": null,
+ "venue": "中京",
+ "surface": "ダ",
+ "distance": 1800,
+ "weather": "曇",
+ "track": "稍重",
+ "source": "jra",
+ "fetched_from": "yahoo",
+ "date": "20261213",
+ "venue_code": "07",
+ "race_no": 1,
+ "url": "https://sports.yahoo.co.jp/keiba/race/result/2607040401",
+ "title": "中京1R 結果"
+}
