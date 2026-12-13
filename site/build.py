@@ -3646,6 +3646,7 @@ def build() -> None:
     today_iso = now.strftime("%Y-%m-%d")
     column.HORSE_NAMES = LINK_HORSES
     column.SITE_RECORD = site_record_html(t, led, fmt_date(max(r["date"] for r in led)) if led else "")
+    column.EXTRA_VARS = jitsuryoku.column_vars([r for r in JROWS if r["d"] >= HONMEI_FROM], JROWS, HONMEI_FROM)
     lastmod.update(column.build(write, page, jsonld, BASE_URL, SITE_NAME, STATS_FROM, today_iso))
     lastmod.update(weekly.build_page(by_date))
     if LEAGUE_URL:  # 「AI vs あなた」月間ランキング（一般公開までは noindex・ナビに載せない）

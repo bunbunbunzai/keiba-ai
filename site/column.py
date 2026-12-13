@@ -621,6 +621,8 @@ def subst(s: str, v: dict) -> str:
 
 # コラムの下の「このサイトについて」に入れる、このサイトの成績の数字（HTML。build.py の site_record_html が入れる。2026-12-11〜）
 SITE_RECORD = ""
+# 本文に差し込む、AI予想の実力と限界（/limits/）と同じ数字（{{jt:...}}。build.py が jitsuryoku.column_vars で入れる。2026-12-13〜）
+EXTRA_VARS: dict[str, str] = {}
 BING_EXTRA: dict[str, str] = {}  # Googleにだけ載せない記事（G2・G3の重賞データ記事）のパス → 更新日。build.py が IndexNow 用の一覧に足す
 
 
@@ -792,6 +794,7 @@ def build(write, page, jsonld, base_url: str, site_name: str, stats_from: str, t
         return {}
     _B = __import__("build")
     v, tables = stats(stats_from)
+    v.update(EXTRA_VARS)
     try:
         tables["aff_rakuten"] = __import__("build").aff_rakuten("column")
         tables["aff_saikyo"] = __import__("build").aff_saikyo()
