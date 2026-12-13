@@ -488,7 +488,8 @@ def check_keisan_tools(site: Path) -> list[str]:
         out.append("keisan/（計算ツールの入口）が無い")
     if "/keisan/</loc>" not in sm:
         out.append("sitemap.xml に /keisan/ が無い")
-    if 'href="/keisan/"' not in read(site, "index.html"):
+    _top = read(site, "index.html")
+    if not re.search(r'''href=["']/keisan/["']''', _top[_top.find("<footer"):]):
         out.append("フッターに /keisan/ へのリンクが無い")
     for rel, tool in KEISAN_TOOLS:
         s = read(site, rel + "index.html")
@@ -707,7 +708,35 @@ def check_kaime_rule(site: Path) -> list[str]:
     return out
 
 
-CHECKS = [check_kaime_rule, check_footer_helpline, check_no_webfont, check_race_names, check_gensen_zero_day, check_noindex_sitemap,
+def check_uiux_1213(site: Path) -> list[str]:
+    """uiux：トップは全レースの一覧が当日の成績・案内より前にあり、最初のボタンは1つ。どのページのフッターもリンクを4つに分けてある。"""
+    out = []
+    s = read(site, "index.html")
+    day = s[s.find("<section class='today' id='today'"):]
+    day = day[:day.find("</section><template")] if "</section><template" in day else day[:day.find("<section id='past'>")]
+    i_all = day.find("id='all'")
+    if i_all < 0:
+        out.append("index.html：一覧の上の記号の説明（id='all'）が無い（最初のボタンの飛び先）")
+    for mark, name in (("class='card live'", "当日の成績"), ("class='card picks hits'", "直近の的中"), ("class='notice'><a href='/weekend/'", "今週末の案内")):
+        j = day.find(mark)
+        if 0 <= j < i_all:
+            out.append(f"index.html：{name}が全レースの一覧より前にある")
+    t = re.search(r"<nav class='tiles one'.*?</nav>", s, re.S)
+    if not t or t.group(0).count("class='main'") != 1 or "href='#all'" not in t.group(0) or t.group(0).count("data-ns='top-tile'") != 3:
+        out.append("index.html：最初のボタン（主役1つ＋小さなリンク2つ）の形が違う")
+    races = race_pages(site)
+    for rel in ["index.html", "results/index.html", "column/index.html", "404.html"] + ([str(races[-1].relative_to(site))] if races else []):
+        foot = read(site, rel); foot = foot[foot.find("<footer"):]
+        heads = re.findall(r"<h2>([^<]+)</h2>", foot[foot.find("<nav class='fnav'"):foot.find("</nav>")]) if "<nav class='fnav'" in foot else []
+        if heads != ["予想", "成績", "読みもの", "このサイト"]:
+            out.append(f"{rel}：フッターのリンクが4つのまとまり（予想・成績・読みもの・このサイト）になっていない：{heads}")
+        for href in ("/operator/", "/privacy/", "/contact/", "/about/", "/glossary/", "/days/"):
+            if f"href='{href}'" not in foot:
+                out.append(f"{rel}：フッターに {href} へのリンクが無い")
+    return out
+
+
+CHECKS = [check_uiux_1213, check_kaime_rule, check_footer_helpline, check_no_webfont, check_race_names, check_gensen_zero_day, check_noindex_sitemap,
           check_google_scope, check_removed_sitemap, check_own_numbers, check_sitemap_pages_are_indexable, check_feed, check_build_stats, check_even_badge, check_strategy_baseline,
           check_buy_guide_link, check_win5, check_kekka_pages, check_hub_order, check_top_rollover, check_no_bars,
           check_internal_links, check_keisan_tools, check_payout_table, check_cancelled_races, check_legacy_html,
