@@ -39,6 +39,7 @@ import weekly
 import glossdata
 import sitekit
 import keisan
+import uiux  # 見やすさ・使いやすさの部品（フッターの分け方・用語の吹き出し。2026-12-13〜）
 import jitsuryoku  # AI予想の実力と限界・重賞の成績の数字（2026-12-11〜）
 import ippen as IPPEN  # scraper/（strategy が sys.path に入れる）
 
@@ -327,10 +328,10 @@ GLOSSARY_ID = {k: t for k, t, _ in GLOSSARY}
 
 
 def term(key: str, label: str | None = None) -> str:
-    """用語に用語集へのリンクと、タップで出る短い説明を付ける。"""
+    """用語に用語集へのリンクと、押すとその場に出る短い説明（data-tip。出すのは uiux.JS）を付ける。"""
     for k, t, d in GLOSSARY:
         if k == key:
-            return f"<a class='term' href='/glossary/#{k}' title='{esc(d[:70])}'>{esc(label or t)}</a>"
+            return f"<a class='term' href='/glossary/#{k}' title='{esc(d[:70])}' data-tip='{esc(uiux.tip_text(d))}'>{esc(label or t)}</a>"
     return esc(label or key)
 
 
@@ -487,12 +488,23 @@ def page(title: str, body: str, path: str, desc: str = "", noindex: bool | str =
 <p>出走表や結果など正式な情報は、各主催者の発表をご確認ください。成績は、すべての買い目を1点100円ずつ買ったとして計算しています。</p>
 <p class="support">このサイトは個人が運営しています。サーバー代やX投稿のAPI代の支援は <a href="{OFUSE_URL}" target="_blank" rel="noopener">OFUSE（投げ銭・ファンレター）</a> から。支援の有無で予想の内容や公開範囲は変わりません。</p>
 <p class="sns">重賞の予想と大きな的中は <a href="{X_URL}" target="_blank" rel="noopener me">X（@zentou_log）</a> でも配信中</p>
-<p class="sitemap-links"><a href="/graded/">重賞</a>　<a href="/review/">重賞回顧</a>　<a href="/monthly/">月次レポート</a>　<a href="/days/">過去の予想</a>　<a href="/furusato/">馬のふるさと納税</a>　{VS_FOOT}<a href="/strategy/">買い方別の回収率</a>　{WIN5_FOOT}<a href="/venue/">競馬場別</a>　<a href="/about/">予想の方法</a>　<a href="/ippen/">実験中の狙い馬</a>　<a href="/course/">コース別</a>　<a href="/jockey/">騎手別</a>　<a href="/horse/">馬別</a>　<a href="/column/">コラム</a>　<a href="/glossary/">用語集</a>　<a href="/keisan/">馬券の計算ツール</a>　<a href="/limits/">AI予想の実力と限界</a>　<a href="/changelog/">更新履歴</a></p>
+{footer_nav()}
 <p class="prefs"><button type="button" class="theme" data-mode="auto">表示：自動</button></p>
-<p><a href="/operator/">運営者情報</a>　<a href="/privacy/">プライバシーポリシー</a>　<a href="/contact/">お問い合わせ</a></p>
 </footer>
 <script src="/app.js?v={ASSET_V}"></script>
 </body></html>"""
+
+
+def footer_nav() -> str:
+    """フッターのリンク（4つのまとまり。2026-12-13〜。それまでは19本が区切りなしで並んでいた）。リンク先は減らしていない。"""
+    return uiux.footer_links([
+        ("予想", [("/graded/", "重賞"), ("/venue/", "競馬場別"), ("/win5/", "WIN5予想") if WIN5_FOOT else None, ("/days/", "過去の予想"), ("/ippen/", "実験中の狙い馬")]),
+        ("成績", [("/strategy/", "買い方別の回収率"), ("/monthly/", "月次レポート"), ("/review/", "重賞回顧"), ("/limits/", "AI予想の実力と限界"),
+                  ("/vs/", "AI vs あなた ランキング") if VS_FOOT else None]),
+        ("読みもの", [("/column/", "コラム"), ("/glossary/", "用語集"), ("/course/", "コース別"), ("/jockey/", "騎手別"), ("/horse/", "馬別"),
+                      ("/keisan/", "馬券の計算ツール"), ("/furusato/", "馬のふるさと納税")]),
+        ("このサイト", [("/about/", "予想の方法"), ("/changelog/", "更新履歴"), ("/operator/", "運営者情報"), ("/privacy/", "プライバシーポリシー"), ("/contact/", "お問い合わせ")]),
+    ])
 
 
 FAVICON = ('<link rel="icon" href="/assets/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">'
@@ -1798,10 +1810,17 @@ def gensen_day(date: str, preds: list[dict]) -> str:
     if not a:  # 無い日に大きな枠を出すと、スマホの最初の画面がそれで埋まる（2026-11-26〜1行に）
         return (f"<p class='meta gensen-none'>{when}の厳選レース（◎の{term('adjpct', '補正勝率')}50%以上）は無し。"
                 f"{esc(rec)}<a href='/results/#gensen'>厳選レースの成績</a></p>")
+    if date == TODAY:  # 今日は、これから走るレースを先に（発走済みが上に並ぶと、最初の3行が終わったレースで埋まる）
+        a = sorted(a, key=lambda p: (not before_post(date, p), p["_race"].get("post_time") or "99"))
+    # 5行以上の日は3行だけ見せる（12行並ぶと、スマホで全レースの一覧まで画面2枚分かかっていた。2026-12-13〜）
+    shown, rest = (a, []) if len(a) <= GENSEN_SHOW + 1 else (a[:GENSEN_SHOW], a[GENSEN_SHOW:])
+    more = (f"<details class='more gmore'><summary>残りの{len(rest)}レースも表示</summary><ul class='races rlist'>"
+            + "".join(race_item(date, p) for p in rest) + "</ul></details>" if rest else "")
     return (f"<section class='card gensen-box'>{head}{kp}<ul class='races rlist'>"
-            + "".join(race_item(date, p) for p in a) + f"</ul>{expl}</section>")
+            + "".join(race_item(date, p) for p in shown) + f"</ul>{more}{expl}</section>")
 
 
+GENSEN_SHOW = 3  # 厳選レースの枠で、最初に見せる行数
 RECENT_HIT_DAYS = 3
 
 
@@ -1825,7 +1844,9 @@ def recent_hits(by_date: dict, upto: str) -> str:
 LIST_CAP = 12  # 過去の日の一覧で、最初に見せるレース数（1日70レースを全部並べると、スマホで画面16枚分の長さになる）
 
 
-def day_list(date: str, preds: list[dict], mid: str = "") -> str:
+def day_list(date: str, preds: list[dict], mid: str = "", pre: str = "") -> str:
+    """その日の画面。上から、目玉 → 厳選 → 重賞 → pre（PR）→ 全レースの一覧 → 当日の成績 → mid（的中・特集などの案内）。
+    2026-12-13 に、一覧を成績や案内より前へ出した（スマホで一覧まで画面5枚分あった）。"""
     venues = sorted({venue_of(p) for p in preds})
     today = date == TODAY
     h, hid = hero(date, preds)
@@ -1835,17 +1856,24 @@ def day_list(date: str, preds: list[dict], mid: str = "") -> str:
     stale = "<p class='notice stale' hidden>このページの最終更新から時間がたっています。結果の反映が遅れている可能性があります。</p>" if today else ""
     gl = [p for p in preds if extra.grade_of(p["_race"], p.get("race_name") or p["_race"].get("race_name") or "")]
     glist = ""
-    if len(gl) >= 2:
-        glist = ("<section class='card'><h2>{}の重賞</h2><ul class='races rlist'>".format("今日" if today else "この日")
-                 + "".join(race_item(date, p) for p in sorted(gl, key=lambda q: q["_race"].get("post_time") or "")) + "</ul></section>")
+    if len(gl) >= 2:  # 目玉レースに出した重賞は、ここには並べない（すぐ上と同じレースが続いていた。2026-12-13〜）
+        rest_g = [p for p in gl if p["race_id"] != hid]
+        glist = ("<section class='card'><h2>{}の{}重賞</h2><ul class='races rlist'>".format("今日" if today else "この日", "ほかの" if len(rest_g) < len(gl) else "")
+                 + "".join(race_item(date, p) for p in sorted(rest_g, key=lambda q: q["_race"].get("post_time") or "")) + "</ul></section>")
     cap = not today and len(preds) > LIST_CAP + 6
     # 今日の一覧から、各競馬場のページ（その場の全レースと、まだのレースの公開の目安）へ
     vlinks = "".join(f"<a href='{venue_path(v)}'>{esc(VENUE_NAME.get(v, v))}</a>" for v in venues if v in VENUE_SLUG) if today else ""
-    return (stale + tmr + date_tabs(date) + h + gensen_day(date, preds) + scoreboard(date, preds) + mid + glist + picks_html(date, preds, today, hid) + filters(venues)
+    # 勝負レースは、厳選（自信度A）が無い日だけ（ある日は同じレースが厳選・勝負・一覧の3か所に出ていた）
+    pk = "" if any(p.get("confidence") == "A" for p in preds) and date >= HONMEI_FROM else picks_html(date, preds, today, hid)
+    legend = ("<p class='meta legend' id='all'>A・B・Cは自信度（Aがいちばん高い）。"
+              + ("<span class='gensen'>厳選</span>は、◎が勝つ見込みが特に高いと見たレース。" if date >= GENSEN_FROM else "")
+              + f"決め方は<a href='/about/'>予想の方法</a>へ。</p>")
+    return (stale + tmr + date_tabs(date) + h + gensen_day(date, preds) + glist + pk + pre + legend + filters(venues)
             + (f"<p class='meta vlinks'>競馬場ごとの予想：{vlinks}</p>" if vlinks else "")
             + (f"<p class='jump'><a href='#next' class='to-next'>次の発走へ ↓</a><button class='toggle-gone'>発走済みを表示</button></p>" if today else "")
             + f"<ul class='races rlist{' rcap' if cap else ''}'>" + "".join(race_item(date, p) for p in preds) + "</ul>"
-            + (f"<p class='jump rmore'><button type='button' class='rcap-all'>残りの{len(preds) - LIST_CAP}レースも表示</button></p>" if cap else ""))
+            + (f"<p class='jump rmore'><button type='button' class='rcap-all'>残りの{len(preds) - LIST_CAP}レースも表示</button></p>" if cap else "")
+            + scoreboard(date, preds) + mid)
 
 
 PAST_ON_TOP = 14  # トップの「過去の予想」に出す日数（それより前は /days/ へ）
@@ -3318,14 +3346,14 @@ KEISAN_V = _hashlib.md5(KEISAN_JS.encode("utf-8")).hexdigest()[:8]
 RACESIM3D_JS = (Path(__file__).resolve().parent / "racesim3d.js").read_bytes()  # 重賞の3D表示（site/3d で three.js から作る）
 RACEHORSE_GLB = (Path(__file__).resolve().parent / "3d" / "racehorse.glb").read_bytes()  # 馬と騎手の3Dモデル
 RACESIM3D_V = _hashlib.md5(RACESIM3D_JS + RACEHORSE_GLB).hexdigest()[:8]
-ASSET_V = _hashlib.md5((CSS + JS + EXTRA_CSS + EXTRA_JS + weekly.CSS + weekly.JS + glossdata.CSS).encode("utf-8")).hexdigest()[:8]  # 追加分の見た目を変えたときも古いCSSが残らないように
+ASSET_V = _hashlib.md5((CSS + JS + EXTRA_CSS + EXTRA_JS + weekly.CSS + weekly.JS + glossdata.CSS + uiux.CSS + uiux.JS).encode("utf-8")).hexdigest()[:8]  # 追加分の見た目を変えたときも古いCSSが残らないように
 
 
 def build() -> None:
     if OUT.exists():
         shutil.rmtree(OUT)
     OUT.mkdir()
-    (OUT / "style.css").write_text(CSS + EXTRA_CSS + weekly.CSS + glossdata.CSS, encoding="utf-8")
+    (OUT / "style.css").write_text(CSS + EXTRA_CSS + weekly.CSS + glossdata.CSS + uiux.CSS, encoding="utf-8")
     (OUT / "manifest.webmanifest").write_text(json.dumps({
         "name": SITE_NAME, "short_name": SITE_NAME, "start_url": "/", "display": "standalone", "background_color": "#f2f3f0", "theme_color": "#146b45", "lang": "ja",
         "icons": [{"src": "/assets/logo-mark.png", "sizes": "512x512", "type": "image/png"}, {"src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "/assets/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}, {"src": "/assets/apple-touch-icon.png", "sizes": "180x180", "type": "image/png"}]},
@@ -3335,7 +3363,7 @@ def build() -> None:
     _vs_step = ("{f:'trophy',h:'僕と勝負しませんか',b:'<p>各レースページの下にある<b>「AI vs あなた」</b>で、あなたの◎を1頭選ぶと、僕の◎と勝負できます。</p>"
                 "<p>名前を決めて参加すると、<b>月間ランキング</b>に載ります。順位は◎の単勝の回収率。参加は無料です。</p>"
                 "<div class=\"links\"><a href=\"/vs/guide/\">遊び方</a><a href=\"/vs/\">ランキングを見る</a></div>'},") if LEAGUE_URL and VS_PUBLIC else ""
-    (OUT / "app.js").write_text(JS.replace("/*VS_STEP*/", _vs_step) + EXTRA_JS + weekly.JS, encoding="utf-8")
+    (OUT / "app.js").write_text(JS.replace("/*VS_STEP*/", _vs_step) + EXTRA_JS + weekly.JS + uiux.JS, encoding="utf-8")
     (OUT / "racesim.js").write_text(RACESIM_JS, encoding="utf-8")
     (OUT / "keisan.js").write_text(KEISAN_JS, encoding="utf-8")
     (OUT / "racesim3d.js").write_bytes(RACESIM3D_JS)
@@ -3453,16 +3481,17 @@ def build() -> None:
                   + "<p class='notice'><a href='/weekend/' data-ns='top' data-ns-to='weekend'><b>今週末の競馬まとめ</b></a>　重賞のAI予想の公開状況・特集・先週の結果を毎週入れ替えています（ブックマーク推奨）。</p>"
                   + win5_notice("top")
                   + (furusato_line("top") if TODAY[4:6] in ("11", "12") else ""))
-            if d == TODAY and any(not str(p["race_id"]).startswith("jra_") for p in by_date[d]):
-                m_ += aff_rakuten("top")  # 地方の開催がある日だけ（全体の3割が見るページに、収益の出口が無かった）
             return m_
-        top_list = f"<section class='today' id='today' data-date='{main_d}'>{day_list(main_d, by_date[main_d], mid=_mid_of(main_d))}</section>"
+        def _pre_of(d: str) -> str:
+            """一覧の前に入れるPR。地方の開催がある日だけ（全体の3割が見るページに、収益の出口が無かった）。"""
+            return aff_rakuten("top") if d == TODAY and any(not str(p["race_id"]).startswith("jra_") for p in by_date[d]) else ""
+        top_list = f"<section class='today' id='today' data-date='{main_d}'>{day_list(main_d, by_date[main_d], mid=_mid_of(main_d), pre=_pre_of(main_d))}</section>"
         # 日付が変わったあと、作り直しを待たずに「今日」を切り替えるための材料（翌日の予想を公開済みのときだけ）
         nxt_d = (datetime.strptime(main_d, "%Y%m%d") + timedelta(days=1)).strftime("%Y%m%d")
         if main_d == today and nxt_d in by_date:
             with as_today(nxt_d):
                 roll_d = nxt_d
-                top_list += rollover_template(nxt_d, len(by_date[nxt_d]), day_list(nxt_d, by_date[nxt_d], mid=_mid_of(nxt_d)))
+                top_list += rollover_template(nxt_d, len(by_date[nxt_d]), day_list(nxt_d, by_date[nxt_d], mid=_mid_of(nxt_d), pre=_pre_of(nxt_d)))
     else:
         head, top_list = "今日の予想", "<p>予想はまだありません。</p>"
     past_rows = [x for x in day_rows if x[0] != main_d]
@@ -3477,12 +3506,13 @@ def build() -> None:
             f"<p class='answer'>AIが中央・地方の全レースを毎日予想し、外れたレースも含めた成績を公開している。"
             + (f"今のルール（{rule_label()}）の回収率は{tn_['roi']}（{tn_['n']}レース）。" if tn_["n"] >= RULE_MIN else f"累計回収率は{t['roi']}（{t['n']}レース）。")
             + f"<a href='/results/'>成績の詳細</a>　<span class='meta'>最終更新 {now.strftime('%m/%d %H:%M')}</span></p>"
-            + ("<nav class='tiles' aria-label='このサイトでできること'>"
-               + (f"<a href='#today' data-ns='top-tile' data-ns-to='today'><b>{'今日' if main_d == today else '最新'}の予想を見る</b><small>全{len(by_date[main_d])}レースの印と買い目</small></a>" if main_d else "")
-               + "<a href='/results/' data-ns='top-tile' data-ns-to='results'><b>成績を確かめる</b><small>外れも含めた回収率</small></a>"
-               + ("<a href='/vs/guide/' data-ns='top-tile' data-ns-to='vsguide'><b>AIと◎で勝負する</b><small>無料・登録なし</small></a>" if VS_FOOT
-                  else "<a href='/about/' data-ns='top-tile' data-ns-to='about'><b>予想の方法を知る</b><small>印と自信度の決め方</small></a>")
-               + "</nav>")
+            # 主役のボタンは1つ（全レースの一覧へ）。残りは小さなリンク（2026-12-13〜。それまでは同じ大きさのボタンが3つ並んでいた）
+            + ("<nav class='tiles one' aria-label='このサイトでできること'>"
+               + (f"<a class='main' href='#all' data-ns='top-tile' data-ns-to='today'><b>{'今日' if main_d == today else '最新'}の予想を見る</b><small>全{len(by_date[main_d])}レースの印と買い目</small></a>" if main_d else "")
+               + "<span class='sub'><a href='/results/' data-ns='top-tile' data-ns-to='results'><b>成績を確かめる</b></a>"
+               + ("<a href='/vs/guide/' data-ns='top-tile' data-ns-to='vsguide'><b>AIと◎で勝負する（無料）</b></a>" if VS_FOOT
+                  else "<a href='/about/' data-ns='top-tile' data-ns-to='about'><b>予想の方法を知る</b></a>")
+               + "</span></nav>")
             + top_list + (f"<section id='past'><h2>過去の予想</h2><ul class='days'>{past}</ul></section>" if past else ""))
     site_ld = [{"@context": "https://schema.org", "@type": "Organization", "name": SITE_NAME, "url": BASE_URL + "/", "logo": BASE_URL + "/assets/logo-mark.png",
                 "sameAs": [X_URL, IG_URL], "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "url": BASE_URL + "/contact/"}},

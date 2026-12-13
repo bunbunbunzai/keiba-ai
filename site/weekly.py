@@ -674,7 +674,7 @@ def result_box(slug: str, year: str, full: bool = False) -> str:
     return (f"<section class='card' id='result'><h2>{esc(res['name'])}{year}の結果</h2>"
             f"<p>{esc(day_jp(d))}に{esc(res['venue'])}競馬場の{esc(res['course'])}で行われ、{esc(who(rows[0]))}が勝った。"
             f"2着は{esc(who(rows[1]))}、3着は{esc(who(rows[2]))}。</p>"
-            "<div class='scroll'><table class='ent nfix'><thead><tr><th>着順</th><th>馬番</th><th>馬名</th><th>人気</th><th>騎手</th></tr></thead>"
+            "<div class='scroll'><table class='ent nfix fit'><thead><tr><th>着順</th><th>馬番</th><th>馬名</th><th>人気</th><th>騎手</th></tr></thead>"
             f"<tbody>{trs}</tbody></table></div>" + (f"<p>払戻（100円あたり）：{esc(pays)}。</p>" if pays else "") + ai
             + "<p class='meta'>出典：JRAのレース結果。</p></section>")
 
@@ -1485,6 +1485,6 @@ CSS = """
 JS = r"""
 document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a[data-ns]'):null;
  if(a&&window.gtag){try{gtag('event','next_step',{from:a.dataset.ns,to:a.dataset.nsTo||''});}catch(x){}return;}
- var n=e.target&&e.target.closest?e.target.closest('header nav a,footer .sitemap-links a'):null;
+ var n=e.target&&e.target.closest?e.target.closest('header nav a,footer .fnav a'):null;
  if(n&&window.gtag){try{gtag('event','next_step',{from:n.closest('header')?'header':'footer',to:n.getAttribute('href')});}catch(x){}}});
 """
