@@ -1,6 +1,6 @@
 {
  "date": "20261213",
- "updated": "2026-12-13 12:58",
+ "updated": "2026-12-13 13:01",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -1894,7 +1894,8 @@
    "number": 5,
    "name": "リケアサルサ",
    "types": [
-    "rebound"
+    "rebound",
+    "aitop"
    ],
    "gap_days": 14,
    "last": {
@@ -1903,8 +1904,8 @@
     "field": 10,
     "popularity": 5
    },
-   "odds": null,
-   "popularity": null
+   "odds": 10.6,
+   "popularity": 3
   },
   {
    "race_id": "202612132218160303",
@@ -1924,7 +1925,7 @@
     "field": 9,
     "popularity": 1
    },
-   "odds": 6.0,
+   "odds": 10.6,
    "popularity": 3
   },
   {
