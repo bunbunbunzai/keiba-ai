@@ -211,9 +211,12 @@ def check_own_numbers(site: Path) -> list[str]:
 
 
 def check_rank_link(site: Path) -> list[str]:
-    """フッターに、にほんブログ村（競馬予想）のランキングのリンクがある（2026-12-13〜。外すと順位のポイントが入らなくなる）。"""
+    """フッターに、にほんブログ村（競馬予想）と人気ブログランキング（競馬）のリンクがある（2026-12-13〜。外すと順位のポイントが入らなくなる）。"""
     s = read(site, "index.html")
-    return [] if "horserace.blogmura.com/keiba_yosou/ranking/in?p_cid=11221381" in s else ["トップ：にほんブログ村のランキングのリンクが無い"]
+    out = [] if "horserace.blogmura.com/keiba_yosou/ranking/in?p_cid=11221381" in s else ["トップ：にほんブログ村のランキングのリンクが無い"]
+    if "blog.with2.net/link/?id=2144070" not in s:
+        out.append("トップ：人気ブログランキングのリンクが無い")
+    return out
 
 
 def check_chatgpt_column(site: Path) -> list[str]:
