@@ -1,6 +1,6 @@
 {
  "date": "20261214",
- "updated": "2026-12-14 15:16",
+ "updated": "2026-12-14 15:24",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -948,8 +948,8 @@
    "types": [
     "aitop"
    ],
-   "odds": 13.3,
-   "popularity": 7
+   "odds": 11.7,
+   "popularity": 6
   },
   {
    "race_id": "202612141106090111",
@@ -969,7 +969,7 @@
     "field": 10,
     "popularity": 4
    },
-   "odds": 69.7,
+   "odds": 63.8,
    "popularity": 12
   },
   {
@@ -990,8 +990,8 @@
     "field": 12,
     "popularity": 3
    },
-   "odds": 11.8,
-   "popularity": 6
+   "odds": 13.2,
+   "popularity": 7
   },
   {
    "race_id": "202612141106090111",
@@ -1011,8 +1011,8 @@
     "field": 12,
     "popularity": 4
    },
-   "odds": 8.1,
-   "popularity": 5
+   "odds": 6.3,
+   "popularity": 3
   },
   {
    "race_id": "202612140304180606",
@@ -1166,8 +1166,22 @@
     "field": 10,
     "popularity": 5
    },
-   "odds": null,
-   "popularity": null
+   "odds": 59.5,
+   "popularity": 12
+  },
+  {
+   "race_id": "202612141106090112",
+   "results_key": "202612141106090112",
+   "venue": "水沢",
+   "race_no": 12,
+   "post_time": "16:50",
+   "number": 5,
+   "name": "ヘクトプリンセス",
+   "types": [
+    "aitop"
+   ],
+   "odds": 7.3,
+   "popularity": 4
   },
   {
    "race_id": "202612141106090112",
@@ -1178,7 +1192,8 @@
    "number": 11,
    "name": "オプティクス",
    "types": [
-    "rebound"
+    "rebound",
+    "letdown"
    ],
    "gap_days": 13,
    "last": {
@@ -1187,8 +1202,8 @@
     "field": 10,
     "popularity": 1
    },
-   "odds": null,
-   "popularity": null
+   "odds": 24.1,
+   "popularity": 10
   },
   {
    "race_id": "202612142218160405",
