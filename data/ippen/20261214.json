@@ -1,6 +1,6 @@
 {
  "date": "20261214",
- "updated": "2026-12-14 13:37",
+ "updated": "2026-12-14 13:41",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -287,8 +287,8 @@
     "field": 10,
     "popularity": 1
    },
-   "odds": 4.6,
-   "popularity": 3
+   "odds": 3.6,
+   "popularity": 1
   },
   {
    "race_id": "202612142218160401",
@@ -578,8 +578,22 @@
     "field": 10,
     "popularity": 8
    },
-   "odds": null,
-   "popularity": null
+   "odds": 11.4,
+   "popularity": 4
+  },
+  {
+   "race_id": "202612142218160402",
+   "results_key": "202612142218160402",
+   "venue": "金沢",
+   "race_no": 2,
+   "post_time": "15:05",
+   "number": 5,
+   "name": "カミノマジック",
+   "types": [
+    "aitop"
+   ],
+   "odds": 8.2,
+   "popularity": 3
   },
   {
    "race_id": "202612142218160402",
@@ -599,8 +613,8 @@
     "field": 9,
     "popularity": 6
    },
-   "odds": null,
-   "popularity": null
+   "odds": 74.4,
+   "popularity": 9
   },
   {
    "race_id": "202612141106090109",
