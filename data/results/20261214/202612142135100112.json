@@ -2,7 +2,7 @@
  "source": "rakuten",
  "date": "20261214",
  "race_id": "202612142135100112",
- "tries": 1,
+ "tries": 2,
  "payouts": {
   "単勝": [
    {
@@ -69,5 +69,105 @@
    }
   ]
  },
- "rows": []
+ "rows": [
+  {
+   "finish": "1",
+   "frame": 7,
+   "number": 7,
+   "name": "フランキングライン",
+   "time": "1:31.4",
+   "margin": "",
+   "pos4": 2,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "2",
+   "frame": 5,
+   "number": 5,
+   "name": "タケノロイヤル",
+   "time": "1:32.0",
+   "margin": "３",
+   "pos4": 4,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "3",
+   "frame": 1,
+   "number": 1,
+   "name": "ペッパーミル",
+   "time": "1:32.4",
+   "margin": "２",
+   "pos4": 1,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "4",
+   "frame": 8,
+   "number": 8,
+   "name": "カズヤ",
+   "time": "1:32.6",
+   "margin": "１",
+   "pos4": 3,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "5",
+   "frame": 8,
+   "number": 9,
+   "name": "ジュンフカリ",
+   "time": "1:32.8",
+   "margin": "３／４",
+   "pos4": 9,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "6",
+   "frame": 3,
+   "number": 3,
+   "name": "デーレーシトロン",
+   "time": "1:33.3",
+   "margin": "２ １／２",
+   "pos4": 7,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "7",
+   "frame": 6,
+   "number": 6,
+   "name": "モンド",
+   "time": "1:33.3",
+   "margin": "クビ",
+   "pos4": 8,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "8",
+   "frame": 2,
+   "number": 2,
+   "name": "スノーランス",
+   "time": "1:33.3",
+   "margin": "クビ",
+   "pos4": 4,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "9",
+   "frame": 4,
+   "number": 4,
+   "name": "アイルプロテクト",
+   "time": "1:36.4",
+   "margin": "大差",
+   "pos4": 4,
+   "last3f": null,
+   "popularity": null
+  }
+ ]
 }
