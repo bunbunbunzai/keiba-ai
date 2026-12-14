@@ -1,6 +1,6 @@
 {
  "date": "20261214",
- "updated": "2026-12-14 14:53",
+ "updated": "2026-12-14 14:58",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -738,7 +738,7 @@
     "field": 8,
     "popularity": 3
    },
-   "odds": 37.6,
+   "odds": 25.4,
    "popularity": 9
   },
   {
@@ -759,8 +759,8 @@
     "field": 11,
     "popularity": 7
    },
-   "odds": 29.8,
-   "popularity": 8
+   "odds": 30.1,
+   "popularity": 10
   },
   {
    "race_id": "202612142218160403",
@@ -943,6 +943,20 @@
    "venue": "水沢",
    "race_no": 11,
    "post_time": "16:20",
+   "number": 2,
+   "name": "ギフテッドブラック",
+   "types": [
+    "aitop"
+   ],
+   "odds": 13.3,
+   "popularity": 7
+  },
+  {
+   "race_id": "202612141106090111",
+   "results_key": "202612141106090111",
+   "venue": "水沢",
+   "race_no": 11,
+   "post_time": "16:20",
    "number": 4,
    "name": "キッカケ",
    "types": [
@@ -955,8 +969,29 @@
     "field": 10,
     "popularity": 4
    },
-   "odds": null,
-   "popularity": null
+   "odds": 69.7,
+   "popularity": 12
+  },
+  {
+   "race_id": "202612141106090111",
+   "results_key": "202612141106090111",
+   "venue": "水沢",
+   "race_no": 11,
+   "post_time": "16:20",
+   "number": 6,
+   "name": "パンセ",
+   "types": [
+    "letdown"
+   ],
+   "gap_days": 14,
+   "last": {
+    "date": "2026-11-30",
+    "finish": 8,
+    "field": 12,
+    "popularity": 3
+   },
+   "odds": 11.8,
+   "popularity": 6
   },
   {
    "race_id": "202612141106090111",
@@ -976,8 +1011,8 @@
     "field": 12,
     "popularity": 4
    },
-   "odds": 8.8,
-   "popularity": 3
+   "odds": 8.1,
+   "popularity": 5
   },
   {
    "race_id": "202612140304180606",
