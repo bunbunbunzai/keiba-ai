@@ -1,6 +1,6 @@
 {
  "date": "20261215",
- "updated": "2026-12-15 14:40",
+ "updated": "2026-12-15 14:48",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -827,8 +827,43 @@
     "field": 10,
     "popularity": 9
    },
-   "odds": 44.1,
-   "popularity": 8
+   "odds": 73.9,
+   "popularity": 9
+  },
+  {
+   "race_id": "202612152218160503",
+   "results_key": "202612152218160503",
+   "venue": "金沢",
+   "race_no": 3,
+   "post_time": "15:20",
+   "number": 5,
+   "name": "シャークシャイニー",
+   "types": [
+    "aitop"
+   ],
+   "odds": 5.8,
+   "popularity": 3
+  },
+  {
+   "race_id": "202612152218160503",
+   "results_key": "202612152218160503",
+   "venue": "金沢",
+   "race_no": 3,
+   "post_time": "15:20",
+   "number": 6,
+   "name": "デルマラメール",
+   "types": [
+    "letdown"
+   ],
+   "gap_days": 14,
+   "last": {
+    "date": "2026-12-01",
+    "finish": 6,
+    "field": 8,
+    "popularity": 3
+   },
+   "odds": 7.0,
+   "popularity": 5
   },
   {
    "race_id": "202612152320140109",
@@ -870,8 +905,8 @@
     "field": 11,
     "popularity": 9
    },
-   "odds": 35.5,
-   "popularity": 10
+   "odds": 50.2,
+   "popularity": 11
   },
   {
    "race_id": "202612151106090210",
@@ -891,7 +926,7 @@
     "field": 11,
     "popularity": 1
    },
-   "odds": 6.8,
+   "odds": 9.6,
    "popularity": 4
   },
   {
@@ -913,7 +948,7 @@
     "field": 11,
     "popularity": 2
    },
-   "odds": 9.1,
+   "odds": 12.8,
    "popularity": 5
   },
   {
@@ -1041,6 +1076,20 @@
    },
    "odds": 8.4,
    "popularity": 3
+  },
+  {
+   "race_id": "202612152320140110",
+   "results_key": "202612152320140110",
+   "venue": "笠松",
+   "race_no": 10,
+   "post_time": "16:15",
+   "number": 1,
+   "name": "コンダクトヲハラエ",
+   "types": [
+    "aitop"
+   ],
+   "odds": 5.3,
+   "popularity": 4
   },
   {
    "race_id": "202612151106090211",
