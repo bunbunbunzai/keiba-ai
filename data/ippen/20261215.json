@@ -1,6 +1,6 @@
 {
  "date": "20261215",
- "updated": "2026-12-15 12:05",
+ "updated": "2026-12-15 12:32",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -298,7 +298,8 @@
    "name": "ドラムライム",
    "types": [
     "layoff",
-    "rebound"
+    "rebound",
+    "letdown"
    ],
    "gap_days": 158,
    "last": {
@@ -307,7 +308,21 @@
     "field": 7,
     "popularity": 3
    },
-   "odds": 5.3,
+   "odds": 22.0,
+   "popularity": 8
+  },
+  {
+   "race_id": "202612151106090206",
+   "results_key": "202612151106090206",
+   "venue": "水沢",
+   "race_no": 6,
+   "post_time": "13:25",
+   "number": 7,
+   "name": "アロウカリア",
+   "types": [
+    "aitop"
+   ],
+   "odds": 3.5,
    "popularity": 2
   },
   {
@@ -328,8 +343,8 @@
     "field": 9,
     "popularity": 7
    },
-   "odds": null,
-   "popularity": null
+   "odds": 8.2,
+   "popularity": 4
   },
   {
    "race_id": "202612151106090207",
@@ -351,6 +366,20 @@
    },
    "odds": 19.2,
    "popularity": 5
+  },
+  {
+   "race_id": "202612151106090207",
+   "results_key": "202612151106090207",
+   "venue": "水沢",
+   "race_no": 7,
+   "post_time": "14:00",
+   "number": 4,
+   "name": "インマイブラッド",
+   "types": [
+    "aitop"
+   ],
+   "odds": null,
+   "popularity": null
   },
   {
    "race_id": "202612151106090207",
@@ -758,6 +787,20 @@
    "venue": "笠松",
    "race_no": 9,
    "post_time": "15:40",
+   "number": 1,
+   "name": "フォールドイン",
+   "types": [
+    "aitop"
+   ],
+   "odds": 12.4,
+   "popularity": 4
+  },
+  {
+   "race_id": "202612152320140109",
+   "results_key": "202612152320140109",
+   "venue": "笠松",
+   "race_no": 9,
+   "post_time": "15:40",
    "number": 10,
    "name": "ベラジオホームラン",
    "types": [
@@ -983,6 +1026,20 @@
    },
    "odds": 30.4,
    "popularity": 9
+  },
+  {
+   "race_id": "202612151106090211",
+   "results_key": "202612151106090211",
+   "venue": "水沢",
+   "race_no": 11,
+   "post_time": "16:20",
+   "number": 5,
+   "name": "プリンセスナイト",
+   "types": [
+    "aitop"
+   ],
+   "odds": 15.2,
+   "popularity": 6
   },
   {
    "race_id": "202612151106090211",
