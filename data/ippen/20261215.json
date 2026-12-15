@@ -1,6 +1,6 @@
 {
  "date": "20261215",
- "updated": "2026-12-15 15:06",
+ "updated": "2026-12-15 15:12",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -905,7 +905,7 @@
     "field": 11,
     "popularity": 9
    },
-   "odds": 50.2,
+   "odds": 57.7,
    "popularity": 11
   },
   {
@@ -926,8 +926,8 @@
     "field": 11,
     "popularity": 1
    },
-   "odds": 9.6,
-   "popularity": 4
+   "odds": 14.8,
+   "popularity": 6
   },
   {
    "race_id": "202612151106090210",
@@ -938,8 +938,7 @@
    "number": 12,
    "name": "シアトルプリンセス",
    "types": [
-    "rebound",
-    "letdown"
+    "rebound"
    ],
    "gap_days": 16,
    "last": {
@@ -948,8 +947,8 @@
     "field": 11,
     "popularity": 2
    },
-   "odds": 12.8,
-   "popularity": 5
+   "odds": 12.2,
+   "popularity": 3
   },
   {
    "race_id": "202612152218160504",
@@ -1078,20 +1077,6 @@
    "popularity": 4
   },
   {
-   "race_id": "202612152320140110",
-   "results_key": "202612152320140110",
-   "venue": "笠松",
-   "race_no": 10,
-   "post_time": "16:15",
-   "number": 1,
-   "name": "コンダクトヲハラエ",
-   "types": [
-    "aitop"
-   ],
-   "odds": 5.3,
-   "popularity": 4
-  },
-  {
    "race_id": "202612151106090211",
    "results_key": "202612151106090211",
    "venue": "水沢",
@@ -1153,6 +1138,20 @@
    "venue": "金沢",
    "race_no": 5,
    "post_time": "16:35",
+   "number": 3,
+   "name": "セキレイ",
+   "types": [
+    "aitop"
+   ],
+   "odds": 21.8,
+   "popularity": 5
+  },
+  {
+   "race_id": "202612152218160505",
+   "results_key": "202612152218160505",
+   "venue": "金沢",
+   "race_no": 5,
+   "post_time": "16:35",
    "number": 6,
    "name": "ハガネ",
    "types": [
@@ -1165,8 +1164,8 @@
     "field": 9,
     "popularity": 7
    },
-   "odds": null,
-   "popularity": null
+   "odds": 27.3,
+   "popularity": 6
   },
   {
    "race_id": "202612151106090212",
