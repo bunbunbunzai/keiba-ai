@@ -2,7 +2,7 @@
  "source": "rakuten",
  "date": "20261216",
  "race_id": "202612162726200411",
- "tries": 1,
+ "tries": 2,
  "payouts": {
   "単勝": [
    {
@@ -63,5 +63,94 @@
    }
   ]
  },
- "rows": []
+ "rows": [
+  {
+   "finish": "1",
+   "frame": 8,
+   "number": 8,
+   "name": "アストラカ",
+   "time": "1:19.4",
+   "margin": "",
+   "pos4": 1,
+   "last3f": 38.3,
+   "popularity": null
+  },
+  {
+   "finish": "2",
+   "frame": 3,
+   "number": 3,
+   "name": "スマートセプター",
+   "time": "1:19.9",
+   "margin": "３",
+   "pos4": 1,
+   "last3f": 39.0,
+   "popularity": null
+  },
+  {
+   "finish": "3",
+   "frame": 7,
+   "number": 7,
+   "name": "ジェネラーレ",
+   "time": "1:20.6",
+   "margin": "４",
+   "pos4": 7,
+   "last3f": 38.9,
+   "popularity": null
+  },
+  {
+   "finish": "4",
+   "frame": 4,
+   "number": 4,
+   "name": "イミュータブル",
+   "time": "1:20.6",
+   "margin": "クビ",
+   "pos4": 3,
+   "last3f": 39.6,
+   "popularity": null
+  },
+  {
+   "finish": "5",
+   "frame": 2,
+   "number": 2,
+   "name": "エンテレケイア",
+   "time": "1:20.6",
+   "margin": "ハナ",
+   "pos4": 4,
+   "last3f": 39.4,
+   "popularity": null
+  },
+  {
+   "finish": "6",
+   "frame": 1,
+   "number": 1,
+   "name": "ルクスメテオール",
+   "time": "1:20.6",
+   "margin": "ハナ",
+   "pos4": 4,
+   "last3f": 39.5,
+   "popularity": null
+  },
+  {
+   "finish": "7",
+   "frame": 6,
+   "number": 6,
+   "name": "ジューンキートス",
+   "time": "1:20.7",
+   "margin": "クビ",
+   "pos4": 8,
+   "last3f": 38.0,
+   "popularity": null
+  },
+  {
+   "finish": "8",
+   "frame": 5,
+   "number": 5,
+   "name": "キングスピカ",
+   "time": "1:20.7",
+   "margin": "クビ",
+   "pos4": 4,
+   "last3f": 39.4,
+   "popularity": null
+  }
+ ]
 }
