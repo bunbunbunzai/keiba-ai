@@ -2,7 +2,7 @@
  "source": "rakuten",
  "date": "20261216",
  "race_id": "202612162320140201",
- "tries": 2,
+ "tries": 3,
  "payouts": {
   "単勝": [
    {
@@ -63,5 +63,94 @@
    }
   ]
  },
- "rows": []
+ "rows": [
+  {
+   "finish": "1",
+   "frame": 4,
+   "number": 4,
+   "name": "レインボーワールド",
+   "time": "1:32.6",
+   "margin": "",
+   "pos4": 1,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "2",
+   "frame": 1,
+   "number": 1,
+   "name": "シャア",
+   "time": "1:32.9",
+   "margin": "１ １／２",
+   "pos4": 2,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "3",
+   "frame": 5,
+   "number": 5,
+   "name": "オーケーサイン",
+   "time": "1:33.0",
+   "margin": "１／２",
+   "pos4": 3,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "4",
+   "frame": 8,
+   "number": 8,
+   "name": "チアフルドア",
+   "time": "1:33.7",
+   "margin": "３",
+   "pos4": 5,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "5",
+   "frame": 3,
+   "number": 3,
+   "name": "カツノアッパレ",
+   "time": "1:33.7",
+   "margin": "クビ",
+   "pos4": 3,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "6",
+   "frame": 2,
+   "number": 2,
+   "name": "オルン",
+   "time": "1:35.8",
+   "margin": "大差",
+   "pos4": 6,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "7",
+   "frame": 6,
+   "number": 6,
+   "name": "ナンヨーメルシー",
+   "time": "1:36.5",
+   "margin": "３",
+   "pos4": 6,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "8",
+   "frame": 7,
+   "number": 7,
+   "name": "スマイルホップ",
+   "time": "1:37.4",
+   "margin": "４",
+   "pos4": 8,
+   "last3f": null,
+   "popularity": null
+  }
+ ]
 }
