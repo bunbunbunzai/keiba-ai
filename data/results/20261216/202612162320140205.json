@@ -2,7 +2,7 @@
  "source": "rakuten",
  "date": "20261216",
  "race_id": "202612162320140205",
- "tries": 1,
+ "tries": 2,
  "payouts": {
   "単勝": [
    {
@@ -59,5 +59,94 @@
    }
   ]
  },
- "rows": []
+ "rows": [
+  {
+   "finish": "1",
+   "frame": 2,
+   "number": 2,
+   "name": "スキピオ",
+   "time": "1:43.4",
+   "margin": "",
+   "pos4": 1,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "2",
+   "frame": 8,
+   "number": 8,
+   "name": "スタンレー",
+   "time": "1:44.4",
+   "margin": "５",
+   "pos4": 2,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "3",
+   "frame": 4,
+   "number": 4,
+   "name": "スカイオージ",
+   "time": "1:44.9",
+   "margin": "２ １／２",
+   "pos4": 3,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "4",
+   "frame": 5,
+   "number": 5,
+   "name": "グランゲレーロ",
+   "time": "1:46.4",
+   "margin": "７",
+   "pos4": 4,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "5",
+   "frame": 7,
+   "number": 7,
+   "name": "ロッキーサンダー",
+   "time": "1:46.6",
+   "margin": "１",
+   "pos4": 6,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "6",
+   "frame": 3,
+   "number": 3,
+   "name": "コパノデーヴィド",
+   "time": "1:48.7",
+   "margin": "大差",
+   "pos4": 7,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "7",
+   "frame": 1,
+   "number": 1,
+   "name": "コスモジョセフ",
+   "time": "1:49.1",
+   "margin": "２",
+   "pos4": 5,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "-",
+   "frame": 6,
+   "number": 6,
+   "name": "エンブレイスメント",
+   "time": "-",
+   "margin": "取消",
+   "pos4": null,
+   "last3f": null,
+   "popularity": null
+  }
+ ]
 }
