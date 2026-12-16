@@ -2,7 +2,7 @@
  "source": "rakuten",
  "date": "20261216",
  "race_id": "202612162726200403",
- "tries": 1,
+ "tries": 2,
  "payouts": {
   "単勝": [
    {
@@ -63,5 +63,94 @@
    }
   ]
  },
- "rows": []
+ "rows": [
+  {
+   "finish": "1",
+   "frame": 7,
+   "number": 7,
+   "name": "マテンロウアワー",
+   "time": "2:07.4",
+   "margin": "",
+   "pos4": 1,
+   "last3f": 41.3,
+   "popularity": null
+  },
+  {
+   "finish": "2",
+   "frame": 5,
+   "number": 5,
+   "name": "メテオレーナ",
+   "time": "2:07.6",
+   "margin": "１",
+   "pos4": 4,
+   "last3f": 40.5,
+   "popularity": null
+  },
+  {
+   "finish": "3",
+   "frame": 6,
+   "number": 6,
+   "name": "アティラン",
+   "time": "2:08.2",
+   "margin": "４",
+   "pos4": 1,
+   "last3f": 42.3,
+   "popularity": null
+  },
+  {
+   "finish": "4",
+   "frame": 3,
+   "number": 3,
+   "name": "シタベッド",
+   "time": "2:08.7",
+   "margin": "３",
+   "pos4": 6,
+   "last3f": 41.2,
+   "popularity": null
+  },
+  {
+   "finish": "5",
+   "frame": 8,
+   "number": 8,
+   "name": "マカセナハレ",
+   "time": "2:09.1",
+   "margin": "２ １／２",
+   "pos4": 7,
+   "last3f": 41.6,
+   "popularity": null
+  },
+  {
+   "finish": "6",
+   "frame": 4,
+   "number": 4,
+   "name": "サンオブザサン",
+   "time": "2:09.5",
+   "margin": "２ １／２",
+   "pos4": 1,
+   "last3f": 43.7,
+   "popularity": null
+  },
+  {
+   "finish": "7",
+   "frame": 1,
+   "number": 1,
+   "name": "ガトー",
+   "time": "2:10.1",
+   "margin": "３ １／２",
+   "pos4": 4,
+   "last3f": 44.0,
+   "popularity": null
+  },
+  {
+   "finish": "8",
+   "frame": 2,
+   "number": 2,
+   "name": "グローバルサウス",
+   "time": "2:13.0",
+   "margin": "大差",
+   "pos4": 8,
+   "last3f": 46.0,
+   "popularity": null
+  }
+ ]
 }
