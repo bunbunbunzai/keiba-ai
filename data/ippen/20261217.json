@@ -1,6 +1,6 @@
 {
  "date": "20261217",
- "updated": "2026-12-17 15:24",
+ "updated": "2026-12-17 15:31",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -1152,7 +1152,7 @@
     "field": 7,
     "popularity": 3
    },
-   "odds": 14.3,
+   "odds": 15.7,
    "popularity": 4
   },
   {
@@ -1173,8 +1173,8 @@
     "field": 6,
     "popularity": 3
    },
-   "odds": 19.3,
-   "popularity": 6
+   "odds": 16.9,
+   "popularity": 5
   },
   {
    "race_id": "202612172320140311",
@@ -1363,8 +1363,8 @@
     "field": 11,
     "popularity": 10
    },
-   "odds": null,
-   "popularity": null
+   "odds": 17.3,
+   "popularity": 6
   },
   {
    "race_id": "202612172135100405",
@@ -1375,7 +1375,8 @@
    "number": 5,
    "name": "ブラックトルマリン",
    "types": [
-    "rebound"
+    "rebound",
+    "letdown"
    ],
    "gap_days": 34,
    "last": {
@@ -1384,8 +1385,22 @@
     "field": 12,
     "popularity": 2
    },
-   "odds": null,
-   "popularity": null
+   "odds": 10.6,
+   "popularity": 4
+  },
+  {
+   "race_id": "202612172135100405",
+   "results_key": "202612172135100405",
+   "venue": "川崎",
+   "race_no": 5,
+   "post_time": "16:55",
+   "number": 7,
+   "name": "モコモコ",
+   "types": [
+    "aitop"
+   ],
+   "odds": 3.4,
+   "popularity": 2
   },
   {
    "race_id": "202612172135100405",
@@ -1405,8 +1420,8 @@
     "field": 11,
     "popularity": 3
    },
-   "odds": null,
-   "popularity": null
+   "odds": 7.3,
+   "popularity": 3
   },
   {
    "race_id": "202612172135100405",
@@ -1418,7 +1433,8 @@
    "name": "アマモト",
    "types": [
     "layoff",
-    "rebound"
+    "rebound",
+    "letdown"
    ],
    "gap_days": 142,
    "last": {
@@ -1427,8 +1443,8 @@
     "field": 8,
     "popularity": 2
    },
-   "odds": null,
-   "popularity": null
+   "odds": 32.3,
+   "popularity": 9
   },
   {
    "race_id": "202612172135100406",
