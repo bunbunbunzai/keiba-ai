@@ -2448,7 +2448,7 @@ def win5_page(by_date: dict) -> dict[str, str]:
         hist += (f"<tr><td class='nw'><a href='{day_path(d)}'>{esc(sitekit.md_wd(d))}</a></td>"
                  f"<td class='nw'>{done}レース中{hit}</td>{cells}</tr>")
     hist_html = ("<section class='card' id='record'><h2>これまでの記録（当たったレースの数）</h2>"
-                 "<div class='scroll'><table><thead><tr><th>開催日</th><th>◎だけ</th>"
+                 "<div class='scroll'><table class='fit'><thead><tr><th>開催日</th><th>◎だけ</th>"
                  + "".join(f"<th>{esc(n_)}</th>" for _, n_ in juushou.PLANS) + "</tr></thead>"
                  f"<tbody>{hist}</tbody></table></div>"
                  "<p class='meta'>WIN5は5レースすべての1着を当てたときだけ的中になる。「5レース中3」は、買い目に1着の馬が入っていたレースが3つ、という意味。"
@@ -2576,10 +2576,10 @@ def kaime_html(preds: list, names: list[str], kind: str) -> str:
         for p, nm, sel in zip(preds, names, plan):
             txt = ("、".join(f"{n} {horse_name(p, n)}" for n in sel) if kind == "win5"
                    else "、".join(f"{a}→{b}" for a, b in sel))
-            rows += f"<tr><td class='nw'>{esc(nm)}</td><td>{esc(txt)}</td><td class='nw'>{len(sel)}{'頭' if kind == 'win5' else '組'}</td></tr>"
+            rows += f"<tr><td class='nw'>{esc(nm)}</td><td>{esc(txt)}<span class='meta'>（{len(sel)}{'頭' if kind == 'win5' else '組'}）</span></td></tr>"
         calc = "×".join(str(len(x)) for x in plan)
         out += (f"<h3>{esc(label)}の買い目（<span class='kyen' data-yen='{y}'>{y:,}円</span>）</h3>"
-                f"<div class='scroll'><table class='kaime'><thead><tr><th>レース</th><th>{'選ぶ馬' if kind == 'win5' else '馬単（1着→2着）'}</th><th></th></tr></thead><tbody>{rows}</tbody></table></div>"
+                f"<div class='scroll'><table class='kaime fit'><thead><tr><th>レース</th><th>{'選ぶ馬' if kind == 'win5' else '馬単（1着→2着）'}</th></tr></thead><tbody>{rows}</tbody></table></div>"
                 f"<p class='meta'>{calc}＝{pts}点。1点{unit}円で{y:,}円。AIの見立てどおりなら、全部当たる見込みは{_pct(juushou.chance(plan, prs, kind != 'win5'))}。</p>")
     return out
 
@@ -2668,7 +2668,7 @@ def triple_page(by_date: dict) -> dict[str, str]:
             hist += (f"<tr><td class='nw'><a href='{day_path(d)}'>{esc(sitekit.md_wd(d))}</a></td><td class='nw'>{esc(v)}</td>"
                      + "".join(f"<td class='nw'>{_kaime_cell(r)}</td>" for r in res) + "</tr>")
     hist_html = ("<section class='card' id='record'><h2>これまでの記録（当たったレースの数）</h2>"
-                 "<div class='scroll'><table><thead><tr><th>開催日</th><th>競馬場</th>" + "".join(f"<th>{esc(n_)}</th>" for _, n_ in juushou.PLANS) + "</tr></thead>"
+                 "<div class='scroll'><table class='fit'><thead><tr><th>開催日</th><th>競馬場</th>" + "".join(f"<th>{esc(n_)}</th>" for _, n_ in juushou.PLANS) + "</tr></thead>"
                  f"<tbody>{hist}</tbody></table></div>"
                  "<p class='meta'>トリプル馬単は3レースすべての馬単（1着・2着を着順どおり）を当てたときだけ的中になる。「3レース中1」は、買い目に入っていた馬単で決まったレースが1つ、という意味。"
                  + KAIME_RECORD_NOTE + "</p></section>") if hist else ""
