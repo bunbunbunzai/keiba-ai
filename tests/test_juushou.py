@@ -100,3 +100,35 @@ def test_chance_matches_selection():
     leg = {1: 0.5, 2: 0.3, 3: 0.2}
     assert abs(J.chance([[1], [1, 2]], [leg, leg]) - 0.4) < 1e-9
     assert abs(J.chance([[(1, 2)]], [leg], pairs=True) - 0.3) < 1e-9
+
+
+# ---- 答え合わせ（site/build.py の kaime_result）----
+def _pred(pcts, finish):
+    """pcts：{馬番: 勝つ見込み%}、finish：{着順: [馬番]}"""
+    rows = [{"finish": k, "number": n} for k, ns in finish.items() for n in ns]
+    return {"horses": [{"number": n, "adj_pct": v} for n, v in pcts.items()], "_result": {"rows": rows}}
+
+
+def test_kaime_result_counts_hit_legs_and_handles_missing():
+    import build as B
+    leg = {1: 60.0, 2: 30.0, 3: 10.0}
+    won, lost = _pred(leg, {"1": [1], "2": [2]}), _pred(leg, {"1": [3], "2": [1]})
+    assert B.kaime_result([won, won, lost, won, won], "win5", 1000) == (4, 5)
+    assert B.kaime_result([won] * 5, "win5", 1000) == (5, 5)
+    assert B.kaime_result([won, lost, won], "triple", 1000) == (2, 3)
+    assert B.kaime_result([won, None, won], "triple", 1000) is None           # 予想が無いレース
+    assert B.kaime_result([won, _pred(leg, {}), won], "triple", 10000) is None  # 結果がまだ
+    dead = _pred(leg, {"1": [1, 2]})  # 1着同着
+    assert B.kaime_result([dead, won, won], "triple", 1000) == (3, 3)
+
+
+def test_kaime_html_totals_never_exceed_10000_yen():
+    import re
+    import build as B
+    r = random.Random(7)
+    for kind, n in (("win5", 5), ("triple", 3)):
+        for _ in range(30):
+            preds = [{"_race": {}, "horses": [{"number": i + 1, "name": f"馬{i + 1}", "adj_pct": r.random() * 30 + 1} for i in range(r.randint(2, 16))]} for _ in range(n)]
+            ys = [int(y) for y in re.findall(r"data-yen='(\d+)'", B.kaime_html(preds, ["x"] * n, kind))]
+            assert ys and all(0 < y <= 10000 for y in ys)
+    assert "そろってから" in B.kaime_html([None] * 5, ["x"] * 5, "win5")

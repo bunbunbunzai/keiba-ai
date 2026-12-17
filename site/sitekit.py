@@ -313,7 +313,7 @@ def win5_hits(legs: list[dict | None]) -> tuple[int, int]:
 
 
 def win5_title(date: str, close: str, site: str) -> str:
-    return f"WIN5予想｜{md_wd(date)}の対象5レースをAIが予想【締め切り{close}】｜{site}"
+    return f"WIN5予想｜{md_wd(date)}のAIの買い目（1万円以内）と対象5レース【締め切り{close}】｜{site}"
 
 
 # ---------------- 払戻金の一覧・点数計算（テストは tests/test_keisan.py。JavaScript 側は site/keisan.js） ----------------

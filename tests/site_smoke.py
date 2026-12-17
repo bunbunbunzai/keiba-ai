@@ -375,6 +375,26 @@ def check_win5(site: Path) -> list[str]:
     return out[:10]
 
 
+def check_juushou(site: Path) -> list[str]:
+    """WIN5・トリプル馬単の買い目：ページに出ている合計はどれも1万円以内（運営者の決まり。2026-12-17）。/triple/ があり、サイトマップに載っている。"""
+    out = []
+    t = read(site, "triple/index.html")
+    if not t:
+        out.append("triple/index.html が無い")
+    elif "トリプル馬単予想" not in (re.search(r"<title>(.*?)</title>", t, re.S) or [None, ""])[1]:
+        out.append("triple/：題名に「トリプル馬単予想」が無い")
+    if "/triple/</loc>" not in read(site, "sitemap.xml"):
+        out.append("sitemap.xml に /triple/ が無い")
+    for rel, unit in (("win5/index.html", 100), ("triple/index.html", 50)):
+        s = read(site, rel) or ""
+        for y in re.findall(r"data-yen='(\d+)'", s):
+            if not 0 < int(y) <= 10000 or int(y) % unit:
+                out.append(f"{rel}：買い目の合計が決まりの外（{y}円。1万円以内・{unit}円きざみ）")
+        if "1万円以内" not in s and s:
+            out.append(f"{rel}：「1万円以内」の説明が無い")
+    return out
+
+
 def check_kekka_pages(site: Path) -> list[str]:
     """past-results：重賞の「過去の結果」の記事は、表が前文・目次・見出し画像より前にあり、今年の結果の箱があれば一番上にある。"""
     out = []
@@ -763,7 +783,7 @@ def check_uiux_1213(site: Path) -> list[str]:
 
 CHECKS = [check_uiux_1213, check_kaime_rule, check_footer_helpline, check_no_webfont, check_race_names, check_gensen_zero_day, check_noindex_sitemap,
           check_google_scope, check_removed_sitemap, check_own_numbers, check_chatgpt_column, check_rank_link, check_sitemap_pages_are_indexable, check_feed, check_build_stats, check_even_badge, check_strategy_baseline,
-          check_buy_guide_link, check_win5, check_kekka_pages, check_hub_order, check_top_rollover, check_no_bars,
+          check_buy_guide_link, check_win5, check_juushou, check_kekka_pages, check_hub_order, check_top_rollover, check_no_bars,
           check_internal_links, check_keisan_tools, check_payout_table, check_cancelled_races, check_legacy_html,
           check_skip_rows, check_headline_numbers, check_local_pr, check_year_list_links,
           check_new_lists, check_kekka_same_race]
