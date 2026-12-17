@@ -2,7 +2,7 @@
  "source": "rakuten",
  "date": "20261217",
  "race_id": "202612172320140305",
- "tries": 2,
+ "tries": 3,
  "payouts": {
   "単勝": [
    {
@@ -63,5 +63,94 @@
    }
   ]
  },
- "rows": []
+ "rows": [
+  {
+   "finish": "1",
+   "frame": 2,
+   "number": 2,
+   "name": "センリョウヤクシャ",
+   "time": "1:29.9",
+   "margin": "",
+   "pos4": 1,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "2",
+   "frame": 7,
+   "number": 7,
+   "name": "ガラード",
+   "time": "1:30.6",
+   "margin": "３",
+   "pos4": 2,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "3",
+   "frame": 8,
+   "number": 8,
+   "name": "ウインアベリア",
+   "time": "1:32.0",
+   "margin": "７",
+   "pos4": 3,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "4",
+   "frame": 3,
+   "number": 3,
+   "name": "カレンヒロ",
+   "time": "1:32.9",
+   "margin": "４",
+   "pos4": 5,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "5",
+   "frame": 6,
+   "number": 6,
+   "name": "リコネクト",
+   "time": "1:33.0",
+   "margin": "１／２",
+   "pos4": 7,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "6",
+   "frame": 5,
+   "number": 5,
+   "name": "サートゥリア",
+   "time": "1:34.6",
+   "margin": "８",
+   "pos4": 4,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "7",
+   "frame": 4,
+   "number": 4,
+   "name": "エターナルチーム",
+   "time": "1:34.8",
+   "margin": "３／４",
+   "pos4": 6,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "8",
+   "frame": 1,
+   "number": 1,
+   "name": "サンカグヤヒメ",
+   "time": "1:36.4",
+   "margin": "８",
+   "pos4": 8,
+   "last3f": null,
+   "popularity": null
+  }
+ ]
 }
