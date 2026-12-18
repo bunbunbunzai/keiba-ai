@@ -3,7 +3,7 @@ title: 有馬記念2026はいつ？日程・ファン投票の仕組みと過去
 description: 第71回有馬記念（G1・中山芝2500m）は2026年12月27日（日）。ファン投票の最終結果は1位ダノンデサイル、2位ロブチェン、3位クロワデュノール。過去10年は3歳馬が6勝、1番人気は5勝したが直近3年は勝てていない。出走馬・AI予想・過去の傾向をまとめた特集のトップページ。
 lead: 第71回有馬記念は2026年12月27日（日）、中山競馬場の芝2500mで行われる。出走できるのは最大16頭で、そのうち上位10頭はファン投票の結果で優先的に出走が決まる。過去10年の勝ち馬は3歳馬が6頭と最も多く、2024年のレガレイラ、2025年のミュージアムマイルと2年続けて3歳馬が勝った。1番人気は5勝しているが、直近3年は4着・6着・4着と崩れている。
 date: 2026-11-13
-updated: 2026-12-13
+updated: 2026-12-18
 draft: false
 order: 1
 series: arima2026
@@ -57,6 +57,7 @@ hero: g-turf-winter
 - [投票する馬を選ぶ③：昨年の投票上位20頭の今年](/column/arima2026-vote-kyonen/)
 - [投票する馬を選ぶ④：中山の重賞で成績の良い馬](/column/arima2026-vote-nakayama/)
 - JRAの一覧に出てこない馬：[POG人気馬](/column/arima2026-oshi-pog/)・[名牝の子](/column/arima2026-oshi-meihin/)・[名馬の弟・妹](/column/arima2026-oshi-kyodai/)・[白毛](/column/arima2026-oshi-shiroge/)・[名前が面白い馬](/column/arima2026-oshi-namae/)・[障害の名馬](/column/arima2026-oshi-shogai/)
+- [前に行った人気薄は残るのか：通過順で見る逃げ・先行の穴馬と、今年の候補](/column/arima2026-mae-nokori/)
 - [過去20年の結果一覧（2006〜2025年）](/column/arima-kinen-kako-kekka/)
 - [人気と枠順の傾向（過去20年）](/column/arima-kinen-ninki-waku/)
 - [年齢・性別・騎手の傾向（過去20年）](/column/arima-kinen-nenrei-kishu/)
