@@ -1,6 +1,6 @@
 {
  "date": "20261218",
- "updated": "2026-12-18 12:24",
+ "updated": "2026-12-18 12:27",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -663,8 +663,8 @@
     "field": 10,
     "popularity": 7
    },
-   "odds": null,
-   "popularity": null
+   "odds": 5.7,
+   "popularity": 3
   },
   {
    "race_id": "202612182320140408",
@@ -675,7 +675,8 @@
    "number": 4,
    "name": "クロイゼルング",
    "types": [
-    "rebound"
+    "rebound",
+    "letdown"
    ],
    "gap_days": 15,
    "last": {
@@ -684,8 +685,8 @@
     "field": 10,
     "popularity": 1
    },
-   "odds": null,
-   "popularity": null
+   "odds": 8.7,
+   "popularity": 4
   },
   {
    "race_id": "202612182726200608",
