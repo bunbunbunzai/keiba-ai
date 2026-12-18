@@ -1387,9 +1387,10 @@ def build_page(by_date: dict) -> dict[str, str]:
             + (f"。地方の重賞のAI予想も{len(nar)}レース公開している" if nar else "")
             + "。このページは、その週の重賞とAI予想の公開状況、特集記事、先週の結果を毎回自動で入れ替えている。")
     body = ("<p class='crumb'><a href='/'>トップ</a> › 今週末の競馬まとめ</p>"
-            f"<h1>今週末の競馬まとめ<small>{esc(span)}・毎週更新</small></h1>{B.banner('graded')}"
-            f"<p class='answer'>{esc(lead)}</p>"
-            "<section class='card bm'><h2>毎週、ここを見れば足ります</h2>"
+            f"<h1>今週末の競馬まとめ<small>{esc(span)}・毎週更新</small></h1>{B.banner('graded', slim=True)}"
+            f"<p class='answer'>{esc(lead)}</p>")
+    # ブックマークの案内は、重賞の一覧のあとへ（スマホで挿絵と案内に画面2枚分とられ、重賞が見えなかった。2026-12-18〜）
+    bm = ("<section class='card bm'><h2>毎週、ここを見れば足ります</h2>"
             "<p>重賞のAI予想は、枠順が決まったあと<b>レースの前日（日曜・祝日のレースは2日前）の昼から夜</b>に公開します。このページをブックマーク（またはホーム画面に追加）しておくと、週末前に同じ場所で確認できます。</p>"
             "<details><summary>ブックマーク・ホーム画面への追加のしかた</summary><ul>"
             "<li>iPhone（Safari）：画面下の共有ボタン（□に↑）→「ブックマークを追加」または「ホーム画面に追加」</li>"
@@ -1403,6 +1404,7 @@ def build_page(by_date: dict) -> dict[str, str]:
     body += B.win5_notice("weekend", soon_only=False)  # 次のWIN5の対象5レースのAI予想へ
     if nar:
         body += f"<section class='card'><h2>今週の地方の重賞（AI予想を公開済み）</h2><ul class='wk'>{''.join(_race_card(r) for r in nar)}</ul></section>"
+    body += bm
     if _vs_ok():
         body += ("<section class='card'><h2>AI vs あなた（月間ランキング）</h2>"
                  "<p>各レースページで、あなたの◎を1頭選ぶだけでAIと勝負できます。順位はその月に選んだ◎の単勝の回収率。参加は名前を決めるだけで無料です。</p>"
