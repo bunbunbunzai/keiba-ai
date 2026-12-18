@@ -761,12 +761,31 @@ def check_uiux_1213(site: Path) -> list[str]:
     return out
 
 
+def check_uiux_1218(site: Path) -> list[str]:
+    """uiux-1218：トップの「過去の予想」に今日より先の日付が無い。G1のレースページの上に、その年の特集まとめへのリンクがある。"""
+    s = read(site, "index.html")
+    out = []
+    cur = re.search(r"<section class='today' id='today' data-date='(\d{8})'", s)
+    past = re.search(r"<section id='past'>(.*?)</section>", s, re.S)
+    if cur and past:
+        later = [d for d in re.findall(r"href='/(\d{4})/(\d{2})/(\d{2})/'", past.group(1)) if "".join(d) > cur.group(1)]
+        if later:
+            out.append(f"「過去の予想」に今日より先の日付がある：{later[:3]}")
+    for f in race_pages(site):
+        t = f.read_text(encoding="utf-8")
+        if "data-ns-to='guide'" in t:
+            m = re.search(r"<a href='(/column/[^']+-guide/)' data-ns='race' data-ns-to='guide'>", t)
+            if not m or not page_file(site, m.group(1)).exists():
+                out.append(f"{f.relative_to(site)}：特集まとめへのリンク先が無い")
+    return out
+
+
 CHECKS = [check_uiux_1213, check_kaime_rule, check_footer_helpline, check_no_webfont, check_race_names, check_gensen_zero_day, check_noindex_sitemap,
           check_google_scope, check_removed_sitemap, check_own_numbers, check_chatgpt_column, check_rank_link, check_sitemap_pages_are_indexable, check_feed, check_build_stats, check_even_badge, check_strategy_baseline,
           check_buy_guide_link, check_win5, check_kekka_pages, check_hub_order, check_top_rollover, check_no_bars,
           check_internal_links, check_keisan_tools, check_payout_table, check_cancelled_races, check_legacy_html,
           check_skip_rows, check_headline_numbers, check_local_pr, check_year_list_links,
-          check_new_lists, check_kekka_same_race]
+          check_new_lists, check_kekka_same_race, check_uiux_1218]
 
 
 def main() -> int:
