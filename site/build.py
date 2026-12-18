@@ -2978,13 +2978,14 @@ OPERATOR = f"""<h1>運営者情報</h1>{banner("operator")}
 <section class="card"><table>
 <tr><th>サイト名</th><td>{SITE_NAME}（{SITE_SUB}）</td></tr>
 <tr><th>URL</th><td>{BASE_URL}/</td></tr>
-<tr><th>運営</th><td>{SITE_NAME} 運営者（個人）</td></tr>
+<tr><th>運営</th><td>全頭ログの中の人（個人で運営）</td></tr>
 <tr><th>内容</th><td>AIによる競馬予想と、その成績（回収率）の記録・公開</td></tr>
 <tr><th>予想の作成</th><td>AI（Anthropic社のClaude）が公開データをもとに作成。作成手順とプログラムは<a href="{REPO}">GitHub</a>で公開</td></tr>
 <tr><th>SNS</th><td><a href="{X_URL}">X（@zentou_log）</a>・<a href="{IG_URL}">Instagram（@zentou_log）</a></td></tr>
 <tr><th>運営の支援</th><td><a href="{OFUSE_URL}">OFUSE（ofuse.me/zentou_log）</a></td></tr>
 <tr><th>お問い合わせ</th><td><a href="/contact/">お問い合わせフォーム</a>、またはメール {CONTACT_MAIL}</td></tr>
 </table></section>
+<section class="card"><h2>運営者について</h2><p>中央競馬の予想に、以前からAIを使ってきました。全頭に印を付けてもらううちに、AIの予想を全レース絞らずに出して、当たりも外れも回収率まで記録したらどこまで通用するのかを確かめたくなり、このサイトを始めました。</p><p>予想はAI（Claude）が作り、私は作り方の見直しと成績の記録を担当しています。良い日も悪い日も、数字はそのまま載せます。</p></section>
 <section class="card"><h2>免責事項</h2><p>本サイトの予想・情報は正確性や完全性を保証するものではありません。本サイトの情報を利用して生じた損害について、運営者は責任を負いません。馬券の購入はご自身の判断と責任で行ってください。</p></section>"""
 
 PRIVACY = f"""<h1>プライバシーポリシー</h1>
