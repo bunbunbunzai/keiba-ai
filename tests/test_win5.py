@@ -108,7 +108,7 @@ def test_win5_hits_without_results():
 
 
 def test_win5_title_has_date_and_close_time():
-    assert sitekit.win5_title("20261206", "14:40", "競馬全頭ログ") == "WIN5予想｜12月6日（日）の対象5レースをAIが予想【締め切り14:40】｜競馬全頭ログ"
+    assert sitekit.win5_title("20261206", "14:40", "競馬全頭ログ") == "WIN5予想｜12月6日（日）のAIの買い目（1万円以内）と対象5レース【締め切り14:40】｜競馬全頭ログ"
 
 
 # ---- 予想の手順の一覧（scraper/digest.py）の印 ----

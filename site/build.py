@@ -40,6 +40,7 @@ import glossdata
 import sitekit
 import keisan
 import uiux  # 見やすさ・使いやすさの部品（フッターの分け方・用語の吹き出し。2026-12-13〜）
+import juushou  # WIN5・トリプル馬単の買い目を1万円以内で組む（2026-12-17〜）
 import jitsuryoku  # AI予想の実力と限界・重賞の成績の数字（2026-12-11〜）
 import ippen as IPPEN  # scraper/（strategy が sys.path に入れる）
 
@@ -523,7 +524,7 @@ def page(title: str, body: str, path: str, desc: str = "", noindex: bool | str =
 def footer_nav() -> str:
     """フッターのリンク（4つのまとまり。2026-12-13〜。それまでは19本が区切りなしで並んでいた）。リンク先は減らしていない。"""
     return uiux.footer_links([
-        ("予想", [("/graded/", "重賞"), ("/venue/", "競馬場別"), ("/win5/", "WIN5予想") if WIN5_FOOT else None, ("/days/", "過去の予想"), ("/ippen/", "実験中の狙い馬")]),
+        ("予想", [("/graded/", "重賞"), ("/venue/", "競馬場別"), ("/win5/", "WIN5予想") if WIN5_FOOT else None, ("/triple/", "トリプル馬単予想"), ("/days/", "過去の予想"), ("/ippen/", "実験中の狙い馬")]),
         ("成績", [("/strategy/", "買い方別の回収率"), ("/monthly/", "月次レポート"), ("/review/", "重賞回顧"), ("/limits/", "AI予想の実力と限界"),
                   ("/vs/", "AI vs あなた ランキング") if VS_FOOT else None]),
         ("読みもの", [("/column/", "コラム"), ("/glossary/", "用語集"), ("/course/", "コース別"), ("/jockey/", "騎手別"), ("/horse/", "馬別"),
@@ -1189,7 +1190,7 @@ def race_page(date: str, p: dict, prev_next: tuple) -> str:
     ]
     body = f"""
 <p class="crumb"><a href="/">トップ</a> › <a href="{day_path(date)}">{fmt_date(date)}</a> › <a href="{venue_path(venue)}">{esc(VENUE_NAME.get(venue, venue))}</a> › {race_no(p)}R</p>
-<h1>{esc(race_label(p))} 予想</h1><p class="meta">{esc(meta)}{course_link(p)}</p>{win5_tag(date, p)}
+<h1>{esc(race_label(p))} 予想</h1><p class="meta">{esc(meta)}{course_link(p)}</p>{win5_tag(date, p)}{triple_tag(date, p)}
 <div class="mtop"><div class="marks">{marks_html}</div>{f"<p class='subs'>{esc(subs)}</p>" if subs else ''}
 <p class="mconf">{term("confidence", "自信度")} <span class="conf c{esc(p.get('confidence'))}">{esc(p.get('confidence'))}</span>{"<a class='gensen' href='/results/#gensen'>厳選レース</a>" if p.get('confidence') == 'A' and date >= GENSEN_FROM else ''}</p></div>
 <p class="answer">{esc(answer_sentence(date, p))}</p>
@@ -2349,6 +2350,8 @@ def venue_pages(by_date: dict, led: list[dict], venue_of_race: dict) -> dict[str
                 (f"<div class='kpis'><div><b>{t['n']}</b><span>予想したレース</span></div><div><b>{t['roi']}</b><span>回収率</span></div>"
                  f"<div><b>{t['hit']}</b><span>的中率</span></div><div><b>{t['top3']}</b><span>◎の3着内率</span></div></div>" if items else "")  # まだ1レースも予想していない場には出さない
                 + (aff_rakuten('venue') if slug not in JRA_VENUE_SLUGS else "")
+                + ("<p class='notice'><a href='/triple/' data-ns='venue' data-ns-to='triple'><b>トリプル馬単予想</b></a>　"
+                   f"{esc(name)}の最終3レースを対象にした、1万円以内のAIの買い目をまとめている。</p>" if v in juushou.TRIPLE_VENUES else "")
                 + aff_travel(name)
                 + (furusato_line('venue') if slug == 'ooi' and any('大井競馬場' in it['title'] for it in furusato_items('visit')) else "")
                 + sitekit.faq_html(faq, f"{name}競馬のよくある質問")
@@ -2430,7 +2433,7 @@ def win5_page(by_date: dict) -> dict[str, str]:
         return {}
     path = "/win5/"
     nd = sitekit.win5_next(WIN5_DAYS, TODAY)
-    # これまでの記録：結果が出ている開催日を新しい順に
+    # これまでの記録：結果が出ている開催日を新しい順に（◎だけ・約1,000円の買い目・1万円までの買い目で、当たったレースの数）
     hist = ""
     n_hist = 0
     for d in sorted((x for x in WIN5_DAYS if x <= TODAY and x != nd), reverse=True):
@@ -2441,14 +2444,15 @@ def win5_page(by_date: dict) -> dict[str, str]:
         if not done:
             continue
         n_hist += 1
-        cells = "".join(f"<td class='nw'>{'○' if x['honmei'] is not None and x['honmei'] == x['winner'] else '―' if not x['p'] or x['winner'] is None else '×'}</td>" for x in legs)
-        hist += (f"<tr><td class='nw'><a href='{day_path(d)}'>{esc(sitekit.md_wd(d))}</a></td>{cells}"
-                 f"<td class='nw'>{done}レース中{hit}レース</td></tr>")
-    hist_html = ("<section class='card' id='record'><h2>これまでの記録（◎が1着だったレース）</h2>"
-                 "<div class='scroll'><table><thead><tr><th>開催日</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>◎が1着</th></tr></thead>"
+        cells = "".join(f"<td class='nw'>{_kaime_cell(kaime_result([x['p'] for x in legs], 'win5', b_))}</td>" for b_, _ in juushou.PLANS)
+        hist += (f"<tr><td class='nw'><a href='{day_path(d)}'>{esc(sitekit.md_wd(d))}</a></td>"
+                 f"<td class='nw'>{done}レース中{hit}</td>{cells}</tr>")
+    hist_html = ("<section class='card' id='record'><h2>これまでの記録（当たったレースの数）</h2>"
+                 "<div class='scroll'><table class='fit'><thead><tr><th>開催日</th><th>◎だけ</th>"
+                 + "".join(f"<th>{esc(n_)}</th>" for _, n_ in juushou.PLANS) + "</tr></thead>"
                  f"<tbody>{hist}</tbody></table></div>"
-                 "<p class='meta'>○は◎が1着、×はそれ以外、―は予想や結果が無いレース。WIN5は5レースすべての1着を当てたときだけ的中になる。"
-                 "この表は◎の記録を並べただけで、このサイトの成績（回収率）には数えていない。</p></section>") if hist else ""
+                 "<p class='meta'>WIN5は5レースすべての1着を当てたときだけ的中になる。「5レース中3」は、買い目に1着の馬が入っていたレースが3つ、という意味。"
+                 + KAIME_RECORD_NOTE + "</p></section>") if hist else ""
     src = ("<p class='meta'>対象レースと発売の締め切り時刻は、JRAの発表（<a href='https://www.jra.go.jp/kouza/win5/info/racelist.html' rel='nofollow noopener' target='_blank'>WIN5対象レース</a>）による。"
            "締め切り時刻は変わることがあるので、買う前にJRAの案内で確かめてほしい。馬券は20歳から購入できる。</p>")
     gl = load_json(ROOT / "data" / "glossary" / "win5.json") or {}
@@ -2456,9 +2460,9 @@ def win5_page(by_date: dict) -> dict[str, str]:
     if not nd:  # 次の開催日の対象レースが、まだJRAから出ていない
         title = f"WIN5予想｜対象5レースのAI予想と、これまでの記録｜{SITE_NAME}"
         body = ("<p class='crumb'><a href='/'>トップ</a> › WIN5予想</p><h1>WIN5予想</h1>"
-                "<p class='answer'>WIN5の対象5レースについて、AIの◎と自信度を1ページにまとめている。次回の対象レースは、JRAの発表後に掲載する。</p>"
+                "<p class='answer'>WIN5の対象5レースについて、AIの◎と、1万円以内に収めた買い目を1ページにまとめている。次回の対象レースは、JRAの発表後に掲載する。</p>"
                 + hist_html + sitekit.faq_html([("WIN5とは？", what)]) + "<p class='meta'><a href='/glossary/win5/'>用語集：WIN5</a></p>" + src)
-        write(path, page(title, body, path, desc="WIN5の対象5レースのAI予想（◎と自信度）と、これまでの◎の記録。次回の対象レースはJRAの発表後に掲載する。"))
+        write(path, page(title, body, path, desc="WIN5の対象5レースのAI予想と、1万円以内に収めた買い目、これまでの記録。次回の対象レースはJRAの発表後に掲載する。"))
         return {path: f"{TODAY[:4]}-{TODAY[4:6]}-{TODAY[6:8]}"}
     close = WIN5_DAYS[nd]["close"]
     legs = _win5_legs(nd, by_date)
@@ -2477,12 +2481,12 @@ def win5_page(by_date: dict) -> dict[str, str]:
             hon = "見送り" if x["honmei"] is None else f"◎{x['honmei']} {horse_name(p, x['honmei'])}"
             res = (f"{x['fin']}{'着' if x['fin'].isdigit() else ''}" if x["fin"] else "") if x["winner"] is not None else ""
             trs += (f"<tr><td class='nw'>{x['n']}</td><td><a href='{race_path(nd, p)}'>{rname}</a></td><td class='nw'>{esc(pt)}</td>"
-                    f"<td>{esc(hon)}</td><td class='nw'><span class='conf c{esc(p.get('confidence'))}'>{esc(p.get('confidence'))}</span></td>"
+                    f"<td>{esc(hon)}</td><td class='nw'>{esc(honmei_feel(p))}</td><td class='nw'><span class='conf c{esc(p.get('confidence'))}'>{esc(p.get('confidence'))}</span></td>"
                     f"<td>{esc(aite)}</td><td class='nw'>{esc(res)}</td></tr>")
         else:
             note = sitekit.publish_note(nd, pt, True, NOW_KEY)  # WIN5の対象レースは、重賞と同じく前日の夜に予想する
             trs += (f"<tr><td class='nw'>{x['n']}</td><td>{rname}</td><td class='nw'>{esc(pt)}</td>"
-                    f"<td colspan='4' class='meta'>{esc(note)}</td></tr>")
+                    f"<td colspan='5' class='meta'>{esc(note)}</td></tr>")
     closed = bool(NOW_KEY) and NOW_KEY >= sitekit.post_key(nd, close)  # 作った時点で、発売の締め切りを過ぎている
     lead = (f"{day}のWIN5は、{names}の5レースが対象。発売の締め切りは{close}（JRAの発表。変わることがある）"
             + ("で、この日の発売は終わっている。" if closed else "。")
@@ -2491,26 +2495,26 @@ def win5_page(by_date: dict) -> dict[str, str]:
     faq = [(f"{day}のWIN5の締め切りは何時？", f"{close}（JRAの発表）。変わることがあるので、買う前にJRAの案内で確かめてほしい。"),
            (f"{day}のWIN5の対象レースは？", f"{names}の5レース（JRAの発表）。"),
            ("WIN5のAI予想はいつ出る？", f"対象の5レースは、{sitekit.NIGHT_BEFORE}に公開する。当日のオッズや馬体重が出たら見直すことがある。"),
+           ("WIN5の買い目はいくらになる？", "このページの買い目は「約1,000円」と「1万円まで」の2通りで、どちらも合計が1万円を超えないように組んでいる。5レースの予想がそろってから出す。"),
            ("WIN5とは？", what)]
     body = (f"<p class='crumb'><a href='/'>トップ</a> › WIN5予想</p><h1>WIN5予想（{esc(day)}の対象5レース）</h1>"
             f"<p class='answer'>{esc(lead)}</p>"
             f"<section class='card' id='legs'><h2>{esc(day)}のWIN5 対象5レースとAIの◎</h2>"
-            "<div class='scroll'><table><thead><tr><th></th><th>レース</th><th>発走</th><th>AIの◎</th><th>自信度</th><th>相手</th><th>◎の結果</th></tr></thead>"
+            "<div class='scroll'><table><thead><tr><th></th><th>レース</th><th>発走</th><th>AIの◎</th><th>見立て</th><th>自信度</th><th>相手</th><th>◎の結果</th></tr></thead>"
             f"<tbody>{trs}</tbody></table></div>"
-            "<p class='meta'>レース名を押すと、全頭の評価と印の理由を見られる。◎と自信度は、単勝オッズとAIの評価点を合わせて決めている"
+            "<p class='meta'>レース名を押すと、全頭の評価と印の理由を見られる。見立ては、◎の勝つ見込みが高いレースを「堅い」、低いレースを「割れそう」としている。◎と自信度は、単勝オッズとAIの評価点を合わせて決めている"
             "（<a href='/about/'>予想の方法</a>）。発走時刻は変わることがある。</p></section>"
-            "<section class='card' id='points'><h2>点数の目安</h2>"
-            f"<p>5レースとも◎だけを選ぶと{sitekit.win5_points(1)}点（100円）。◎と〇の2頭ずつなら2×2×2×2×2＝{sitekit.win5_points(2)}点（3,200円）、"
-            f"◎〇▲の3頭ずつなら3×3×3×3×3＝{sitekit.win5_points(3)}点（24,300円）になる。1点は100円。"
-            "5レースすべての1着を当てたときだけ的中になり、1レースでも外れると払戻は無い。ここに載せているのは点数の計算だけで、買い方をすすめるものではない。</p>"
-            f"<p>ほかの頭数の組み合わせは<a href='{keisan.TENSU}#win5'>馬券の点数計算</a>で出せる。</p></section>"
+            f"<section class='card' id='kaime'><h2>{esc(day)}のWIN5 AIの買い目（1万円以内）</h2>"
+            + kaime_html([x["p"] for x in legs], [f"{x['n']}　{x['venue']}{x['race_no']}R" for x in legs], "win5")
+            + f"<p class='meta'>{KAIME_NOTE}</p>"
+            f"<p class='meta'>自分で頭数を変えたときの点数は<a href='{keisan.TENSU}#win5'>馬券の点数計算</a>で出せる（1点100円。各レースの頭数を掛けた数が点数）。</p></section>"
             + hist_html + sitekit.faq_html(faq, "WIN5のよくある質問")
             + "<p class='meta'><a href='/glossary/win5/'>用語集：WIN5</a>　<a href='/weekend/'>今週末の競馬まとめ</a></p>" + src)
     ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": SITE_NAME, "item": BASE_URL + "/"},
         {"@type": "ListItem", "position": 2, "name": "WIN5予想", "item": BASE_URL + path}]}
     write(path, page(sitekit.win5_title(nd, close, SITE_NAME), body, path,
-                     desc=f"{day}のWIN5の対象5レース（{names}）と、AIの◎・自信度。発売の締め切りは{close}。予想は{sitekit.NIGHT_BEFORE}に公開し、当日のオッズで見直す。",
+                     desc=f"{day}のWIN5の対象5レース（{names}）のAIの◎と、1万円以内に収めた買い目。発売の締め切りは{close}。予想は{sitekit.NIGHT_BEFORE}に公開し、当日のオッズで見直す。",
                      head_extra=jsonld(ld) + jsonld(sitekit.faq_ld(faq))))
     INDEXNOW_SUFFIX[path] = sitekit.meeting_mark(nd, 5, n_pred)
     return {path: f"{TODAY[:4]}-{TODAY[4:6]}-{TODAY[6:8]}"}
@@ -2521,8 +2525,229 @@ def win5_notice(where: str = "top", soon_only: bool = True) -> str:
     nd = sitekit.win5_next(WIN5_DAYS, TODAY) if WIN5_DAYS and TODAY else None
     if not nd or (soon_only and (datetime.strptime(nd, "%Y%m%d") - datetime.strptime(TODAY, "%Y%m%d")).days > 1):
         return ""
-    return (f"<p class='notice'><a href='/win5/' data-ns='{esc(where)}' data-ns-to='win5'><b>WIN5予想</b></a>　{esc(sitekit.md_wd(nd))}の対象5レースの、AIの◎と自信度を1ページにまとめた"
+    return (f"<p class='notice'><a href='/win5/' data-ns='{esc(where)}' data-ns-to='win5'><b>WIN5予想</b></a>　{esc(sitekit.md_wd(nd))}の対象5レースの、AIの◎と1万円以内の買い目を1ページにまとめた"
             f"（発売の締め切りは{esc(WIN5_DAYS[nd]['close'])}）。</p>")
+
+
+# ---------------- WIN5・トリプル馬単の買い目（必ず1万円以内。組み方は site/juushou.py。2026-12-17〜） ----------------
+KAIME_NOTE = ("買い目は、AIが見た各馬の勝つ見込みをもとに、予算の中で「全部当たる見込み」がいちばん高くなるように組んでいる。"
+              "堅いと見たレースは少なく、割れそうなレースは広く選ぶ。どの買い目も合計は1万円以内。当たることや利益を約束するものではない。")
+KAIME_RECORD_NOTE = ("買い目の記録は、各レースの最後の予想から組み直したもの（締め切りのあとに変わった印も入る）で、払戻金は載せていない。"
+                     "このサイトの成績（回収率）には数えていない。")
+
+
+def _pct(x: float) -> str:
+    v = x * 100
+    return "0.1%未満" if v < 0.1 else f"約{v:.1f}%" if v < 10 else f"約{v:.0f}%"
+
+
+def honmei_feel(p: dict | None) -> str:
+    """◎の勝つ見込みから見た、そのレースの見立て（堅い・ふつう・割れそう）。"""
+    return juushou.feel(juushou.probs(p).get((p or {}).get("marks", {}).get("◎"))) if p else ""
+
+
+def _placed(p: dict | None, pos: str) -> set:
+    return {x.get("number") for x in ((p or {}).get("_result") or {}).get("rows") or [] if str(x.get("finish")) == pos and x.get("number") is not None}
+
+
+def _kaime_plan(preds: list, kind: str, budget: int):
+    """(買い目, 各レースの見込み, 1点の金額)。組めなければ (None, …)。合計は必ず1万円以内。"""
+    prs = [juushou.probs(p) for p in preds]
+    unit = juushou.WIN5_UNIT if kind == "win5" else juushou.TRIPLE_UNIT
+    cap = juushou.max_points(budget, unit)
+    plan = (juushou.win5_plan if kind == "win5" else juushou.triple_plan)(prs, cap) if preds and all(prs) else None
+    if plan is not None and juushou.yen(plan, unit) > juushou.MAX_YEN:  # ここには来ない（juushou の決まり）。来たら出さない
+        plan = None
+    return plan, prs, unit
+
+
+def kaime_html(preds: list, names: list[str], kind: str) -> str:
+    """対象レースの予想 → 予算別の買い目（kind は "win5" か "triple"）。予想がそろっていなければ、その旨の1行。"""
+    out, seen = "", []
+    for budget, label in juushou.PLANS:
+        plan, prs, unit = _kaime_plan(preds, kind, budget)
+        if plan is None:
+            return "<p class='meta'>買い目は、対象レースの予想がすべてそろってから出す。</p>"
+        if plan in seen:  # 頭数が少なく、予算を増やしても同じ買い目になる日
+            continue
+        seen.append(plan)
+        y, pts = juushou.yen(plan, unit), juushou.points(plan)
+        rows = ""
+        for p, nm, sel in zip(preds, names, plan):
+            txt = ("、".join(f"{n} {horse_name(p, n)}" for n in sel) if kind == "win5"
+                   else "、".join(f"{a}→{b}" for a, b in sel))
+            rows += f"<tr><td class='nw'>{esc(nm)}</td><td>{esc(txt)}<span class='meta'>（{len(sel)}{'頭' if kind == 'win5' else '組'}）</span></td></tr>"
+        calc = "×".join(str(len(x)) for x in plan)
+        out += (f"<h3>{esc(label)}の買い目（<span class='kyen' data-yen='{y}'>{y:,}円</span>）</h3>"
+                f"<div class='scroll'><table class='kaime fit'><thead><tr><th>レース</th><th>{'選ぶ馬' if kind == 'win5' else '馬単（1着→2着）'}</th></tr></thead><tbody>{rows}</tbody></table></div>"
+                f"<p class='meta'>{calc}＝{pts}点。1点{unit}円で{y:,}円。AIの見立てどおりなら、全部当たる見込みは{_pct(juushou.chance(plan, prs, kind != 'win5'))}。</p>")
+    return out
+
+
+def kaime_result(preds: list, kind: str, budget: int) -> tuple[int, int] | None:
+    """(買い目が当たったレースの数, レースの数)。買い目を組めない・結果がそろっていない・取りやめのレースがあるときは None。"""
+    plan, _, _ = _kaime_plan(preds, kind, budget)
+    if plan is None:
+        return None
+    hit = 0
+    for p, sel in zip(preds, plan):
+        first, second = _placed(p, "1"), _placed(p, "2")
+        if cancelled(p) or not first:
+            return None
+        if kind == "win5":
+            hit += bool(first & set(sel))
+        else:
+            if len(first) >= 2:  # 1着同着：同着の2頭の組み合わせ（どちらの順でも）が当たり
+                hit += any(a in first and b in first for a, b in sel)
+            elif not second:
+                return None
+            else:
+                hit += any(a in first and b in second for a, b in sel)
+    return hit, len(plan)
+
+
+def _kaime_cell(r: tuple[int, int] | None) -> str:
+    return "―" if r is None else "<b>的中</b>" if r[0] == r[1] else f"{r[1]}レース中{r[0]}"
+
+
+# ---------------- トリプル馬単（SPAT4 LOTO。対象は南関東4場と門別の、最終レースからさかのぼる3レース） ----------------
+TRIPLE_SRC = "https://www.nankankeiba.com/info/spat4loto/qanda.html"
+TRIPLE_HISTORY = 10  # 「これまでの記録」に出す行数
+_TRIPLE_DAY: dict = {}
+
+
+def triple_day(date: str) -> dict:
+    """その日のトリプル馬単の対象：{競馬場: {"legs": [出馬表×3], "close": "HH:MM"}}（出馬表から決める。無ければ空）。"""
+    if date not in _TRIPLE_DAY:
+        dd = ROOT / "data" / "races" / date
+        cards = [c for c in (load_json(f) for f in sorted(dd.glob("*.json"))) if c] if dd.is_dir() else []
+        _TRIPLE_DAY[date] = juushou.triple_targets(cards)
+    return _TRIPLE_DAY[date]
+
+
+def _triple_preds(date: str, legs: list[dict], by_date: dict) -> list:
+    by_id = {q.get("race_id"): q for q in by_date.get(date) or []}
+    return [by_id.get(c.get("race_id")) for c in legs]
+
+
+def triple_tag(date: str, p: dict) -> str:
+    """レースページに出す「トリプル馬単の◯レース目」の札（対象レースだけ）。"""
+    t = triple_day(date).get(venue_of(p))
+    n = next((i for i, c in enumerate((t or {}).get("legs") or [], 1) if c.get("race_id") == p.get("race_id")), None)
+    return (f"<p class='meta'><span class='gensen'>トリプル馬単の{n}レース目</span>　<a href='/triple/'>対象3レースとAIの買い目を見る</a></p>" if n else "")
+
+
+def triple_notice(where: str = "top") -> str:
+    """トップに出す1行（今日、対象の開催があるときだけ）。"""
+    t = triple_day(TODAY) if TODAY else {}
+    if not t:
+        return ""
+    return (f"<p class='notice'><a href='/triple/' data-ns='{esc(where)}' data-ns-to='triple'><b>トリプル馬単予想</b></a>　今日の{esc('・'.join(t))}の対象3レースと、"
+            "1万円以内のAIの買い目を1ページにまとめた。</p>")
+
+
+def triple_page(by_date: dict) -> dict[str, str]:
+    """/triple/：次の開催日（今日を含む）の、対象場ごとの対象3レース・AIの◎・1万円以内の買い目と、これまでの記録。{path: lastmod} を返す。
+    成績には数えない。払戻金・キャリーオーバーの額は持っていないので書かない。"""
+    path = "/triple/"
+    venues_txt = "・".join(juushou.TRIPLE_VENUES)
+    ahead = sorted(d.name for d in (ROOT / "data" / "races").glob("2*") if d.is_dir() and re.fullmatch(r"\d{8}", d.name) and d.name >= TODAY and triple_day(d.name))
+    # 今日の対象レースの結果が全部出ていて、先の開催日の出馬表があるなら、先の日を出す
+    nd = next((d for d in ahead if not all(_placed(p, "1") for t in triple_day(d).values() for p in _triple_preds(d, t["legs"], by_date))), ahead[-1] if ahead else None)
+    # これまでの記録
+    hist, n_hist = "", 0
+    for d in sorted((x for x in by_date if x <= TODAY and x != nd), reverse=True):
+        if n_hist >= TRIPLE_HISTORY:
+            break
+        for v, t in triple_day(d).items():
+            preds = _triple_preds(d, t["legs"], by_date)
+            res = [kaime_result(preds, "triple", b_) for b_, _ in juushou.PLANS]
+            if all(r is None for r in res):
+                continue
+            n_hist += 1
+            hist += (f"<tr><td class='nw'><a href='{day_path(d)}'>{esc(sitekit.md_wd(d))}</a></td><td class='nw'>{esc(v)}</td>"
+                     + "".join(f"<td class='nw'>{_kaime_cell(r)}</td>" for r in res) + "</tr>")
+    hist_html = ("<section class='card' id='record'><h2>これまでの記録（当たったレースの数）</h2>"
+                 "<div class='scroll'><table class='fit'><thead><tr><th>開催日</th><th>競馬場</th>" + "".join(f"<th>{esc(n_)}</th>" for _, n_ in juushou.PLANS) + "</tr></thead>"
+                 f"<tbody>{hist}</tbody></table></div>"
+                 "<p class='meta'>トリプル馬単は3レースすべての馬単（1着・2着を着順どおり）を当てたときだけ的中になる。「3レース中1」は、買い目に入っていた馬単で決まったレースが1つ、という意味。"
+                 + KAIME_RECORD_NOTE + "</p></section>") if hist else ""
+    what = ("トリプル馬単は、指定された3つのレースの馬単（1着と2着を着順どおり）をすべて当てる馬券。"
+            f"{venues_txt}の開催日に、その日の最終レースからさかのぼる3レースが対象になる。")
+    faq = [("トリプル馬単とは？", what),
+           ("トリプル馬単はどこで買える？", "SPAT4（南関東4競馬場のネット投票）の会員だけが買える。競馬場や場外の窓口、ほかのネット投票では発売していない。"),
+           ("トリプル馬単はいくらから買える？", "1組50円から、10円単位で買える。このページの買い目は1組50円で計算していて、どの買い目も合計は1万円以内。"),
+           ("トリプル馬単の締め切りは？", "対象の3レースのうち、最初のレースの発走予定時刻の5分前。発走時刻が変わると締め切りも変わるので、買う前にSPAT4の案内で確かめてほしい。"),
+           ("キャリーオーバーとは？", "的中した人がいなかったときなどに、払戻に回るはずだったお金が、同じ競馬場の次の開催日に持ち越される仕組み。このページでは持ち越しの額は載せていない。")]
+    src = (f"<p class='meta'>対象レース・発売の単位・締め切りの決まりは、南関東4競馬場の公式サイトの案内（<a href='{TRIPLE_SRC}' rel='nofollow noopener' target='_blank'>SPAT4 LOTO トリプル馬単 よくあるご質問</a>）による。"
+           "対象レースと締め切り時刻は、出馬表の発走時刻からこのサイトが出したもの。買う前にSPAT4の案内で確かめてほしい。馬券は20歳から購入できる。</p>")
+    how = ("<section class='card' id='how'><h2>トリプル馬単の買い方と、このページの見方</h2>"
+           f"<p>{esc(what)}買えるのはSPAT4のネット投票だけで、1組50円から。3レースで選んだ馬単の数を掛けた数が点数になる（例：2組×3組×4組＝24点、50円ずつなら1,200円）。</p>"
+           f"<p>{KAIME_NOTE}</p></section>")
+    ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": SITE_NAME, "item": BASE_URL + "/"},
+        {"@type": "ListItem", "position": 2, "name": "トリプル馬単予想", "item": BASE_URL + path}]}
+    crumb = "<p class='crumb'><a href='/'>トップ</a> › トリプル馬単予想</p>"
+    foot = "<p class='meta'><a href='/win5/'>WIN5予想</a>　<a href='/column/baken-shurui/'>コラム：馬券の種類</a>　<a href='/venue/'>競馬場別のAI予想</a></p>" + src
+    today_iso = f"{TODAY[:4]}-{TODAY[4:6]}-{TODAY[6:8]}"
+    if not nd:  # 対象の開催日の出馬表が、まだ無い
+        body = (crumb + "<h1>トリプル馬単予想</h1>"
+                f"<p class='answer'>トリプル馬単（{esc(venues_txt)}の最終3レース）について、AIの◎と、1万円以内に収めた買い目をまとめている。次の開催日の分は、出馬表が出てから掲載する。</p>"
+                + how + hist_html + sitekit.faq_html(faq, "トリプル馬単のよくある質問") + foot)
+        write(path, page(f"トリプル馬単予想｜AIの買い目（1万円以内）と、これまでの記録｜{SITE_NAME}", body, path,
+                         desc="トリプル馬単の対象3レースのAI予想と、1万円以内に収めた買い目、これまでの記録。次の開催日の分は出馬表が出てから掲載する。",
+                         head_extra=jsonld(ld) + jsonld(sitekit.faq_ld(faq))))
+        return {path: today_iso}
+    day = sitekit.md_wd(nd)
+    tg = triple_day(nd)
+    secs, n_pred, n_all, closes = "", 0, 0, []
+    for v, t in tg.items():
+        preds = _triple_preds(nd, t["legs"], by_date)
+        trs, names = "", []
+        for i, (c, p) in enumerate(zip(t["legs"], preds), 1):
+            q = p or {"race_id": c.get("race_id"), "_race": c, "venue": v, "race_no": c.get("race_no")}
+            no = int(c.get("race_no") or 0)
+            names.append(f"{i}　{v}{no}R")
+            rname = f"{esc(v)}{no}R {esc(race_short(q, 22))}{grade_badge(q)}"
+            pt = c.get("post_time") or ""
+            n_all += 1
+            if p:
+                n_pred += 1
+                mm = p.get("marks") or {}
+                hon = "◎なし" if mm.get("◎") is None else f"◎{mm['◎']} {horse_name(p, mm['◎'])}"
+                aite = "　".join(f"{m}{mm[m]}" for m in ("〇", "▲") if mm.get(m) is not None)
+                f1, f2 = sorted(_placed(p, "1")), sorted(_placed(p, "2"))
+                res = VOID_TXT if cancelled(p) else (f"{f1[0]}→{f1[1]}（同着）" if len(f1) >= 2 else f"{f1[0]}→{f2[0]}" if f1 and f2 else "")
+                trs += (f"<tr><td class='nw'>{i}</td><td><a href='{race_path(nd, p)}'>{rname}</a></td><td class='nw'>{esc(pt)}</td>"
+                        f"<td>{esc(hon)}</td><td class='nw'>{esc(aite)}</td><td class='nw'>{esc(honmei_feel(p))}</td><td class='nw'>{esc(res)}</td></tr>")
+            else:
+                trs += (f"<tr><td class='nw'>{i}</td><td>{rname}</td><td class='nw'>{esc(pt)}</td>"
+                        f"<td colspan='4' class='meta'>{esc(sitekit.publish_note(nd, pt, race_early(nd, c), NOW_KEY))}</td></tr>")
+        close = t["close"]
+        if close:
+            closes.append(f"{v}{close}")
+        closed = bool(NOW_KEY and close) and NOW_KEY >= sitekit.post_key(nd, close)
+        secs += (f"<section class='card' id='t-{esc(VENUE_SLUG.get(v, 'v'))}'><h2>{esc(day)} {esc(v)}のトリプル馬単</h2>"
+                 f"<p>対象は{esc('・'.join(str(int(c.get('race_no') or 0)) + 'R' for c in t['legs']))}の3レース。"
+                 + (f"発売の締め切りは{esc(close)}ごろ（最初の対象レースの発走5分前。発走時刻が変わると締め切りも変わる）" + ("で、この日の発売は終わっている。" if closed else "。") if close else "")
+                 + "</p><div class='scroll'><table><thead><tr><th></th><th>レース</th><th>発走</th><th>AIの◎</th><th>相手</th><th>見立て</th><th>結果（1着→2着）</th></tr></thead>"
+                 f"<tbody>{trs}</tbody></table></div>"
+                 f"<h3>AIの買い目（1万円以内）</h3>" + kaime_html(preds, names, "triple") + "</section>")
+    vs = "・".join(tg)
+    lead = (f"{day}のトリプル馬単は、{vs}の最終3レースが対象。"
+            + (f"発売の締め切りは{'、'.join(closes)}ごろ（発走時刻から出した目安）。" if closes else "")
+            + ("AIの◎と、1万円以内に収めた買い目（約1,000円・1万円までの2通り）を載せている。" if n_pred >= n_all
+               else "買い目は、対象レースの予想がそろってから載せる（1万円以内の2通り）。"))
+    body = (crumb + f"<h1>トリプル馬単予想（{esc(day)} {esc(vs)}）</h1><p class='answer'>{esc(lead)}</p>"
+            + secs
+            + "<div class='aff affbox'><span class='pr'>PR</span><p>トリプル馬単が買えるのはSPAT4だけ。対象レースの単勝やワイドなど、ふつうの馬券は"
+            + f"<a href='{AFF_RAKUTEN.format(id=14)}' target='_blank' rel='nofollow sponsored noopener' data-aff='rakuten-keiba'>楽天競馬</a>（地方競馬全場・登録無料）でも買える。</p></div>"
+            + how + hist_html + sitekit.faq_html(faq, "トリプル馬単のよくある質問") + foot)
+    write(path, page(f"トリプル馬単予想｜{day} {vs}のAIの買い目（1万円以内）｜{SITE_NAME}", body, path,
+                     desc=f"{day}のトリプル馬単（{vs}の最終3レース）について、AIの◎と、1万円以内に収めた買い目（約1,000円・1万円まで）を掲載。これまでの記録もある。",
+                     head_extra=jsonld(ld) + jsonld(sitekit.faq_ld(faq))))
+    INDEXNOW_SUFFIX[path] = sitekit.meeting_mark(nd, n_all, n_pred)
+    return {path: today_iso}
 
 
 # ---------------- SNS投稿の確認ページ（検索には出さない） ----------------
@@ -2891,6 +3116,9 @@ def limits_page(t: dict, worst_venue: tuple[str, str] | None, jrows: list[dict])
 
 
 SITE_CHANGES = [
+    ("2026-12-17", "WIN5のページに、1万円以内に収めたAIの買い目（約1,000円・1万円までの2通り）を足した。"
+                   "トリプル馬単（南関東4場と門別の最終3レース）の買い目をまとめたページを新しく作った。"
+                   "どちらもこのサイトの成績（回収率）には数えていない。"),
     ("2026-12-13", "12月12日（土）の中央競馬36レースは、出馬表を取得できず予想を出せなかった。成績のページにそのことを書いた（この日の中央のレースは成績に入っていない）。"
                    "重賞の結果の一覧は、JRAの成績ページを読めない間は別の取得元の確定結果から作り、出典にそのレース名を書く。"),
     ("2026-12-11", "買い目を12月12日からワイド◎-〇の1点にしたのに合わせて、サイトの説明を直した。買い方別のページの「比べる基準」に、"
@@ -3505,7 +3733,7 @@ def build() -> None:
             """一覧の途中に入れる案内（直近の的中・特集・今週末のまとめ・WIN5 など）。d は一覧の日。"""
             m_ = (recent_hits(by_date, main_d) + feature_banner()
                   + "<p class='notice'><a href='/weekend/' data-ns='top' data-ns-to='weekend'><b>今週末の競馬まとめ</b></a>　重賞のAI予想の公開状況・特集・先週の結果を毎週入れ替えています（ブックマーク推奨）。</p>"
-                  + win5_notice("top")
+                  + win5_notice("top") + triple_notice("top")
                   + (furusato_line("top") if TODAY[4:6] in ("11", "12") else ""))
             return m_
         def _pre_of(d: str) -> str:
@@ -3563,6 +3791,7 @@ def build() -> None:
                              "/strategy/", desc=f"同じAI予想でも買い方で回収率はどう変わるか。◎の単勝だけ、自信度別、期待値別、人気別、券種別の回収率を全レースの実データで比較。{s_best}"))
     lastmod.update(venue_pages(by_date, led, venue_of_race))
     lastmod.update(win5_page(by_date))
+    lastmod.update(triple_page(by_date))
     import sys as _sys
     weekly.prepare(_sys.modules[__name__], by_date, today)
     LINK_HORSES.update(horses.extra_names())  # G1の出走予定馬（JRAの馬ページの情報がある馬）にもページを作り、出走予定馬の表からリンクする
@@ -3749,7 +3978,7 @@ def build() -> None:
     (OUT / "llms.txt").write_text(
         f"# {SITE_NAME}\n\n> AI（Claude）が日本の競馬（JRA・地方）の全レースを毎日予想し、外れも含めた全予想の回収率を公開するサイト。\n\n"
         f"- [今日の予想]({BASE_URL}/)\n- [今週末の競馬まとめ]({BASE_URL}/weekend/)：今週の重賞とAI予想の公開状況・G1特集・この1週間の重賞の結果（毎週更新）\n"
-        f"- [重賞のAI予想一覧]({BASE_URL}/graded/)\n- [成績・回収率]({BASE_URL}/results/)：{roi_phrase(t, tn_)}（全期間{t['n']}レース）\n"
+        f"- [重賞のAI予想一覧]({BASE_URL}/graded/)\n- [WIN5予想]({BASE_URL}/win5/)：対象5レースのAIの◎と、1万円以内の買い目\n- [トリプル馬単予想]({BASE_URL}/triple/)：南関東4場・門別の最終3レースの、1万円以内の買い目\n- [成績・回収率]({BASE_URL}/results/)：{roi_phrase(t, tn_)}（全期間{t['n']}レース）\n"
         f"- [買い方別の回収率]({BASE_URL}/strategy/)\n- [重賞回顧]({BASE_URL}/review/)\n- [馬別のAI評価履歴]({BASE_URL}/horse/)\n- [予想の方法]({BASE_URL}/about/)\n" + (f"- [初心者向けコラム]({BASE_URL}/column/)：馬券の種類・回収率・人気と勝率などを実データで解説\n" if HAS_COLUMN else "") + f"- [全予想の記録CSV]({REPO}/blob/main/results_ledger.csv)\n"
         + _more, encoding="utf-8")
     fixed = {"/": today_iso, "/results/": today_iso, "/strategy/": today_iso, "/ippen/": today_iso, "/about/": None, "/contact/": None, "/glossary/": None, "/limits/": today_iso, **({"/furusato/": FURUSATO.get("checked")} if FURUSATO.get("items") else {}), "/changelog/": today_iso, "/operator/": None, "/privacy/": None}
