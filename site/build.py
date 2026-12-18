@@ -469,13 +469,17 @@ def og_size(og_image: str) -> tuple[int, int]:
 
 
 def page(title: str, body: str, path: str, desc: str = "", noindex: bool | str = False, head_extra: str = "",
-         og_image: str = "/og/default.jpg", hidden: str | None = None) -> str:
-    """noindex=True はどの検索にも載せない（下書き・見送りなど）。noindex="google" は Google の検索にだけ載せない
+         og_image: str = "/og/default.jpg", hidden: str | None = None, ads: bool | None = None) -> str:
+    """ads は AdSense のコードを入れるか。省くと、どの検索にも載せないページ（noindex=True：404・検索・送信完了・見送りなど）には入れない
+    （中身の無い画面に広告コードを置かない。AdSense の再審査対策、2026-12-18〜）。
+    noindex=True はどの検索にも載せない（下書き・見送りなど）。noindex="google" は Google の検索にだけ載せない
     （2026-11-23〜。Googleの評価のために数を絞るページ用。BingやChatGPTなどの検索からは今までどおり見える）。
     hidden は、そのページが Google に載せない設定へ変わった日（YYYY-MM-DD）。"" は生まれたときから載せないページ。
     省くと sitekit.NOINDEX_SINCE（馬・騎手・データ記事をまとめて載せない設定にした日）。"""
     if noindex == "google":
         NOINDEX_PAGES[path] = sitekit.NOINDEX_SINCE if hidden is None else hidden
+    if ads is None:
+        ads = noindex is not True
     d = desc or "AIが日本の競馬（JRA・地方）の全レースを毎日予想し、外れも含めた全予想の回収率を公開しています。"
     robots = ('<meta name="robots" content="noindex">' if noindex is True
               else '<meta name="robots" content="max-image-preview:large">'
@@ -483,7 +487,7 @@ def page(title: str, body: str, path: str, desc: str = "", noindex: bool | str =
     return f"""<!doctype html>
 <html lang="ja"><head><meta charset="utf-8">
 {GA_TAG}
-{ADSENSE_TAG}
+{ADSENSE_TAG if ads else ""}
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(d)}">

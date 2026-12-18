@@ -436,7 +436,7 @@ def build_pages(B, by_date: dict, today: str) -> dict[str, str]:
         vis = graded_google_visible(B.ROOT, slug)
         hid = None if vis else (B.sitekit.GOOGLE_OFF_SINCE if items[-1][0] <= B.sitekit.GOOGLE_OFF_SINCE.replace("-", "") else "")
         write(path, page(f"{title}｜{B.SITE_NAME}", body, path, desc=(ph["desc"] if ph else et[1] if et else lead)[:120], head_extra=jsonld(ld),
-                         noindex=False if vis else "google", hidden=hid))
+                         noindex=False if vis else "google", hidden=hid, ads=vis))  # ガイドの無い薄いページには広告コードを入れない
         (lastmod if vis else B.BING_ONLY)[path] = max(iso(items[0][0]), weekly.entries_date(slug), weekly.pre_eval_date(slug), _phase_day(ph))
         rows_all.append((latest[0], latest[1], name, g, slug))
     # 予想がまだ無い重賞も、ガイドがあればページを作る（レース前から検索の受け皿にする）
