@@ -1,6 +1,6 @@
 {
  "date": "20261218",
- "updated": "2026-12-18 15:13",
+ "updated": "2026-12-18 15:18",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -1208,10 +1208,33 @@
    "venue": "川崎",
    "race_no": 5,
    "post_time": "16:45",
+   "number": 2,
+   "name": "ゼルノードゥス",
+   "types": [
+    "letdown"
+   ],
+   "gap_days": 39,
+   "last": {
+    "date": "2026-11-09",
+    "finish": 6,
+    "field": 9,
+    "popularity": 3
+   },
+   "odds": 8.7,
+   "popularity": 5
+  },
+  {
+   "race_id": "202612182135100505",
+   "results_key": "202612182135100505",
+   "venue": "川崎",
+   "race_no": 5,
+   "post_time": "16:45",
    "number": 3,
    "name": "リケアフェデリーニ",
    "types": [
-    "rebound"
+    "rebound",
+    "letdown",
+    "aitop"
    ],
    "gap_days": 37,
    "last": {
@@ -1220,8 +1243,8 @@
     "field": 8,
     "popularity": 2
    },
-   "odds": null,
-   "popularity": null
+   "odds": 8.0,
+   "popularity": 4
   },
   {
    "race_id": "202612182135100506",
