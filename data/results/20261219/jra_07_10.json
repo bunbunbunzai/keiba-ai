@@ -7,7 +7,7 @@
    "name": "ピコテンダー",
    "time": "1:24.3",
    "margin": "",
-   "last3f": null,
+   "last3f": 36.2,
    "odds": 3.9,
    "sex_age": "牝4",
    "jockey": "水沼 元輝",
@@ -21,9 +21,9 @@
    "frame": 8,
    "number": 16,
    "name": "ダイシンリンク",
-   "time": null,
+   "time": "1:25.2",
    "margin": "5馬身",
-   "last3f": null,
+   "last3f": 37.6,
    "odds": 2.9,
    "sex_age": "牡4",
    "jockey": "大久保 友雅",
@@ -37,48 +37,224 @@
    "frame": 1,
    "number": 1,
    "name": "サンコンクエスト",
-   "time": null,
+   "time": "1:25.3",
    "margin": "3/4馬身",
-   "last3f": null,
+   "last3f": 36.5,
    "odds": 36.1,
    "sex_age": "牝4",
    "jockey": "藤田 凌駕",
    "weight": 56.0,
    "trainer": "渡辺 薫彦",
    "corners": "13-12",
-   "popularity": 3
+   "popularity": 11
   },
   {
    "finish": "4",
    "frame": 1,
    "number": 2,
    "name": "フォーワンセルフ",
-   "time": null,
+   "time": "1:25.5",
    "margin": "1 1/4馬身",
-   "last3f": null,
+   "last3f": 37.0,
    "odds": 215.0,
    "sex_age": "牡7",
    "jockey": "石神 深道",
    "weight": 58.0,
    "trainer": "小手川 準",
    "corners": "11-9",
-   "popularity": 5
+   "popularity": 15
   },
   {
    "finish": "5",
    "frame": 2,
    "number": 4,
    "name": "タイセイピューマ",
-   "time": null,
+   "time": "1:25.6",
    "margin": "クビ",
-   "last3f": null,
+   "last3f": 37.4,
    "odds": 165.2,
    "sex_age": "牡5",
    "jockey": "加藤 雄真",
    "weight": 58.0,
    "trainer": "新開 幸一",
    "corners": "8-7",
+   "popularity": 14
+  },
+  {
+   "finish": "6",
+   "frame": 7,
+   "number": 14,
+   "name": "タマモジャスミン",
+   "time": "1:25.6",
+   "margin": "ハナ",
+   "last3f": 38.2,
+   "odds": 9.2,
+   "sex_age": "牝4",
+   "jockey": "新庄 海誠",
+   "weight": 56.0,
+   "trainer": "大橋 勇樹",
+   "corners": "1-1",
    "popularity": 4
+  },
+  {
+   "finish": "7",
+   "frame": 8,
+   "number": 15,
+   "name": "ショコラキュイ",
+   "time": "1:25.8",
+   "margin": "1馬身",
+   "last3f": 37.8,
+   "odds": 10.3,
+   "sex_age": "牡3",
+   "jockey": "松本 一心",
+   "weight": 57.0,
+   "trainer": "森 一誠",
+   "corners": "5-5",
+   "popularity": 5
+  },
+  {
+   "finish": "8",
+   "frame": 3,
+   "number": 6,
+   "name": "フェデルミエール",
+   "time": "1:25.9",
+   "margin": "1/2馬身",
+   "last3f": 38.6,
+   "odds": 30.2,
+   "sex_age": "牝4",
+   "jockey": "田山 旺佑",
+   "weight": 56.0,
+   "trainer": "中川 公成",
+   "corners": "1-1",
+   "popularity": 10
+  },
+  {
+   "finish": "9",
+   "frame": 5,
+   "number": 9,
+   "name": "プチブール",
+   "time": "1:26.0",
+   "margin": "1/2馬身",
+   "last3f": 37.6,
+   "odds": 8.7,
+   "sex_age": "牝5",
+   "jockey": "河原田 菜々",
+   "weight": 56.0,
+   "trainer": "松尾 卓哉",
+   "corners": "9-9",
+   "popularity": 3
+  },
+  {
+   "finish": "10",
+   "frame": 6,
+   "number": 11,
+   "name": "アスゴッド",
+   "time": "1:26.2",
+   "margin": "1 1/4馬身",
+   "last3f": 37.3,
+   "odds": 82.1,
+   "sex_age": "牡4",
+   "jockey": "高橋 優",
+   "weight": 58.0,
+   "trainer": "矢作 芳人",
+   "corners": "14-14",
+   "popularity": 12
+  },
+  {
+   "finish": "11",
+   "frame": 6,
+   "number": 12,
+   "name": "シュレン",
+   "time": "1:26.2",
+   "margin": "クビ",
+   "last3f": 38.9,
+   "odds": 12.7,
+   "sex_age": "牝4",
+   "jockey": "中山 遥人",
+   "weight": 56.0,
+   "trainer": "千葉 直人",
+   "corners": "1-1",
+   "popularity": 7
+  },
+  {
+   "finish": "12",
+   "frame": 2,
+   "number": 3,
+   "name": "テンクウジョー",
+   "time": "1:26.3",
+   "margin": "クビ",
+   "last3f": 37.9,
+   "odds": 109.3,
+   "sex_age": "牡5",
+   "jockey": "長谷川 蓮",
+   "weight": 58.0,
+   "trainer": "手塚 貴徳",
+   "corners": "9-7",
+   "popularity": 13
+  },
+  {
+   "finish": "13",
+   "frame": 4,
+   "number": 7,
+   "name": "セレーノ",
+   "time": "1:26.5",
+   "margin": "1 1/4馬身",
+   "last3f": 38.4,
+   "odds": 11.7,
+   "sex_age": "牝3",
+   "jockey": "遠藤 汰月",
+   "weight": 55.0,
+   "trainer": "高橋 亮",
+   "corners": "6-9",
+   "popularity": 6
+  },
+  {
+   "finish": "14",
+   "frame": 7,
+   "number": 13,
+   "name": "ザハント",
+   "time": "1:26.7",
+   "margin": "1 1/4馬身",
+   "last3f": 38.1,
+   "odds": 24.5,
+   "sex_age": "せん4",
+   "jockey": "長浜 鴻緒",
+   "weight": 58.0,
+   "trainer": "田中 克典",
+   "corners": "12-13",
+   "popularity": 9
+  },
+  {
+   "finish": "15",
+   "frame": 5,
+   "number": 10,
+   "name": "モカラマーズ",
+   "time": "1:26.9",
+   "margin": "1 1/2馬身",
+   "last3f": 37.7,
+   "odds": 24.3,
+   "sex_age": "牡4",
+   "jockey": "近藤 翔月",
+   "weight": 58.0,
+   "trainer": "高柳 大輔",
+   "corners": "15-14",
+   "popularity": 8
+  },
+  {
+   "finish": "16",
+   "frame": 4,
+   "number": 8,
+   "name": "サイモンルモンド",
+   "time": "1:28.8",
+   "margin": "大差",
+   "last3f": 39.6,
+   "odds": 243.0,
+   "sex_age": "せん9",
+   "jockey": "柴田 裕一郎",
+   "weight": 58.0,
+   "trainer": "的場 均",
+   "corners": "15-14",
+   "popularity": 16
   }
  ],
  "payouts": {
@@ -86,76 +262,76 @@
    {
     "combo": "5",
     "yen": 390,
-    "pop": null
+    "pop": 2
    }
   ],
   "複勝": [
    {
     "combo": "5",
     "yen": 150,
-    "pop": null
+    "pop": 1
    },
    {
     "combo": "16",
     "yen": 160,
-    "pop": null
+    "pop": 2
    },
    {
     "combo": "1",
     "yen": 570,
-    "pop": null
+    "pop": 10
    }
   ],
   "枠連": [
    {
     "combo": "3-8",
     "yen": 440,
-    "pop": null
+    "pop": 1
    }
   ],
   "馬連": [
    {
     "combo": "5-16",
     "yen": 820,
-    "pop": null
+    "pop": 1
    }
   ],
   "ワイド": [
    {
-    "combo": "1-5",
-    "yen": 1760,
-    "pop": null
+    "combo": "5-16",
+    "yen": 370,
+    "pop": 1
    },
    {
     "combo": "1-16",
     "yen": 1700,
-    "pop": null
+    "pop": 21
    },
    {
-    "combo": "5-16",
-    "yen": 370,
-    "pop": null
+    "combo": "1-5",
+    "yen": 1760,
+    "pop": 23
    }
   ],
   "馬単": [
    {
     "combo": "5-16",
     "yen": 1710,
-    "pop": null
+    "pop": 3
    }
   ],
   "3連複": [
    {
     "combo": "1-5-16",
     "yen": 6050,
-    "pop": null
+    "pop": 20
    }
   ],
   "3連単": [
    {
     "combo": "5-16-1",
     "yen": 26810,
-    "pop": null
+    "pop": 74
    }
   ]
  },
