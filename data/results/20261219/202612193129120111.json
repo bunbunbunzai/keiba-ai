@@ -2,7 +2,7 @@
  "source": "rakuten",
  "date": "20261219",
  "race_id": "202612193129120111",
- "tries": 1,
+ "tries": 2,
  "payouts": {
   "単勝": [
    {
@@ -63,5 +63,94 @@
    }
   ]
  },
- "rows": []
+ "rows": [
+  {
+   "finish": "1",
+   "frame": 4,
+   "number": 4,
+   "name": "マイネルフォーコン",
+   "time": "1:46.0",
+   "margin": "",
+   "pos4": 1,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "2",
+   "frame": 3,
+   "number": 3,
+   "name": "ガラパゴス",
+   "time": "1:46.5",
+   "margin": "２ １／２",
+   "pos4": 1,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "3",
+   "frame": 5,
+   "number": 5,
+   "name": "クラックオブドーン",
+   "time": "1:47.2",
+   "margin": "３",
+   "pos4": 3,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "4",
+   "frame": 6,
+   "number": 6,
+   "name": "カールスバート",
+   "time": "1:47.2",
+   "margin": "クビ",
+   "pos4": 4,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "5",
+   "frame": 7,
+   "number": 7,
+   "name": "ウォーターレモン",
+   "time": "1:47.3",
+   "margin": "１／２",
+   "pos4": 4,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "6",
+   "frame": 1,
+   "number": 1,
+   "name": "ユキノマリア",
+   "time": "1:47.6",
+   "margin": "１ １／２",
+   "pos4": 7,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "7",
+   "frame": 8,
+   "number": 8,
+   "name": "ムサシフウジン",
+   "time": "1:47.9",
+   "margin": "１ １／２",
+   "pos4": 6,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "8",
+   "frame": 2,
+   "number": 2,
+   "name": "ビックス",
+   "time": "1:47.9",
+   "margin": "ハナ",
+   "pos4": 8,
+   "last3f": null,
+   "popularity": null
+  }
+ ]
 }
