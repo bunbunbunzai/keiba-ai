@@ -1,0 +1,176 @@
+{
+ "rows": [
+  {
+   "finish": "1",
+   "frame": 7,
+   "number": 13,
+   "name": "マーガレットクレア",
+   "time": "1:11.1",
+   "margin": "",
+   "last3f": null,
+   "odds": 5.7,
+   "sex_age": "牝3",
+   "jockey": "武 豊",
+   "weight": 55.0,
+   "trainer": "黒岩 陽一",
+   "corners": "",
+   "popularity": 2
+  },
+  {
+   "finish": "2",
+   "frame": 1,
+   "number": 2,
+   "name": "シスター",
+   "time": null,
+   "margin": "アタマ",
+   "last3f": null,
+   "odds": 25.8,
+   "sex_age": "牝4",
+   "jockey": "横山 和生",
+   "weight": 56.0,
+   "trainer": "勢司 和浩",
+   "corners": "",
+   "popularity": 4
+  },
+  {
+   "finish": "3",
+   "frame": 8,
+   "number": 16,
+   "name": "チケットトゥヘブン",
+   "time": null,
+   "margin": "クビ",
+   "last3f": null,
+   "odds": 5.4,
+   "sex_age": "牡4",
+   "jockey": "佐藤 翔馬",
+   "weight": 55.0,
+   "trainer": "相沢 郁",
+   "corners": "",
+   "popularity": 1
+  },
+  {
+   "finish": "4",
+   "frame": 6,
+   "number": 11,
+   "name": "フロウアンドライム",
+   "time": null,
+   "margin": "1/2馬身",
+   "last3f": null,
+   "odds": 56.7,
+   "sex_age": "牡4",
+   "jockey": "杉原 誠人",
+   "weight": 58.0,
+   "trainer": "大和田 成",
+   "corners": "",
+   "popularity": 5
+  },
+  {
+   "finish": "5",
+   "frame": 5,
+   "number": 9,
+   "name": "マイネルステラート",
+   "time": null,
+   "margin": "1 1/2馬身",
+   "last3f": null,
+   "odds": 20.6,
+   "sex_age": "牡4",
+   "jockey": "矢野 貴之",
+   "weight": 58.0,
+   "trainer": "室井 潔",
+   "corners": "",
+   "popularity": 3
+  }
+ ],
+ "payouts": {
+  "単勝": [
+   {
+    "combo": "13",
+    "yen": 570,
+    "pop": null
+   }
+  ],
+  "複勝": [
+   {
+    "combo": "13",
+    "yen": 220,
+    "pop": null
+   },
+   {
+    "combo": "2",
+    "yen": 480,
+    "pop": null
+   },
+   {
+    "combo": "16",
+    "yen": 210,
+    "pop": null
+   }
+  ],
+  "枠連": [
+   {
+    "combo": "1-7",
+    "yen": 3630,
+    "pop": null
+   }
+  ],
+  "馬連": [
+   {
+    "combo": "2-13",
+    "yen": 6580,
+    "pop": null
+   }
+  ],
+  "ワイド": [
+   {
+    "combo": "2-13",
+    "yen": 1900,
+    "pop": null
+   },
+   {
+    "combo": "2-16",
+    "yen": 2160,
+    "pop": null
+   },
+   {
+    "combo": "13-16",
+    "yen": 590,
+    "pop": null
+   }
+  ],
+  "馬単": [
+   {
+    "combo": "13-2",
+    "yen": 10000,
+    "pop": null
+   }
+  ],
+  "3連複": [
+   {
+    "combo": "2-13-16",
+    "yen": 9900,
+    "pop": null
+   }
+  ],
+  "3連単": [
+   {
+    "combo": "13-2-16",
+    "yen": 66090,
+    "pop": null
+   }
+  ]
+ },
+ "race_name": "サラ系3歳上500万円以下",
+ "grade": null,
+ "venue": "中山",
+ "surface": "ダ",
+ "distance": 1200,
+ "weather": "晴",
+ "track": "稍重",
+ "source": "jra",
+ "fetched_from": "yahoo",
+ "date": "20261219",
+ "venue_code": "06",
+ "race_no": 8,
+ "url": "https://sports.yahoo.co.jp/keiba/race/result/2606050508",
+ "title": "中山8R 結果"
+}
