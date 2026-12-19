@@ -9,10 +9,10 @@
  "surface": "芝",
  "distance": 1600,
  "course_text": "芝・右・外 1600m",
- "weather": "-",
- "track": "-",
+ "weather": "雨",
+ "track": "良",
  "title_text": "2歳 オープン （国際） 牡・牝 （指定） 馬齢",
- "header_text": "2026年12月20日（日） 5回阪神6日 15:40発走 朝日杯フューチュリティステークス G1 芝・右・外 1600m 天気：- 馬場：- 2歳 オープン （国際） 牡・牝 （指定） 馬齢 本賞金：8000、3200、2000、1200、800万円",
+ "header_text": "2026年12月20日（日） 5回阪神6日 15:40発走 朝日杯フューチュリティステークス G1 芝・右・外 1600m 天気： 雨 馬場： 良 2歳 オープン （国際） 牡・牝 （指定） 馬齢 本賞金：8000、3200、2000、1200、800万円",
  "horses": [
   {
    "frame": 1,
@@ -25,7 +25,7 @@
    "weight": 56.0,
    "jockey": "幸 英明",
    "trainer": "北出 成人",
-   "odds": 86.9,
+   "odds": 87.4,
    "popularity": 14,
    "profile": {
     "父": "タニノフランケル",
@@ -130,7 +130,7 @@
    "weight": 56.0,
    "jockey": "C.ルメール",
    "trainer": "加藤 征弘",
-   "odds": 6.2,
+   "odds": 5.9,
    "popularity": 3,
    "profile": {
     "父": "シスキン",
@@ -214,7 +214,7 @@
    "weight": 56.0,
    "jockey": "西村 淳也",
    "trainer": "坂口 智康",
-   "odds": 147.9,
+   "odds": 146.6,
    "popularity": 17,
    "profile": {
     "父": "サトノクラウン",
@@ -298,7 +298,7 @@
    "weight": 56.0,
    "jockey": "戸崎 圭太",
    "trainer": "斎藤 誠",
-   "odds": 5.0,
+   "odds": 5.5,
    "popularity": 2,
    "profile": {
     "父": "シルバーステート",
@@ -361,8 +361,8 @@
    "weight": 56.0,
    "jockey": "横山 武史",
    "trainer": "斎藤 誠",
-   "odds": 42.2,
-   "popularity": 10,
+   "odds": 33.2,
+   "popularity": 11,
    "profile": {
     "父": "コントレイル",
     "母": "ミスドバウィ",
@@ -424,8 +424,8 @@
    "weight": 56.0,
    "jockey": "川田 将雅",
    "trainer": "前川 恭子",
-   "odds": 78.5,
-   "popularity": 13,
+   "odds": 51.5,
+   "popularity": 12,
    "profile": {
     "父": "グレーターロンドン",
     "母": "スカイランダーガール",
@@ -529,7 +529,7 @@
    "weight": 56.0,
    "jockey": "M.デムーロ",
    "trainer": "宮地 貴稔",
-   "odds": 116.7,
+   "odds": 103.3,
    "popularity": 15,
    "profile": {
     "父": "サリオス",
@@ -613,7 +613,7 @@
    "weight": 56.0,
    "jockey": "浜中 俊",
    "trainer": "松永 幹夫",
-   "odds": 19.3,
+   "odds": 20.3,
    "popularity": 9,
    "profile": {
     "父": "エフフォーリア",
@@ -739,8 +739,8 @@
    "weight": 56.0,
    "jockey": "松若 風馬",
    "trainer": "柴田 卓",
-   "odds": 43.6,
-   "popularity": 11,
+   "odds": 27.5,
+   "popularity": 10,
    "profile": {
     "父": "サングレーザー",
     "母": "カレンモエ",
@@ -865,7 +865,7 @@
    "weight": 56.0,
    "jockey": "武 豊",
    "trainer": "秋本 大介",
-   "odds": 12.4,
+   "odds": 13.1,
    "popularity": 7,
    "profile": {
     "父": "モズアスコット",
@@ -928,7 +928,7 @@
    "weight": 56.0,
    "jockey": "松山 弘平",
    "trainer": "杉山 晴紀",
-   "odds": 3.7,
+   "odds": 4.4,
    "popularity": 1,
    "profile": {
     "父": "サートゥルナーリア",
@@ -1012,7 +1012,7 @@
    "weight": 56.0,
    "jockey": "北村 友一",
    "trainer": "長谷川 浩大",
-   "odds": 12.1,
+   "odds": 10.9,
    "popularity": 6,
    "profile": {
     "父": "ポエティックフレア",
@@ -1054,7 +1054,7 @@
    "weight": 56.0,
    "jockey": "岩田 望来",
    "trainer": "野中 賢二",
-   "odds": 6.9,
+   "odds": 6.6,
    "popularity": 4,
    "profile": {
     "父": "シルバーステート",
@@ -1117,7 +1117,7 @@
    "weight": 56.0,
    "jockey": "津村 明秀",
    "trainer": "柄崎 将寿",
-   "odds": 16.8,
+   "odds": 15.0,
    "popularity": 8,
    "profile": {
     "父": "イスラボニータ",
@@ -1180,7 +1180,7 @@
    "weight": 56.0,
    "jockey": "原 優介",
    "trainer": "高野 友和",
-   "odds": 146.2,
+   "odds": 143.0,
    "popularity": 16,
    "profile": {
     "父": "Baaeed",
@@ -1243,7 +1243,7 @@
    "weight": 56.0,
    "jockey": "吉村 誠之助",
    "trainer": "武 幸四郎",
-   "odds": 206.1,
+   "odds": 195.8,
    "popularity": 18,
    "profile": {
     "父": "オルフェーヴル",
@@ -1348,7 +1348,7 @@
    "weight": 56.0,
    "jockey": "坂井 瑠星",
    "trainer": "久保田 貴士",
-   "odds": 10.7,
+   "odds": 10.1,
    "popularity": 5,
    "profile": {
     "父": "インディチャンプ",
@@ -1411,8 +1411,8 @@
    "weight": 56.0,
    "jockey": "古川 吉洋",
    "trainer": "四位 洋文",
-   "odds": 58.4,
-   "popularity": 12,
+   "odds": 55.6,
+   "popularity": 13,
    "profile": {
     "父": "ダノンキングリー",
     "母": "ノスタルジア",
