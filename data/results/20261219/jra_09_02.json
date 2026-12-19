@@ -1,0 +1,176 @@
+{
+ "rows": [
+  {
+   "finish": "1",
+   "frame": 8,
+   "number": 15,
+   "name": "スターオブザイヤー",
+   "time": "1:09.8",
+   "margin": "",
+   "last3f": null,
+   "odds": 13.8,
+   "sex_age": "牝2",
+   "jockey": "坂井 瑠星",
+   "weight": 55.0,
+   "trainer": "井上 智史",
+   "corners": "",
+   "popularity": 4
+  },
+  {
+   "finish": "2",
+   "frame": 2,
+   "number": 3,
+   "name": "マッセート",
+   "time": null,
+   "margin": "1/2馬身",
+   "last3f": null,
+   "odds": 13.3,
+   "sex_age": "牝2",
+   "jockey": "鮫島 克駿",
+   "weight": 55.0,
+   "trainer": "佐藤 悠太",
+   "corners": "",
+   "popularity": 3
+  },
+  {
+   "finish": "3",
+   "frame": 3,
+   "number": 5,
+   "name": "ジョワイエトワール",
+   "time": null,
+   "margin": "アタマ",
+   "last3f": null,
+   "odds": 71.8,
+   "sex_age": "牝2",
+   "jockey": "古川 吉洋",
+   "weight": 55.0,
+   "trainer": "藤野 健太",
+   "corners": "",
+   "popularity": 5
+  },
+  {
+   "finish": "4",
+   "frame": 4,
+   "number": 8,
+   "name": "リボンロゼッタ",
+   "time": null,
+   "margin": "クビ",
+   "last3f": null,
+   "odds": 5.4,
+   "sex_age": "牝2",
+   "jockey": "川須 栄彦",
+   "weight": 55.0,
+   "trainer": "秋山 真一郎",
+   "corners": "",
+   "popularity": 1
+  },
+  {
+   "finish": "5",
+   "frame": 2,
+   "number": 4,
+   "name": "インワンズブラッド",
+   "time": null,
+   "margin": "1馬身",
+   "last3f": null,
+   "odds": 12.8,
+   "sex_age": "牡2",
+   "jockey": "古川 奈穂",
+   "weight": 54.0,
+   "trainer": "矢作 芳人",
+   "corners": "",
+   "popularity": 2
+  }
+ ],
+ "payouts": {
+  "単勝": [
+   {
+    "combo": "15",
+    "yen": 1380,
+    "pop": null
+   }
+  ],
+  "複勝": [
+   {
+    "combo": "15",
+    "yen": 400,
+    "pop": null
+   },
+   {
+    "combo": "3",
+    "yen": 410,
+    "pop": null
+   },
+   {
+    "combo": "5",
+    "yen": 1310,
+    "pop": null
+   }
+  ],
+  "枠連": [
+   {
+    "combo": "2-8",
+    "yen": 2990,
+    "pop": null
+   }
+  ],
+  "馬連": [
+   {
+    "combo": "3-15",
+    "yen": 7770,
+    "pop": null
+   }
+  ],
+  "ワイド": [
+   {
+    "combo": "3-5",
+    "yen": 5640,
+    "pop": null
+   },
+   {
+    "combo": "3-15",
+    "yen": 2590,
+    "pop": null
+   },
+   {
+    "combo": "5-15",
+    "yen": 10600,
+    "pop": null
+   }
+  ],
+  "馬単": [
+   {
+    "combo": "15-3",
+    "yen": 15940,
+    "pop": null
+   }
+  ],
+  "3連複": [
+   {
+    "combo": "3-5-15",
+    "yen": 133960,
+    "pop": null
+   }
+  ],
+  "3連単": [
+   {
+    "combo": "15-3-5",
+    "yen": 687470,
+    "pop": null
+   }
+  ]
+ },
+ "race_name": "サラ系2歳未勝利",
+ "grade": null,
+ "venue": "阪神",
+ "surface": "芝",
+ "distance": 1200,
+ "weather": "曇",
+ "track": "良",
+ "source": "jra",
+ "fetched_from": "yahoo",
+ "date": "20261219",
+ "venue_code": "09",
+ "race_no": 2,
+ "url": "https://sports.yahoo.co.jp/keiba/race/result/2609050502",
+ "title": "阪神2R 結果"
+}
