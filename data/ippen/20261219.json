@@ -1,6 +1,6 @@
 {
  "date": "20261219",
- "updated": "2026-12-19 14:41",
+ "updated": "2026-12-19 14:46",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -2546,7 +2546,8 @@
    "number": 4,
    "name": "ジェットクイーン",
    "types": [
-    "rebound"
+    "rebound",
+    "aitop"
    ],
    "gap_days": 6,
    "last": {
@@ -2555,8 +2556,8 @@
     "field": 10,
     "popularity": 8
    },
-   "odds": null,
-   "popularity": null
+   "odds": 6.5,
+   "popularity": 3
   },
   {
    "race_id": "202612190304190105",
@@ -2576,8 +2577,8 @@
     "field": 10,
     "popularity": 10
    },
-   "odds": null,
-   "popularity": null
+   "odds": 32.8,
+   "popularity": 9
   },
   {
    "race_id": "202612190304190105",
@@ -2597,8 +2598,8 @@
     "field": 10,
     "popularity": 7
    },
-   "odds": null,
-   "popularity": null
+   "odds": 5.1,
+   "popularity": 2
   },
   {
    "race_id": "jra_20261219_中山_12",
