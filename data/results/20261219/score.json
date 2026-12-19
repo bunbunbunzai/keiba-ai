@@ -1,8 +1,8 @@
 {
  "date": "20261219",
- "updated": "2026-12-19 12:55",
+ "updated": "2026-12-19 13:01",
  "races_total": 71,
- "races_scored": 16,
+ "races_scored": 17,
  "stake": 700,
  "return": 590,
  "roi": 84.3,
@@ -736,7 +736,36 @@
   },
   {
    "race_id": "jra_20261219_阪神_06",
-   "status": "結果未取得"
+   "confidence": "見送り",
+   "honmei": 7,
+   "honmei_finish": "7",
+   "top3": [
+    9,
+    1,
+    2
+   ],
+   "stake": 0,
+   "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     9
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     2
+    ]
+   ],
+   "roi": null,
+   "hits": [],
+   "voided": false
   },
   {
    "race_id": "jra_20261219_阪神_07",
