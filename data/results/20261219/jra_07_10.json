@@ -1,0 +1,176 @@
+{
+ "rows": [
+  {
+   "finish": "1",
+   "frame": 3,
+   "number": 5,
+   "name": "ピコテンダー",
+   "time": "1:24.3",
+   "margin": "",
+   "last3f": null,
+   "odds": 3.9,
+   "sex_age": "牝4",
+   "jockey": "水沼 元輝",
+   "weight": 56.0,
+   "trainer": "上原 佑紀",
+   "corners": "",
+   "popularity": 2
+  },
+  {
+   "finish": "2",
+   "frame": 8,
+   "number": 16,
+   "name": "ダイシンリンク",
+   "time": null,
+   "margin": "5馬身",
+   "last3f": null,
+   "odds": 2.9,
+   "sex_age": "牡4",
+   "jockey": "大久保 友雅",
+   "weight": 58.0,
+   "trainer": "森 秀行",
+   "corners": "",
+   "popularity": 1
+  },
+  {
+   "finish": "3",
+   "frame": 1,
+   "number": 1,
+   "name": "サンコンクエスト",
+   "time": null,
+   "margin": "3/4馬身",
+   "last3f": null,
+   "odds": 36.1,
+   "sex_age": "牝4",
+   "jockey": "藤田 凌駕",
+   "weight": 56.0,
+   "trainer": "渡辺 薫彦",
+   "corners": "",
+   "popularity": 3
+  },
+  {
+   "finish": "4",
+   "frame": 1,
+   "number": 2,
+   "name": "フォーワンセルフ",
+   "time": null,
+   "margin": "1 1/4馬身",
+   "last3f": null,
+   "odds": 215.0,
+   "sex_age": "牡7",
+   "jockey": "石神 深道",
+   "weight": 58.0,
+   "trainer": "小手川 準",
+   "corners": "",
+   "popularity": 5
+  },
+  {
+   "finish": "5",
+   "frame": 2,
+   "number": 4,
+   "name": "タイセイピューマ",
+   "time": null,
+   "margin": "クビ",
+   "last3f": null,
+   "odds": 165.2,
+   "sex_age": "牡5",
+   "jockey": "加藤 雄真",
+   "weight": 58.0,
+   "trainer": "新開 幸一",
+   "corners": "",
+   "popularity": 4
+  }
+ ],
+ "payouts": {
+  "単勝": [
+   {
+    "combo": "5",
+    "yen": 390,
+    "pop": null
+   }
+  ],
+  "複勝": [
+   {
+    "combo": "5",
+    "yen": 150,
+    "pop": null
+   },
+   {
+    "combo": "16",
+    "yen": 160,
+    "pop": null
+   },
+   {
+    "combo": "1",
+    "yen": 570,
+    "pop": null
+   }
+  ],
+  "枠連": [
+   {
+    "combo": "3-8",
+    "yen": 440,
+    "pop": null
+   }
+  ],
+  "馬連": [
+   {
+    "combo": "5-16",
+    "yen": 820,
+    "pop": null
+   }
+  ],
+  "ワイド": [
+   {
+    "combo": "1-5",
+    "yen": 1760,
+    "pop": null
+   },
+   {
+    "combo": "1-16",
+    "yen": 1700,
+    "pop": null
+   },
+   {
+    "combo": "5-16",
+    "yen": 370,
+    "pop": null
+   }
+  ],
+  "馬単": [
+   {
+    "combo": "5-16",
+    "yen": 1710,
+    "pop": null
+   }
+  ],
+  "3連複": [
+   {
+    "combo": "1-5-16",
+    "yen": 6050,
+    "pop": null
+   }
+  ],
+  "3連単": [
+   {
+    "combo": "5-16-1",
+    "yen": 26810,
+    "pop": null
+   }
+  ]
+ },
+ "race_name": "2026ヤングジョッキーズシリーズファイナルラウンド中京2戦",
+ "grade": null,
+ "venue": "中京",
+ "surface": "ダ",
+ "distance": 1400,
+ "weather": "晴",
+ "track": "稍重",
+ "source": "jra",
+ "fetched_from": "yahoo",
+ "date": "20261219",
+ "venue_code": "07",
+ "race_no": 10,
+ "url": "https://sports.yahoo.co.jp/keiba/race/result/2607040510",
+ "title": "中京10R 結果"
+}
