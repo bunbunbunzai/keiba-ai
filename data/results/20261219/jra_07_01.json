@@ -1,0 +1,176 @@
+{
+ "rows": [
+  {
+   "finish": "1",
+   "frame": 7,
+   "number": 13,
+   "name": "ナムラクロエ",
+   "time": "1:25.2",
+   "margin": "",
+   "last3f": null,
+   "odds": 27.4,
+   "sex_age": "牝2",
+   "jockey": "柴田 裕一郎",
+   "weight": 53.0,
+   "trainer": "中竹 和也",
+   "corners": "",
+   "popularity": 4
+  },
+  {
+   "finish": "2",
+   "frame": 6,
+   "number": 12,
+   "name": "ナムラアラバイ",
+   "time": null,
+   "margin": "1/2馬身",
+   "last3f": null,
+   "odds": 2.3,
+   "sex_age": "牡2",
+   "jockey": "丸田 恭介",
+   "weight": 56.0,
+   "trainer": "武市 康男",
+   "corners": "",
+   "popularity": 1
+  },
+  {
+   "finish": "3",
+   "frame": 2,
+   "number": 4,
+   "name": "ユイノキャッツアイ",
+   "time": null,
+   "margin": "3 1/2馬身",
+   "last3f": null,
+   "odds": 10.3,
+   "sex_age": "牡2",
+   "jockey": "長岡 禎仁",
+   "weight": 56.0,
+   "trainer": "深山 雅史",
+   "corners": "",
+   "popularity": 2
+  },
+  {
+   "finish": "4",
+   "frame": 3,
+   "number": 6,
+   "name": "ムーチョブロンコ",
+   "time": null,
+   "margin": "クビ",
+   "last3f": null,
+   "odds": 29.1,
+   "sex_age": "牡2",
+   "jockey": "丸山 元気",
+   "weight": 56.0,
+   "trainer": "高橋 一哉",
+   "corners": "",
+   "popularity": 5
+  },
+  {
+   "finish": "5",
+   "frame": 8,
+   "number": 15,
+   "name": "フレイムオブキング",
+   "time": null,
+   "margin": "3/4馬身",
+   "last3f": null,
+   "odds": 18.0,
+   "sex_age": "牡2",
+   "jockey": "今村 聖奈",
+   "weight": 54.0,
+   "trainer": "稲垣 幸雄",
+   "corners": "",
+   "popularity": 3
+  }
+ ],
+ "payouts": {
+  "単勝": [
+   {
+    "combo": "13",
+    "yen": 2740,
+    "pop": null
+   }
+  ],
+  "複勝": [
+   {
+    "combo": "13",
+    "yen": 480,
+    "pop": null
+   },
+   {
+    "combo": "12",
+    "yen": 110,
+    "pop": null
+   },
+   {
+    "combo": "4",
+    "yen": 220,
+    "pop": null
+   }
+  ],
+  "枠連": [
+   {
+    "combo": "6-7",
+    "yen": 570,
+    "pop": null
+   }
+  ],
+  "馬連": [
+   {
+    "combo": "12-13",
+    "yen": 2500,
+    "pop": null
+   }
+  ],
+  "ワイド": [
+   {
+    "combo": "4-12",
+    "yen": 390,
+    "pop": null
+   },
+   {
+    "combo": "4-13",
+    "yen": 2340,
+    "pop": null
+   },
+   {
+    "combo": "12-13",
+    "yen": 930,
+    "pop": null
+   }
+  ],
+  "馬単": [
+   {
+    "combo": "13-12",
+    "yen": 7350,
+    "pop": null
+   }
+  ],
+  "3連複": [
+   {
+    "combo": "4-12-13",
+    "yen": 5380,
+    "pop": null
+   }
+  ],
+  "3連単": [
+   {
+    "combo": "13-12-4",
+    "yen": 46790,
+    "pop": null
+   }
+  ]
+ },
+ "race_name": "サラ系2歳未勝利",
+ "grade": null,
+ "venue": "中京",
+ "surface": "ダ",
+ "distance": 1400,
+ "weather": "曇",
+ "track": "稍重",
+ "source": "jra",
+ "fetched_from": "yahoo",
+ "date": "20261219",
+ "venue_code": "07",
+ "race_no": 1,
+ "url": "https://sports.yahoo.co.jp/keiba/race/result/2607040501",
+ "title": "中京1R 結果"
+}
