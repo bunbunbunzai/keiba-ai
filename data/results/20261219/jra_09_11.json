@@ -1,0 +1,176 @@
+{
+ "rows": [
+  {
+   "finish": "1",
+   "frame": 3,
+   "number": 5,
+   "name": "ジャスパーディビネ",
+   "time": "1:07.6",
+   "margin": "",
+   "last3f": null,
+   "odds": 2.5,
+   "sex_age": "牡4",
+   "jockey": "川田 将雅",
+   "weight": 56.0,
+   "trainer": "森 秀行",
+   "corners": "",
+   "popularity": 1
+  },
+  {
+   "finish": "2",
+   "frame": 8,
+   "number": 16,
+   "name": "アクートゥス",
+   "time": null,
+   "margin": "2 1/2馬身",
+   "last3f": null,
+   "odds": 39.7,
+   "sex_age": "せん6",
+   "jockey": "鮫島 克駿",
+   "weight": 55.0,
+   "trainer": "千葉 直人",
+   "corners": "",
+   "popularity": 5
+  },
+  {
+   "finish": "3",
+   "frame": 4,
+   "number": 8,
+   "name": "ベイビーキッス",
+   "time": null,
+   "margin": "アタマ",
+   "last3f": null,
+   "odds": 10.3,
+   "sex_age": "牝4",
+   "jockey": "菊沢 一樹",
+   "weight": 53.0,
+   "trainer": "青木 孝文",
+   "corners": "",
+   "popularity": 2
+  },
+  {
+   "finish": "4",
+   "frame": 3,
+   "number": 6,
+   "name": "シュタールヴィント",
+   "time": null,
+   "margin": "2 1/2馬身",
+   "last3f": null,
+   "odds": 22.4,
+   "sex_age": "牡6",
+   "jockey": "坂井 瑠星",
+   "weight": 55.0,
+   "trainer": "矢作 芳人",
+   "corners": "",
+   "popularity": 3
+  },
+  {
+   "finish": "5",
+   "frame": 5,
+   "number": 9,
+   "name": "ウイングレイテスト",
+   "time": null,
+   "margin": "3/4馬身",
+   "last3f": null,
+   "odds": 27.6,
+   "sex_age": "牡9",
+   "jockey": "松岡 正海",
+   "weight": 58.5,
+   "trainer": "畠山 吉宏",
+   "corners": "",
+   "popularity": 4
+  }
+ ],
+ "payouts": {
+  "単勝": [
+   {
+    "combo": "5",
+    "yen": 250,
+    "pop": null
+   }
+  ],
+  "複勝": [
+   {
+    "combo": "5",
+    "yen": 160,
+    "pop": null
+   },
+   {
+    "combo": "16",
+    "yen": 670,
+    "pop": null
+   },
+   {
+    "combo": "8",
+    "yen": 270,
+    "pop": null
+   }
+  ],
+  "枠連": [
+   {
+    "combo": "3-8",
+    "yen": 3690,
+    "pop": null
+   }
+  ],
+  "馬連": [
+   {
+    "combo": "5-16",
+    "yen": 6940,
+    "pop": null
+   }
+  ],
+  "ワイド": [
+   {
+    "combo": "5-8",
+    "yen": 550,
+    "pop": null
+   },
+   {
+    "combo": "5-16",
+    "yen": 1490,
+    "pop": null
+   },
+   {
+    "combo": "8-16",
+    "yen": 4060,
+    "pop": null
+   }
+  ],
+  "馬単": [
+   {
+    "combo": "5-16",
+    "yen": 7470,
+    "pop": null
+   }
+  ],
+  "3連複": [
+   {
+    "combo": "5-8-16",
+    "yen": 16220,
+    "pop": null
+   }
+  ],
+  "3連単": [
+   {
+    "combo": "5-16-8",
+    "yen": 74150,
+    "pop": null
+   }
+  ]
+ },
+ "race_name": "タンザナイトステークス",
+ "grade": null,
+ "venue": "阪神",
+ "surface": "芝",
+ "distance": 1200,
+ "weather": "曇",
+ "track": "良",
+ "source": "jra",
+ "fetched_from": "yahoo",
+ "date": "20261219",
+ "venue_code": "09",
+ "race_no": 11,
+ "url": "https://sports.yahoo.co.jp/keiba/race/result/2609050511",
+ "title": "阪神11R 結果"
+}
