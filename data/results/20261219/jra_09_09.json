@@ -1,0 +1,176 @@
+{
+ "rows": [
+  {
+   "finish": "1",
+   "frame": 6,
+   "number": 8,
+   "name": "エピドゥブレ",
+   "time": "1:51.7",
+   "margin": "",
+   "last3f": null,
+   "odds": 3.7,
+   "sex_age": "牡2",
+   "jockey": "北村 友一",
+   "weight": 56.0,
+   "trainer": "高野 友和",
+   "corners": "",
+   "popularity": 1
+  },
+  {
+   "finish": "2",
+   "frame": 8,
+   "number": 12,
+   "name": "ユイノリュウギ",
+   "time": null,
+   "margin": "4馬身",
+   "last3f": null,
+   "odds": 10.0,
+   "sex_age": "牡2",
+   "jockey": "木幡 初也",
+   "weight": 56.0,
+   "trainer": "竹内 正洋",
+   "corners": "",
+   "popularity": 3
+  },
+  {
+   "finish": "3",
+   "frame": 6,
+   "number": 7,
+   "name": "エコロヴァルド",
+   "time": null,
+   "margin": "アタマ",
+   "last3f": null,
+   "odds": 26.4,
+   "sex_age": "牡2",
+   "jockey": "菱田 裕二",
+   "weight": 56.0,
+   "trainer": "牧浦 充徳",
+   "corners": "",
+   "popularity": 5
+  },
+  {
+   "finish": "4",
+   "frame": 7,
+   "number": 9,
+   "name": "ヤマニンガルブ",
+   "time": null,
+   "margin": "3 1/2馬身",
+   "last3f": null,
+   "odds": 12.9,
+   "sex_age": "牡2",
+   "jockey": "坂井 瑠星",
+   "weight": 56.0,
+   "trainer": "前川 恭子",
+   "corners": "",
+   "popularity": 4
+  },
+  {
+   "finish": "5",
+   "frame": 7,
+   "number": 10,
+   "name": "デュランバローズ",
+   "time": null,
+   "margin": "クビ",
+   "last3f": null,
+   "odds": 9.6,
+   "sex_age": "牡2",
+   "jockey": "岩田 望来",
+   "weight": 56.0,
+   "trainer": "友道 康夫",
+   "corners": "",
+   "popularity": 2
+  }
+ ],
+ "payouts": {
+  "単勝": [
+   {
+    "combo": "8",
+    "yen": 370,
+    "pop": null
+   }
+  ],
+  "複勝": [
+   {
+    "combo": "8",
+    "yen": 160,
+    "pop": null
+   },
+   {
+    "combo": "12",
+    "yen": 250,
+    "pop": null
+   },
+   {
+    "combo": "7",
+    "yen": 690,
+    "pop": null
+   }
+  ],
+  "枠連": [
+   {
+    "combo": "6-8",
+    "yen": 710,
+    "pop": null
+   }
+  ],
+  "馬連": [
+   {
+    "combo": "8-12",
+    "yen": 1530,
+    "pop": null
+   }
+  ],
+  "ワイド": [
+   {
+    "combo": "7-8",
+    "yen": 1180,
+    "pop": null
+   },
+   {
+    "combo": "7-12",
+    "yen": 2480,
+    "pop": null
+   },
+   {
+    "combo": "8-12",
+    "yen": 580,
+    "pop": null
+   }
+  ],
+  "馬単": [
+   {
+    "combo": "8-12",
+    "yen": 2720,
+    "pop": null
+   }
+  ],
+  "3連複": [
+   {
+    "combo": "7-8-12",
+    "yen": 7350,
+    "pop": null
+   }
+  ],
+  "3連単": [
+   {
+    "combo": "8-12-7",
+    "yen": 28840,
+    "pop": null
+   }
+  ]
+ },
+ "race_name": "ポインセチアステークス",
+ "grade": null,
+ "venue": "阪神",
+ "surface": "ダ",
+ "distance": 1800,
+ "weather": "曇",
+ "track": "稍重",
+ "source": "jra",
+ "fetched_from": "yahoo",
+ "date": "20261219",
+ "venue_code": "09",
+ "race_no": 9,
+ "url": "https://sports.yahoo.co.jp/keiba/race/result/2609050509",
+ "title": "阪神9R 結果"
+}
