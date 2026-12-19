@@ -21,7 +21,7 @@
    "frame": 1,
    "number": 1,
    "name": "シャローファースト",
-   "time": null,
+   "time": "2:33.4",
    "margin": "ハナ",
    "last3f": null,
    "odds": 2.6,
@@ -37,7 +37,7 @@
    "frame": 8,
    "number": 9,
    "name": "ホークライト",
-   "time": null,
+   "time": "2:33.7",
    "margin": "2馬身",
    "last3f": null,
    "odds": 8.3,
@@ -53,7 +53,7 @@
    "frame": 2,
    "number": 2,
    "name": "エンマ",
-   "time": null,
+   "time": "2:33.8",
    "margin": "1/2馬身",
    "last3f": null,
    "odds": 49.5,
@@ -62,14 +62,14 @@
    "weight": 58.0,
    "trainer": "武 英智",
    "corners": "",
-   "popularity": 5
+   "popularity": 7
   },
   {
    "finish": "5",
    "frame": 5,
    "number": 5,
    "name": "リラゲイル",
-   "time": null,
+   "time": "2:34.0",
    "margin": "1 1/4馬身",
    "last3f": null,
    "odds": 14.7,
@@ -77,6 +77,70 @@
    "jockey": "木幡 巧也",
    "weight": 58.0,
    "trainer": "矢野 英一",
+   "corners": "",
+   "popularity": 5
+  },
+  {
+   "finish": "6",
+   "frame": 6,
+   "number": 6,
+   "name": "ジェーケーボンバー",
+   "time": "2:34.9",
+   "margin": "5馬身",
+   "last3f": null,
+   "odds": 26.3,
+   "sex_age": "牡4",
+   "jockey": "永野 猛蔵",
+   "weight": 58.0,
+   "trainer": "上原 博之",
+   "corners": "",
+   "popularity": 6
+  },
+  {
+   "finish": "7",
+   "frame": 8,
+   "number": 8,
+   "name": "スカイドゥエラー",
+   "time": "2:35.1",
+   "margin": "1馬身",
+   "last3f": null,
+   "odds": 83.1,
+   "sex_age": "牡8",
+   "jockey": "田口 貫太",
+   "weight": 58.0,
+   "trainer": "谷 潔",
+   "corners": "",
+   "popularity": 9
+  },
+  {
+   "finish": "8",
+   "frame": 3,
+   "number": 3,
+   "name": "エーデル",
+   "time": "2:35.3",
+   "margin": "1 1/4馬身",
+   "last3f": null,
+   "odds": 60.8,
+   "sex_age": "牝5",
+   "jockey": "丹内 祐次",
+   "weight": 56.0,
+   "trainer": "金成 貴史",
+   "corners": "",
+   "popularity": 8
+  },
+  {
+   "finish": "9",
+   "frame": 4,
+   "number": 4,
+   "name": "トクシースタローン",
+   "time": "2:36.8",
+   "margin": "9馬身",
+   "last3f": null,
+   "odds": 14.0,
+   "sex_age": "牡7",
+   "jockey": "M.デムーロ",
+   "weight": 58.0,
+   "trainer": "小島 茂之",
    "corners": "",
    "popularity": 4
   }
@@ -86,76 +150,76 @@
    {
     "combo": "7",
     "yen": 190,
-    "pop": null
+    "pop": 1
    }
   ],
   "複勝": [
    {
     "combo": "7",
     "yen": 110,
-    "pop": null
+    "pop": 1
    },
    {
     "combo": "1",
     "yen": 110,
-    "pop": null
+    "pop": 2
    },
    {
     "combo": "9",
     "yen": 140,
-    "pop": null
+    "pop": 3
    }
   ],
   "枠連": [
    {
     "combo": "1-7",
     "yen": 250,
-    "pop": null
+    "pop": 1
    }
   ],
   "馬連": [
    {
     "combo": "1-7",
     "yen": 240,
-    "pop": null
+    "pop": 1
    }
   ],
   "ワイド": [
    {
     "combo": "1-7",
     "yen": 140,
-    "pop": null
-   },
-   {
-    "combo": "1-9",
-    "yen": 290,
-    "pop": null
+    "pop": 1
    },
    {
     "combo": "7-9",
     "yen": 270,
-    "pop": null
+    "pop": 2
+   },
+   {
+    "combo": "1-9",
+    "yen": 290,
+    "pop": 3
    }
   ],
   "馬単": [
    {
     "combo": "7-1",
     "yen": 430,
-    "pop": null
+    "pop": 1
    }
   ],
   "3連複": [
    {
     "combo": "1-7-9",
     "yen": 500,
-    "pop": null
+    "pop": 1
    }
   ],
   "3連単": [
    {
     "combo": "7-1-9",
     "yen": 1460,
-    "pop": null
+    "pop": 1
    }
   ]
  },
