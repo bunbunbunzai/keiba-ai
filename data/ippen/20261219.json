@@ -1,6 +1,6 @@
 {
  "date": "20261219",
- "updated": "2026-12-19 13:36",
+ "updated": "2026-12-19 13:41",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -1722,8 +1722,8 @@
     "field": 10,
     "popularity": 9
    },
-   "odds": null,
-   "popularity": null
+   "odds": 39.8,
+   "popularity": 9
   },
   {
    "race_id": "202612190304190103",
@@ -1743,8 +1743,22 @@
     "field": 10,
     "popularity": 7
    },
-   "odds": null,
-   "popularity": null
+   "odds": 11.3,
+   "popularity": 6
+  },
+  {
+   "race_id": "202612190304190103",
+   "results_key": "202612190304190103",
+   "venue": "帯広ば",
+   "race_no": 3,
+   "post_time": "15:10",
+   "number": 6,
+   "name": "イワキフィニティー",
+   "types": [
+    "aitop"
+   ],
+   "odds": 19.9,
+   "popularity": 8
   },
   {
    "race_id": "jra_20261219_中京_11",
