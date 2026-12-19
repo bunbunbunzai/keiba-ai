@@ -1,6 +1,6 @@
 {
  "date": "20261219",
- "updated": "2026-12-19 08:58",
+ "updated": "2026-12-19 09:13",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -653,6 +653,20 @@
    "venue": "中山",
    "race_no": 3,
    "post_time": "11:05",
+   "number": 2,
+   "name": "サトノエスパーダ",
+   "types": [
+    "aitop"
+   ],
+   "odds": 8.0,
+   "popularity": 4
+  },
+  {
+   "race_id": "jra_20261219_中山_03",
+   "results_key": "jra_06_03",
+   "venue": "中山",
+   "race_no": 3,
+   "post_time": "11:05",
    "number": 8,
    "name": "ホウオウビリーヴ",
    "types": [
@@ -688,6 +702,20 @@
    },
    "odds": 32.2,
    "popularity": 14
+  },
+  {
+   "race_id": "jra_20261219_中京_04",
+   "results_key": "jra_07_04",
+   "venue": "中京",
+   "race_no": 4,
+   "post_time": "11:15",
+   "number": 9,
+   "name": "グラスクインビー",
+   "types": [
+    "aitop"
+   ],
+   "odds": 17.1,
+   "popularity": 9
   },
   {
    "race_id": "jra_20261219_中京_04",
@@ -797,6 +825,20 @@
    },
    "odds": 23.8,
    "popularity": 10
+  },
+  {
+   "race_id": "jra_20261219_阪神_04",
+   "results_key": "jra_09_04",
+   "venue": "阪神",
+   "race_no": 4,
+   "post_time": "11:25",
+   "number": 13,
+   "name": "タガノバルコス",
+   "types": [
+    "aitop"
+   ],
+   "odds": 6.7,
+   "popularity": 3
   },
   {
    "race_id": "jra_20261219_阪神_04",
