@@ -1,0 +1,176 @@
+{
+ "rows": [
+  {
+   "finish": "1",
+   "frame": 2,
+   "number": 3,
+   "name": "メランコリニスタ",
+   "time": "1:08.3",
+   "margin": "",
+   "last3f": null,
+   "odds": 5.6,
+   "sex_age": "牝3",
+   "jockey": "岩田 望来",
+   "weight": 55.0,
+   "trainer": "吉村 圭司",
+   "corners": "",
+   "popularity": 2
+  },
+  {
+   "finish": "2",
+   "frame": 1,
+   "number": 2,
+   "name": "マナボニート",
+   "time": null,
+   "margin": "1 1/2馬身",
+   "last3f": null,
+   "odds": 6.0,
+   "sex_age": "牝3",
+   "jockey": "菱田 裕二",
+   "weight": 55.0,
+   "trainer": "北出 成人",
+   "corners": "",
+   "popularity": 3
+  },
+  {
+   "finish": "3",
+   "frame": 3,
+   "number": 6,
+   "name": "グッドピース",
+   "time": null,
+   "margin": "クビ",
+   "last3f": null,
+   "odds": 7.4,
+   "sex_age": "牡3",
+   "jockey": "鮫島 克駿",
+   "weight": 57.0,
+   "trainer": "高野 友和",
+   "corners": "",
+   "popularity": 4
+  },
+  {
+   "finish": "4",
+   "frame": 7,
+   "number": 13,
+   "name": "マウンテンバローズ",
+   "time": null,
+   "margin": "クビ",
+   "last3f": null,
+   "odds": 2.7,
+   "sex_age": "牡3",
+   "jockey": "川田 将雅",
+   "weight": 57.0,
+   "trainer": "清水 久詞",
+   "corners": "",
+   "popularity": 1
+  },
+  {
+   "finish": "5",
+   "frame": 2,
+   "number": 4,
+   "name": "デイトナチャンプ",
+   "time": null,
+   "margin": "1/2馬身",
+   "last3f": null,
+   "odds": 10.3,
+   "sex_age": "牡3",
+   "jockey": "吉村 誠之助",
+   "weight": 57.0,
+   "trainer": "加藤 征弘",
+   "corners": "",
+   "popularity": 5
+  }
+ ],
+ "payouts": {
+  "単勝": [
+   {
+    "combo": "3",
+    "yen": 560,
+    "pop": 2
+   }
+  ],
+  "複勝": [
+   {
+    "combo": "3",
+    "yen": 250,
+    "pop": 3
+   },
+   {
+    "combo": "2",
+    "yen": 270,
+    "pop": 4
+   },
+   {
+    "combo": "6",
+    "yen": 220,
+    "pop": 2
+   }
+  ],
+  "枠連": [
+   {
+    "combo": "1-2",
+    "yen": 920,
+    "pop": 3
+   }
+  ],
+  "馬連": [
+   {
+    "combo": "2-3",
+    "yen": 1910,
+    "pop": 6
+   }
+  ],
+  "ワイド": [
+   {
+    "combo": "2-3",
+    "yen": 820,
+    "pop": 6
+   },
+   {
+    "combo": "3-6",
+    "yen": 1090,
+    "pop": 13
+   },
+   {
+    "combo": "2-6",
+    "yen": 1130,
+    "pop": 16
+   }
+  ],
+  "馬単": [
+   {
+    "combo": "3-2",
+    "yen": 3790,
+    "pop": 11
+   }
+  ],
+  "3連複": [
+   {
+    "combo": "2-3-6",
+    "yen": 6650,
+    "pop": 21
+   }
+  ],
+  "3連単": [
+   {
+    "combo": "3-2-6",
+    "yen": 25450,
+    "pop": 67
+   }
+  ]
+ },
+ "race_name": "サラ系3歳上1000万円以下",
+ "grade": null,
+ "venue": "阪神",
+ "surface": "芝",
+ "distance": 1200,
+ "weather": "曇",
+ "track": "良",
+ "source": "jra",
+ "fetched_from": "yahoo",
+ "date": "20261219",
+ "venue_code": "09",
+ "race_no": 12,
+ "url": "https://sports.yahoo.co.jp/keiba/race/result/2609050512",
+ "title": "阪神12R 結果"
+}
