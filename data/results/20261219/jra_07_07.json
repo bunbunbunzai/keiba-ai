@@ -13,7 +13,7 @@
    "jockey": "永島 まなみ",
    "weight": 53.0,
    "trainer": "黒岩 陽一",
-   "corners": "",
+   "corners": "1-1-1-1",
    "popularity": 4
   },
   {
@@ -29,7 +29,7 @@
    "jockey": "松本 大輝",
    "weight": 55.0,
    "trainer": "藤原 英昭",
-   "corners": "",
+   "corners": "10-9-9-9",
    "popularity": 2
   },
   {
@@ -45,7 +45,7 @@
    "jockey": "酒井 学",
    "weight": 55.0,
    "trainer": "千葉 直人",
-   "corners": "",
+   "corners": "6-6-5-4",
    "popularity": 3
   },
   {
@@ -61,7 +61,7 @@
    "jockey": "丸田 恭介",
    "weight": 56.0,
    "trainer": "相沢 郁",
-   "corners": "",
+   "corners": "13-13-13-14",
    "popularity": 5
   },
   {
@@ -77,7 +77,7 @@
    "jockey": "河原田 菜々",
    "weight": 52.0,
    "trainer": "石坂 公一",
-   "corners": "",
+   "corners": "2-2-2-2",
    "popularity": 1
   }
  ],
@@ -86,76 +86,76 @@
    {
     "combo": "6",
     "yen": 950,
-    "pop": null
+    "pop": 6
    }
   ],
   "複勝": [
    {
     "combo": "6",
     "yen": 330,
-    "pop": null
+    "pop": 6
    },
    {
     "combo": "12",
     "yen": 250,
-    "pop": null
+    "pop": 3
    },
    {
     "combo": "3",
     "yen": 250,
-    "pop": null
+    "pop": 4
    }
   ],
   "枠連": [
    {
     "combo": "3-6",
     "yen": 1710,
-    "pop": null
+    "pop": 8
    }
   ],
   "馬連": [
    {
     "combo": "6-12",
     "yen": 4470,
-    "pop": null
+    "pop": 20
    }
   ],
   "ワイド": [
    {
-    "combo": "3-6",
-    "yen": 1450,
-    "pop": null
-   },
-   {
     "combo": "3-12",
     "yen": 1030,
-    "pop": null
+    "pop": 9
    },
    {
     "combo": "6-12",
     "yen": 1390,
-    "pop": null
+    "pop": 18
+   },
+   {
+    "combo": "3-6",
+    "yen": 1450,
+    "pop": 19
    }
   ],
   "馬単": [
    {
     "combo": "6-12",
     "yen": 9760,
-    "pop": null
+    "pop": 39
    }
   ],
   "3連複": [
    {
     "combo": "3-6-12",
     "yen": 10020,
-    "pop": null
+    "pop": 31
    }
   ],
   "3連単": [
    {
     "combo": "6-12-3",
     "yen": 58350,
-    "pop": null
+    "pop": 213
    }
   ]
  },
