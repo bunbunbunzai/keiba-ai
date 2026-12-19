@@ -1,0 +1,176 @@
+{
+ "rows": [
+  {
+   "finish": "1",
+   "frame": 8,
+   "number": 11,
+   "name": "ジャスパートレノ",
+   "time": "1:08.8",
+   "margin": "",
+   "last3f": null,
+   "odds": 2.4,
+   "sex_age": "牡2",
+   "jockey": "松本 大輝",
+   "weight": 57.0,
+   "trainer": "森 秀行",
+   "corners": "",
+   "popularity": 1
+  },
+  {
+   "finish": "2",
+   "frame": 6,
+   "number": 7,
+   "name": "ダイシンドラゴン",
+   "time": null,
+   "margin": "1 1/4馬身",
+   "last3f": null,
+   "odds": 4.5,
+   "sex_age": "牡2",
+   "jockey": "富田 暁",
+   "weight": 56.0,
+   "trainer": "高橋 一哉",
+   "corners": "",
+   "popularity": 2
+  },
+  {
+   "finish": "3",
+   "frame": 1,
+   "number": 1,
+   "name": "タイフーンナイン",
+   "time": null,
+   "margin": "2 1/2馬身",
+   "last3f": null,
+   "odds": 21.0,
+   "sex_age": "牝2",
+   "jockey": "酒井 学",
+   "weight": 55.0,
+   "trainer": "柴田 卓",
+   "corners": "",
+   "popularity": 4
+  },
+  {
+   "finish": "4",
+   "frame": 2,
+   "number": 2,
+   "name": "ダイメイビッグボス",
+   "time": null,
+   "margin": "1 1/4馬身",
+   "last3f": null,
+   "odds": 50.9,
+   "sex_age": "牡2",
+   "jockey": "石神 深道",
+   "weight": 56.0,
+   "trainer": "武井 亮",
+   "corners": "",
+   "popularity": 5
+  },
+  {
+   "finish": "5",
+   "frame": 4,
+   "number": 4,
+   "name": "ショウナンカノア",
+   "time": null,
+   "margin": "ハナ",
+   "last3f": null,
+   "odds": 10.5,
+   "sex_age": "牝2",
+   "jockey": "田山 旺佑",
+   "weight": 55.0,
+   "trainer": "清水 久詞",
+   "corners": "",
+   "popularity": 3
+  }
+ ],
+ "payouts": {
+  "単勝": [
+   {
+    "combo": "11",
+    "yen": 240,
+    "pop": null
+   }
+  ],
+  "複勝": [
+   {
+    "combo": "11",
+    "yen": 130,
+    "pop": null
+   },
+   {
+    "combo": "7",
+    "yen": 130,
+    "pop": null
+   },
+   {
+    "combo": "1",
+    "yen": 300,
+    "pop": null
+   }
+  ],
+  "枠連": [
+   {
+    "combo": "6-8",
+    "yen": 460,
+    "pop": null
+   }
+  ],
+  "馬連": [
+   {
+    "combo": "7-11",
+    "yen": 510,
+    "pop": null
+   }
+  ],
+  "ワイド": [
+   {
+    "combo": "1-7",
+    "yen": 820,
+    "pop": null
+   },
+   {
+    "combo": "1-11",
+    "yen": 750,
+    "pop": null
+   },
+   {
+    "combo": "7-11",
+    "yen": 230,
+    "pop": null
+   }
+  ],
+  "馬単": [
+   {
+    "combo": "11-7",
+    "yen": 840,
+    "pop": null
+   }
+  ],
+  "3連複": [
+   {
+    "combo": "1-7-11",
+    "yen": 2520,
+    "pop": null
+   }
+  ],
+  "3連単": [
+   {
+    "combo": "11-7-1",
+    "yen": 7490,
+    "pop": null
+   }
+  ]
+ },
+ "race_name": "スポーツ報知杯クリスマスローズステークス",
+ "grade": null,
+ "venue": "中京",
+ "surface": "芝",
+ "distance": 1200,
+ "weather": "晴",
+ "track": "良",
+ "source": "jra",
+ "fetched_from": "yahoo",
+ "date": "20261219",
+ "venue_code": "07",
+ "race_no": 9,
+ "url": "https://sports.yahoo.co.jp/keiba/race/result/2607040509",
+ "title": "中京9R 結果"
+}
