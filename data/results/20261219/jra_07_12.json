@@ -1,0 +1,176 @@
+{
+ "rows": [
+  {
+   "finish": "1",
+   "frame": 7,
+   "number": 14,
+   "name": "フロンティエール",
+   "time": "1:21.2",
+   "margin": "",
+   "last3f": null,
+   "odds": 4.8,
+   "sex_age": "牡4",
+   "jockey": "吉原 寛人",
+   "weight": 58.0,
+   "trainer": "柴田 卓",
+   "corners": "9-8",
+   "popularity": 1
+  },
+  {
+   "finish": "2",
+   "frame": 6,
+   "number": 11,
+   "name": "ベルサ",
+   "time": null,
+   "margin": "1/2馬身",
+   "last3f": null,
+   "odds": 4.8,
+   "sex_age": "牝4",
+   "jockey": "今村 聖奈",
+   "weight": 54.0,
+   "trainer": "鈴木 孝志",
+   "corners": "4-4",
+   "popularity": 1
+  },
+  {
+   "finish": "3",
+   "frame": 4,
+   "number": 7,
+   "name": "ホーリーステップ",
+   "time": null,
+   "margin": "クビ",
+   "last3f": null,
+   "odds": 11.2,
+   "sex_age": "牝3",
+   "jockey": "藤懸 貴志",
+   "weight": 55.0,
+   "trainer": "斉藤 崇史",
+   "corners": "1-1",
+   "popularity": 4
+  },
+  {
+   "finish": "4",
+   "frame": 8,
+   "number": 18,
+   "name": "モンシーク",
+   "time": null,
+   "margin": "ハナ",
+   "last3f": null,
+   "odds": 7.4,
+   "sex_age": "牡3",
+   "jockey": "秋山 稔樹",
+   "weight": 57.0,
+   "trainer": "橋口 慎介",
+   "corners": "3-3",
+   "popularity": 3
+  },
+  {
+   "finish": "5",
+   "frame": 2,
+   "number": 3,
+   "name": "セクシーマージュ",
+   "time": null,
+   "margin": "1/2馬身",
+   "last3f": null,
+   "odds": 54.5,
+   "sex_age": "牝4",
+   "jockey": "酒井 学",
+   "weight": 56.0,
+   "trainer": "小椋 研介",
+   "corners": "4-4",
+   "popularity": 5
+  }
+ ],
+ "payouts": {
+  "単勝": [
+   {
+    "combo": "14",
+    "yen": 480,
+    "pop": null
+   }
+  ],
+  "複勝": [
+   {
+    "combo": "14",
+    "yen": 200,
+    "pop": null
+   },
+   {
+    "combo": "11",
+    "yen": 180,
+    "pop": null
+   },
+   {
+    "combo": "7",
+    "yen": 380,
+    "pop": null
+   }
+  ],
+  "枠連": [
+   {
+    "combo": "6-7",
+    "yen": 910,
+    "pop": null
+   }
+  ],
+  "馬連": [
+   {
+    "combo": "11-14",
+    "yen": 1410,
+    "pop": null
+   }
+  ],
+  "ワイド": [
+   {
+    "combo": "7-11",
+    "yen": 1250,
+    "pop": null
+   },
+   {
+    "combo": "7-14",
+    "yen": 1170,
+    "pop": null
+   },
+   {
+    "combo": "11-14",
+    "yen": 570,
+    "pop": null
+   }
+  ],
+  "馬単": [
+   {
+    "combo": "14-11",
+    "yen": 2370,
+    "pop": null
+   }
+  ],
+  "3連複": [
+   {
+    "combo": "7-11-14",
+    "yen": 7610,
+    "pop": null
+   }
+  ],
+  "3連単": [
+   {
+    "combo": "14-11-7",
+    "yen": 29780,
+    "pop": null
+   }
+  ]
+ },
+ "race_name": "サラ系3歳上500万円以下",
+ "grade": null,
+ "venue": "中京",
+ "surface": "芝",
+ "distance": 1400,
+ "weather": "晴",
+ "track": "良",
+ "source": "jra",
+ "fetched_from": "yahoo",
+ "date": "20261219",
+ "venue_code": "07",
+ "race_no": 12,
+ "url": "https://sports.yahoo.co.jp/keiba/race/result/2607040512",
+ "title": "中京12R 結果"
+}
