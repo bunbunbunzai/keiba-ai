@@ -1,0 +1,176 @@
+{
+ "rows": [
+  {
+   "finish": "1",
+   "frame": 8,
+   "number": 16,
+   "name": "シルトホルン",
+   "time": "1:52.0",
+   "margin": "",
+   "last3f": null,
+   "odds": 22.8,
+   "sex_age": "牡6",
+   "jockey": "大野 拓弥",
+   "weight": 58.0,
+   "trainer": "新開 幸一",
+   "corners": "",
+   "popularity": 5
+  },
+  {
+   "finish": "2",
+   "frame": 4,
+   "number": 7,
+   "name": "ラーンザロープス",
+   "time": null,
+   "margin": "クビ",
+   "last3f": null,
+   "odds": 10.3,
+   "sex_age": "牝5",
+   "jockey": "石川 裕紀人",
+   "weight": 55.0,
+   "trainer": "武 幸四郎",
+   "corners": "",
+   "popularity": 3
+  },
+  {
+   "finish": "3",
+   "frame": 4,
+   "number": 8,
+   "name": "マイネルケレリウス",
+   "time": null,
+   "margin": "クビ",
+   "last3f": null,
+   "odds": 17.2,
+   "sex_age": "牡6",
+   "jockey": "菊沢 一樹",
+   "weight": 57.0,
+   "trainer": "奥村 武",
+   "corners": "",
+   "popularity": 4
+  },
+  {
+   "finish": "4",
+   "frame": 2,
+   "number": 4,
+   "name": "テリオスララ",
+   "time": null,
+   "margin": "4馬身",
+   "last3f": null,
+   "odds": 8.1,
+   "sex_age": "牝4",
+   "jockey": "三浦 皇成",
+   "weight": 55.0,
+   "trainer": "田島 俊明",
+   "corners": "",
+   "popularity": 2
+  },
+  {
+   "finish": "5",
+   "frame": 8,
+   "number": 15,
+   "name": "キャントウェイト",
+   "time": null,
+   "margin": "3/4馬身",
+   "last3f": null,
+   "odds": 4.6,
+   "sex_age": "牡5",
+   "jockey": "丹内 祐次",
+   "weight": 58.0,
+   "trainer": "萱野 浩二",
+   "corners": "",
+   "popularity": 1
+  }
+ ],
+ "payouts": {
+  "単勝": [
+   {
+    "combo": "16",
+    "yen": 2280,
+    "pop": null
+   }
+  ],
+  "複勝": [
+   {
+    "combo": "16",
+    "yen": 510,
+    "pop": null
+   },
+   {
+    "combo": "7",
+    "yen": 440,
+    "pop": null
+   },
+   {
+    "combo": "8",
+    "yen": 500,
+    "pop": null
+   }
+  ],
+  "枠連": [
+   {
+    "combo": "4-8",
+    "yen": 1540,
+    "pop": null
+   }
+  ],
+  "馬連": [
+   {
+    "combo": "7-16",
+    "yen": 12950,
+    "pop": null
+   }
+  ],
+  "ワイド": [
+   {
+    "combo": "7-8",
+    "yen": 2330,
+    "pop": null
+   },
+   {
+    "combo": "7-16",
+    "yen": 3180,
+    "pop": null
+   },
+   {
+    "combo": "8-16",
+    "yen": 3880,
+    "pop": null
+   }
+  ],
+  "馬単": [
+   {
+    "combo": "16-7",
+    "yen": 34700,
+    "pop": null
+   }
+  ],
+  "3連複": [
+   {
+    "combo": "7-8-16",
+    "yen": 44610,
+    "pop": null
+   }
+  ],
+  "3連単": [
+   {
+    "combo": "16-7-8",
+    "yen": 314130,
+    "pop": null
+   }
+  ]
+ },
+ "race_name": "ディセンバーステークス",
+ "grade": "L",
+ "venue": "中山",
+ "surface": "芝",
+ "distance": 1800,
+ "weather": "雨",
+ "track": "重",
+ "source": "jra",
+ "fetched_from": "yahoo",
+ "date": "20261220",
+ "venue_code": "06",
+ "race_no": 11,
+ "url": "https://sports.yahoo.co.jp/keiba/race/result/2606050611",
+ "title": "中山11R 結果"
+}
