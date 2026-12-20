@@ -7,7 +7,6 @@ draft: false
 order: 3
 series: g1nen
 hero: g-turf-winter
-google: off
 ---
 ## 2023年のG1の結果
 

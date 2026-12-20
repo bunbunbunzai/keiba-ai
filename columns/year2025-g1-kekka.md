@@ -7,7 +7,6 @@ draft: false
 order: 1
 series: g1nen
 hero: g-turf-winter
-google: off
 ---
 ## 2025年のG1の結果
 

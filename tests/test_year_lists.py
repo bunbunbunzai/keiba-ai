@@ -28,7 +28,7 @@ RS = Y.done(SCHED)
 
 def test_juusho_lists_every_finished_graded_race():
     fm, body = Y.juusho(2026, RS, SCHED)
-    assert (fm["series"], fm["order"], fm["google"]) == ("year2026", 2, "off")
+    assert (fm["series"], fm["order"], fm.get("google")) == ("year2026", 2, "off" if Y.GOOGLE_OFF else None)
     assert fm["title"].startswith("2026年のJRA重賞 全レース結果一覧（G1・G2・G3）｜勝ち馬・人気・騎手・配当")
     assert len(ROW.findall(body)) == len(RS)
     for r in RS:
@@ -72,7 +72,7 @@ def test_closed_year_g1_page():
     sched = Y.load(2025)
     fm, body = Y.g1(2025, Y.done(sched), sched, closed=True, years=(2026,) + Y.PAST)
     assert fm["title"] == "2025年のJRA G1 全レース結果一覧｜勝ち馬・人気・騎手・配当"
-    assert (fm["series"], fm["order"], fm["google"]) == ("g1nen", 1, "off")
+    assert (fm["series"], fm["order"], fm.get("google")) == ("g1nen", 1, "off" if Y.GOOGLE_OFF else None)
     head = fm["title"] + fm["description"] + fm["lead"]
     assert "時点" not in head and "までに" not in head
     assert "これから行われるG1" not in body and "年の途中" not in body
@@ -106,7 +106,8 @@ def test_main_closed_writes_only_the_g1_list(monkeypatch, tmp_path):
     Y.main()
     assert sorted(p.name for p in tmp_path.iterdir()) == ["year2025-g1-kekka.md"]
     t = (tmp_path / "year2025-g1-kekka.md").read_text(encoding="utf-8")
-    assert "\nseries: g1nen\n" in t and "\ngoogle: off\n" in t and "\norder: 1\n" in t
+    assert "\nseries: g1nen\n" in t and "\norder: 1\n" in t
+    assert ("\ngoogle: off\n" in t) == Y.GOOGLE_OFF   # Google に載せるかは GOOGLE_OFF のとおり
     monkeypatch.setattr(sys, "argv", ["year_cols.py", "--year", "2019", "--closed"])   # PAST に無い年は書かない
     Y.main()
     assert sorted(p.name for p in tmp_path.iterdir()) == ["year2025-g1-kekka.md"]
@@ -123,10 +124,21 @@ def test_main_daily_run_adds_the_all_graded_list(monkeypatch, tmp_path):
     g1 = (tmp_path / "year2026-g1-kekka.md").read_text(encoding="utf-8")
     assert "\ngoogle:" not in g1                                    # 今年のG1の一覧は Google に載せたまま
     assert "/column/year2025-g1-kekka/" in g1 and "/column/year2024-g1-kekka/" not in g1   # あるページにだけリンクする
-    assert "\ngoogle: off\n" in (tmp_path / "year2026-juusho-kekka.md").read_text(encoding="utf-8")
+    assert ("\ngoogle: off\n" in (tmp_path / "year2026-juusho-kekka.md").read_text(encoding="utf-8")) == Y.GOOGLE_OFF
 
 
 def test_hidden_flag():
     assert column._hidden_flag({"google": "off"}) and column._hidden_flag({"google": " OFF "})
     assert not column._hidden_flag({}) and not column._hidden_flag({"google": "on"})
     assert any(sid == "g1nen" for sid, _, _ in column.FEATURE_SERIES)
+
+
+def test_write_rewrites_when_only_google_flag_changes(tmp_path, monkeypatch):
+    monkeypatch.setattr(Y, "COLS", tmp_path)
+    fm = {"title": "t", "description": "d", "lead": "l", "order": 1, "series": "g1nen", "hero": "g-turf-winter", "google": "off"}
+    assert Y.write(2025, "g1-kekka", fm, "本文\n", "2026-12-11", first_date="2026-12-11")
+    fm2 = {k: v for k, v in fm.items() if k != "google"}
+    assert Y.write(2025, "g1-kekka", fm2, "本文\n", "2026-12-20", first_date="2026-12-11")   # 載せる設定に変えたら書き直す
+    t = (tmp_path / "year2025-g1-kekka.md").read_text(encoding="utf-8")
+    assert "\ngoogle:" not in t and "updated:" not in t                                        # 本文が同じなら更新日は動かさない
+    assert not Y.write(2025, "g1-kekka", fm2, "本文\n", "2026-12-21", first_date="2026-12-11")

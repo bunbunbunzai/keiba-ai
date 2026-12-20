@@ -8,7 +8,6 @@ draft: false
 order: 2
 series: year2026
 hero: g-turf-winter
-google: off
 ---
 （　）の数字は人気。レース名のあとのかっこは格付け。
 
