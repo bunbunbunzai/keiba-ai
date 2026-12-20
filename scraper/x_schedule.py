@@ -13,6 +13,7 @@
 - 鍵（X_API_KEY ほか）が無ければ何も出さない（--dry-run と同じ）
 
 使い方: python scraper/x_schedule.py [--name arima2026] [--dry-run] [--now "2026-12-21 07:31"]
+  --name を省くと social/schedule/ の予定表すべてを順に見る（予定表ごとに1回1件まで）
 """
 from __future__ import annotations
 
@@ -127,25 +128,41 @@ def run(name: str, now: datetime, dry: bool) -> dict:
     return out
 
 
+def plan_names() -> list[str]:
+    return sorted(f.stem for f in DIR.glob("*.json") if not f.name.endswith(".status.json"))
+
+
+def check_print(name: str) -> None:
+    posts = json.loads((DIR / f"{name}.json").read_text(encoding="utf-8"))["posts"]
+    for p in sorted(posts, key=lambda p: p["at"]):
+        print(f"--- {p['at']} {p['id']} ({x_len(full_text(p))}字)\n{full_text(p)}")
+    errs = check(posts)
+    print("\n".join(errs) or f"OK {name} {len(posts)}件")
+    if errs:
+        raise SystemExit(1)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--name", default="arima2026")
+    ap.add_argument("--name", default="", help="予定表の名前。省くと全部")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--now", default="")
     ap.add_argument("--check", action="store_true", help="予定表を確かめて、全部の本文と字数を表示するだけ")
     a = ap.parse_args()
+    names = [a.name] if a.name else plan_names()
     if a.check:
-        posts = json.loads((DIR / f"{a.name}.json").read_text(encoding="utf-8"))["posts"]
-        for p in sorted(posts, key=lambda p: p["at"]):
-            print(f"--- {p['at']} {p['id']} ({x_len(full_text(p))}字)\n{full_text(p)}")
-        errs = check(posts)
-        print("\n".join(errs) or f"OK {len(posts)}件")
-        raise SystemExit(1 if errs else 0)
+        for n in names:
+            check_print(n)
+        return
     now = parse_at(a.now) if a.now else datetime.now(JST)
-    out = run(a.name, now, a.dry_run)
-    print(json.dumps(out, ensure_ascii=False))
-    if out.get("errors"):
+    errors = False
+    for n in names:
+        out = run(n, now, a.dry_run)
+        print(json.dumps(out, ensure_ascii=False))
+        errors = errors or bool(out.get("errors"))
+    if errors:
         raise SystemExit(1)
+
 
 
 if __name__ == "__main__":

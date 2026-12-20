@@ -1,7 +1,7 @@
 name: x_schedule (決めた時刻にXへ投稿：有馬記念の連投など)
 
 # social/schedule/<名前>.json の予定表から、時刻を過ぎた投稿を1回に1件ずつ X に出す（scraper/x_schedule.py）。
-# 2026-12-20：有馬記念の週（12/20〜12/27）に1日5件ほど出すために追加。予定表が全部済んだら、この起動は何もしない。
+# 2026-12-20：有馬記念の週（12/20〜12/27）に1日5件ほど出すために追加。東京大賞典（〜12/29）も同じ仕組みで出す。予定表が全部済んだら、この起動は何もしない。
 # GitHub の定時起動は数分〜数十分遅れることがある。3時間を過ぎた投稿は出さずに飛ばす。
 on:
   schedule:
@@ -9,9 +9,9 @@ on:
   workflow_dispatch:
     inputs:
       name:
-        description: "予定表の名前（social/schedule/<名前>.json）"
+        description: "予定表の名前（social/schedule/<名前>.json）。空なら全部"
         required: false
-        default: "arima2026"
+        default: ""
 
 permissions:
   contents: write
@@ -30,16 +30,20 @@ jobs:
       - name: 予定がまだ残っているか（全部済んでいれば以降を飛ばす）
         id: c
         env:
-          N: ${{ inputs.name || 'arima2026' }}
+          N: ${{ inputs.name }}
         run: |
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
           import json, os
           from pathlib import Path
-          d = Path("social/schedule"); n = os.environ["N"]
-          plan = json.loads((d / f"{n}.json").read_text(encoding="utf-8"))["posts"]
-          sp = d / f"{n}.status.json"
-          st = json.loads(sp.read_text(encoding="utf-8")) if sp.exists() else {}
-          print("left=%d" % sum(1 for p in plan if p["id"] not in st))
+          d = Path("social/schedule"); n = os.environ.get("N", "")
+          names = [n] if n else sorted(f.stem for f in d.glob("*.json") if not f.name.endswith(".status.json"))
+          left = 0
+          for n in names:
+              plan = json.loads((d / f"{n}.json").read_text(encoding="utf-8"))["posts"]
+              sp = d / f"{n}.status.json"
+              st = json.loads(sp.read_text(encoding="utf-8")) if sp.exists() else {}
+              left += sum(1 for p in plan if p["id"] not in st)
+          print("left=%d" % left)
           PY
       - uses: actions/setup-python@v5
         if: steps.c.outputs.left != '0'
@@ -54,7 +58,8 @@ jobs:
           X_API_SECRET: ${{ secrets.X_API_SECRET }}
           X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
           X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}
-        run: python scraper/x_schedule.py --name "${{ inputs.name || 'arima2026' }}"
+          N: ${{ inputs.name }}
+        run: python scraper/x_schedule.py ${N:+--name "$N"}
       - name: 保存
         if: ${{ always() && steps.c.outputs.left != '0' }}
         run: |
