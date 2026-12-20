@@ -1,0 +1,176 @@
+{
+ "rows": [
+  {
+   "finish": "1",
+   "frame": 7,
+   "number": 13,
+   "name": "ワンダーイロネ",
+   "time": "1:24.7",
+   "margin": "",
+   "last3f": null,
+   "odds": 5.8,
+   "sex_age": "牝4",
+   "jockey": "河原田 菜々",
+   "weight": 53.0,
+   "trainer": "渡辺 薫彦",
+   "corners": "",
+   "popularity": 1
+  },
+  {
+   "finish": "2",
+   "frame": 8,
+   "number": 16,
+   "name": "ゴールドドレッサ",
+   "time": null,
+   "margin": "1馬身",
+   "last3f": null,
+   "odds": 40.9,
+   "sex_age": "牝3",
+   "jockey": "石田 拓郎",
+   "weight": 53.0,
+   "trainer": "中川 公成",
+   "corners": "",
+   "popularity": 5
+  },
+  {
+   "finish": "3",
+   "frame": 2,
+   "number": 3,
+   "name": "ダンシングドール",
+   "time": null,
+   "margin": "アタマ",
+   "last3f": null,
+   "odds": 5.9,
+   "sex_age": "牝3",
+   "jockey": "森田 誠也",
+   "weight": 52.0,
+   "trainer": "牧田 和弥",
+   "corners": "",
+   "popularity": 2
+  },
+  {
+   "finish": "4",
+   "frame": 4,
+   "number": 7,
+   "name": "タガノアルブラック",
+   "time": null,
+   "margin": "1馬身",
+   "last3f": null,
+   "odds": 29.1,
+   "sex_age": "牝3",
+   "jockey": "柴田 裕一郎",
+   "weight": 53.0,
+   "trainer": "千田 輝彦",
+   "corners": "",
+   "popularity": 4
+  },
+  {
+   "finish": "5",
+   "frame": 6,
+   "number": 11,
+   "name": "スーパーガール",
+   "time": null,
+   "margin": "1馬身",
+   "last3f": null,
+   "odds": 8.7,
+   "sex_age": "牝3",
+   "jockey": "佐藤 翔馬",
+   "weight": 52.0,
+   "trainer": "伊藤 圭三",
+   "corners": "",
+   "popularity": 3
+  }
+ ],
+ "payouts": {
+  "単勝": [
+   {
+    "combo": "13",
+    "yen": 580,
+    "pop": null
+   }
+  ],
+  "複勝": [
+   {
+    "combo": "13",
+    "yen": 230,
+    "pop": null
+   },
+   {
+    "combo": "16",
+    "yen": 740,
+    "pop": null
+   },
+   {
+    "combo": "3",
+    "yen": 200,
+    "pop": null
+   }
+  ],
+  "枠連": [
+   {
+    "combo": "7-8",
+    "yen": 2960,
+    "pop": null
+   }
+  ],
+  "馬連": [
+   {
+    "combo": "13-16",
+    "yen": 6610,
+    "pop": null
+   }
+  ],
+  "ワイド": [
+   {
+    "combo": "3-13",
+    "yen": 580,
+    "pop": null
+   },
+   {
+    "combo": "3-16",
+    "yen": 2100,
+    "pop": null
+   },
+   {
+    "combo": "13-16",
+    "yen": 1830,
+    "pop": null
+   }
+  ],
+  "馬単": [
+   {
+    "combo": "13-16",
+    "yen": 10380,
+    "pop": null
+   }
+  ],
+  "3連複": [
+   {
+    "combo": "3-13-16",
+    "yen": 8990,
+    "pop": null
+   }
+  ],
+  "3連単": [
+   {
+    "combo": "13-16-3",
+    "yen": 49530,
+    "pop": null
+   }
+  ]
+ },
+ "race_name": "サラ系3歳上500万円以下",
+ "grade": null,
+ "venue": "中京",
+ "surface": "ダ",
+ "distance": 1400,
+ "weather": "雨",
+ "track": "稍重",
+ "source": "jra",
+ "fetched_from": "yahoo",
+ "date": "20261220",
+ "venue_code": "07",
+ "race_no": 2,
+ "url": "https://sports.yahoo.co.jp/keiba/race/result/2607040602",
+ "title": "中京2R 結果"
+}
