@@ -1,6 +1,6 @@
 {
  "date": "20261220",
- "updated": "2026-12-20 15:34",
+ "updated": "2026-12-20 15:40",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -3478,7 +3478,8 @@
    "number": 1,
    "name": "ルールザウェイヴ",
    "types": [
-    "layoff"
+    "layoff",
+    "aitop"
    ],
    "gap_days": 105,
    "last": {
@@ -3700,20 +3701,6 @@
    },
    "odds": 24.6,
    "popularity": 10
-  },
-  {
-   "race_id": "jra_20261220_阪神_12",
-   "results_key": "jra_09_12",
-   "venue": "阪神",
-   "race_no": 12,
-   "post_time": "16:25",
-   "number": 11,
-   "name": "レッドキングリー",
-   "types": [
-    "aitop"
-   ],
-   "odds": 5.9,
-   "popularity": 2
   },
   {
    "race_id": "jra_20261220_阪神_12",
