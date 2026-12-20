@@ -28,6 +28,24 @@ def trim(im: Image.Image, pad: float = 0.06) -> Image.Image:
     return sq
 
 
+def band_top(im: Image.Image, h: int = 580) -> int:
+    """見出し（横長の帯）の切り出し位置。版画風の絵は刷った部分が紙の上に浮いていて、馬は刷った部分の下のほうにいる。
+    そこで、刷った部分の下端に少し余白を足したところを帯の下端にする（全面に描いた絵は、これまでどおり真ん中）。"""
+    g = im.convert("L").resize((160, round(160 * im.height / im.width)))
+    hist, seen, paper = g.histogram(), 0, 255
+    for v, n in enumerate(hist):  # 明るいほうから1割のあたり＝紙の色
+        seen += n
+        if seen >= g.width * g.height * 0.9:
+            paper = v
+            break
+    px = g.load()
+    inked = [y for y in range(g.height) if sum(1 for x in range(g.width) if px[x, y] < paper - 40) > g.width * 0.04]
+    if not inked or inked[-1] >= g.height - 2:
+        return (im.height - h) // 2
+    bottom = (inked[-1] + 1) * im.height / g.height + 40
+    return int(min(max(bottom - h, 0), im.height - h))
+
+
 def main() -> None:
     lm = SRC / "logo-mark.png"
     if lm.exists():
@@ -61,7 +79,8 @@ def main() -> None:
         im.save(OUT / f"{f.stem}.jpg", "JPEG", quality=70, optimize=True, progressive=True)
         im.resize((360, 240), Image.LANCZOS).save(OUT / f"{f.stem}-s.jpg", "JPEG", quality=78, optimize=True, progressive=True)
         if f.stem.startswith("g-"):  # 重賞ページの見出し用（11:4）
-            b = im.resize((1600, 1067), Image.LANCZOS).crop((0, 243, 1600, 823))
+            big = im.resize((1600, 1067), Image.LANCZOS)
+            b = big.crop((0, (top := band_top(big)), 1600, top + 580))
             b.save(OUT / f"ban-{f.stem}.jpg", "JPEG", quality=80, optimize=True, progressive=True)
     for f in SRC.glob("sns-*.png"):  # SNS投稿画像の背景（1080x1350）。公開フォルダには出さない
         im = Image.open(f).convert("RGB")
