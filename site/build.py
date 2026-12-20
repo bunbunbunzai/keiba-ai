@@ -281,6 +281,21 @@ def race_no(p: dict) -> int:
     return int(p.get("race_no") or p["_race"].get("race_no") or 0)
 
 
+# 高知競馬の1日の最終レース「ファイナルレース」の特集（scraper/kochi_final_cols.py が作る。2026-12-20〜）。
+# 高知のファイナルレースのページと、高知の競馬場ページから案内する
+KOCHI_FINAL_COL = "kochi-final-race"
+KOCHI_FINAL_NOTICE = ("<p class='notice feature'><a href='/column/" + KOCHI_FINAL_COL + "/' data-ns='{ns}' data-ns-to='kochifinal'>"
+                      "<b>特集：高知競馬のファイナルレース</b></a>　1番人気の勝率・配当をほかのレースと比べた集計と、これまでの全結果</p>")
+
+
+def is_kochi_final(p: dict) -> bool:
+    return venue_of(p) == "高知" and "ファイナル" in str(p.get("race_name") or (p.get("_race") or {}).get("race_name") or "")
+
+
+def kochi_final_live() -> bool:
+    return (ROOT / "columns" / f"{KOCHI_FINAL_COL}.md").exists()
+
+
 def race_path(d: str, p: dict) -> str:
     v = venue_of(p)
     return f"{day_path(d)}{VENUE_SLUG.get(v, 'venue')}/{race_no(p):02d}r/"
@@ -1227,6 +1242,8 @@ def race_page(date: str, p: dict, prev_next: tuple) -> str:
     gcol = guide_of(extra.graded_slug(gname0, VENUE_SLUG.get(venue_of(p), "venue")), date[:4]) if g0 else ""
     guide_top = (f"<p class='notice feature'><a href='/column/{gcol}/' data-ns='race' data-ns-to='guide'><b>{esc(extra.clean_name(gname0))}{date[:4]}の特集まとめ</b></a>"
                  "　過去10年の傾向と関連の記事をまとめて見る</p>") if gcol else ""
+    if not guide_top and is_kochi_final(p) and kochi_final_live():
+        guide_top = KOCHI_FINAL_NOTICE.format(ns="race")
     body = f"""
 <p class="crumb"><a href="/">トップ</a> › <a href="{day_path(date)}">{fmt_date(date)}</a> › <a href="{venue_path(venue)}">{esc(VENUE_NAME.get(venue, venue))}</a> › {race_no(p)}R</p>
 <h1>{esc(race_label(p))} 予想</h1><p class="meta">{esc(meta)}{course_link(p)}</p>{win5_tag(date, p)}{guide_top}
@@ -2416,6 +2433,7 @@ def venue_pages(by_date: dict, led: list[dict], venue_of_race: dict) -> dict[str
                  f"<div><b>{t['hit']}</b><span>的中率</span></div><div><b>{t['top3']}</b><span>◎の3着内率</span></div></div>" if items else "")  # まだ1レースも予想していない場には出さない
                 + (aff_rakuten('venue') if slug not in JRA_VENUE_SLUGS else "")
                 + aff_travel(name)
+                + (KOCHI_FINAL_NOTICE.format(ns="venue") if slug == "kochi" and kochi_final_live() else "")
                 + (furusato_line('venue') if slug == 'ooi' and any('大井競馬場' in it['title'] for it in furusato_items('visit')) else "")
                 + sitekit.faq_html(faq, f"{name}競馬のよくある質問")
                 + venue_guide_html(slug)
@@ -2969,6 +2987,7 @@ def limits_page(t: dict, worst_venue: tuple[str, str] | None, jrows: list[dict])
 
 
 SITE_CHANGES = [
+    ("2026-12-20", "特集「高知競馬のファイナルレース」を公開した。高知競馬の1日の最終レースを、このサイトが記録した結果から集計し、1番人気の勝率と配当をほかのレースと比べ、全レースの結果とAI予想の成績（外れも含む）を載せた。開催のたびに自動で更新する。高知のファイナルレースのページと、高知の競馬場ページから案内している。"),
     ("2026-12-20", "読みやすさを直した。レースページの結果に1〜3着の馬名とこのサイトの印を出し、ページ下の前後のレースへのリンクがスマホで切れないようにした。"
                    "発走済みのレースの「AI vs あなた」は短くし、発走前のレースへの案内にした。成績の日別の表は日付を短くし、押すとその日の予想へ移るようにした。"),
     ("2026-12-13", "12月12日（土）の中央競馬36レースは、出馬表を取得できず予想を出せなかった。成績のページにそのことを書いた（この日の中央のレースは成績に入っていない）。"
