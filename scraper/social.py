@@ -16,6 +16,7 @@
   （Xの投稿238件でサイトへの流入が2回だったため、流入は期待せず費用を抑える。全成績・厳選・勝負レースはサイトで公開を続ける）
   x_scope: "g1" と書くと、X に出すのは G1（J・G1 と地方の Jpn1 を含む）の予想と結果だけになる（2026-11-23から。
   投稿388件でフォロワー0人だったため、いちばん見られる G1 だけに絞った）。この1行を消すと x_kinds どおり（重賞すべて＋大きな的中）に戻る
+  URLを入れない X の投稿には、締めの1行 X_FOOT（プロフィールのリンクへの案内と20歳の注意）を付ける（2026-12-20）
   x_url: X の本文にサイトのURLを入れる投稿の範囲。none=入れない、graded=重賞のみ、key=重賞・勝負レース・全成績、all=全部
   （X API の従量課金はURL付き投稿が約0.20ドル、URL無しが約0.015ドルと差が大きいため範囲を選べる）
   threads: Threads に出すか。threads_kinds: 出す投稿の種類（無ければ全部）。
@@ -354,11 +355,15 @@ def x_len(s: str) -> int:
     return sum(1 if (ord(c) <= 0x10FF or 0x2000 <= ord(c) <= 0x200D or 0x2010 <= ord(c) <= 0x201F or 0x2032 <= ord(c) <= 0x2037) else 2 for c in s2)
 
 
-def fit_x(lines: list[str], tags: list[str], url: str | None) -> str:
+# X の投稿の締めの1行（URLを入れない投稿に付ける。2026-12-20 運営者の判断「URLなしで1行足す」）
+X_FOOT = "外れも含む全成績はプロフィールのリンクから。馬券は20歳から。"
+
+
+def fit_x(lines: list[str], tags: list[str], url: str | None, foot: str | None = None) -> str:
     tail = (["", url] if url else [])
     body = list(lines)
     while True:
-        t = "\n".join(body + ([" ".join(tags)] if tags else []) + tail)
+        t = "\n".join(body + ([foot] if foot else []) + ([" ".join(tags)] if tags else []) + tail)
         if x_len(t) <= 280:
             return t
         if len(body) > 3:  # まず本文の補足（短評など）を削り、ハッシュタグは残す
@@ -464,7 +469,7 @@ def texts(date: str, c: dict, cfg: dict) -> dict:
     with_url = (mode == "all" or (mode == "graded" and kind.startswith("grade"))
                 or (mode == "key" and (kind.startswith("grade") or kind in ("picks", "gensen", "summary"))))
     x_url = url if with_url else None
-    x = fit_x(lines, tags, x_url)
+    x = fit_x(lines, tags, x_url, None if x_url else X_FOOT)
     ig_lbl = "この日の全レースの予想と成績" if kind in ("summary", "picks", "gensen") else "このレースの全頭評価と買い目"
     ig = ("\n".join(lines) + f"\n\n{ig_lbl} → {url.replace('https://', '')}\n外れも含めた全レースの予想と成績はプロフィールのリンクから。\n※予想は情報提供です。馬券は20歳から。\n\n"
           + " ".join(tags + ["#競馬", "#競馬全頭ログ"]))
