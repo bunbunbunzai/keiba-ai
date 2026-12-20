@@ -1,0 +1,176 @@
+{
+ "rows": [
+  {
+   "finish": "1",
+   "frame": 4,
+   "number": 4,
+   "name": "トータルクラリティ",
+   "time": "3:20.1",
+   "margin": "",
+   "last3f": null,
+   "odds": 1.8,
+   "sex_age": "せん4",
+   "jockey": "高田 潤",
+   "weight": 60.0,
+   "trainer": "池添 学",
+   "corners": "",
+   "popularity": 1
+  },
+  {
+   "finish": "2",
+   "frame": 2,
+   "number": 2,
+   "name": "ノーブルスカイ",
+   "time": null,
+   "margin": "1馬身",
+   "last3f": null,
+   "odds": 8.4,
+   "sex_age": "牡5",
+   "jockey": "小野寺 祐太",
+   "weight": 60.0,
+   "trainer": "高柳 大輔",
+   "corners": "",
+   "popularity": 3
+  },
+  {
+   "finish": "3",
+   "frame": 1,
+   "number": 1,
+   "name": "ディアスポラ",
+   "time": null,
+   "margin": "2馬身",
+   "last3f": null,
+   "odds": 12.6,
+   "sex_age": "牡5",
+   "jockey": "井上 敏樹",
+   "weight": 57.0,
+   "trainer": "田中 剛",
+   "corners": "",
+   "popularity": 4
+  },
+  {
+   "finish": "4",
+   "frame": 8,
+   "number": 12,
+   "name": "サラフィエル",
+   "time": null,
+   "margin": "2 1/2馬身",
+   "last3f": null,
+   "odds": 6.4,
+   "sex_age": "せん7",
+   "jockey": "大江原 圭",
+   "weight": 60.0,
+   "trainer": "鈴木 慎太郎",
+   "corners": "",
+   "popularity": 2
+  },
+  {
+   "finish": "5",
+   "frame": 7,
+   "number": 9,
+   "name": "ソリダリティ",
+   "time": null,
+   "margin": "1 1/2馬身",
+   "last3f": null,
+   "odds": 62.7,
+   "sex_age": "牡7",
+   "jockey": "小牧 加矢太",
+   "weight": 60.0,
+   "trainer": "西園 翔太",
+   "corners": "",
+   "popularity": 5
+  }
+ ],
+ "payouts": {
+  "単勝": [
+   {
+    "combo": "4",
+    "yen": 180,
+    "pop": null
+   }
+  ],
+  "複勝": [
+   {
+    "combo": "4",
+    "yen": 120,
+    "pop": null
+   },
+   {
+    "combo": "2",
+    "yen": 180,
+    "pop": null
+   },
+   {
+    "combo": "1",
+    "yen": 220,
+    "pop": null
+   }
+  ],
+  "枠連": [
+   {
+    "combo": "2-4",
+    "yen": 730,
+    "pop": null
+   }
+  ],
+  "馬連": [
+   {
+    "combo": "2-4",
+    "yen": 680,
+    "pop": null
+   }
+  ],
+  "ワイド": [
+   {
+    "combo": "1-2",
+    "yen": 800,
+    "pop": null
+   },
+   {
+    "combo": "1-4",
+    "yen": 500,
+    "pop": null
+   },
+   {
+    "combo": "2-4",
+    "yen": 280,
+    "pop": null
+   }
+  ],
+  "馬単": [
+   {
+    "combo": "4-2",
+    "yen": 870,
+    "pop": null
+   }
+  ],
+  "3連複": [
+   {
+    "combo": "1-2-4",
+    "yen": 1980,
+    "pop": null
+   }
+  ],
+  "3連単": [
+   {
+    "combo": "4-2-1",
+    "yen": 5500,
+    "pop": null
+   }
+  ]
+ },
+ "race_name": "サラ系障害3歳上未勝利",
+ "grade": null,
+ "venue": "中山",
+ "surface": "障",
+ "distance": 2880,
+ "weather": "雨",
+ "track": "稍重",
+ "source": "jra",
+ "fetched_from": "yahoo",
+ "date": "20261220",
+ "venue_code": "06",
+ "race_no": 4,
+ "url": "https://sports.yahoo.co.jp/keiba/race/result/2606050604",
+ "title": "中山4R 結果"
+}
