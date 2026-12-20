@@ -1,0 +1,98 @@
+name: access (アクセス週報：GA4・サーチコンソール・Bing)
+
+# 毎週月曜 13:30（日本時間）ごろに、先週（月〜日）のアクセスを GA4・サーチコンソール・Bing Webmaster の API から読み、
+# 4〜5行の週報を「アクセス週報」の Issue に書き足す（GitHub からメールで届く）。数字は data/access/weekly/<先週の月曜>.json・.md に残す。
+# 読むだけで、どのサービスの設定も変えない。ログインは要らない（鍵は GitHub Secrets の GA_SA_KEY・BING_API_KEY）。
+# 鍵がどれも未設定なら何もせずに終わる（失敗にしない）。全部のサービスが読めなかったときだけ失敗にして、alert.yml の Issue でも知らせる。
+#
+# 日付の決まった確認の回（12/14・12/22・1/12）は手で起動する：mode=check、name=1214 / 1222 / 0112。
+# 結果は data/access/checks/<name>.json・.md と、実行のまとめ（Summary）に出る。
+on:
+  schedule:
+    - cron: "27 4 * * 1"   # 月曜 13:27 JST（毎時0分・30分は混んで遅れやすいので少し前にずらす）
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "weekly（週報）/ check（日付の決まった確認の回）"
+        required: true
+        default: weekly
+        type: choice
+        options: [weekly, check]
+      name:
+        description: "check の回：1214 / 1222 / 0112"
+        required: false
+        default: ""
+      today:
+        description: "今日の日付 YYYYMMDD（空なら今日。確認用）"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: data-commit
+  cancel-in-progress: false
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests==2.32.3 google-auth==2.40.3
+      - name: 数字を読む
+        id: r
+        env:
+          GA_SA_KEY: ${{ secrets.GA_SA_KEY }}
+          BING_API_KEY: ${{ secrets.BING_API_KEY }}
+          GA4_PROPERTY: ${{ vars.GA4_PROPERTY }}
+          GSC_SITE: ${{ vars.GSC_SITE }}
+          BING_SITE: ${{ vars.BING_SITE }}
+          MODE: ${{ inputs.mode || 'weekly' }}
+          NAME: ${{ inputs.name }}
+          TODAY: ${{ inputs.today }}
+        run: |
+          if [ -z "$GA_SA_KEY" ] && [ -z "$BING_API_KEY" ]; then
+            echo "::notice::鍵（GA_SA_KEY・BING_API_KEY）が未設定なので、今回は何もしない"
+            echo "skip=1" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          args=("$MODE")
+          [ "$MODE" = check ] && args+=("$NAME")
+          [ -n "$TODAY" ] && args+=(--today "$TODAY")
+          set +e
+          python scripts/access_report.py "${args[@]}" > out.txt
+          rc=$?
+          set -e
+          cat out.txt
+          { echo "### アクセス：$MODE $NAME"; echo; cat out.txt; } >> "$GITHUB_STEP_SUMMARY"
+          echo "rc=$rc" >> "$GITHUB_OUTPUT"
+      - name: 数字を保存
+        if: steps.r.outputs.skip != '1'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/access
+          git diff --cached --quiet && { echo "変更なし"; exit 0; }
+          git commit -q -m "access: アクセスの数字（${{ inputs.mode || 'weekly' }} ${{ inputs.name }}）"
+          bash scripts/push_retry.sh -n 5 -s 7
+      - name: 週報を Issue に書き足す
+        if: steps.r.outputs.skip != '1' && (inputs.mode || 'weekly') == 'weekly'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          body="$(cat out.txt)"
+          n=$(gh issue list -R "$REPO" --state open --search "アクセス週報 in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$n" ]; then gh issue comment "$n" -R "$REPO" --body "$body"; else gh issue create -R "$REPO" --title "アクセス週報" --body "$body"; fi
+      - name: 全部読めなかったら失敗にする
+        if: steps.r.outputs.rc != '' && steps.r.outputs.rc != '0'
+        run: |
+          echo "::error::GA4・サーチコンソール・Bing のどれも読めなかった（鍵か権限を確かめる）"
+          exit 1
