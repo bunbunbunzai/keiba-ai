@@ -1,6 +1,6 @@
 {
  "date": "20261220",
- "updated": "2026-12-20 09:00",
+ "updated": "2026-12-20 09:10",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -654,6 +654,20 @@
    },
    "odds": 12.8,
    "popularity": 7
+  },
+  {
+   "race_id": "jra_20261220_中京_04",
+   "results_key": "jra_07_04",
+   "venue": "中京",
+   "race_no": 4,
+   "post_time": "11:10",
+   "number": 9,
+   "name": "ランゲ",
+   "types": [
+    "aitop"
+   ],
+   "odds": 7.0,
+   "popularity": 2
   },
   {
    "race_id": "jra_20261220_中京_04",
@@ -2272,7 +2286,8 @@
    "number": 1,
    "name": "シーズザスローン",
    "types": [
-    "layoff"
+    "layoff",
+    "aitop"
    ],
    "gap_days": 140,
    "last": {
@@ -2518,6 +2533,20 @@
    "popularity": 8
   },
   {
+   "race_id": "jra_20261220_阪神_10",
+   "results_key": "jra_09_10",
+   "venue": "阪神",
+   "race_no": 10,
+   "post_time": "15:00",
+   "number": 8,
+   "name": "トリポリタニア",
+   "types": [
+    "aitop"
+   ],
+   "odds": 6.5,
+   "popularity": 2
+  },
+  {
    "race_id": "202612200304190203",
    "results_key": "202612200304190203",
    "venue": "帯広ば",
@@ -2590,7 +2619,8 @@
    "name": "ドラゴンテイラー",
    "types": [
     "layoff",
-    "rebound"
+    "rebound",
+    "aitop"
    ],
    "gap_days": 147,
    "last": {
