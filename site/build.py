@@ -237,6 +237,26 @@ VENUE_SLUG = {
     "笠松": "kasamatsu", "名古屋": "nagoya", "園田": "sonoda", "姫路": "himeji", "高知": "kochi", "佐賀": "saga",
 }
 VENUE_NAME = {"帯広ば": "帯広（ばんえい）"}
+# 競馬場の所在地（都道府県・市区町村）。レースページの構造化データ（SportsEvent の location.address）に入れる。
+# Google のイベントの構造化データは address が必須で、無いと Search Console でエラー扱いになる（2026-12-20〜）
+VENUE_ADDR = {
+    "札幌": ("北海道", "札幌市中央区"), "函館": ("北海道", "函館市"), "福島": ("福島県", "福島市"), "新潟": ("新潟県", "新潟市北区"),
+    "東京": ("東京都", "府中市"), "中山": ("千葉県", "船橋市"), "中京": ("愛知県", "豊明市"), "京都": ("京都府", "京都市伏見区"),
+    "阪神": ("兵庫県", "宝塚市"), "小倉": ("福岡県", "北九州市小倉南区"),
+    "帯広ば": ("北海道", "帯広市"), "帯広": ("北海道", "帯広市"), "門別": ("北海道", "沙流郡日高町"), "盛岡": ("岩手県", "盛岡市"),
+    "水沢": ("岩手県", "奥州市"), "浦和": ("埼玉県", "さいたま市南区"), "船橋": ("千葉県", "船橋市"), "大井": ("東京都", "品川区"),
+    "川崎": ("神奈川県", "川崎市川崎区"), "金沢": ("石川県", "金沢市"), "笠松": ("岐阜県", "羽島郡笠松町"), "名古屋": ("愛知県", "弥富市"),
+    "園田": ("兵庫県", "尼崎市"), "姫路": ("兵庫県", "姫路市"), "高知": ("高知県", "高知市"), "佐賀": ("佐賀県", "鳥栖市"),
+}
+
+
+def venue_place(v: str) -> dict:
+    """構造化データの Place（競馬場の名前と所在地）。"""
+    place = {"@type": "Place", "name": f"{VENUE_NAME.get(v, v)}競馬場"}
+    if v in VENUE_ADDR:
+        region, city = VENUE_ADDR[v]
+        place["address"] = {"@type": "PostalAddress", "addressRegion": region, "addressLocality": city, "addressCountry": "JP"}
+    return place
 
 
 def esc(x) -> str:
@@ -496,6 +516,9 @@ def page(title: str, body: str, path: str, desc: str = "", noindex: bool | str =
     if ads is None:
         ads = noindex is not True
     d = desc or "AIが日本の競馬（JRA・地方）の全レースを毎日予想し、外れも含めた全予想の回収率を公開しています。"
+    if noindex is not True and path != "/" and "BreadcrumbList" not in head_extra:
+        head_extra = jsonld(auto_breadcrumb(title, path)) + head_extra
+    og_type = "article" if '"@type": "Article"' in head_extra else "website"
     robots = ('<meta name="robots" content="noindex">' if noindex is True
               else '<meta name="robots" content="max-image-preview:large">'
               + ('<meta name="googlebot" content="noindex">' if noindex == "google" else ""))
@@ -509,7 +532,7 @@ def page(title: str, body: str, path: str, desc: str = "", noindex: bool | str =
 <link rel="canonical" href="{BASE_URL}{path}">
 {robots}
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(d)}">
-<meta property="og:url" content="{BASE_URL}{path}"><meta property="og:type" content="website"><meta property="og:site_name" content="{SITE_NAME}">
+<meta property="og:url" content="{BASE_URL}{path}"><meta property="og:type" content="{og_type}"><meta property="og:site_name" content="{SITE_NAME}">
 <meta property="og:image" content="{BASE_URL}{og_image}"><meta property="og:image:width" content="{og_size(og_image)[0]}"><meta property="og:image:height" content="{og_size(og_image)[1]}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{BASE_URL}{og_image}">
 <meta name="theme-color" content="#146b45"><link rel="manifest" href="/manifest.webmanifest">
@@ -537,6 +560,29 @@ def page(title: str, body: str, path: str, desc: str = "", noindex: bool | str =
 </footer>
 <script src="/app.js?v={ASSET_V}"></script>
 </body></html>"""
+
+
+# パンくずの中間（一覧のページ）の名前。構造化データのパンくずを自動で作るときに使う
+CRUMB_HUBS = {
+    "/course/": "コース別のデータ", "/venue/": "競馬場ガイド", "/jockey/": "騎手別のデータ", "/horse/": "馬別のAI評価履歴",
+    "/column/": "コラム", "/glossary/": "用語集", "/graded/": "重賞のAI予想", "/days/": "過去の予想", "/monthly/": "月次レポート",
+    "/review/": "重賞回顧", "/keisan/": "馬券の計算ツール", "/meiba/": "名馬", "/win5/": "WIN5予想", "/vs/": "AI vs あなた",
+}
+
+
+def auto_breadcrumb(title: str, path: str) -> dict:
+    """構造化データのパンくず（BreadcrumbList）を、URL の形から作る（2026-12-20〜）。
+    個別に作っていないページ（コース・一覧・日付など約140ページ）にも、検索結果とAIにサイト内の位置が伝わるように。
+    トップ › （一覧のページ） › このページ。日付のページ（/2026/12/20/）の一覧は「過去の予想」。"""
+    name = re.sub(r"\s*[|｜]\s*" + re.escape(SITE_NAME) + r"\s*$", "", title).strip() or title
+    items = [(SITE_NAME, "/")]
+    seg = path.strip("/").split("/")[0] if path.strip("/") else ""
+    hub = "/days/" if seg.isdigit() else f"/{seg}/"
+    if hub != path and hub in CRUMB_HUBS:
+        items.append((CRUMB_HUBS[hub], hub))
+    items.append((name, path))
+    return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i, "name": n, "item": BASE_URL + u} for i, (n, u) in enumerate(items, 1)]}
 
 
 def footer_nav() -> str:
@@ -1232,7 +1278,7 @@ def race_page(date: str, p: dict, prev_next: tuple) -> str:
     ld = [
         {"@context": "https://schema.org", "@type": "SportsEvent", "name": race_label(p), "sport": "競馬",
          "startDate": start, "eventStatus": f"https://schema.org/{'EventCancelled' if off else 'EventScheduled'}",
-         "location": {"@type": "Place", "name": f"{VENUE_NAME.get(venue, venue)}競馬場"},
+         "location": venue_place(venue),
          "description": answer_sentence(date, p), "url": BASE_URL + path},
         {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": SITE_NAME, "item": BASE_URL + "/"},
@@ -3066,7 +3112,7 @@ def changelog_page() -> str:
             f"<p class='answer'>予想のルールとサイトの機能を変えたときの記録。予想のルールは毎週月曜に成績を見直し、変えたときはその理由もここに書いている。</p>"
             f"<section class='card'><h2>予想ルールの変更</h2><ul class='log'>{r_html or '<li>まだありません。</li>'}</ul></section>"
             f"<section class='card'><h2>サイトの変更</h2><ul class='log'>{s_html}</ul></section>")
-    return page(f"更新履歴 | {SITE_NAME}", body, "/changelog/", desc="競馬全頭ログの予想ルールとサイト機能の変更履歴。")
+    return page(f"更新履歴 | {SITE_NAME}", body, "/changelog/", desc="競馬全頭ログの予想ルール（買い目・自信度・見送りの基準）とサイト機能の変更履歴。いつから何を変えたかを日付つきで記録し、成績の数字がどのルールのものかを確かめられる。")
 
 
 OPERATOR = f"""<h1>運営者情報</h1>{banner("operator")}
@@ -3750,7 +3796,7 @@ def build() -> None:
     write("/contact/thanks/", page(f"送信しました | {SITE_NAME}", THANKS, "/contact/thanks/", noindex=True))
     write("/about/", page(f"予想の方法とよくある質問 | {SITE_NAME}", ABOUT, "/about/", head_extra=jsonld(FAQ_LD),
                           desc="競馬全頭ログの予想の作り方（評価の5軸・印・自信度・買い目）と、回収率の計算方法。"))
-    write("/operator/", page(f"運営者情報 | {SITE_NAME}", OPERATOR, "/operator/", desc=f"{SITE_NAME}の運営者・連絡先・SNS・運営の支援についての情報。"))
+    write("/operator/", page(f"運営者情報 | {SITE_NAME}", OPERATOR, "/operator/", desc=f"{SITE_NAME}の運営者情報。個人で運営しているAI競馬予想サイトで、運営者がサイトを始めた理由、AI（Claude）による予想の作り方、連絡先・SNS・運営の支援をまとめている。"))
     write("/privacy/", page(f"プライバシーポリシー | {SITE_NAME}", PRIVACY, "/privacy/", desc=f"{SITE_NAME}のプライバシーポリシー。アクセス解析・広告（Google AdSense）・アフィリエイト・お問い合わせ・全頭くんへの質問で扱う情報と、その使い方。Cookieの使い方と、アクセス解析やパーソナライズ広告を止める方法も載せている。"))
     today_iso = now.strftime("%Y-%m-%d")
     column.HORSE_NAMES = LINK_HORSES
@@ -3843,8 +3889,21 @@ def build() -> None:
         _cols = [c for c in column.columns() if not c["draft"]]
     except Exception:  # noqa: BLE001
         _cols = []
-    _feat = "".join(f"- [{head}]({BASE_URL}/column/#{sid})：{note}\n" for sid, head, note in column.FEATURE_SERIES
-                    if any(c.get("series") == sid or c.get("series") in column.FEATURE_GROUP.get(sid, ()) for c in _cols))
+    # 特集は、コラムの一覧と同じ順（これから行われるレース → 記録集 → 終わったレース）で、入口の記事（order 1）へ直接リンクする。
+    # 以前は /column/#シリーズ名 の一覧の見出しを指していて、AIの回答から来てもまた一覧で探す必要があった（2026-12-20〜）。
+    # まとめて出す特集（2027年のG1・G2/G3の特集まとめ）は、近いレースの特集まとめを5本ずつ
+    try:
+        _secs = column.index_sections(_cols, today_iso.replace("-", ""))
+    except Exception:  # noqa: BLE001
+        _secs = []
+    _feat = ""
+    for sid, head, note, feats in _secs:
+        if not feats:
+            continue
+        if sid in column.FEATURE_GROUP:
+            _feat += f"- {head}：{note}\n" + "".join(f"  - [{c['title']}]({BASE_URL}/column/{c['slug']}/)\n" for c in feats[:5])
+        else:
+            _feat += f"- [{head}]({BASE_URL}/column/{feats[0]['slug']}/)：{note}\n"
     _data = "".join(f"- [{c['title']}]({BASE_URL}/column/{c['slug']}/)\n" for c in _cols if c.get("series") in ("g1kiroku", "year2026", "g1nen", "umadata"))
     _more = (f"\n## 調べもの\n\n- [競馬用語集]({BASE_URL}/glossary/)：馬券・レース・展開の言葉の意味\n- [競馬場ガイド]({BASE_URL}/venue/)：中央・地方の競馬場ごとのAI予想の成績と当日の傾向\n"
              f"- [コース別のデータ]({BASE_URL}/course/)\n- [騎手別のデータ]({BASE_URL}/jockey/)\n- [AI予想の実力と限界]({BASE_URL}/limits/)：◎と1番人気の比較・見送りにしたレース・苦手なレースの種類\n"
@@ -3852,6 +3911,7 @@ def build() -> None:
              + (f"\n## 特集\n\n{_feat}" if _feat else "") + (f"\n## データ記事\n\n{_data}" if _data else ""))
     (OUT / "llms.txt").write_text(
         f"# {SITE_NAME}\n\n> AI（Claude）が日本の競馬（JRA・地方）の全レースを毎日予想し、外れも含めた全予想の回収率を公開するサイト。\n\n"
+        f"最終更新：{today_iso}（毎日自動で更新）。予想・成績の数字は、すべての買い目を1点100円ずつ買ったとして計算し、外れも含む。\n\n"
         f"- [今日の予想]({BASE_URL}/)\n- [今週末の競馬まとめ]({BASE_URL}/weekend/)：今週の重賞とAI予想の公開状況・G1特集・この1週間の重賞の結果（毎週更新）\n"
         f"- [重賞のAI予想一覧]({BASE_URL}/graded/)\n- [成績・回収率]({BASE_URL}/results/)：{roi_phrase(t, tn_)}（全期間{t['n']}レース）\n"
         f"- [買い方別の回収率]({BASE_URL}/strategy/)\n- [重賞回顧]({BASE_URL}/review/)\n- [馬別のAI評価履歴]({BASE_URL}/horse/)\n- [予想の方法]({BASE_URL}/about/)\n" + (f"- [初心者向けコラム]({BASE_URL}/column/)：馬券の種類・回収率・人気と勝率などを実データで解説\n" if HAS_COLUMN else "") + f"- [全予想の記録CSV]({REPO}/blob/main/results_ledger.csv)\n"

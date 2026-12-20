@@ -900,7 +900,9 @@ def build(write, page, jsonld, base_url: str, site_name: str, stats_from: str, t
         ld = {"@context": "https://schema.org", "@type": "Article", "headline": title, "description": desc,
               "datePublished": _iso(c.get("date")) or c.get("date"), "dateModified": mod_iso, "inLanguage": "ja",
               "author": {"@type": "Organization", "name": site_name, "url": base_url + "/operator/"},
-              "publisher": {"@type": "Organization", "name": site_name}, "mainEntityOfPage": base_url + path}
+              "publisher": {"@type": "Organization", "name": site_name, "url": base_url + "/",
+                            "logo": {"@type": "ImageObject", "url": base_url + "/assets/logo-mark.png"}},
+              "mainEntityOfPage": base_url + path}
         crumb = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": site_name, "item": base_url + "/"},
             {"@type": "ListItem", "position": 2, "name": "コラム", "item": base_url + "/column/"},
