@@ -57,6 +57,25 @@ CONTACT_MAIL = "keibalog.kouho@gmail.com"
 GA_ID = "G-MFLTSL1RVP"
 ADSENSE_PUB = "ca-pub-2715397557499691"
 ADSENSE_TAG = f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADSENSE_PUB}" crossorigin="anonymous"></script>'
+# i-mobile（アドネットワーク。2026-12-20〜）。管理画面のサイト「全頭競馬ログ」はプラットフォームが PC なので、
+# 規約上スマホには出せない（別のプラットフォームでタグを使うのは禁止）。広い画面でマウス操作の端末のときだけ読み込む。
+# 置き場所は本文の下の1か所（スポット「記事下_レクタングル」300x250）。AdSense と同じく、検索に載せないページには置かない。
+IMOBILE = {"pid": 85801, "mid": 598783, "asid": 1958513, "el": "im-c22f32ea1e0d47b0ac2d3821fe18d2da"}
+IMOBILE_JS = "https://imp-adedge.i-mobile.co.jp/script/v1/spot.js?20220104"
+IMOBILE_PC = "(min-width:1024px) and (hover:hover) and (pointer:fine)"
+
+
+def imobile_slot() -> str:
+    """本文の下の i-mobile の枠。PC 以外では枠ごと出さない（hidden のまま、スクリプトも読まない）。"""
+    m = IMOBILE
+    push = (f'{{pid:{m["pid"]},mid:{m["mid"]},asid:{m["asid"]},type:"banner",display:"inline",elementid:"{m["el"]}"}}')
+    return (f'<aside class="imad" hidden aria-label="広告"><span class="pr">PR</span><div id="{m["el"]}"></div></aside>'
+            f'<script>if(window.matchMedia&&matchMedia("{IMOBILE_PC}").matches){{'
+            f'document.currentScript.previousElementSibling.hidden=false;'
+            f'var s=document.createElement("script");s.async=true;s.src="{IMOBILE_JS}";document.head.appendChild(s);'
+            f'(window.adsbyimobile=window.adsbyimobile||[]).push({push})}}</script>')
+
+
 # GA4 の計測。数字に混ざっていたものを外す（2026-11-20。28日分のうち約3割が機械的なアクセス、閲覧数の約半分が運営側の確認だった）
 # - 自動操作のブラウザ（navigator.webdriver）、端末の種類を名乗らないもの、今は使われていない端末名を名乗るもの、
 #   10年以上前の版のブラウザ（Chrome・Firefox 80より前、Safari 12より前、旧Edge、IE）、800×600の画面は計測しない
@@ -105,6 +124,7 @@ AFF_NTA_JR = ('<a href="https://h.accesstrade.net/sp/cc?rk=0100ocb900p1zg" rel="
 
 # 押しやすさ：小さな文字リンク（パンくず・フッター・出典の一覧）に、指で押せる高さを持たせる
 EXTRA_CSS = """
+.imad{margin:24px auto 8px;text-align:center;min-height:250px}.imad .pr{display:block;margin:0 0 4px}
 .crumb a,.foot .sitemap-links a,.card ul.meta li a{display:inline-block;padding:5px 0;min-height:24px}
 .foot .sitemap-links a{padding:6px 2px}.card ul.meta li{margin:2px 0}
 .rtoc{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none}.rtoc a{display:inline-block;border:1px solid var(--line);background:var(--panel);color:var(--fg);padding:6px 10px;font-size:13px;border-radius:2px;text-decoration:none}
@@ -560,7 +580,7 @@ def page(title: str, body: str, path: str, desc: str = "", noindex: bool | str =
 <form class="srch" action="/search/" role="search"><input type="search" name="q" placeholder="馬名・レース名で検索" aria-label="サイト内検索" autocomplete="off"><div class="sres" hidden></div></form>
 <nav><a href="/">今日の予想</a><a href="/weekend/">今週末</a><a href="/graded/">重賞</a><a href="/results/">成績</a>{nav_slot()}{'<a href="/column/">コラム</a>' if HAS_COLUMN else ''}</nav>
 </div></header>
-<main class="wrap" id="main">{body}</main>
+<main class="wrap" id="main">{body}{imobile_slot() if ads else ""}</main>
 <a class="totop" href="#main" hidden aria-label="ページの先頭へ">↑</a>
 <footer class="wrap foot">
 <p>本サイトの予想は情報提供を目的としたもので、的中や利益を保証するものではありません。馬券の購入はご自身の判断と責任で行ってください。20歳未満の方は馬券を購入できません。</p>
@@ -3153,6 +3173,7 @@ PRIVACY = f"""<h1>プライバシーポリシー</h1>
 <li>Googleが広告Cookieを使用することにより、ユーザーがこのサイトや他のサイトにアクセスした際の情報に基づいて、Googleやそのパートナーが適切な広告をユーザーに表示できます。</li>
 <li>ユーザーは、Googleの<a href="https://adssettings.google.com/" target="_blank" rel="noopener">広告設定</a>でパーソナライズ広告を無効にできます。また、<a href="https://www.aboutads.info/" target="_blank" rel="noopener">www.aboutads.info</a>にアクセスすれば、第三者配信事業者のCookieによるパーソナライズ広告を無効にできます。</li></ul>
 <p>Googleによる広告でのCookieの使い方は、<a href="https://policies.google.com/technologies/ads?hl=ja" target="_blank" rel="noopener">広告（Googleのポリシーと規約）</a>をご覧ください。</p></section>
+<section class="card"><h2>広告について（i-mobile）</h2><p>本サイトは、株式会社アイモバイルの広告配信サービス「i-mobile」を利用しています（パソコンで見たときだけ、本文の下に表示）。i-mobile は、広告の配信と効果の測定のためにCookieなどを使用することがあります。取り扱いは<a href="https://www.i-mobile.co.jp/privacy.html" target="_blank" rel="noopener">株式会社アイモバイルのプライバシーポリシー</a>をご覧ください。</p></section>
 <section class="card"><h2>アフィリエイトについて</h2><p>本サイトは、A8.net・TGアフィリエイト（楽天競馬など）のアフィリエイトプログラムに参加しています。紹介したサービスへの登録や申し込みがあった場合、運営者が報酬を受け取ることがあります。各サービスは成果を確認するためにCookieなどを使用することがあります。</p></section>
 <section class="card"><h2>広告の表記</h2><p>本サイトに掲載する広告・アフィリエイトリンクには「PR」と明記します。予想の印・買い目・成績は、広告の有無や報酬によって変えていません。</p></section>
 <section class="card"><h2>全頭くんへの質問（AIの回答）について</h2><p>レースページの「全頭くんに質問」に入力した質問は、回答を作るために、Cloudflare社のサーバーを通じてAnthropic社のAI（Claude）に送られます。続きの質問に答えるため、レースと会話IDに結び付けて直近3往復の質問・回答をCloudflare社のサーバーに一時保存します。会話開始から30分で利用期限が切れ、期限を迎えた履歴は自動削除します。送られた質問のAnthropic社での取り扱いは、<a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener">同社のプライバシーポリシー</a>に従います。使いすぎを防ぐため、IPアドレスごとの質問回数を1日単位で記録し、期限が過ぎた記録は自動で消します。質問欄には、氏名・連絡先などの個人情報を入力しないでください。</p></section>
@@ -3162,12 +3183,13 @@ PRIVACY = f"""<h1>プライバシーポリシー</h1>
 <div class="scroll"><table class="facts"><tbody>
 <tr><th>Googleアナリティクス（Google LLC）</th><td>アクセス解析</td></tr>
 <tr><th>Google AdSense（Google LLC）</th><td>広告の配信</td></tr>
+<tr><th>i-mobile（株式会社アイモバイル）</th><td>広告の配信（パソコンで見たときだけ）</td></tr>
 <tr><th>A8.net・TGアフィリエイト</th><td>広告の表示と成果の確認（広告のあるページだけ）</td></tr>
 <tr><th>Cloudflare・Anthropic</th><td>全頭くんへの質問の回答（質問したときだけ）</td></tr>
 <tr><th>Cloudflare</th><td>「AI vs あなた」月間ランキング：ランキングと自分の成績の表示（ランキングのページやレースページを開いたとき）、名前の登録と◎の記録（参加して◎を選んだときだけ）</td></tr>
 <tr><th>FormSubmit</th><td>お問い合わせの転送（送信したときだけ）</td></tr>
 </tbody></table></div></section>
-<section class="card"><h2>改定</h2><p>本ポリシーは必要に応じて改定することがあります。制定日：2026年10月27日／改定日：2026年11月29日（「AI vs あなた」月間ランキングで送る情報と送るときを明記。使わなくなったGoogle Fontsを一覧から削除）。それまでの改定：2026年11月13日（広告・アフィリエイト・全頭くんへの質問・ブラウザへの保存・外部のサービスに送られる情報について追記）</p></section>"""
+<section class="card"><h2>改定</h2><p>本ポリシーは必要に応じて改定することがあります。制定日：2026年10月27日／改定日：2026年12月20日（広告配信サービス「i-mobile」の利用を追記）。それまでの改定：2026年11月29日（「AI vs あなた」月間ランキングで送る情報と送るときを明記。使わなくなったGoogle Fontsを一覧から削除）、2026年11月13日（広告・アフィリエイト・全頭くんへの質問・ブラウザへの保存・外部のサービスに送られる情報について追記）</p></section>"""
 
 CSS = """.ask .alog{margin-top:10px}.ask .qa{border-top:1px solid var(--line);padding:8px 0}.ask .qa .q{color:var(--mut);font-size:13px}.ask .qa .a{margin:4px 0 0;line-height:1.7;white-space:pre-wrap}.zkchips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.zkchip{background:var(--acc-soft);color:inherit;border:1px solid var(--acc);border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer}.zkchip:disabled{opacity:.4;cursor:not-allowed}.ask input{flex:1;min-width:0}.ask .pick{display:flex;gap:8px}.ask .err{color:var(--hit);font-size:13px}
 .kaiko{display:flex;gap:10px;align-items:flex-start;border-left:3px solid var(--acc);padding:8px 10px;background:var(--acc-soft);line-height:1.7}.kaiko p{margin:0}.kaiko b{display:block;font-size:12px;color:var(--mut)}
