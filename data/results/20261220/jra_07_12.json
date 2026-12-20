@@ -1,0 +1,176 @@
+{
+ "rows": [
+  {
+   "finish": "1",
+   "frame": 7,
+   "number": 14,
+   "name": "チュウワメロディー",
+   "time": "1:22.8",
+   "margin": "",
+   "last3f": null,
+   "odds": 10.2,
+   "sex_age": "牡3",
+   "jockey": "鮫島 克駿",
+   "weight": 55.0,
+   "trainer": "小崎 憲",
+   "corners": "",
+   "popularity": 1
+  },
+  {
+   "finish": "2",
+   "frame": 8,
+   "number": 16,
+   "name": "ワインクーラー",
+   "time": null,
+   "margin": "1/2馬身",
+   "last3f": null,
+   "odds": 14.9,
+   "sex_age": "牝4",
+   "jockey": "富田 暁",
+   "weight": 54.0,
+   "trainer": "石橋 守",
+   "corners": "",
+   "popularity": 3
+  },
+  {
+   "finish": "3",
+   "frame": 8,
+   "number": 18,
+   "name": "ストップザタイム",
+   "time": null,
+   "margin": "クビ",
+   "last3f": null,
+   "odds": 10.7,
+   "sex_age": "せん7",
+   "jockey": "国分 恭介",
+   "weight": 57.0,
+   "trainer": "緒方 努",
+   "corners": "",
+   "popularity": 2
+  },
+  {
+   "finish": "4",
+   "frame": 1,
+   "number": 2,
+   "name": "レイククレセント",
+   "time": null,
+   "margin": "ハナ",
+   "last3f": null,
+   "odds": 27.9,
+   "sex_age": "牝5",
+   "jockey": "塚本 征吾",
+   "weight": 54.0,
+   "trainer": "大竹 正博",
+   "corners": "",
+   "popularity": 4
+  },
+  {
+   "finish": "5",
+   "frame": 8,
+   "number": 17,
+   "name": "ストレイトアスク",
+   "time": null,
+   "margin": "1 1/4馬身",
+   "last3f": null,
+   "odds": 58.9,
+   "sex_age": "牝5",
+   "jockey": "西塚 洸二",
+   "weight": 53.0,
+   "trainer": "手塚 貴徳",
+   "corners": "",
+   "popularity": 5
+  }
+ ],
+ "payouts": {
+  "単勝": [
+   {
+    "combo": "14",
+    "yen": 1020,
+    "pop": null
+   }
+  ],
+  "複勝": [
+   {
+    "combo": "14",
+    "yen": 300,
+    "pop": null
+   },
+   {
+    "combo": "16",
+    "yen": 360,
+    "pop": null
+   },
+   {
+    "combo": "18",
+    "yen": 360,
+    "pop": null
+   }
+  ],
+  "枠連": [
+   {
+    "combo": "7-8",
+    "yen": 1240,
+    "pop": null
+   }
+  ],
+  "馬連": [
+   {
+    "combo": "14-16",
+    "yen": 5170,
+    "pop": null
+   }
+  ],
+  "ワイド": [
+   {
+    "combo": "14-16",
+    "yen": 1540,
+    "pop": null
+   },
+   {
+    "combo": "14-18",
+    "yen": 1640,
+    "pop": null
+   },
+   {
+    "combo": "16-18",
+    "yen": 1760,
+    "pop": null
+   }
+  ],
+  "馬単": [
+   {
+    "combo": "14-16",
+    "yen": 11250,
+    "pop": null
+   }
+  ],
+  "3連複": [
+   {
+    "combo": "14-16-18",
+    "yen": 12540,
+    "pop": null
+   }
+  ],
+  "3連単": [
+   {
+    "combo": "14-16-18",
+    "yen": 66720,
+    "pop": null
+   }
+  ]
+ },
+ "race_name": "尾張特別",
+ "grade": null,
+ "venue": "中京",
+ "surface": "芝",
+ "distance": 1400,
+ "weather": "雨",
+ "track": "重",
+ "source": "jra",
+ "fetched_from": "yahoo",
+ "date": "20261220",
+ "venue_code": "07",
+ "race_no": 12,
+ "url": "https://sports.yahoo.co.jp/keiba/race/result/2607040612",
+ "title": "中京12R 結果"
+}
