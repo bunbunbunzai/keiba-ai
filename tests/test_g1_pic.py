@@ -30,4 +30,15 @@ def test_mile_cs_nambu_is_not_mile_cs():
 
 
 def test_ordinary_race_uses_generic_picture():
-    assert build.race_pic("ステイヤーズステークス(G2)", "中山", "芝", 3600, "15:25", "20261205") == "g-stayer"
+    assert build.race_pic("万葉ステークス(OP)", "京都", "芝", 3000, "15:25", "20270105") == "g-stayer"
+
+
+def test_jusho_with_own_picture():
+    assert build.race_pic("ステイヤーズステークス(G2)", "中山", "芝", 3600, "15:25", "20261205") == "g-stayers"
+    assert build.race_pic("阪神カップ(G2)", "阪神", "芝", 1400, "15:35", "20261219") == "g-hanshin-cup"
+    assert build.race_pic("京都金杯(G3)", "京都", "芝", 1600, "15:45", "20270105") == "g-kimpai"
+
+
+def test_keisei_hai_autumn_handicap_is_not_keisei_hai():
+    assert build.race_pic("京成杯オータムハンデキャップ(G3)", "中山", "芝", 1600, "15:45", "20260913") != "g-keisei"
+    assert build.race_pic("京成杯(G3)", "中山", "芝", 2000, "15:45", "20270118") == "g-keisei"

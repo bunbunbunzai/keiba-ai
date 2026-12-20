@@ -415,10 +415,24 @@ G1_PICS = (
 )
 
 
+# G1以外の重賞で、専用の絵（Geminiで作った版画風）があるもの。絵が無い重賞は、コース・季節の汎用の絵になる。
+JUSHO_PICS = (
+    ("阪神カップ", "g-hanshin-cup"), ("ターコイズ", "g-turquoise"), ("中日新聞杯", "g-chunichi"),
+    ("カペラ", "g-capella"), ("ステイヤーズ", "g-stayers"), ("京阪杯", "g-keihan"),
+    ("京都2歳", "g-kyoto-2sai"), ("東京スポーツ杯2歳", "g-tospo-2sai"), ("東スポ2歳", "g-tospo-2sai"),
+    ("鳴尾記念", "g-naruo"), ("福島記念", "g-fukushima-kinen"), ("フェアリーS", "g-fairy"),
+    ("フェアリーステークス", "g-fairy"), ("シンザン記念", "g-shinzan"), ("日経新春杯", "g-nikkei-shinshun"),
+    ("京成杯", "g-keisei"), ("アメリカジョッキー", "g-ajcc"), ("AJCC", "g-ajcc"),
+)
+NOT_JUSHO = ("京成杯オータム", "京成杯AH")  # 名前が似ている別の重賞
+
+
 def g1_pic(name: str) -> str:
-    """G1の専用の挿絵の stem（無ければ空文字）。金杯は G3 だが年始の特集に専用の絵がある。"""
-    for word, slug in (*G1_PICS, ("金杯", "g-kimpai")):
-        if word in (name or "") and (ASSETS / f"{slug}.jpg").exists():
+    """G1・重賞の専用の挿絵の stem（無ければ空文字）。金杯は G3 だが年始の特集に専用の絵がある。"""
+    n = name or ""
+    pics = (*G1_PICS, ("金杯", "g-kimpai"), *(() if any(w in n for w in NOT_JUSHO) else JUSHO_PICS))
+    for word, slug in pics:
+        if word in n and (ASSETS / f"{slug}.jpg").exists():
             return slug
     return ""
 
