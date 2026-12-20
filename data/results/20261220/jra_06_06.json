@@ -13,7 +13,7 @@
    "jockey": "荻野 極",
    "weight": 56.0,
    "trainer": "大竹 正博",
-   "corners": "",
+   "corners": "2-2",
    "popularity": 1
   },
   {
@@ -21,7 +21,7 @@
    "frame": 2,
    "number": 3,
    "name": "ボンジュールショウ",
-   "time": null,
+   "time": "1:11.7",
    "margin": "3馬身",
    "last3f": null,
    "odds": 97.3,
@@ -29,15 +29,15 @@
    "jockey": "菅原 明良",
    "weight": 56.0,
    "trainer": "大和田 成",
-   "corners": "",
-   "popularity": 5
+   "corners": "1-1",
+   "popularity": 12
   },
   {
    "finish": "3",
    "frame": 3,
    "number": 4,
    "name": "シリウスザナイト",
-   "time": null,
+   "time": "1:12.0",
    "margin": "2馬身",
    "last3f": null,
    "odds": 7.3,
@@ -45,7 +45,7 @@
    "jockey": "菊沢 一樹",
    "weight": 56.0,
    "trainer": "菊沢 隆徳",
-   "corners": "",
+   "corners": "4-4",
    "popularity": 2
   },
   {
@@ -53,7 +53,7 @@
    "frame": 5,
    "number": 8,
    "name": "ラブフォーリア",
-   "time": null,
+   "time": "1:12.1",
    "margin": "アタマ",
    "last3f": null,
    "odds": 15.3,
@@ -61,7 +61,7 @@
    "jockey": "松岡 正海",
    "weight": 55.0,
    "trainer": "柄崎 将寿",
-   "corners": "",
+   "corners": "4-4",
    "popularity": 4
   },
   {
@@ -69,7 +69,7 @@
    "frame": 8,
    "number": 15,
    "name": "セニトアスール",
-   "time": null,
+   "time": "1:12.3",
    "margin": "1 1/4馬身",
    "last3f": null,
    "odds": 8.0,
@@ -77,8 +77,168 @@
    "jockey": "武藤 雅",
    "weight": 56.0,
    "trainer": "武藤 善則",
-   "corners": "",
+   "corners": "4-4",
    "popularity": 3
+  },
+  {
+   "finish": "6",
+   "frame": 4,
+   "number": 7,
+   "name": "ジャクヤク",
+   "time": "1:12.3",
+   "margin": "クビ",
+   "last3f": null,
+   "odds": 70.7,
+   "sex_age": "牝2",
+   "jockey": "嶋田 純次",
+   "weight": 55.0,
+   "trainer": "伊坂 重信",
+   "corners": "8-8",
+   "popularity": 10
+  },
+  {
+   "finish": "7",
+   "frame": 7,
+   "number": 13,
+   "name": "キタノマイスター",
+   "time": "1:12.4",
+   "margin": "クビ",
+   "last3f": null,
+   "odds": 44.7,
+   "sex_age": "牝2",
+   "jockey": "原田 和真",
+   "weight": 55.0,
+   "trainer": "萱野 浩二",
+   "corners": "8-8",
+   "popularity": 9
+  },
+  {
+   "finish": "8",
+   "frame": 6,
+   "number": 11,
+   "name": "エトワールレーヌ",
+   "time": "1:12.6",
+   "margin": "1 1/2馬身",
+   "last3f": null,
+   "odds": 29.1,
+   "sex_age": "牝2",
+   "jockey": "杉原 誠人",
+   "weight": 55.0,
+   "trainer": "大和田 成",
+   "corners": "2-2",
+   "popularity": 7
+  },
+  {
+   "finish": "9",
+   "frame": 1,
+   "number": 1,
+   "name": "クランユニティ",
+   "time": "1:12.7",
+   "margin": "クビ",
+   "last3f": null,
+   "odds": 39.4,
+   "sex_age": "牝2",
+   "jockey": "A.プーシャン",
+   "weight": 55.0,
+   "trainer": "蛯名 利弘",
+   "corners": "4-4",
+   "popularity": 8
+  },
+  {
+   "finish": "10",
+   "frame": 8,
+   "number": 14,
+   "name": "キタノウィザード",
+   "time": "1:12.9",
+   "margin": "1 1/4馬身",
+   "last3f": null,
+   "odds": 202.5,
+   "sex_age": "牝2",
+   "jockey": "木幡 育也",
+   "weight": 55.0,
+   "trainer": "本間 忍",
+   "corners": "10-10",
+   "popularity": 15
+  },
+  {
+   "finish": "11",
+   "frame": 5,
+   "number": 9,
+   "name": "シュッセガシラ",
+   "time": "1:13.4",
+   "margin": "3馬身",
+   "last3f": null,
+   "odds": 97.0,
+   "sex_age": "牝2",
+   "jockey": "丹内 祐次",
+   "weight": 55.0,
+   "trainer": "尾関 知人",
+   "corners": "11-11",
+   "popularity": 11
+  },
+  {
+   "finish": "12",
+   "frame": 2,
+   "number": 2,
+   "name": "ココエクラ",
+   "time": "1:14.7",
+   "margin": "8馬身",
+   "last3f": null,
+   "odds": 19.8,
+   "sex_age": "牝2",
+   "jockey": "横山 和生",
+   "weight": 55.0,
+   "trainer": "前川 恭子",
+   "corners": "12-13",
+   "popularity": 5
+  },
+  {
+   "finish": "13",
+   "frame": 7,
+   "number": 12,
+   "name": "チイサナコイノウタ",
+   "time": "1:14.8",
+   "margin": "クビ",
+   "last3f": null,
+   "odds": 117.4,
+   "sex_age": "牝2",
+   "jockey": "内田 博幸",
+   "weight": 55.0,
+   "trainer": "奥平 雅士",
+   "corners": "12-12",
+   "popularity": 14
+  },
+  {
+   "finish": "14",
+   "frame": 6,
+   "number": 10,
+   "name": "トレジャーチェスト",
+   "time": "1:17.8",
+   "margin": "大差",
+   "last3f": null,
+   "odds": 99.7,
+   "sex_age": "牝2",
+   "jockey": "吉田 豊",
+   "weight": 55.0,
+   "trainer": "田中 剛",
+   "corners": "14-14",
+   "popularity": 13
+  },
+  {
+   "finish": "15",
+   "frame": 4,
+   "number": 6,
+   "name": "スペースコースト",
+   "time": "1:23.3",
+   "margin": "大差",
+   "last3f": null,
+   "odds": 23.9,
+   "sex_age": "牝2",
+   "jockey": "T.マーカンド",
+   "weight": 55.0,
+   "trainer": "杉山 佳明",
+   "corners": "15-15",
+   "popularity": 6
   }
  ],
  "payouts": {
@@ -86,76 +246,76 @@
    {
     "combo": "5",
     "yen": 140,
-    "pop": null
+    "pop": 1
    }
   ],
   "複勝": [
    {
     "combo": "5",
     "yen": 110,
-    "pop": null
+    "pop": 1
    },
    {
     "combo": "3",
     "yen": 930,
-    "pop": null
+    "pop": 11
    },
    {
     "combo": "4",
     "yen": 170,
-    "pop": null
+    "pop": 2
    }
   ],
   "枠連": [
    {
     "combo": "2-3",
     "yen": 810,
-    "pop": null
+    "pop": 4
    }
   ],
   "馬連": [
    {
     "combo": "3-5",
     "yen": 6250,
-    "pop": null
+    "pop": 14
    }
   ],
   "ワイド": [
    {
-    "combo": "3-4",
-    "yen": 4030,
-    "pop": null
+    "combo": "4-5",
+    "yen": 210,
+    "pop": 1
    },
    {
     "combo": "3-5",
     "yen": 1910,
-    "pop": null
+    "pop": 20
    },
    {
-    "combo": "4-5",
-    "yen": 210,
-    "pop": null
+    "combo": "3-4",
+    "yen": 4030,
+    "pop": 41
    }
   ],
   "馬単": [
    {
     "combo": "5-3",
     "yen": 6740,
-    "pop": null
+    "pop": 16
    }
   ],
   "3連複": [
    {
     "combo": "3-4-5",
     "yen": 6530,
-    "pop": null
+    "pop": 23
    }
   ],
   "3連単": [
    {
     "combo": "5-3-4",
     "yen": 31830,
-    "pop": null
+    "pop": 94
    }
   ]
  },
