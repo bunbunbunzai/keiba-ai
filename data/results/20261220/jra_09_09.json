@@ -1,0 +1,176 @@
+{
+ "rows": [
+  {
+   "finish": "1",
+   "frame": 7,
+   "number": 9,
+   "name": "モズカトレア",
+   "time": "1:23.0",
+   "margin": "",
+   "last3f": null,
+   "odds": 36.4,
+   "sex_age": "牝4",
+   "jockey": "藤懸 貴志",
+   "weight": 51.0,
+   "trainer": "井上 智史",
+   "corners": "",
+   "popularity": 4
+  },
+  {
+   "finish": "2",
+   "frame": 4,
+   "number": 4,
+   "name": "ポートデラメール",
+   "time": null,
+   "margin": "1 1/2馬身",
+   "last3f": null,
+   "odds": 2.9,
+   "sex_age": "牝4",
+   "jockey": "C.ルメール",
+   "weight": 54.0,
+   "trainer": "斉藤 崇史",
+   "corners": "",
+   "popularity": 2
+  },
+  {
+   "finish": "3",
+   "frame": 5,
+   "number": 5,
+   "name": "ニューオーリンズ",
+   "time": null,
+   "margin": "アタマ",
+   "last3f": null,
+   "odds": 2.2,
+   "sex_age": "牡4",
+   "jockey": "松山 弘平",
+   "weight": 58.0,
+   "trainer": "杉山 晴紀",
+   "corners": "",
+   "popularity": 1
+  },
+  {
+   "finish": "4",
+   "frame": 6,
+   "number": 7,
+   "name": "シゲルソロソロ",
+   "time": null,
+   "margin": "1馬身",
+   "last3f": null,
+   "odds": 75.5,
+   "sex_age": "牝6",
+   "jockey": "幸 英明",
+   "weight": 53.0,
+   "trainer": "谷 潔",
+   "corners": "",
+   "popularity": 5
+  },
+  {
+   "finish": "5",
+   "frame": 7,
+   "number": 10,
+   "name": "タマモティーカップ",
+   "time": null,
+   "margin": "3馬身",
+   "last3f": null,
+   "odds": 8.4,
+   "sex_age": "牝4",
+   "jockey": "吉村 誠之助",
+   "weight": 55.0,
+   "trainer": "高橋 亮",
+   "corners": "",
+   "popularity": 3
+  }
+ ],
+ "payouts": {
+  "単勝": [
+   {
+    "combo": "9",
+    "yen": 3640,
+    "pop": 6
+   }
+  ],
+  "複勝": [
+   {
+    "combo": "9",
+    "yen": 450,
+    "pop": 6
+   },
+   {
+    "combo": "4",
+    "yen": 130,
+    "pop": 2
+   },
+   {
+    "combo": "5",
+    "yen": 120,
+    "pop": 1
+   }
+  ],
+  "枠連": [
+   {
+    "combo": "4-7",
+    "yen": 1190,
+    "pop": 5
+   }
+  ],
+  "馬連": [
+   {
+    "combo": "4-9",
+    "yen": 3000,
+    "pop": 9
+   }
+  ],
+  "ワイド": [
+   {
+    "combo": "4-5",
+    "yen": 180,
+    "pop": 1
+   },
+   {
+    "combo": "4-9",
+    "yen": 860,
+    "pop": 9
+   },
+   {
+    "combo": "5-9",
+    "yen": 930,
+    "pop": 10
+   }
+  ],
+  "馬単": [
+   {
+    "combo": "9-4",
+    "yen": 8590,
+    "pop": 24
+   }
+  ],
+  "3連複": [
+   {
+    "combo": "4-5-9",
+    "yen": 1590,
+    "pop": 5
+   }
+  ],
+  "3連単": [
+   {
+    "combo": "9-4-5",
+    "yen": 25350,
+    "pop": 74
+   }
+  ]
+ },
+ "race_name": "御影ステークス",
+ "grade": null,
+ "venue": "阪神",
+ "surface": "ダ",
+ "distance": 1400,
+ "weather": "雨",
+ "track": "稍重",
+ "source": "jra",
+ "fetched_from": "yahoo",
+ "date": "20261220",
+ "venue_code": "09",
+ "race_no": 9,
+ "url": "https://sports.yahoo.co.jp/keiba/race/result/2609050609",
+ "title": "阪神9R 結果"
+}
