@@ -7,7 +7,6 @@ draft: false
 order: 2
 series: g1nen
 hero: g-turf-winter
-google: off
 ---
 ## 2024年のG1の結果
 

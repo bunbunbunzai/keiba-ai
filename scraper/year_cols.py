@@ -24,7 +24,7 @@ JST = timezone(timedelta(hours=9))
 WD = "月火水木金土日"
 FIRST_DATE = "2026-11-20"  # この特集を始めた日（記事の date）
 PAST = (2025, 2024, 2023)  # 終わった年のG1の一覧を作る年（2026-12-08〜。python year_cols.py --year <年> --closed で1回だけ作る）
-GOOGLE_OFF = True  # 新しく足した一覧（重賞の全結果・終わった年のG1）を Google に載せないか。載せるときは False にして作り直す（切り替えはここだけ。
+GOOGLE_OFF = False  # 2026-12-20 運営者の判断で Google にも載せる。新しく足した一覧（重賞の全結果・終わった年のG1）を Google に載せないか。載せるときは False にして作り直す（切り替えはここだけ。
                    # 作り直し：今年の分は毎日の回で、終わった年の分は python year_cols.py --year <年> --closed を PAST の年ごとに）
 
 
@@ -503,7 +503,7 @@ def waku(year: int, rs: list[dict], past: dict[int, list[dict]]) -> tuple:
 # ---------- 書き出し ----------
 def write(year: int, slug: str, fm: dict, body: str, today: str, first_date: str = FIRST_DATE) -> bool:
     p = COLS / f"year{year}-{slug}.md"
-    old_body, date, updated = "", first_date, ""
+    old_body, date, updated, old_google = "", first_date, "", ""
     if p.exists():
         t = p.read_text(encoding="utf-8")
         m = re.match(r"^---\n(.*?)\n---\n(.*)$", t, re.S)
@@ -513,10 +513,13 @@ def write(year: int, slug: str, fm: dict, body: str, today: str, first_date: str
             u = re.search(r"^updated:\s*(\S+)", m.group(1), re.M)
             date = d.group(1) if d else date
             updated = u.group(1) if u else ""
+            g = re.search(r"^google:\s*(\S+)", m.group(1), re.M)
+            old_google = g.group(1) if g else ""
             # 題名・説明の日付（◯月◯日更新）だけが変わったときも本文は同じなので、本文で比べる
-    if old_body.strip() == body.strip() and p.exists():
+    same_body = old_body.strip() == body.strip()
+    if same_body and p.exists() and old_google == str(fm.get("google", "")):
         return False
-    if p.exists():
+    if p.exists() and not same_body:  # Google に載せる設定だけが変わったときは、更新日を動かさない
         updated = today
     meta = dict(fm)
     meta.update(date=date, draft="false")
