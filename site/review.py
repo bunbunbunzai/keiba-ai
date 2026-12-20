@@ -98,7 +98,7 @@ def build_pages(B, by_date: dict, today: str) -> dict[str, str]:
                            "<p class='crumb'><a href='/'>トップ</a> › 重賞回顧</p><h1>重賞回顧（週ごと）</h1>" + B.banner("review") +
                            "<p class='answer'>毎週の重賞について、AI予想の印・自信度と、確定した結果・回収率を振り返る。日曜の夜に自動で更新。</p>"
                            f"<ul class='days'>{''.join(index_rows)}</ul>", "/review/",
-                           desc="毎週の重賞のAI予想と結果・回収率の振り返り。", noindex=not index_rows))
+                           desc="重賞回顧。毎週の重賞（中央のG1・G2・G3と地方の重賞）について、AI予想の印・自信度と確定した着順、買い目の回収率を週ごとに振り返る。日曜の夜に自動で更新。", noindex=not index_rows))
     if index_rows:
         lastmod["/review/"] = f"{today[:4]}-{today[4:6]}-{today[6:8]}"
     return lastmod

@@ -549,7 +549,7 @@ def build_pages(B, by_date: dict, today: str) -> dict[str, str]:
                            "<p class='crumb'><a href='/'>トップ</a> › コース別</p><h1>コース別のAI予想成績と傾向</h1>" + B.banner("course") +
                            "<p class='answer'>競馬場・芝ダート・距離ごとに、過去のレース結果から人気・枠・脚質・配当の傾向をまとめ、AIの解説と、このサイトのAI予想の成績を載せている。</p>"
                            "<ul class='days'>" + "".join(f"<li><a href='{c[3]}'><span>{esc(c[0])} {esc(c[1])}{c[2]}m</span><span>{'過去' + str(c[4]) + 'レース' if c[4] else ''}{'・AI予想の回収率' + c[5] if c[5] else ''}</span></a></li>" for c in clist) + "</ul>",
-                           "/course/", desc="競馬場・芝ダート・距離ごとのAI予想の回収率と傾向。", noindex=not clist))
+                           "/course/", desc="競馬場・芝ダート・距離ごとのコース別データ。過去のレース結果から見た人気・枠・脚質・配当の傾向と、このサイトのAI予想の回収率をコースごとにまとめている。", noindex=not clist))
     if clist:
         lastmod["/course/"] = iso(today)
 
@@ -582,7 +582,7 @@ def build_pages(B, by_date: dict, today: str) -> dict[str, str]:
                            "<p class='answer'>AIが◎（本命）にした馬の騎手ごとに、勝率・3着内率をまとめている（5回以上の騎手のみ）。</p>"
                            "<div class='scroll'><table><thead><tr><th>騎手</th><th>主な騎乗場</th><th>◎騎乗</th><th>勝率</th><th>3着内率</th></tr></thead><tbody>"
                            + "".join(f"<tr><td>{esc(j[0])}</td><td>{esc(j[1])}</td><td>{j[2]}</td><td>{j[3]}</td><td>{j[4]}</td></tr>" for j in jlist)
-                           + "</tbody></table></div>", "/jockey/", desc="AI予想の◎に乗った騎手ごとの勝率・複勝率。", noindex=not jlist))
+                           + "</tbody></table></div>", "/jockey/", desc="騎手別のデータ。AI予想で◎（本命）になった馬に乗った騎手ごとの勝率・3着内率と主な騎乗場を、中央・地方の全レースの予想記録から集計している（5回以上の騎手）。", noindex=not jlist))
     if jlist:
         lastmod["/jockey/"] = iso(today)
     return lastmod
