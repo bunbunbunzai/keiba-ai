@@ -1,0 +1,66 @@
+name: x_schedule (決めた時刻にXへ投稿：有馬記念の連投など)
+
+# social/schedule/<名前>.json の予定表から、時刻を過ぎた投稿を1回に1件ずつ X に出す（scraper/x_schedule.py）。
+# 2026-12-20：有馬記念の週（12/20〜12/27）に1日5件ほど出すために追加。予定表が全部済んだら、この起動は何もしない。
+# GitHub の定時起動は数分〜数十分遅れることがある。3時間を過ぎた投稿は出さずに飛ばす。
+on:
+  schedule:
+    - cron: "5,35 * * * *"
+  workflow_dispatch:
+    inputs:
+      name:
+        description: "予定表の名前（social/schedule/<名前>.json）"
+        required: false
+        default: "arima2026"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: x_schedule
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: 予定がまだ残っているか（全部済んでいれば以降を飛ばす）
+        id: c
+        env:
+          N: ${{ inputs.name || 'arima2026' }}
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+          from pathlib import Path
+          d = Path("social/schedule"); n = os.environ["N"]
+          plan = json.loads((d / f"{n}.json").read_text(encoding="utf-8"))["posts"]
+          sp = d / f"{n}.status.json"
+          st = json.loads(sp.read_text(encoding="utf-8")) if sp.exists() else {}
+          print("left=%d" % sum(1 for p in plan if p["id"] not in st))
+          PY
+      - uses: actions/setup-python@v5
+        if: steps.c.outputs.left != '0'
+        with:
+          python-version: "3.12"
+      - if: steps.c.outputs.left != '0'
+        run: pip install requests==2.32.3 requests-oauthlib==2.0.0
+      - name: 投稿
+        if: steps.c.outputs.left != '0'
+        env:
+          X_API_KEY: ${{ secrets.X_API_KEY }}
+          X_API_SECRET: ${{ secrets.X_API_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}
+        run: python scraper/x_schedule.py --name "${{ inputs.name || 'arima2026' }}"
+      - name: 保存
+        if: ${{ always() && steps.c.outputs.left != '0' }}
+        run: |
+          git config user.name "keiba-ai-bot"
+          git config user.email "keiba-ai-bot@users.noreply.github.com"
+          git add social/schedule
+          if git diff --cached --quiet; then echo "変更なし"; exit 0; fi
+          git commit -m "x_schedule $(TZ=Asia/Tokyo date +%m%d-%H%M)"
+          bash scripts/push_retry.sh -X theirs
