@@ -1,0 +1,176 @@
+{
+ "rows": [
+  {
+   "finish": "1",
+   "frame": 2,
+   "number": 4,
+   "name": "マリアネーラ",
+   "time": "1:21.0",
+   "margin": "",
+   "last3f": null,
+   "odds": 5.1,
+   "sex_age": "牝2",
+   "jockey": "河原田 菜々",
+   "weight": 52.0,
+   "trainer": "長谷川 浩大",
+   "corners": "",
+   "popularity": 2
+  },
+  {
+   "finish": "2",
+   "frame": 4,
+   "number": 7,
+   "name": "エコログレイス",
+   "time": null,
+   "margin": "2 1/2馬身",
+   "last3f": null,
+   "odds": 10.5,
+   "sex_age": "牝2",
+   "jockey": "松本 大輝",
+   "weight": 55.0,
+   "trainer": "森 秀行",
+   "corners": "",
+   "popularity": 4
+  },
+  {
+   "finish": "3",
+   "frame": 7,
+   "number": 14,
+   "name": "マヴリスキア",
+   "time": null,
+   "margin": "3/4馬身",
+   "last3f": null,
+   "odds": 22.5,
+   "sex_age": "牝2",
+   "jockey": "鮫島 克駿",
+   "weight": 55.0,
+   "trainer": "上原 佑紀",
+   "corners": "",
+   "popularity": 5
+  },
+  {
+   "finish": "4",
+   "frame": 4,
+   "number": 8,
+   "name": "ノルトハウゼン",
+   "time": null,
+   "margin": "3/4馬身",
+   "last3f": null,
+   "odds": 3.9,
+   "sex_age": "牡2",
+   "jockey": "角田 大和",
+   "weight": 56.0,
+   "trainer": "菊沢 隆徳",
+   "corners": "",
+   "popularity": 1
+  },
+  {
+   "finish": "5",
+   "frame": 2,
+   "number": 3,
+   "name": "ジョルティーニ",
+   "time": null,
+   "margin": "クビ",
+   "last3f": null,
+   "odds": 9.1,
+   "sex_age": "牝2",
+   "jockey": "小沢 大仁",
+   "weight": 55.0,
+   "trainer": "田中 克典",
+   "corners": "",
+   "popularity": 3
+  }
+ ],
+ "payouts": {
+  "単勝": [
+   {
+    "combo": "4",
+    "yen": 510,
+    "pop": null
+   }
+  ],
+  "複勝": [
+   {
+    "combo": "4",
+    "yen": 230,
+    "pop": null
+   },
+   {
+    "combo": "7",
+    "yen": 290,
+    "pop": null
+   },
+   {
+    "combo": "14",
+    "yen": 520,
+    "pop": null
+   }
+  ],
+  "枠連": [
+   {
+    "combo": "2-4",
+    "yen": 560,
+    "pop": null
+   }
+  ],
+  "馬連": [
+   {
+    "combo": "4-7",
+    "yen": 3410,
+    "pop": null
+   }
+  ],
+  "ワイド": [
+   {
+    "combo": "4-7",
+    "yen": 1250,
+    "pop": null
+   },
+   {
+    "combo": "4-14",
+    "yen": 1900,
+    "pop": null
+   },
+   {
+    "combo": "7-14",
+    "yen": 3210,
+    "pop": null
+   }
+  ],
+  "馬単": [
+   {
+    "combo": "4-7",
+    "yen": 5930,
+    "pop": null
+   }
+  ],
+  "3連複": [
+   {
+    "combo": "4-7-14",
+    "yen": 19050,
+    "pop": null
+   }
+  ],
+  "3連単": [
+   {
+    "combo": "4-7-14",
+    "yen": 75790,
+    "pop": null
+   }
+  ]
+ },
+ "race_name": "サラ系2歳未勝利",
+ "grade": null,
+ "venue": "中京",
+ "surface": "芝",
+ "distance": 1400,
+ "weather": "雨",
+ "track": "良",
+ "source": "jra",
+ "fetched_from": "yahoo",
+ "date": "20261220",
+ "venue_code": "07",
+ "race_no": 4,
+ "url": "https://sports.yahoo.co.jp/keiba/race/result/2607040604",
+ "title": "中京4R 結果"
+}
