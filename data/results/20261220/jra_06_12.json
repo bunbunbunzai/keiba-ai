@@ -1,0 +1,176 @@
+{
+ "rows": [
+  {
+   "finish": "1",
+   "frame": 7,
+   "number": 14,
+   "name": "ダノンプレサージュ",
+   "time": "1:37.4",
+   "margin": "",
+   "last3f": null,
+   "odds": 6.5,
+   "sex_age": "牝3",
+   "jockey": "大野 拓弥",
+   "weight": 55.0,
+   "trainer": "大竹 正博",
+   "corners": "",
+   "popularity": 3
+  },
+  {
+   "finish": "2",
+   "frame": 5,
+   "number": 9,
+   "name": "レッドレナート",
+   "time": null,
+   "margin": "2馬身",
+   "last3f": null,
+   "odds": 6.7,
+   "sex_age": "牡5",
+   "jockey": "横山 和生",
+   "weight": 58.0,
+   "trainer": "手塚 貴徳",
+   "corners": "",
+   "popularity": 4
+  },
+  {
+   "finish": "3",
+   "frame": 1,
+   "number": 1,
+   "name": "ルールザウェイヴ",
+   "time": null,
+   "margin": "2 1/2馬身",
+   "last3f": null,
+   "odds": 4.8,
+   "sex_age": "牝3",
+   "jockey": "T.マーカンド",
+   "weight": 55.0,
+   "trainer": "宮田 敬介",
+   "corners": "",
+   "popularity": 2
+  },
+  {
+   "finish": "4",
+   "frame": 2,
+   "number": 3,
+   "name": "イヌボウノウタゴエ",
+   "time": null,
+   "margin": "3/4馬身",
+   "last3f": null,
+   "odds": 7.3,
+   "sex_age": "牝3",
+   "jockey": "三浦 皇成",
+   "weight": 55.0,
+   "trainer": "西田 雄一郎",
+   "corners": "",
+   "popularity": 5
+  },
+  {
+   "finish": "5",
+   "frame": 6,
+   "number": 12,
+   "name": "ジーネキング",
+   "time": null,
+   "margin": "1/2馬身",
+   "last3f": null,
+   "odds": 3.3,
+   "sex_age": "牡3",
+   "jockey": "菅原 明良",
+   "weight": 57.0,
+   "trainer": "斎藤 誠",
+   "corners": "",
+   "popularity": 1
+  }
+ ],
+ "payouts": {
+  "単勝": [
+   {
+    "combo": "14",
+    "yen": 650,
+    "pop": null
+   }
+  ],
+  "複勝": [
+   {
+    "combo": "14",
+    "yen": 240,
+    "pop": null
+   },
+   {
+    "combo": "9",
+    "yen": 210,
+    "pop": null
+   },
+   {
+    "combo": "1",
+    "yen": 200,
+    "pop": null
+   }
+  ],
+  "枠連": [
+   {
+    "combo": "5-7",
+    "yen": 1870,
+    "pop": null
+   }
+  ],
+  "馬連": [
+   {
+    "combo": "9-14",
+    "yen": 2600,
+    "pop": null
+   }
+  ],
+  "ワイド": [
+   {
+    "combo": "1-9",
+    "yen": 700,
+    "pop": null
+   },
+   {
+    "combo": "1-14",
+    "yen": 800,
+    "pop": null
+   },
+   {
+    "combo": "9-14",
+    "yen": 860,
+    "pop": null
+   }
+  ],
+  "馬単": [
+   {
+    "combo": "14-9",
+    "yen": 5340,
+    "pop": null
+   }
+  ],
+  "3連複": [
+   {
+    "combo": "1-9-14",
+    "yen": 4950,
+    "pop": null
+   }
+  ],
+  "3連単": [
+   {
+    "combo": "14-9-1",
+    "yen": 29570,
+    "pop": null
+   }
+  ]
+ },
+ "race_name": "サラ系3歳上1000万円以下",
+ "grade": null,
+ "venue": "中山",
+ "surface": "芝",
+ "distance": 1600,
+ "weather": "雨",
+ "track": "不良",
+ "source": "jra",
+ "fetched_from": "yahoo",
+ "date": "20261220",
+ "venue_code": "06",
+ "race_no": 12,
+ "url": "https://sports.yahoo.co.jp/keiba/race/result/2606050612",
+ "title": "中山12R 結果"
+}
