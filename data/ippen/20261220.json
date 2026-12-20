@@ -1,6 +1,6 @@
 {
  "date": "20261220",
- "updated": "2026-12-20 13:28",
+ "updated": "2026-12-20 13:37",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -2619,8 +2619,29 @@
     "field": 10,
     "popularity": 8
    },
-   "odds": null,
-   "popularity": null
+   "odds": 3.7,
+   "popularity": 1
+  },
+  {
+   "race_id": "202612200304190203",
+   "results_key": "202612200304190203",
+   "venue": "帯広ば",
+   "race_no": 3,
+   "post_time": "15:05",
+   "number": 3,
+   "name": "ヨーコ",
+   "types": [
+    "letdown"
+   ],
+   "gap_days": 16,
+   "last": {
+    "date": "2026-12-04",
+    "finish": 6,
+    "field": 10,
+    "popularity": 1
+   },
+   "odds": 15.3,
+   "popularity": 5
   },
   {
    "race_id": "202612200304190203",
@@ -2640,8 +2661,8 @@
     "field": 10,
     "popularity": 9
    },
-   "odds": null,
-   "popularity": null
+   "odds": 4.0,
+   "popularity": 3
   },
   {
    "race_id": "202612200304190203",
@@ -2661,8 +2682,22 @@
     "field": 10,
     "popularity": 7
    },
-   "odds": null,
-   "popularity": null
+   "odds": 23.7,
+   "popularity": 8
+  },
+  {
+   "race_id": "202612200304190203",
+   "results_key": "202612200304190203",
+   "venue": "帯広ば",
+   "race_no": 3,
+   "post_time": "15:05",
+   "number": 7,
+   "name": "カラシレンコン",
+   "types": [
+    "aitop"
+   ],
+   "odds": 16.3,
+   "popularity": 6
   },
   {
    "race_id": "jra_20261220_中京_11",
