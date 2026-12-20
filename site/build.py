@@ -715,6 +715,22 @@ def top_txt(sc: dict) -> str:
     return "-".join("・".join(v) + (f"（{pos}着同着）" if len(v) > 1 else "") for pos, v in sorted(groups.items()))
 
 
+def top_list(p: dict, sc: dict) -> str:
+    """結果の欄の1〜3着：着順・馬番・馬名・このサイトの印（読者が馬番だけで照らし合わせなくて済むように）。"""
+    pl = sc.get("placings") or [(i + 1, n) for i, n in enumerate(sc.get("top3", [])) if n is not None]
+    if not pl:
+        return ""
+    marks: dict = {}
+    for m, v in (p.get("marks") or {}).items():
+        for n in (v if isinstance(v, list) else [v]):
+            if n is not None:
+                marks.setdefault(n, m)
+    items = "".join(
+        f"<li><b>{esc(pos)}着</b> {esc(n)} {esc(horse_name(p, n))}" + (f"<span class='tm'>{esc(marks[n])}</span>" if n in marks else "") + "</li>"
+        for pos, n in sorted(pl, key=lambda x: (x[0], str(x[1]))))
+    return f"<ol class='top3'>{items}</ol>"
+
+
 def result_text(p: dict, date: str = "") -> str:
     sc = p.get("_score")
     if cancelled(p):
@@ -1098,16 +1114,16 @@ def race_page(date: str, p: dict, prev_next: tuple) -> str:
                     "<p>馬券はすべて返還。このサイトの成績には数えていない。</p></section>")
     elif sc and "stake" in sc and not sc.get("voided") and not sc.get("stake"):
         # 見送り・買い目0点：購入していないので的中・不的中は出さない（◎の着順だけ示す）
-        res_html = (f"<section class='card'><h2>結果</h2><p>1〜3着：{esc(top_txt(sc))}"
-                    f"／◎は{esc(sc.get('honmei_finish') or '-')}着</p>"
+        res_html = (f"<section class='card'><h2>結果</h2>{top_list(p, sc)}<p>{'' if top_list(p, sc) else f'1〜3着：{esc(top_txt(sc))}／'}"
+                    f"◎は{esc(sc.get('honmei_finish') or '-')}着</p>"
                     f"<p class='big'>{'見送り' if p.get('confidence') == '見送り' else '買い目なし（印のみ）'}　このレースは購入していない</p>"
                     + payout_html(p, []) + "</section>")
     elif sc and "stake" in sc and not sc.get("voided"):
         hit = is_hit(sc)
         tg = hit and sc["return"] < sc["stake"]
         even = hit and sc["return"] == sc["stake"]
-        res_html = (f"<section class='card'><h2>結果</h2><p>1〜3着：{esc(top_txt(sc))}"
-                    f"／◎は{esc(sc.get('honmei_finish') or '-')}着</p>"
+        res_html = (f"<section class='card'><h2>結果</h2>{top_list(p, sc)}<p>{'' if top_list(p, sc) else f'1〜3着：{esc(top_txt(sc))}／'}"
+                    f"◎は{esc(sc.get('honmei_finish') or '-')}着</p>"
                     f"<p class='big {'tg' if tg else 'hit' if hit else 'miss'}'>{'的中（トリガミ：払戻が購入額を下回る）' if tg else '的中（元返し：払戻が購入額と同じ）' if even else '的中' if hit else '不的中（取消・除外の返還あり）' if sc['return'] else '不的中'}　購入{sc['stake']:,}円・払戻{sc['return']:,}円・"
                     f"このレースの回収率{roi_txt(sc['stake'], sc['return'])}（収支{sc['return'] - sc['stake']:+,}円）</p>"
                     + "".join(f"<p>{esc(x)}</p>" for x in sc.get("hits", []))
@@ -1362,7 +1378,7 @@ def payout_html(p: dict, hits) -> str:
         + (f"<th scope='row' rowspan='{x['span']}'>{esc(x['type'])}</th>" if x["span"] else "")
         + f"<td>{esc(x['combo'])}{'<small>このサイトの的中</small>' if x['won'] else ''}</td><td class='num'>{x['yen']:,}円</td></tr>"
         for x in rows)
-    return ("<h3>払戻金</h3><div class='scroll'><table class='pay'><thead><tr><th>券種</th><th>組み合わせ</th><th>払戻（100円あたり）</th></tr></thead>"
+    return ("<h3>払戻金</h3><div class='scroll payw'><table class='pay'><thead><tr><th>券種</th><th>組み合わせ</th><th>払戻（100円あたり）</th></tr></thead>"
             f"<tbody>{trs}</tbody></table></div>")
 
 
@@ -2140,7 +2156,7 @@ def _period_html(rows: list[dict], venue_of_race: dict, full: bool) -> str:
 
     table = stats_table
 
-    daily = {fmt_date(d): totals(by_day[d]) for d in sorted(by_day, reverse=True)}
+    daily = {f"<a class='nw' href='{day_path(d)}'>{esc(short_date(d))}</a>": totals(by_day[d]) for d in sorted(by_day, reverse=True)}  # 日付からその日の予想へ
     by_month = defaultdict(list)
     for r in rows:
         by_month[r["date"][:6]].append(r)
@@ -2164,7 +2180,7 @@ def _period_html(rows: list[dict], venue_of_race: dict, full: bool) -> str:
             f"<section class='card'><h2>場別</h2><div class='scroll'>{table({venue_link(k): totals(v) for k, v in sorted(ven.items(), key=lambda kv: -len(kv[1]))}, '場', raw=True)}</div></section>"
             + (f"<section class='card'><h2>月別</h2><p>{month_sentence}</p><div class='scroll'>{table(monthly_, '月')}</div></section>" if full else "")
             + (f"<section class='card'><h2>券種別</h2>{column.stats(STATS_FROM)[1]['table_bets']}</section>" if full else "")
-            + f"<section class='card'><h2>日別</h2><div class='scroll'>{table(daily, '日付')}</div></section>")
+            + f"<section class='card'><h2>日別</h2><div class='scroll'>{table(daily, '日付', raw=True)}</div><p class='meta'>日付を押すと、その日の全レースの予想と結果を見られる。</p></section>")
 
 
 def baseline_section(by_date: dict) -> str:
@@ -2953,6 +2969,8 @@ def limits_page(t: dict, worst_venue: tuple[str, str] | None, jrows: list[dict])
 
 
 SITE_CHANGES = [
+    ("2026-12-20", "読みやすさを直した。レースページの結果に1〜3着の馬名とこのサイトの印を出し、ページ下の前後のレースへのリンクがスマホで切れないようにした。"
+                   "発走済みのレースの「AI vs あなた」は短くし、発走前のレースへの案内にした。成績の日別の表は日付を短くし、押すとその日の予想へ移るようにした。"),
     ("2026-12-13", "12月12日（土）の中央競馬36レースは、出馬表を取得できず予想を出せなかった。成績のページにそのことを書いた（この日の中央のレースは成績に入っていない）。"
                    "重賞の結果の一覧は、JRAの成績ページを読めない間は別の取得元の確定結果から作り、出典にそのレース名を書く。"),
     ("2026-12-11", "買い目を12月12日からワイド◎-〇の1点にしたのに合わせて、サイトの説明を直した。買い方別のページの「比べる基準」に、"
@@ -3151,7 +3169,7 @@ table{border-collapse:collapse;width:100%;font-size:14px;background:var(--panel)
 .chart{width:100%;height:auto}.chart .ln{fill:none;stroke:var(--acc);stroke-width:2.5}.chart .base{stroke:var(--mut);stroke-dasharray:4 4}.chart .pt{fill:var(--acc)}.chart .lbl{fill:var(--mut);font-size:12px}.chart .end{text-anchor:end;fill:var(--fg)}.chart .mid{text-anchor:middle}
 .days{list-style:none;padding:0;margin:0;background:var(--panel);border-top:2px solid var(--rule);border-bottom:1px solid var(--line)}.days li+li{border-top:1px solid var(--line)}
 .days a{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;padding:9px 10px;color:var(--fg)}.days a:hover{text-decoration:none;background:var(--acc-soft)}.days a span:last-child{color:var(--mut);white-space:nowrap}
-.pn{display:flex;justify-content:space-between;gap:12px;margin:24px 0;font-size:14px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:24px 0;font-size:14px}.pn a{flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pn a:last-child:not(:first-child){text-align:right}ol.top3{list-style:none;margin:6px 0 4px;padding:0}ol.top3 li{padding:4px 0;border-bottom:1px solid var(--line);font-size:16px}ol.top3 li:last-child{border-bottom:0}ol.top3 b{display:inline-block;min-width:2.6em}ol.top3 .tm{margin-left:8px;color:var(--acc);font-weight:700}.scroll.payw{max-width:520px}.scroll a.nw{white-space:nowrap}
 .foot{color:var(--mut);font-size:12px;padding:20px 16px 44px;border-top:3px solid var(--rule);max-width:960px}.foot .sns a,.foot .sitemap-links a{color:var(--fg)}
 .sp{display:grid;grid-template-columns:270px 1fr;gap:16px}.sp img{width:100%;height:auto}.sp pre{white-space:pre-wrap;font:inherit;font-size:13px;background:var(--panel);padding:8px;border:1px solid var(--line)}
 @media (max-width:720px){.sp{grid-template-columns:1fr}}
@@ -3375,7 +3393,7 @@ document.querySelectorAll('.vs').forEach(function(v){
  function nowk(){return new Date(Date.now()+9*3600e3).toISOString().replace(/[-:T]/g,'').slice(0,12);}
  function show(){
   started=v.dataset.post<=nowk();
-  if(!pick){if(started){v.querySelector('.pick').style.display='none';r.textContent='発走済みのため選べません。';}return;}
+  if(!pick){if(started){v.querySelector('.pick').style.display='none';var ex=v.querySelector('h2+.meta');if(ex)ex.style.display='none';v.classList.add('done');r.innerHTML='このレースは発走済み。<a href="/#all">発走前のレース</a>で、AIの◎と勝負できる。';}return;}
   if(!started){v.querySelector('.pick').style.display='';sel.value=pick;btn.textContent='この馬に変更する';r.textContent='あなたの◎：'+pick+'番（発走前なら選び直せます）';return;}
   v.querySelector('.pick').style.display='none';
   var match=matchText(pick,result);
