@@ -1,0 +1,176 @@
+{
+ "rows": [
+  {
+   "finish": "1",
+   "frame": 6,
+   "number": 12,
+   "name": "デザートキャンドル",
+   "time": "1:25.1",
+   "margin": "",
+   "last3f": null,
+   "odds": 4.6,
+   "sex_age": "牝2",
+   "jockey": "鮫島 克駿",
+   "weight": 55.0,
+   "trainer": "長谷川 浩大",
+   "corners": "",
+   "popularity": 2
+  },
+  {
+   "finish": "2",
+   "frame": 3,
+   "number": 5,
+   "name": "ペアスターロード",
+   "time": null,
+   "margin": "アタマ",
+   "last3f": null,
+   "odds": 2.4,
+   "sex_age": "牡2",
+   "jockey": "高杉 吏麒",
+   "weight": 56.0,
+   "trainer": "前川 恭子",
+   "corners": "",
+   "popularity": 1
+  },
+  {
+   "finish": "3",
+   "frame": 6,
+   "number": 11,
+   "name": "イチネンハナグミ",
+   "time": null,
+   "margin": "1馬身",
+   "last3f": null,
+   "odds": 14.6,
+   "sex_age": "牡2",
+   "jockey": "川又 賢治",
+   "weight": 56.0,
+   "trainer": "藤野 健太",
+   "corners": "",
+   "popularity": 4
+  },
+  {
+   "finish": "4",
+   "frame": 2,
+   "number": 4,
+   "name": "マルモリマイベスト",
+   "time": null,
+   "margin": "3 1/2馬身",
+   "last3f": null,
+   "odds": 22.2,
+   "sex_age": "牡2",
+   "jockey": "泉谷 楓真",
+   "weight": 56.0,
+   "trainer": "緒方 努",
+   "corners": "",
+   "popularity": 5
+  },
+  {
+   "finish": "5",
+   "frame": 7,
+   "number": 14,
+   "name": "ゴールデンレシオ",
+   "time": null,
+   "margin": "クビ",
+   "last3f": null,
+   "odds": 7.9,
+   "sex_age": "牡2",
+   "jockey": "柴田 裕一郎",
+   "weight": 56.0,
+   "trainer": "小椋 研介",
+   "corners": "",
+   "popularity": 3
+  }
+ ],
+ "payouts": {
+  "単勝": [
+   {
+    "combo": "12",
+    "yen": 460,
+    "pop": null
+   }
+  ],
+  "複勝": [
+   {
+    "combo": "12",
+    "yen": 180,
+    "pop": null
+   },
+   {
+    "combo": "5",
+    "yen": 120,
+    "pop": null
+   },
+   {
+    "combo": "11",
+    "yen": 310,
+    "pop": null
+   }
+  ],
+  "枠連": [
+   {
+    "combo": "3-6",
+    "yen": 490,
+    "pop": null
+   }
+  ],
+  "馬連": [
+   {
+    "combo": "5-12",
+    "yen": 770,
+    "pop": null
+   }
+  ],
+  "ワイド": [
+   {
+    "combo": "5-11",
+    "yen": 730,
+    "pop": null
+   },
+   {
+    "combo": "5-12",
+    "yen": 320,
+    "pop": null
+   },
+   {
+    "combo": "11-12",
+    "yen": 1320,
+    "pop": null
+   }
+  ],
+  "馬単": [
+   {
+    "combo": "12-5",
+    "yen": 1360,
+    "pop": null
+   }
+  ],
+  "3連複": [
+   {
+    "combo": "5-11-12",
+    "yen": 4120,
+    "pop": null
+   }
+  ],
+  "3連単": [
+   {
+    "combo": "12-5-11",
+    "yen": 17300,
+    "pop": null
+   }
+  ]
+ },
+ "race_name": "寒椿賞",
+ "grade": null,
+ "venue": "中京",
+ "surface": "ダ",
+ "distance": 1400,
+ "weather": "雨",
+ "track": "稍重",
+ "source": "jra",
+ "fetched_from": "yahoo",
+ "date": "20261220",
+ "venue_code": "07",
+ "race_no": 9,
+ "url": "https://sports.yahoo.co.jp/keiba/race/result/2607040609",
+ "title": "中京9R 結果"
+}
