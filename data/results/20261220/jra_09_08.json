@@ -1,0 +1,176 @@
+{
+ "rows": [
+  {
+   "finish": "1",
+   "frame": 5,
+   "number": 6,
+   "name": "エアアルチーナ",
+   "time": "1:52.4",
+   "margin": "",
+   "last3f": null,
+   "odds": 1.8,
+   "sex_age": "牝3",
+   "jockey": "松山 弘平",
+   "weight": 55.0,
+   "trainer": "池添 学",
+   "corners": "",
+   "popularity": 1
+  },
+  {
+   "finish": "2",
+   "frame": 8,
+   "number": 12,
+   "name": "ジーニアスバローズ",
+   "time": null,
+   "margin": "3/4馬身",
+   "last3f": null,
+   "odds": 21.8,
+   "sex_age": "せん6",
+   "jockey": "松若 風馬",
+   "weight": 58.0,
+   "trainer": "辻野 泰之",
+   "corners": "",
+   "popularity": 4
+  },
+  {
+   "finish": "3",
+   "frame": 2,
+   "number": 2,
+   "name": "ミランド",
+   "time": null,
+   "margin": "4馬身",
+   "last3f": null,
+   "odds": 10.4,
+   "sex_age": "牡3",
+   "jockey": "古川 吉洋",
+   "weight": 57.0,
+   "trainer": "小林 真也",
+   "corners": "",
+   "popularity": 3
+  },
+  {
+   "finish": "4",
+   "frame": 7,
+   "number": 11,
+   "name": "ロードアマルフィ",
+   "time": null,
+   "margin": "1 1/4馬身",
+   "last3f": null,
+   "odds": 2.8,
+   "sex_age": "牡3",
+   "jockey": "M.デムーロ",
+   "weight": 57.0,
+   "trainer": "中村 直也",
+   "corners": "",
+   "popularity": 2
+  },
+  {
+   "finish": "5",
+   "frame": 3,
+   "number": 3,
+   "name": "クリノフィガロ",
+   "time": null,
+   "margin": "アタマ",
+   "last3f": null,
+   "odds": 75.7,
+   "sex_age": "牡5",
+   "jockey": "幸 英明",
+   "weight": 58.0,
+   "trainer": "荒川 義之",
+   "corners": "",
+   "popularity": 5
+  }
+ ],
+ "payouts": {
+  "単勝": [
+   {
+    "combo": "6",
+    "yen": 180,
+    "pop": 1
+   }
+  ],
+  "複勝": [
+   {
+    "combo": "6",
+    "yen": 110,
+    "pop": 1
+   },
+   {
+    "combo": "12",
+    "yen": 290,
+    "pop": 4
+   },
+   {
+    "combo": "2",
+    "yen": 200,
+    "pop": 3
+   }
+  ],
+  "枠連": [
+   {
+    "combo": "5-8",
+    "yen": 720,
+    "pop": 2
+   }
+  ],
+  "馬連": [
+   {
+    "combo": "6-12",
+    "yen": 1280,
+    "pop": 4
+   }
+  ],
+  "ワイド": [
+   {
+    "combo": "2-6",
+    "yen": 340,
+    "pop": 2
+   },
+   {
+    "combo": "6-12",
+    "yen": 500,
+    "pop": 6
+   },
+   {
+    "combo": "2-12",
+    "yen": 1330,
+    "pop": 12
+   }
+  ],
+  "馬単": [
+   {
+    "combo": "6-12",
+    "yen": 1550,
+    "pop": 4
+   }
+  ],
+  "3連複": [
+   {
+    "combo": "2-6-12",
+    "yen": 2730,
+    "pop": 7
+   }
+  ],
+  "3連単": [
+   {
+    "combo": "6-12-2",
+    "yen": 7700,
+    "pop": 23
+   }
+  ]
+ },
+ "race_name": "サラ系3歳上1000万円以下",
+ "grade": null,
+ "venue": "阪神",
+ "surface": "ダ",
+ "distance": 1800,
+ "weather": "雨",
+ "track": "稍重",
+ "source": "jra",
+ "fetched_from": "yahoo",
+ "date": "20261220",
+ "venue_code": "09",
+ "race_no": 8,
+ "url": "https://sports.yahoo.co.jp/keiba/race/result/2609050608",
+ "title": "阪神8R 結果"
+}
