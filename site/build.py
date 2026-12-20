@@ -431,7 +431,7 @@ def venue_pic(v: str, surface: str = "", distance=0, date: str = "") -> str:
     return VENUE_PIC.get(v, "dirt")
 
 
-def banner(slug: str, alt: str = "") -> str:
+def banner(slug: str, alt: str = "", slim: bool = False) -> str:
     """ページ見出し用の挿絵（site/assets/ban-<slug>.jpg があるときだけ）。見出し直下で最初に見える画像なので先に読む。"""
     f = ASSETS / f"ban-{slug}.jpg"
     if not f.exists():
@@ -439,7 +439,7 @@ def banner(slug: str, alt: str = "") -> str:
     vs = webp_variants(f, OUT / "assets", widths=(400, 800, 1600))  # 400px は小さい画面・画素比1の端末向け（点検 T30）
     src = (f"<source type='image/webp' srcset='{', '.join(f'/assets/{n} {w}w' for w, n in vs)}' sizes='(max-width: 960px) 100vw, 928px'>"
            if vs else "")
-    return (f"<div class='banner'><picture>{src}<img src='/assets/ban-{slug}.jpg' alt='{esc(alt)}' width='1600' height='580' "
+    return (f"<div class='banner{' slim' if slim else ''}'><picture>{src}<img src='/assets/ban-{slug}.jpg' alt='{esc(alt)}' width='1600' height='580' "
             f"loading='eager' fetchpriority='high' decoding='async'></picture></div>")
 
 
@@ -506,7 +506,7 @@ def page(title: str, body: str, path: str, desc: str = "", noindex: bool | str =
 <header class="top"><div class="wrap">
 <div class="bar"><a class="logo" href="/">{'<img src="/assets/logo-mark-96.png" alt="" width="44" height="44">' if LOGO else ''}<span><b>{SITE_NAME}</b><small>{SITE_SUB}</small></span></a>{HEADER_ROI}</div>
 <form class="srch" action="/search/" role="search"><input type="search" name="q" placeholder="馬名・レース名で検索" aria-label="サイト内検索" autocomplete="off"><div class="sres" hidden></div></form>
-<nav><a href="/">今日の予想</a><a href="/weekend/">今週末</a><a href="/graded/">重賞</a><a href="/results/">成績</a>{'<a href="/vs/">AI vs あなた</a>' if VS_FOOT else ''}{'<a href="/column/">コラム</a>' if HAS_COLUMN else ''}</nav>
+<nav><a href="/">今日の予想</a><a href="/weekend/">今週末</a><a href="/graded/">重賞</a><a href="/results/">成績</a>{nav_slot()}{'<a href="/column/">コラム</a>' if HAS_COLUMN else ''}</nav>
 </div></header>
 <main class="wrap" id="main">{body}</main>
 <a class="totop" href="#main" hidden aria-label="ページの先頭へ">↑</a>
@@ -1015,6 +1015,23 @@ def day_hidden_since(d: str) -> str:
     return sitekit.hidden_since(d, DAY_VISIBLE_DAYS, sitekit.GOOGLE_OFF_SINCE)
 
 
+_GUIDES: dict[tuple[str, str], str] = {}
+
+
+def guide_of(gslug: str, year: str) -> str:
+    """重賞の slug と年 → その年の特集まとめ（〇〇<年>-guide）の記事名。無ければ空。
+    weekly.prepare（FEAT を作る）はレースページより後に走るので、ここで一度だけ記事を読んで対応を作る。"""
+    if not _GUIDES:
+        cols = column.columns()
+        column.register_auto_hubs(cols)
+        for c in cols:
+            s_ = str(c.get("series") or "")
+            if not c.get("draft") and c["slug"].endswith("-guide") and s_ in weekly.FEATURE_RACE:
+                _GUIDES.setdefault((weekly.FEATURE_RACE[s_], s_[-4:]), c["slug"])
+        _GUIDES.setdefault(("", ""), "")  # 記事が1本も無くても、読み直さない
+    return _GUIDES.get((gslug, year), "")
+
+
 def race_page(date: str, p: dict, prev_next: tuple) -> str:
     r = p["_race"]
     mk = mark_map(p)
@@ -1191,9 +1208,12 @@ def race_page(date: str, p: dict, prev_next: tuple) -> str:
             {"@type": "ListItem", "position": 2, "name": f"{fmt_date(date)}の予想", "item": BASE_URL + day_path(date)},
             {"@type": "ListItem", "position": 3, "name": race_label(p), "item": BASE_URL + path}]},
     ]
+    gcol = guide_of(extra.graded_slug(gname0, VENUE_SLUG.get(venue_of(p), "venue")), date[:4]) if g0 else ""
+    guide_top = (f"<p class='notice feature'><a href='/column/{gcol}/' data-ns='race' data-ns-to='guide'><b>{esc(extra.clean_name(gname0))}{date[:4]}の特集まとめ</b></a>"
+                 "　過去10年の傾向と関連の記事をまとめて見る</p>") if gcol else ""
     body = f"""
 <p class="crumb"><a href="/">トップ</a> › <a href="{day_path(date)}">{fmt_date(date)}</a> › <a href="{venue_path(venue)}">{esc(VENUE_NAME.get(venue, venue))}</a> › {race_no(p)}R</p>
-<h1>{esc(race_label(p))} 予想</h1><p class="meta">{esc(meta)}{course_link(p)}</p>{win5_tag(date, p)}
+<h1>{esc(race_label(p))} 予想</h1><p class="meta">{esc(meta)}{course_link(p)}</p>{win5_tag(date, p)}{guide_top}
 <div class="mtop"><div class="marks">{marks_html}</div>{f"<p class='subs'>{esc(subs)}</p>" if subs else ''}
 <p class="mconf">{term("confidence", "自信度")} <span class="conf c{esc(p.get('confidence'))}">{esc(p.get('confidence'))}</span>{"<a class='gensen' href='/results/#gensen'>厳選レース</a>" if p.get('confidence') == 'A' and date >= GENSEN_FROM else ''}</p></div>
 <p class="answer">{esc(answer_sentence(date, p))}</p>
@@ -1244,6 +1264,31 @@ ARIMA_TEXT = "ファン投票の最終結果（1位ダノンデサイル）と�
 FEATURES_PINNED = [
     ("20261201", "20261227", "/column/arima2026-guide/", "特集：有馬記念2026（12月27日）", ARIMA_TEXT),
 ]
+# 上のメニューに期間中だけ出す特集：(出し始める日, 最終日, リンク, メニューの文字)。出している間は「AI vs あなた」の枠を譲る
+# （有馬記念の特集が、トップでは一覧のずっと下、メニューには無く、入口が遠かった。2026-12-18〜）
+NAV_PINNED = [
+    ("20261201", "20261227", "/column/arima2026-guide/", "有馬記念"),
+]
+
+
+def _col_ok(href: str) -> bool:
+    return (ROOT / "columns" / (href.strip("/").split("/")[-1] + ".md")).exists()
+
+
+def nav_slot() -> str:
+    """上のメニューの5つ目の枠。期間中の特集があればそれ、無ければ「AI vs あなた」（使えるときだけ）。"""
+    for first, last, href, label in NAV_PINNED:
+        if first <= TODAY <= last and _col_ok(href):
+            return f'<a class="feat" href="{href}">{esc(label)}</a>'
+    return '<a href="/vs/">AI vs あなた</a>' if VS_FOOT else ""
+
+
+def pinned_top() -> str:
+    """トップの最初の画面（入口のボタンのすぐ下）に出す、期間中ずっとの特集。2026-12-18 に一覧の下から上へ移した。"""
+    return "".join(f"<p class='notice feature pin'><a href='{href}' data-ns='top' data-ns-to='pinned'><b>{esc(title)}</b></a>　{esc(text)}</p>"
+                   for first, last, href, title, text in FEATURES_PINNED if first <= TODAY <= last and _col_ok(href))
+
+
 FEATURES = [  # トップに出す特集（期間限定）：(表示する最終日, リンク, 見出し, 説明)。日付の近い順に並べ、最初に当てはまる1つを出す
     ("20261115", "/column/eliza2026-guide/", "特集：エリザベス女王杯2026（11月15日）",
      "過去10年の全着順から、人気・枠・年齢・騎手の傾向と今年の出走馬をまとめた。"),
@@ -1294,17 +1339,16 @@ FEATURE_HUBS = (("2027", "/column/g1-nittei-2027/", "2027年のG1日程を見る
 
 
 def feature_banner() -> str:
-    _ok = lambda href: (ROOT / "columns" / (href.strip("/").split("/")[-1] + ".md")).exists()
-    out, shown = "", set()
+    _ok = _col_ok
+    out = ""
     for last, href, title, text in FEATURES:
         if TODAY <= last and _ok(href):
             hub = next((f"　<a href='{h}'>{esc(t)}</a>" for y, h, t in FEATURE_HUBS
                         if last[:4] == y and _ok(h)), "")
-            out, shown = f"<p class='notice feature'><a href='{href}'><b>{esc(title)}</b></a>　{esc(text)}{hub}</p>", {href}
+            pinned = {h for f_, l_, h, *_ in FEATURES_PINNED if f_ <= TODAY <= l_}
+            if href not in pinned:  # 期間中ずっとの特集は、トップの最初の画面に出している（pinned_top）
+                out = f"<p class='notice feature'><a href='{href}'><b>{esc(title)}</b></a>　{esc(text)}{hub}</p>"
             break
-    for first, last, href, title, text in FEATURES_PINNED:
-        if first <= TODAY <= last and href not in shown and _ok(href):
-            out += f"<p class='notice feature'><a href='{href}'><b>{esc(title)}</b></a>　{esc(text)}</p>"
     return out
 
 
@@ -1392,6 +1436,7 @@ def race_cond(p: dict) -> str:
 
 
 ALL_DATES: list[str] = []
+DAY_N: dict[str, int] = {}  # 日付 → 公開した予想のレース数（main が入れる）
 LINK_HORSES: set = set()
 INDEXNOW_SUFFIX: dict = {}  # ページ → 更新日に足す印（結果が出たレースの "r" など）。Bingなどへの更新のお知らせ（site/indexnow.py）で「変わった」と分かるように
 LINK_JOCKEYS: set = set()
@@ -1880,8 +1925,9 @@ def day_list(date: str, preds: list[dict], mid: str = "", pre: str = "") -> str:
     today = date == TODAY
     h, hid = hero(date, preds)
     tomorrow = (datetime.strptime(date, "%Y%m%d") + timedelta(days=1)).strftime("%Y%m%d")
-    tmr = (f"<p class='notice'><a href='{day_path(tomorrow)}'>明日（{fmt_date(tomorrow)}）の予想を公開しました →</a></p>"
-           if today and tomorrow in ALL_DATES else "")
+    # 「公開しました」だと全レースそろったように読める（夜の時点では数レースのことがある）ので、いまのレース数を出す（2026-12-18〜）
+    tmr = (f"<p class='notice'><a href='{day_path(tomorrow)}'>明日（{fmt_date(tomorrow)}）の予想　いま{DAY_N[tomorrow]}レースを公開中 →</a></p>"
+           if today and DAY_N.get(tomorrow) else "")
     stale = "<p class='notice stale' hidden>このページの最終更新から時間がたっています。結果の反映が遅れている可能性があります。</p>" if today else ""
     gl = [p for p in preds if extra.grade_of(p["_race"], p.get("race_name") or p["_race"].get("race_name") or "")]
     glist = ""
@@ -2208,7 +2254,7 @@ def results_page(rows: list[dict], venue_of_race: dict) -> str:
     default = "now" if len(now_rows) >= RULE_MIN else "all"
     now_txt = (f"今のルール（{rule_label()}）では{tn['n']}レース・回収率{tn['roi']}・◎の3着内率{tn['top3']}。" if tn["n"]
                else f"今のルール（{rule_label()}）の成績は、結果が出しだい集計する。")
-    body = f"""<h1>成績</h1>{banner("results")}
+    body = f"""<h1>成績</h1>{banner("results", slim=True)}
 <p class="answer">{SITE_NAME}のAI予想の成績は、{asof}時点で{t['n']}レース・累計回収率{t['roi']}（◎が1着になった割合{t['win']}、3着以内に入った割合{t['top3']}）。{esc(now_txt)}外れも含めたすべての予想を、買い目を1点100円ずつ買ったとして計算している。</p>
 <div class="filters ptabs" role="tablist" data-def="{default}"><button type="button" data-p="now" role="tab">今のルール（{int(RULE_FROM[4:6])}/{int(RULE_FROM[6:8])}〜）</button><button type="button" data-p="all" role="tab">全期間（10/26〜）</button></div>
 <p class="meta">今のルール：◎と自信度は補正勝率（単勝オッズとAIの評価を合わせた勝つ確率）で決め、買い目はワイド◎-〇の1点（{term('wareta', 'AIと人気の見立てが割れたレース')}は買わない）。12月11日までの買い目は◎の単勝か複勝の1点だった。ルールを変えた経緯は<a href="/changelog/">更新履歴</a>へ。</p>
@@ -3157,7 +3203,7 @@ table{border-collapse:collapse;width:100%;font-size:14px;background:var(--panel)
 @media (max-width:720px){.rlist a{grid-template-columns:44px minmax(0,1fr) 28px;grid-template-areas:"rb info conf" "rb hon hon" "rb res res"}.rlist .rb{grid-area:rb;align-self:start}.rlist .rinfo{grid-area:info}.rlist .conf{grid-area:conf}.rlist .hon{grid-area:hon;white-space:normal}.rlist .res{grid-area:res;text-align:left}}
 h1 small{display:block;font-size:14px;color:var(--mut);font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic","Noto Sans JP","Noto Sans CJK JP",Meiryo,system-ui,sans-serif;font-weight:400;margin-top:2px}
 
-.banner{margin:6px 0 14px}.banner img{width:100%;height:auto;aspect-ratio:16/5;object-fit:cover;object-position:right center;display:block;border:1px solid var(--line)}@media (max-width:720px){.banner img{aspect-ratio:16/8}}.live .banner{margin:4px 0 10px}.venue-pic{float:right;width:min(42%,360px);margin:0 0 10px 16px}.venue-pic img{width:100%;height:auto;display:block;border:1px solid var(--line)}@media (max-width:720px){.venue-pic{float:none;width:100%;margin:0 0 10px}}
+.banner{margin:6px 0 14px}.banner img{width:100%;height:auto;aspect-ratio:16/5;object-fit:cover;object-position:right center;display:block;border:1px solid var(--line)}@media (max-width:720px){.banner img{aspect-ratio:16/8}.banner.slim img{aspect-ratio:16/4}}.live .banner{margin:4px 0 10px}.venue-pic{float:right;width:min(42%,360px);margin:0 0 10px 16px}.venue-pic img{width:100%;height:auto;display:block;border:1px solid var(--line)}@media (max-width:720px){.venue-pic{float:none;width:100%;margin:0 0 10px}}
 
 .support{margin-top:10px}.btn{display:inline-block;background:var(--acc);color:var(--on-acc);padding:7px 16px;border-radius:2px;font-weight:700}.btn:hover{text-decoration:none;opacity:.9}
 
@@ -3203,6 +3249,7 @@ th.sortable{cursor:pointer;user-select:none}th.sortable:hover{color:var(--acc)}t
 @media (max-width:720px){.rlist a{grid-template-columns:44px minmax(0,1fr) auto}.rlist .conf{justify-self:end}}
 .odds.pre{display:block;border:0;padding:0;margin:1px 0 0;font-size:11px}
 @media (max-width:520px){.dtabs a{padding:6px 9px;font-size:13px}.dtabs a.more{padding:6px 2px 6px 8px;font-size:12px}.dtabs a.old{display:none}}
+header nav a.feat{font-weight:700;color:var(--acc)}
 header nav.ovf{-webkit-mask-image:linear-gradient(to right,transparent,#000 28px,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(to right,transparent,#000 28px,#000 calc(100% - 36px),transparent)}
 header nav.ovf.beg{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 36px),transparent)}
 header nav.ovf.end{-webkit-mask-image:linear-gradient(to right,transparent,#000 28px);mask-image:linear-gradient(to right,transparent,#000 28px)}
@@ -3446,6 +3493,7 @@ def build() -> None:
     by_date = {}
     for d in dates:
         by_date[d] = predictions(d)
+    DAY_N.clear(); DAY_N.update({d: len(ps) for d, ps in by_date.items() if ps})
     GENSEN.clear(); GENSEN.update(gensen_stats(by_date, ledger()))
     IPPEN_BY_RACE.clear()
     for d in dates:
@@ -3537,8 +3585,9 @@ def build() -> None:
                 top_list += rollover_template(nxt_d, len(by_date[nxt_d]), day_list(nxt_d, by_date[nxt_d], mid=_mid_of(nxt_d), pre=_pre_of(nxt_d)))
     else:
         head, top_list = "今日の予想", "<p>予想はまだありません。</p>"
-    past_rows = [x for x in day_rows if x[0] != main_d]
-    past = "".join(f"<li{' id=' + chr(39) + 'past-next' + chr(39) if roll_d and d == roll_d else ''}><a href='{day_path(d)}'><span>{short_date(d)}　{n}レース</span><span>回収率 {roi}</span></a></li>"
+    # 先の日付（明日以降の公開済みの分）は「過去」ではないので出さない。明日の分は一覧の上の案内と日付のタブから行ける（2026-12-18〜）
+    past_rows = [x for x in day_rows if main_d and x[0] < main_d]
+    past = "".join(f"<li><a href='{day_path(d)}'><span>{short_date(d)}　{n}レース</span><span>回収率 {roi}</span></a></li>"
                    for d, n, roi in past_rows[:PAST_ON_TOP])
     if roll_d:  # 差し替えたあとは、今日だった日を「過去の予想」の先頭に出し、今日になった日の行を隠す（ROLL_JS）
         past = "".join(f"<li id='past-prev' hidden><a href='{day_path(d)}'><span>{short_date(d)}　{n}レース</span><span>回収率 {roi}</span></a></li>"
@@ -3556,6 +3605,7 @@ def build() -> None:
                + ("<a href='/vs/guide/' data-ns='top-tile' data-ns-to='vsguide'><b>AIと◎で勝負する（無料）</b></a>" if VS_FOOT
                   else "<a href='/about/' data-ns='top-tile' data-ns-to='about'><b>予想の方法を知る</b></a>")
                + "</span></nav>")
+            + pinned_top()
             + top_list + (f"<section id='past'><h2>過去の予想</h2><ul class='days'>{past}</ul></section>" if past else ""))
     site_ld = [{"@context": "https://schema.org", "@type": "Organization", "name": SITE_NAME, "url": BASE_URL + "/", "logo": BASE_URL + "/assets/logo-mark.png",
                 "sameAs": [X_URL, IG_URL], "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "url": BASE_URL + "/contact/"}},
