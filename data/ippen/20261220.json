@@ -1,6 +1,6 @@
 {
  "date": "20261220",
- "updated": "2026-12-20 11:09",
+ "updated": "2026-12-20 12:29",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -1179,6 +1179,20 @@
    "venue": "中山",
    "race_no": 7,
    "post_time": "13:10",
+   "number": 10,
+   "name": "ソウカイウォーリア",
+   "types": [
+    "aitop"
+   ],
+   "odds": 7.5,
+   "popularity": 5
+  },
+  {
+   "race_id": "jra_20261220_中山_07",
+   "results_key": "jra_06_07",
+   "venue": "中山",
+   "race_no": 7,
+   "post_time": "13:10",
    "number": 12,
    "name": "コスモベスケーデン",
    "types": [
@@ -1445,8 +1459,8 @@
     "field": 10,
     "popularity": 9
    },
-   "odds": 18.8,
-   "popularity": 4
+   "odds": 9.0,
+   "popularity": 5
   },
   {
    "race_id": "202612201106090406",
@@ -1466,8 +1480,8 @@
     "field": 10,
     "popularity": 8
    },
-   "odds": 37.6,
-   "popularity": 7
+   "odds": 34.8,
+   "popularity": 10
   },
   {
    "race_id": "jra_20261220_中山_08",
@@ -1805,8 +1819,8 @@
     "field": 10,
     "popularity": 5
    },
-   "odds": null,
-   "popularity": null
+   "odds": 47.2,
+   "popularity": 8
   },
   {
    "race_id": "202612200304190201",
@@ -1826,8 +1840,22 @@
     "field": 10,
     "popularity": 10
    },
-   "odds": null,
-   "popularity": null
+   "odds": 94.4,
+   "popularity": 9
+  },
+  {
+   "race_id": "202612200304190201",
+   "results_key": "202612200304190201",
+   "venue": "帯広ば",
+   "race_no": 1,
+   "post_time": "13:55",
+   "number": 7,
+   "name": "アサヒファイヤー",
+   "types": [
+    "aitop"
+   ],
+   "odds": 4.1,
+   "popularity": 2
   },
   {
    "race_id": "jra_20261220_中京_09",
@@ -2084,6 +2112,20 @@
    },
    "odds": 62.2,
    "popularity": 15
+  },
+  {
+   "race_id": "202612201106090407",
+   "results_key": "202612201106090407",
+   "venue": "水沢",
+   "race_no": 7,
+   "post_time": "14:10",
+   "number": 7,
+   "name": "トキノシャトー",
+   "types": [
+    "aitop"
+   ],
+   "odds": 11.4,
+   "popularity": 5
   },
   {
    "race_id": "jra_20261220_阪神_09",
@@ -2432,7 +2474,8 @@
    "number": 1,
    "name": "フークタオユエン",
    "types": [
-    "rebound"
+    "rebound",
+    "aitop"
    ],
    "gap_days": 11,
    "last": {
@@ -2907,6 +2950,20 @@
    "popularity": 11
   },
   {
+   "race_id": "202612201106090409",
+   "results_key": "202612201106090409",
+   "venue": "水沢",
+   "race_no": 9,
+   "post_time": "15:25",
+   "number": 6,
+   "name": "ジュンハンス",
+   "types": [
+    "aitop"
+   ],
+   "odds": 5.6,
+   "popularity": 2
+  },
+  {
    "race_id": "202612200304190204",
    "results_key": "202612200304190204",
    "venue": "帯広ば",
@@ -3094,6 +3151,20 @@
    },
    "odds": null,
    "popularity": null
+  },
+  {
+   "race_id": "202612201106090410",
+   "results_key": "202612201106090410",
+   "venue": "水沢",
+   "race_no": 10,
+   "post_time": "15:55",
+   "number": 1,
+   "name": "タナキーボー",
+   "types": [
+    "aitop"
+   ],
+   "odds": 14.2,
+   "popularity": 9
   },
   {
    "race_id": "202612201106090410",
@@ -3607,6 +3678,20 @@
    "venue": "阪神",
    "race_no": 12,
    "post_time": "16:25",
+   "number": 11,
+   "name": "レッドキングリー",
+   "types": [
+    "aitop"
+   ],
+   "odds": 8.5,
+   "popularity": 3
+  },
+  {
+   "race_id": "jra_20261220_阪神_12",
+   "results_key": "jra_09_12",
+   "venue": "阪神",
+   "race_no": 12,
+   "post_time": "16:25",
    "number": 12,
    "name": "エルハーベン",
    "types": [
@@ -3684,6 +3769,20 @@
    },
    "odds": 37.6,
    "popularity": 11
+  },
+  {
+   "race_id": "202612201106090411",
+   "results_key": "202612201106090411",
+   "venue": "水沢",
+   "race_no": 11,
+   "post_time": "16:30",
+   "number": 8,
+   "name": "サンエイブレーヴ",
+   "types": [
+    "aitop"
+   ],
+   "odds": 7.5,
+   "popularity": 3
   },
   {
    "race_id": "202612203129120203",
@@ -3902,6 +4001,20 @@
    "venue": "高知",
    "race_no": 5,
    "post_time": "17:40",
+   "number": 1,
+   "name": "ミシェラドラータ",
+   "types": [
+    "aitop"
+   ],
+   "odds": 9.4,
+   "popularity": 3
+  },
+  {
+   "race_id": "202612203129120205",
+   "results_key": "202612203129120205",
+   "venue": "高知",
+   "race_no": 5,
+   "post_time": "17:40",
    "number": 2,
    "name": "エクセレントタイム",
    "types": [
@@ -3979,6 +4092,20 @@
    },
    "odds": null,
    "popularity": null
+  },
+  {
+   "race_id": "202612203129120206",
+   "results_key": "202612203129120206",
+   "venue": "高知",
+   "race_no": 6,
+   "post_time": "18:15",
+   "number": 9,
+   "name": "メイショウジェンマ",
+   "types": [
+    "aitop"
+   ],
+   "odds": 8.0,
+   "popularity": 2
   },
   {
    "race_id": "202612200304190209",
@@ -4085,6 +4212,20 @@
    },
    "odds": 16.8,
    "popularity": 4
+  },
+  {
+   "race_id": "202612203129120207",
+   "results_key": "202612203129120207",
+   "venue": "高知",
+   "race_no": 7,
+   "post_time": "18:50",
+   "number": 7,
+   "name": "クスダマ",
+   "types": [
+    "aitop"
+   ],
+   "odds": 5.6,
+   "popularity": 2
   },
   {
    "race_id": "202612203129120207",
@@ -4327,7 +4468,8 @@
    "number": 4,
    "name": "ローメット",
    "types": [
-    "rebound"
+    "rebound",
+    "aitop"
    ],
    "gap_days": 15,
    "last": {
