@@ -259,8 +259,13 @@ def guide_page(page, jsonld, zk_art, site_name: str, base_url: str) -> str:
 def race_result(res: dict, nums) -> dict:
     """レースページ・端末履歴・月間ランキングで同じ着順と単勝の状態を使う。"""
     rows = res.get("rows") or []
-    fin = {str(r["number"]): str(r.get("finish") or "").strip()
-           for r in rows if r.get("number") is not None}
+    # 楽天競馬は取消・除外・中止・失格の馬の着順を「-」にして、理由を着差の欄に書く。そのときは着差の欄を着順として読む
+    # （読まないと、その馬がいるレースがずっと「結果待ち」のままになる。2026-12-20 に154レース）
+    reasons = {"中止", "競走中止", "失格", "取消", "出走取消", "除外", "競走除外"}
+    def finish_of(r):
+        f, m = str(r.get("finish") or "").strip(), str(r.get("margin") or "").strip()
+        return m if f in ("", "-", "－", "ー") and m in reasons else f
+    fin = {str(r["number"]): finish_of(r) for r in rows if r.get("number") is not None}
     # 取りやめの見分けは sitekit.race_cancelled（着順の欄だけでなく着差の欄の「取止」も見る。楽天競馬は着順を「-」にして着差の欄に書く）
     void = sitekit.race_cancelled(res)
     win = []
