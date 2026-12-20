@@ -1,0 +1,24 @@
+name: tmp-access-deep
+on:
+  push:
+    branches: [tmp-access-deep]
+permissions:
+  contents: read
+jobs:
+  r:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install requests==2.32.3 google-auth==2.40.3
+      - env:
+          GA_SA_KEY: ${{ secrets.GA_SA_KEY }}
+          BING_API_KEY: ${{ secrets.BING_API_KEY }}
+          GA4_PROPERTY: ${{ vars.GA4_PROPERTY }}
+          GSC_SITE: ${{ vars.GSC_SITE }}
+          BING_SITE: ${{ vars.BING_SITE }}
+        run: python scripts/access_deep.py
+      - uses: actions/upload-artifact@v4
+        with: {name: deep, path: out/deep.json, retention-days: 1}
