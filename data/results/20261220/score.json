@@ -1,0 +1,2761 @@
+{
+ "date": "20261220",
+ "updated": "2026-12-20 21:39",
+ "races_total": 82,
+ "races_scored": 82,
+ "stake": 5700,
+ "return": 4270,
+ "roi": 74.9,
+ "hit_races": 18,
+ "honmei_win": 23,
+ "honmei_top3": 51,
+ "races": [
+  {
+   "race_id": "202612200304190201",
+   "confidence": "C",
+   "honmei": 7,
+   "honmei_finish": "2",
+   "top3": [
+    8,
+    7,
+    4
+   ],
+   "stake": 100,
+   "return": 340,
+   "hit_return": 340,
+   "refund": 0,
+   "hit_count": 1,
+   "placings": [
+    [
+     1,
+     8
+    ],
+    [
+     2,
+     7
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   "roi": 340.0,
+   "hits": [
+    "ワイド 7-8 340円"
+   ],
+   "voided": false
+  },
+  {
+   "race_id": "202612200304190202",
+   "confidence": "C",
+   "honmei": 7,
+   "honmei_finish": "5",
+   "top3": [
+    3,
+    10,
+    1
+   ],
+   "stake": 100,
+   "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     10
+    ],
+    [
+     3,
+     1
+    ]
+   ],
+   "roi": 0.0,
+   "hits": [],
+   "voided": false
+  },
+  {
+   "race_id": "202612200304190203",
+   "confidence": "C",
+   "honmei": 5,
+   "honmei_finish": "5",
+   "top3": [
+    9,
+    7,
+    1
+   ],
+   "stake": 0,
+   "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     9
+    ],
+    [
+     2,
+     7
+    ],
+    [
+     3,
+     1
+    ]
+   ],
+   "roi": null,
+   "hits": [],
+   "voided": false
+  },
+  {
+   "race_id": "202612200304190204",
+   "confidence": "C",
+   "honmei": 1,
+   "honmei_finish": "2",
+   "top3": [
+    9,
+    1,
+    3
+   ],
+   "stake": 100,
+   "return": 220,
+   "hit_return": 220,
+   "refund": 0,
+   "hit_count": 1,
+   "placings": [
+    [
+     1,
+     9
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     3
+    ]
+   ],
+   "roi": 220.0,
+   "hits": [
+    "ワイド 1-3 220円"
+   ],
+   "voided": false
+  },
+  {
+   "race_id": "202612200304190205",
+   "confidence": "A",
+   "honmei": 4,
+   "honmei_finish": "3",
+   "top3": [
+    9,
+    2,
+    4
+   ],
+   "stake": 100,
+   "return": 230,
+   "hit_return": 230,
+   "refund": 0,
+   "hit_count": 1,
+   "placings": [
+    [
+     1,
+     9
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   "roi": 230.0,
+   "hits": [
+    "ワイド 2-4 230円"
+   ],
+   "voided": false
+  },
+  {
+   "race_id": "202612200304190206",
+   "confidence": "C",
+   "honmei": 9,
+   "honmei_finish": "2",
+   "top3": [
+    5,
+    9,
+    10
+   ],
+   "stake": 0,
+   "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     5
+    ],
+    [
+     2,
+     9
+    ],
+    [
+     3,
+     10
+    ]
+   ],
+   "roi": null,
+   "hits": [],
+   "voided": false
+  },
+  {
+   "race_id": "202612200304190207",
+   "confidence": "C",
+   "honmei": 2,
+   "honmei_finish": "3",
+   "top3": [
+    10,
+    9,
+    2
+   ],
+   "stake": 0,
+   "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     10
+    ],
+    [
+     2,
+     9
+    ],
+    [
+     3,
+     2
+    ]
+   ],
+   "roi": null,
+   "hits": [],
+   "voided": false
+  },
+  {
+   "race_id": "202612200304190208",
+   "confidence": "C",
+   "honmei": 5,
+   "honmei_finish": "2",
+   "top3": [
+    9,
+    5,
+    4
+   ],
+   "stake": 0,
+   "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     9
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   "roi": null,
+   "hits": [],
+   "voided": false
+  },
+  {
+   "race_id": "202612200304190209",
+   "confidence": "C",
+   "honmei": 3,
+   "honmei_finish": "2",
+   "top3": [
+    8,
+    3,
+    4
+   ],
+   "stake": 0,
+   "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     8
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   "roi": null,
+   "hits": [],
+   "voided": false
+  },
+  {
+   "race_id": "202612200304190210",
+   "confidence": "C",
+   "honmei": 2,
+   "honmei_finish": "4",
+   "top3": [
+    3,
+    10,
+    4
+   ],
+   "stake": 100,
+   "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     10
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   "roi": 0.0,
+   "hits": [],
+   "voided": false
+  },
+  {
+   "race_id": "202612200304190211",
+   "confidence": "C",
+   "honmei": 6,
+   "honmei_finish": "9",
+   "top3": [
+    9,
+    10,
+    8
+   ],
+   "stake": 100,
+   "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     9
+    ],
+    [
+     2,
+     10
+    ],
+    [
+     3,
+     8
+    ]
+   ],
+   "roi": 0.0,
+   "hits": [],
+   "voided": false
+  },
+  {
+   "race_id": "202612200304190212",
+   "confidence": "B",
+   "honmei": 4,
+   "honmei_finish": "1",
+   "top3": [
+    4,
+    3,
+    1
+   ],
+   "stake": 100,
+   "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     1
+    ]
+   ],
+   "roi": 0.0,
+   "hits": [],
+   "voided": false
+  },
+  {
+   "race_id": "202612201106090401",
+   "confidence": "C",
+   "honmei": 1,
+   "honmei_finish": "4",
+   "top3": [
+    7,
+    9,
+    4
+   ],
+   "stake": 100,
+   "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     7
+    ],
+    [
+     2,
+     9
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   "roi": 0.0,
+   "hits": [],
+   "voided": false
+  },
+  {
+   "race_id": "202612201106090402",
+   "confidence": "C",
+   "honmei": 5,
+   "honmei_finish": "2",
+   "top3": [
+    9,
+    5,
+    4
+   ],
+   "stake": 100,
+   "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     9
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   "roi": 0.0,
+   "hits": [],
+   "voided": false
+  },
+  {
+   "race_id": "202612201106090403",
+   "confidence": "B",
+   "honmei": 2,
+   "honmei_finish": "1",
+   "top3": [
+    2,
+    1,
+    7
+   ],
+   "stake": 100,
+   "return": 440,
+   "hit_return": 440,
+   "refund": 0,
+   "hit_count": 1,
+   "placings": [
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     7
+    ]
+   ],
+   "roi": 440.0,
+   "hits": [
+    "ワイド 2-7 440円"
+   ],
+   "voided": false
+  },
+  {
+   "race_id": "202612201106090404",
+   "confidence": "B",
+   "honmei": 2,
+   "honmei_finish": "1",
+   "top3": [
+    2,
+    3,
+    6
+   ],
+   "stake": 100,
+   "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     6
+    ]
+   ],
+   "roi": 0.0,
+   "hits": [],
+   "voided": false
+  },
+  {
+   "race_id": "202612201106090405",
+   "confidence": "A",
+   "honmei": 8,
+   "honmei_finish": "1",
+   "top3": [
+    8,
+    7,
+    9
+   ],
+   "stake": 100,
+   "return": 210,
+   "hit_return": 210,
+   "refund": 0,
+   "hit_count": 1,
+   "placings": [
+    [
+     1,
+     8
+    ],
+    [
+     2,
+     7
+    ],
+    [
+     3,
+     9
+    ]
+   ],
+   "roi": 210.0,
+   "hits": [
+    "ワイド 8-9 210円"
+   ],
+   "voided": false
+  },
+  {
+   "race_id": "202612201106090406",
+   "confidence": "C",
+   "honmei": 1,
+   "honmei_finish": "2",
+   "top3": [
+    7,
+    1,
+    3
+   ],
+   "stake": 100,
+   "return": 390,
+   "hit_return": 390,
+   "refund": 0,
+   "hit_count": 1,
+   "placings": [
+    [
+     1,
+     7
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     3
+    ]
+   ],
+   "roi": 390.0,
+   "hits": [
+    "ワイド 1-7 390円"
+   ],
+   "voided": false
+  },
+  {
+   "race_id": "202612201106090407",
+   "confidence": "C",
+   "honmei": 7,
+   "honmei_finish": "2",
+   "top3": [
+    8,
+    7,
+    10
+   ],
+   "stake": 100,
+   "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     8
+    ],
+    [
+     2,
+     7
+    ],
+    [
+     3,
+     10
+    ]
+   ],
+   "roi": 0.0,
+   "hits": [],
+   "voided": false
+  },
+  {
+   "race_id": "202612201106090408",
+   "confidence": "C",
+   "honmei": 5,
+   "honmei_finish": "6",
+   "top3": [
+    4,
+    6,
+    9
+   ],
+   "stake": 0,
+   "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     3,
+     9
+    ]
+   ],
+   "roi": null,
+   "hits": [],
+   "voided": false
+  },
+  {
+   "race_id": "202612201106090409",
+   "confidence": "C",
+   "honmei": 12,
+   "honmei_finish": "6",
+   "top3": [
+    6,
+    7,
+    2
+   ],
+   "stake": 0,
+   "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     6
+    ],
+    [
+     2,
+     7
+    ],
+    [
+     3,
+     2
+    ]
+   ],
+   "roi": null,
+   "hits": [],
+   "voided": false
+  },
+  {
+   "race_id": "202612201106090410",
+   "confidence": "C",
+   "honmei": 12,
+   "honmei_finish": "10",
+   "top3": [
+    2,
+    1,
+    3
+   ],
+   "stake": 0,
+   "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     3
+    ]
+   ],
+   "roi": null,
+   "hits": [],
+   "voided": false
+  },
+  {
+   "race_id": "202612201106090411",
+   "confidence": "C",
+   "honmei": 7,
+   "honmei_finish": "11",
+   "top3": [
+    3,
+    10,
+    11
+   ],
+   "stake": 0,
+   "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     10
+    ],
+    [
+     3,
+     11
+    ]
+   ],
+   "roi": null,
+   "hits": [],
+   "voided": false
+  },
+  {
+   "race_id": "202612201106090412",
+   "confidence": "B",
+   "honmei": 6,
+   "honmei_finish": "2",
+   "top3": [
+    3,
+    6,
+    11
+   ],
+   "stake": 100,
+   "return": 140,
+   "hit_return": 140,
+   "refund": 0,
+   "hit_count": 1,
+   "placings": [
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     3,
+     11
+    ]
+   ],
+   "roi": 140.0,
+   "hits": [
+    "ワイド 3-6 140円"
+   ],
+   "voided": false
+  },
+  {
+   "race_id": "202612203129120201",
+   "confidence": "A",
+   "honmei": 6,
+   "honmei_finish": "1",
+   "top3": [
+    6,
+    5,
+    4
+   ],
+   "stake": 100,
+   "return": 170,
+   "hit_return": 170,
+   "refund": 0,
+   "hit_count": 1,
+   "placings": [
+    [
+     1,
+     6
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   "roi": 170.0,
+   "hits": [
+    "ワイド 5-6 170円"
+   ],
+   "voided": false
+  },
+  {
+   "race_id": "202612203129120202",
+   "confidence": "見送り",
+   "honmei": 6,
+   "honmei_finish": "2",
+   "top3": [
+    9,
+    6,
+    12
+   ],
+   "stake": 0,
+   "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     9
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     3,
+     12
+    ]
+   ],
+   "roi": null,
+   "hits": [],
+   "voided": false
+  },
+  {
+   "race_id": "202612203129120203",
+   "confidence": "A",
+   "honmei": 5,
+   "honmei_finish": "2",
+   "top3": [
+    6,
+    5,
+    7
+   ],
+   "stake": 100,
+   "return": 150,
+   "hit_return": 150,
+   "refund": 0,
+   "hit_count": 1,
+   "placings": [
+    [
+     1,
+     6
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     3,
+     7
+    ]
+   ],
+   "roi": 150.0,
+   "hits": [
+    "ワイド 5-6 150円"
+   ],
+   "voided": false
+  },
+  {
+   "race_id": "202612203129120204",
+   "confidence": "B",
+   "honmei": 6,
+   "honmei_finish": "2",
+   "top3": [
+    11,
+    6,
+    5
+   ],
+   "stake": 0,
+   "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     11
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     3,
+     5
+    ]
+   ],
+   "roi": null,
+   "hits": [],
+   "voided": false
+  },
+  {
+   "race_id": "202612203129120205",
+   "confidence": "C",
+   "honmei": 1,
+   "honmei_finish": "4",
+   "top3": [
+    4,
+    5,
+    2
+   ],
+   "stake": 100,
+   "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     3,
+     2
+    ]
+   ],
+   "roi": 0.0,
+   "hits": [],
+   "voided": false
+  },
+  {
+   "race_id": "202612203129120206",
+   "confidence": "C",
+   "honmei": 9,
+   "honmei_finish": "4",
+   "top3": [
+    3,
+    7,
+    8
+   ],
+   "stake": 100,
+   "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     7
+    ],
+    [
+     3,
+     8
+    ]
+   ],
+   "roi": 0.0,
+   "hits": [],
+   "voided": false
+  },
+  {
+   "race_id": "202612203129120207",
+   "confidence": "C",
+   "honmei": 7,
+   "honmei_finish": "4",
+   "top3": [
+    8,
+    3,
+    6
+   ],
+   "stake": 100,
+   "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     8
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     6
+    ]
+   ],
+   "roi": 0.0,
+   "hits": [],
+   "voided": false
+  },
+  {
+   "race_id": "202612203129120208",
+   "confidence": "C",
+   "honmei": 10,
+   "honmei_finish": "9",
+   "top3": [
+    1,
+    8,
+    2
+   ],
+   "stake": 100,
+   "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     8
+    ],
+    [
+     3,
+     2
+    ]
+   ],
+   "roi": 0.0,
+   "hits": [],
+   "voided": false
+  },
+  {
+   "race_id": "202612203129120209",
+   "confidence": "B",
+   "honmei": 2,
+   "honmei_finish": "1",
+   "top3": [
+    2,
+    3,
+    5
+   ],
+   "stake": 100,
+   "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     5
+    ]
+   ],
+   "roi": 0.0,
+   "hits": [],
+   "voided": false
+  },
+  {
+   "race_id": "202612203129120210",
+   "confidence": "C",
+   "honmei": 7,
+   "honmei_finish": "2",
+   "top3": [
+    5,
+    7,
+    6
+   ],
+   "stake": 100,
+   "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     5
+    ],
+    [
+     2,
+     7
+    ],
+    [
+     3,
+     6
+    ]
+   ],
+   "roi": 0.0,
+   "hits": [],
+   "voided": false
+  },
+  {
+   "race_id": "202612203129120211",
+   "confidence": "C",
+   "honmei": 4,
+   "honmei_finish": "2",
+   "top3": [
+    7,
+    4,
+    1
+   ],
+   "stake": 100,
+   "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     7
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     1
+    ]
+   ],
+   "roi": 0.0,
+   "hits": [],
+   "voided": false
+  },
+  {
+   "race_id": "202612203230160201",
+   "confidence": "B",
+   "honmei": 1,
+   "honmei_finish": "2",
+   "top3": [
+    7,
+    1,
+    6
+   ],
+   "stake": 100,
+   "return": 280,
+   "hit_return": 280,
+   "refund": 0,
+   "hit_count": 1,
+   "placings": [
+    [
+     1,
+     7
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     6
+    ]
+   ],
+   "roi": 280.0,
+   "hits": [
+    "ワイド 1-6 280円"
+   ],
+   "voided": false
+  },
+  {
+   "race_id": "202612203230160202",
+   "confidence": "A",
+   "honmei": 1,
+   "honmei_finish": "2",
+   "top3": [
+    3,
+    1,
+    5
+   ],
+   "stake": 100,
+   "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     5
+    ]
+   ],
+   "roi": 0.0,
+   "hits": [],
+   "voided": false
+  },
+  {
+   "race_id": "202612203230160203",
+   "confidence": "C",
+   "honmei": 9,
+   "honmei_finish": "2",
+   "top3": [
+    7,
+    9,
+    3
+   ],
+   "stake": 100,
+   "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     7
+    ],
+    [
+     2,
+     9
+    ],
+    [
+     3,
+     3
+    ]
+   ],
+   "roi": 0.0,
+   "hits": [],
+   "voided": false
+  },
+  {
+   "race_id": "202612203230160204",
+   "confidence": "A",
+   "honmei": 2,
+   "honmei_finish": "1",
+   "top3": [
+    2,
+    8,
+    1
+   ],
+   "stake": 100,
+   "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     8
+    ],
+    [
+     3,
+     1
+    ]
+   ],
+   "roi": 0.0,
+   "hits": [],
+   "voided": false
+  },
+  {
+   "race_id": "202612203230160205",
+   "confidence": "B",
+   "honmei": 4,
+   "honmei_finish": "3",
+   "top3": [
+    8,
+    12,
+    4
+   ],
+   "stake": 100,
+   "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     8
+    ],
+    [
+     2,
+     12
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   "roi": 0.0,
+   "hits": [],
+   "voided": false
+  },
+  {
+   "race_id": "202612203230160206",
+   "confidence": "A",
+   "honmei": 5,
+   "honmei_finish": "1",
+   "top3": [
+    5,
+    9,
+    6
+   ],
+   "stake": 100,
+   "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     5
+    ],
+    [
+     2,
+     9
+    ],
+    [
+     3,
+     6
+    ]
+   ],
+   "roi": 0.0,
+   "hits": [],
+   "voided": false
+  },
+  {
+   "race_id": "202612203230160207",
+   "confidence": "C",
+   "honmei": 12,
+   "honmei_finish": "1",
+   "top3": [
+    12,
+    3,
+    1
+   ],
+   "stake": 0,
+   "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     12
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     1
+    ]
+   ],
+   "roi": null,
+   "hits": [],
+   "voided": false
+  },
+  {
+   "race_id": "202612203230160208",
+   "confidence": "B",
+   "honmei": 8,
+   "honmei_finish": "3",
+   "top3": [
+    11,
+    5,
+    8
+   ],
+   "stake": 100,
+   "return": 150,
+   "hit_return": 150,
+   "refund": 0,
+   "hit_count": 1,
+   "placings": [
+    [
+     1,
+     11
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     3,
+     8
+    ]
+   ],
+   "roi": 150.0,
+   "hits": [
+    "ワイド 5-8 150円"
+   ],
+   "voided": false
+  },
+  {
+   "race_id": "202612203230160209",
+   "confidence": "A",
+   "honmei": 5,
+   "honmei_finish": "1",
+   "top3": [
+    5,
+    8,
+    7
+   ],
+   "stake": 100,
+   "return": 120,
+   "hit_return": 120,
+   "refund": 0,
+   "hit_count": 1,
+   "placings": [
+    [
+     1,
+     5
+    ],
+    [
+     2,
+     8
+    ],
+    [
+     3,
+     7
+    ]
+   ],
+   "roi": 120.0,
+   "hits": [
+    "ワイド 5-8 120円"
+   ],
+   "voided": false
+  },
+  {
+   "race_id": "202612203230160210",
+   "confidence": "C",
+   "honmei": 2,
+   "honmei_finish": "1",
+   "top3": [
+    2,
+    11,
+    8
+   ],
+   "stake": 100,
+   "return": 280,
+   "hit_return": 280,
+   "refund": 0,
+   "hit_count": 1,
+   "placings": [
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     11
+    ],
+    [
+     3,
+     8
+    ]
+   ],
+   "roi": 280.0,
+   "hits": [
+    "ワイド 2-11 280円"
+   ],
+   "voided": false
+  },
+  {
+   "race_id": "202612203230160211",
+   "confidence": "C",
+   "honmei": 10,
+   "honmei_finish": "4",
+   "top3": [
+    5,
+    9,
+    14
+   ],
+   "stake": 0,
+   "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     5
+    ],
+    [
+     2,
+     9
+    ],
+    [
+     3,
+     14
+    ]
+   ],
+   "roi": null,
+   "hits": [],
+   "voided": false
+  },
+  {
+   "race_id": "jra_20261220_中京_01",
+   "confidence": "B",
+   "honmei": 7,
+   "honmei_finish": "1",
+   "top3": [
+    7,
+    3,
+    11
+   ],
+   "stake": 100,
+   "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     7
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     11
+    ]
+   ],
+   "roi": 0.0,
+   "hits": [],
+   "voided": false
+  },
+  {
+   "race_id": "jra_20261220_中京_02",
+   "confidence": "C",
+   "honmei": 9,
+   "honmei_finish": "6",
+   "top3": [
+    13,
+    16,
+    3
+   ],
+   "stake": 100,
+   "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     13
+    ],
+    [
+     2,
+     16
+    ],
+    [
+     3,
+     3
+    ]
+   ],
+   "roi": 0.0,
+   "hits": [],
+   "voided": false
+  },
+  {
+   "race_id": "jra_20261220_中京_03",
+   "confidence": "C",
+   "honmei": 1,
+   "honmei_finish": "12",
+   "top3": [
+    2,
+    16,
+    12
+   ],
+   "stake": 100,
+   "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     16
+    ],
+    [
+     3,
+     12
+    ]
+   ],
+   "roi": 0.0,
+   "hits": [],
+   "voided": false
+  },
+  {
+   "race_id": "jra_20261220_中京_04",
+   "confidence": "C",
+   "honmei": 8,
+   "honmei_finish": "4",
+   "top3": [
+    4,
+    7,
+    14
+   ],
+   "stake": 0,
+   "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     7
+    ],
+    [
+     3,
+     14
+    ]
+   ],
+   "roi": null,
+   "hits": [],
+   "voided": false
+  },
+  {
+   "race_id": "jra_20261220_中京_05",
+   "confidence": "見送り",
+   "honmei": 2,
+   "honmei_finish": "1",
+   "top3": [
+    2,
+    1,
+    15
+   ],
+   "stake": 0,
+   "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     15
+    ]
+   ],
+   "roi": null,
+   "hits": [],
+   "voided": false
+  },
+  {
+   "race_id": "jra_20261220_中京_06",
+   "confidence": "B",
+   "honmei": 3,
+   "honmei_finish": "10",
+   "top3": [
+    2,
+    1,
+    10
+   ],
+   "stake": 100,
+   "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     10
+    ]
+   ],
+   "roi": 0.0,
+   "hits": [],
+   "voided": false
+  },
+  {
+   "race_id": "jra_20261220_中京_07",
+   "confidence": "C",
+   "honmei": 10,
+   "honmei_finish": "5",
+   "top3": [
+    6,
+    14,
+    2
+   ],
+   "stake": 100,
+   "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     6
+    ],
+    [
+     2,
+     14
+    ],
+    [
+     3,
+     2
+    ]
+   ],
+   "roi": 0.0,
+   "hits": [],
+   "voided": false
+  },
+  {
+   "race_id": "jra_20261220_中京_08",
+   "confidence": "C",
+   "honmei": 14,
+   "honmei_finish": "1",
+   "top3": [
+    14,
+    9,
+    15
+   ],
+   "stake": 100,
+   "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     14
+    ],
+    [
+     2,
+     9
+    ],
+    [
+     3,
+     15
+    ]
+   ],
+   "roi": 0.0,
+   "hits": [],
+   "voided": false
+  },
+  {
+   "race_id": "jra_20261220_中京_09",
+   "confidence": "C",
+   "honmei": 5,
+   "honmei_finish": "2",
+   "top3": [
+    12,
+    5,
+    11
+   ],
+   "stake": 100,
+   "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     12
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     3,
+     11
+    ]
+   ],
+   "roi": 0.0,
+   "hits": [],
+   "voided": false
+  },
+  {
+   "race_id": "jra_20261220_中京_10",
+   "confidence": "C",
+   "honmei": 5,
+   "honmei_finish": "4",
+   "top3": [
+    6,
+    3,
+    2
+   ],
+   "stake": 100,
+   "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     6
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     2
+    ]
+   ],
+   "roi": 0.0,
+   "hits": [],
+   "voided": false
+  },
+  {
+   "race_id": "jra_20261220_中京_11",
+   "confidence": "C",
+   "honmei": 5,
+   "honmei_finish": "2",
+   "top3": [
+    8,
+    5,
+    12
+   ],
+   "stake": 0,
+   "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     8
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     3,
+     12
+    ]
+   ],
+   "roi": null,
+   "hits": [],
+   "voided": false
+  },
+  {
+   "race_id": "jra_20261220_中京_12",
+   "confidence": "C",
+   "honmei": 12,
+   "honmei_finish": "13",
+   "top3": [
+    14,
+    16,
+    18
+   ],
+   "stake": 100,
+   "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     14
+    ],
+    [
+     2,
+     16
+    ],
+    [
+     3,
+     18
+    ]
+   ],
+   "roi": 0.0,
+   "hits": [],
+   "voided": false
+  },
+  {
+   "race_id": "jra_20261220_中山_01",
+   "confidence": "B",
+   "honmei": 16,
+   "honmei_finish": "1",
+   "top3": [
+    16,
+    6,
+    7
+   ],
+   "stake": 100,
+   "return": 230,
+   "hit_return": 230,
+   "refund": 0,
+   "hit_count": 1,
+   "placings": [
+    [
+     1,
+     16
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     3,
+     7
+    ]
+   ],
+   "roi": 230.0,
+   "hits": [
+    "ワイド 7-16 230円"
+   ],
+   "voided": false
+  },
+  {
+   "race_id": "jra_20261220_中山_02",
+   "confidence": "C",
+   "honmei": 2,
+   "honmei_finish": "9",
+   "top3": [
+    16,
+    14,
+    10
+   ],
+   "stake": 100,
+   "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     16
+    ],
+    [
+     2,
+     14
+    ],
+    [
+     3,
+     10
+    ]
+   ],
+   "roi": 0.0,
+   "hits": [],
+   "voided": false
+  },
+  {
+   "race_id": "jra_20261220_中山_03",
+   "confidence": "C",
+   "honmei": 3,
+   "honmei_finish": "2",
+   "top3": [
+    4,
+    3,
+    12
+   ],
+   "stake": 100,
+   "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     12
+    ]
+   ],
+   "roi": 0.0,
+   "hits": [],
+   "voided": false
+  },
+  {
+   "race_id": "jra_20261220_中山_04",
+   "confidence": "C",
+   "honmei": 4,
+   "honmei_finish": "1",
+   "top3": [
+    4,
+    2,
+    1
+   ],
+   "stake": 100,
+   "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     1
+    ]
+   ],
+   "roi": 0.0,
+   "hits": [],
+   "voided": false
+  },
+  {
+   "race_id": "jra_20261220_中山_05",
+   "confidence": "見送り",
+   "honmei": 12,
+   "honmei_finish": "8",
+   "top3": [
+    9,
+    2,
+    7
+   ],
+   "stake": 0,
+   "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     9
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     7
+    ]
+   ],
+   "roi": null,
+   "hits": [],
+   "voided": false
+  },
+  {
+   "race_id": "jra_20261220_中山_06",
+   "confidence": "見送り",
+   "honmei": 5,
+   "honmei_finish": "1",
+   "top3": [
+    5,
+    3,
+    4
+   ],
+   "stake": 0,
+   "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     5
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   "roi": null,
+   "hits": [],
+   "voided": false
+  },
+  {
+   "race_id": "jra_20261220_中山_07",
+   "confidence": "C",
+   "honmei": 14,
+   "honmei_finish": "6",
+   "top3": [
+    10,
+    11,
+    4,
+    5
+   ],
+   "stake": 0,
+   "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     10
+    ],
+    [
+     2,
+     11
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     5
+    ]
+   ],
+   "roi": null,
+   "hits": [],
+   "voided": false
+  },
+  {
+   "race_id": "jra_20261220_中山_08",
+   "confidence": "C",
+   "honmei": 9,
+   "honmei_finish": "16",
+   "top3": [
+    15,
+    14,
+    8
+   ],
+   "stake": 100,
+   "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     15
+    ],
+    [
+     2,
+     14
+    ],
+    [
+     3,
+     8
+    ]
+   ],
+   "roi": 0.0,
+   "hits": [],
+   "voided": false
+  },
+  {
+   "race_id": "jra_20261220_中山_09",
+   "confidence": "B",
+   "honmei": 16,
+   "honmei_finish": "1",
+   "top3": [
+    16,
+    5,
+    12
+   ],
+   "stake": 100,
+   "return": 240,
+   "hit_return": 240,
+   "refund": 0,
+   "hit_count": 1,
+   "placings": [
+    [
+     1,
+     16
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     3,
+     12
+    ]
+   ],
+   "roi": 240.0,
+   "hits": [
+    "ワイド 12-16 240円"
+   ],
+   "voided": false
+  },
+  {
+   "race_id": "jra_20261220_中山_10",
+   "confidence": "C",
+   "honmei": 3,
+   "honmei_finish": "2",
+   "top3": [
+    1,
+    3,
+    6
+   ],
+   "stake": 0,
+   "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     6
+    ]
+   ],
+   "roi": null,
+   "hits": [],
+   "voided": false
+  },
+  {
+   "race_id": "jra_20261220_中山_11",
+   "confidence": "C",
+   "honmei": 15,
+   "honmei_finish": "5",
+   "top3": [
+    16,
+    7,
+    8
+   ],
+   "stake": 100,
+   "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     16
+    ],
+    [
+     2,
+     7
+    ],
+    [
+     3,
+     8
+    ]
+   ],
+   "roi": 0.0,
+   "hits": [],
+   "voided": false
+  },
+  {
+   "race_id": "jra_20261220_中山_12",
+   "confidence": "C",
+   "honmei": 12,
+   "honmei_finish": "5",
+   "top3": [
+    14,
+    9,
+    1
+   ],
+   "stake": 0,
+   "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     14
+    ],
+    [
+     2,
+     9
+    ],
+    [
+     3,
+     1
+    ]
+   ],
+   "roi": null,
+   "hits": [],
+   "voided": false
+  },
+  {
+   "race_id": "jra_20261220_阪神_01",
+   "confidence": "A",
+   "honmei": 6,
+   "honmei_finish": "1",
+   "top3": [
+    6,
+    10,
+    9
+   ],
+   "stake": 100,
+   "return": 200,
+   "hit_return": 200,
+   "refund": 0,
+   "hit_count": 1,
+   "placings": [
+    [
+     1,
+     6
+    ],
+    [
+     2,
+     10
+    ],
+    [
+     3,
+     9
+    ]
+   ],
+   "roi": 200.0,
+   "hits": [
+    "ワイド 6-9 200円"
+   ],
+   "voided": false
+  },
+  {
+   "race_id": "jra_20261220_阪神_02",
+   "confidence": "C",
+   "honmei": 6,
+   "honmei_finish": "1",
+   "top3": [
+    6,
+    3,
+    11
+   ],
+   "stake": 0,
+   "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     6
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     11
+    ]
+   ],
+   "roi": null,
+   "hits": [],
+   "voided": false
+  },
+  {
+   "race_id": "jra_20261220_阪神_03",
+   "confidence": "B",
+   "honmei": 9,
+   "honmei_finish": "6",
+   "top3": [
+    1,
+    13,
+    3
+   ],
+   "stake": 100,
+   "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     13
+    ],
+    [
+     3,
+     3
+    ]
+   ],
+   "roi": 0.0,
+   "hits": [],
+   "voided": false
+  },
+  {
+   "race_id": "jra_20261220_阪神_04",
+   "confidence": "B",
+   "honmei": 2,
+   "honmei_finish": "1",
+   "top3": [
+    2,
+    1,
+    5
+   ],
+   "stake": 100,
+   "return": 300,
+   "hit_return": 300,
+   "refund": 0,
+   "hit_count": 1,
+   "placings": [
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     5
+    ]
+   ],
+   "roi": 300.0,
+   "hits": [
+    "ワイド 1-2 300円"
+   ],
+   "voided": false
+  },
+  {
+   "race_id": "jra_20261220_阪神_05",
+   "confidence": "見送り",
+   "honmei": 9,
+   "honmei_finish": "3",
+   "top3": [
+    12,
+    3,
+    9
+   ],
+   "stake": 0,
+   "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     12
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     9
+    ]
+   ],
+   "roi": null,
+   "hits": [],
+   "voided": false
+  },
+  {
+   "race_id": "jra_20261220_阪神_06",
+   "confidence": "見送り",
+   "honmei": 1,
+   "honmei_finish": "2",
+   "top3": [
+    10,
+    1,
+    14
+   ],
+   "stake": 0,
+   "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     10
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     14
+    ]
+   ],
+   "roi": null,
+   "hits": [],
+   "voided": false
+  },
+  {
+   "race_id": "jra_20261220_阪神_07",
+   "confidence": "C",
+   "honmei": 14,
+   "honmei_finish": "7",
+   "top3": [
+    6,
+    3,
+    1
+   ],
+   "stake": 100,
+   "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     6
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     1
+    ]
+   ],
+   "roi": 0.0,
+   "hits": [],
+   "voided": false
+  },
+  {
+   "race_id": "jra_20261220_阪神_08",
+   "confidence": "B",
+   "honmei": 6,
+   "honmei_finish": "1",
+   "top3": [
+    6,
+    12,
+    2
+   ],
+   "stake": 100,
+   "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     6
+    ],
+    [
+     2,
+     12
+    ],
+    [
+     3,
+     2
+    ]
+   ],
+   "roi": 0.0,
+   "hits": [],
+   "voided": false
+  },
+  {
+   "race_id": "jra_20261220_阪神_09",
+   "confidence": "C",
+   "honmei": 4,
+   "honmei_finish": "2",
+   "top3": [
+    9,
+    4,
+    5
+   ],
+   "stake": 100,
+   "return": 180,
+   "hit_return": 180,
+   "refund": 0,
+   "hit_count": 1,
+   "placings": [
+    [
+     1,
+     9
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     5
+    ]
+   ],
+   "roi": 180.0,
+   "hits": [
+    "ワイド 4-5 180円"
+   ],
+   "voided": false
+  },
+  {
+   "race_id": "jra_20261220_阪神_10",
+   "confidence": "C",
+   "honmei": 15,
+   "honmei_finish": "1",
+   "top3": [
+    15,
+    13,
+    14
+   ],
+   "stake": 0,
+   "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     15
+    ],
+    [
+     2,
+     13
+    ],
+    [
+     3,
+     14
+    ]
+   ],
+   "roi": null,
+   "hits": [],
+   "voided": false
+  },
+  {
+   "race_id": "jra_20261220_阪神_11",
+   "confidence": "C",
+   "honmei": 11,
+   "honmei_finish": "13",
+   "top3": [
+    13,
+    18,
+    9
+   ],
+   "stake": 100,
+   "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     13
+    ],
+    [
+     2,
+     18
+    ],
+    [
+     3,
+     9
+    ]
+   ],
+   "roi": 0.0,
+   "hits": [],
+   "voided": false
+  },
+  {
+   "race_id": "jra_20261220_阪神_12",
+   "confidence": "C",
+   "honmei": 11,
+   "honmei_finish": "17",
+   "top3": [
+    5,
+    10,
+    2
+   ],
+   "stake": 100,
+   "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [
+    [
+     1,
+     5
+    ],
+    [
+     2,
+     10
+    ],
+    [
+     3,
+     2
+    ]
+   ],
+   "roi": 0.0,
+   "hits": [],
+   "voided": false
+  }
+ ]
+}

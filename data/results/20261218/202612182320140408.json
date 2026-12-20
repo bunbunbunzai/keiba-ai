@@ -1,0 +1,141 @@
+{
+ "source": "rakuten",
+ "date": "20261218",
+ "race_id": "202612182320140408",
+ "tries": 2,
+ "payouts": {
+  "単勝": [
+   {
+    "combo": "5",
+    "yen": 130
+   }
+  ],
+  "馬単": [
+   {
+    "combo": "5-4",
+    "yen": 290
+   }
+  ],
+  "複勝": [
+   {
+    "combo": "5",
+    "yen": 110
+   },
+   {
+    "combo": "4",
+    "yen": 190
+   }
+  ],
+  "ワイド": [
+   {
+    "combo": "4-5",
+    "yen": 170
+   },
+   {
+    "combo": "1-5",
+    "yen": 120
+   },
+   {
+    "combo": "1-4",
+    "yen": 330
+   }
+  ],
+  "3連複": [
+   {
+    "combo": "1-4-5",
+    "yen": 300
+   }
+  ],
+  "3連単": [
+   {
+    "combo": "5-4-1",
+    "yen": 710
+   }
+  ],
+  "馬連": [
+   {
+    "combo": "4-5",
+    "yen": 280
+   }
+  ]
+ },
+ "rows": [
+  {
+   "finish": "1",
+   "frame": 5,
+   "number": 5,
+   "name": "グランシャン",
+   "time": "1:45.4",
+   "margin": "",
+   "pos4": 1,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "2",
+   "frame": 4,
+   "number": 4,
+   "name": "クロイゼルング",
+   "time": "1:45.8",
+   "margin": "２",
+   "pos4": 2,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "3",
+   "frame": 1,
+   "number": 1,
+   "name": "グレートジーンズ",
+   "time": "1:45.8",
+   "margin": "クビ",
+   "pos4": 3,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "4",
+   "frame": 3,
+   "number": 3,
+   "name": "チュウワジョーダン",
+   "time": "1:48.2",
+   "margin": "大差",
+   "pos4": 4,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "5",
+   "frame": 7,
+   "number": 7,
+   "name": "カンナリリー",
+   "time": "1:48.5",
+   "margin": "１ １／２",
+   "pos4": 5,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "6",
+   "frame": 6,
+   "number": 6,
+   "name": "カントゥータ",
+   "time": "1:49.2",
+   "margin": "３",
+   "pos4": 5,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "7",
+   "frame": 2,
+   "number": 2,
+   "name": "リケアペンネ",
+   "time": "1:50.9",
+   "margin": "８",
+   "pos4": 7,
+   "last3f": null,
+   "popularity": null
+  }
+ ]
+}

@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-17 21:34",
+ "fetched": "2026-12-18 14:39",
  "date": "20261219",
  "race_no": 11,
  "venue": "中山",
@@ -10,112 +10,12 @@
  "distance": 1600,
  "surface": "芝",
  "course_text": "芝・右・外 1600m",
- "numbered": false,
+ "numbered": true,
  "field": 16,
  "horses": [
   {
-   "frame": null,
-   "number": null,
-   "name": "ウイントワイライト",
-   "horse_url": null,
-   "sex_age": "牝4",
-   "weight": 53.0,
-   "jockey": "横山 典弘",
-   "trainer": "西園 翔太"
-  },
-  {
-   "frame": null,
-   "number": null,
-   "name": "エリカエクスプレス",
-   "horse_url": null,
-   "sex_age": "牝4",
-   "weight": 56.0,
-   "jockey": "武 豊",
-   "trainer": "杉山 晴紀"
-  },
-  {
-   "frame": null,
-   "number": null,
-   "name": "サキドリトッケン",
-   "horse_url": null,
-   "sex_age": "牝3",
-   "weight": 51.0,
-   "jockey": "永野 猛蔵",
-   "trainer": "真島 元徳"
-  },
-  {
-   "frame": null,
-   "number": null,
-   "name": "ジョイフルニュース",
-   "horse_url": null,
-   "sex_age": "牝4",
-   "weight": 55.0,
-   "jockey": "C.ルメール",
-   "trainer": "大竹 正博"
-  },
-  {
-   "frame": null,
-   "number": null,
-   "name": "セフィロ",
-   "horse_url": null,
-   "sex_age": "牝6",
-   "weight": 55.0,
-   "jockey": "三浦 皇成",
-   "trainer": "菊沢 隆徳"
-  },
-  {
-   "frame": null,
-   "number": null,
-   "name": "タイセイボーグ",
-   "horse_url": null,
-   "sex_age": "牝3",
-   "weight": 54.0,
-   "jockey": "西村 淳也",
-   "trainer": "松下 武士"
-  },
-  {
-   "frame": null,
-   "number": null,
-   "name": "ドロップオブライト",
-   "horse_url": null,
-   "sex_age": "牝7",
-   "weight": 56.5,
-   "jockey": "岩田 康誠",
-   "trainer": "福永 祐一"
-  },
-  {
-   "frame": null,
-   "number": null,
-   "name": "ナムラコスモス",
-   "horse_url": null,
-   "sex_age": "牝3",
-   "weight": 53.0,
-   "jockey": "田口 貫太",
-   "trainer": "大橋 勇樹"
-  },
-  {
-   "frame": null,
-   "number": null,
-   "name": "マスターソアラ",
-   "horse_url": null,
-   "sex_age": "牝3",
-   "weight": 54.0,
-   "jockey": "大野 拓弥",
-   "trainer": "蛯名 正義"
-  },
-  {
-   "frame": null,
-   "number": null,
-   "name": "マピュース",
-   "horse_url": null,
-   "sex_age": "牝4",
-   "weight": 55.0,
-   "jockey": "戸崎 圭太",
-   "trainer": "和田 勇介"
-  },
-  {
-   "frame": null,
-   "number": null,
+   "frame": 1,
+   "number": 1,
    "name": "ミアネーロ",
    "horse_url": null,
    "sex_age": "牝5",
@@ -124,38 +24,18 @@
    "trainer": "林 徹"
   },
   {
-   "frame": null,
-   "number": null,
-   "name": "ランフォーヴァウ",
+   "frame": 1,
+   "number": 2,
+   "name": "エリカエクスプレス",
    "horse_url": null,
    "sex_age": "牝4",
-   "weight": 54.0,
-   "jockey": "石川 裕紀人",
-   "trainer": "福永 祐一"
+   "weight": 56.0,
+   "jockey": "武 豊",
+   "trainer": "杉山 晴紀"
   },
   {
-   "frame": null,
-   "number": null,
-   "name": "リラボニート",
-   "horse_url": null,
-   "sex_age": "牝5",
-   "weight": 54.0,
-   "jockey": "丹内 祐次",
-   "trainer": "須貝 尚介"
-  },
-  {
-   "frame": null,
-   "number": null,
-   "name": "ルージュソリテール",
-   "horse_url": null,
-   "sex_age": "牝4",
-   "weight": 54.0,
-   "jockey": "横山 武史",
-   "trainer": "藤原 英昭"
-  },
-  {
-   "frame": null,
-   "number": null,
+   "frame": 2,
+   "number": 3,
    "name": "ワイドラトゥール",
    "horse_url": null,
    "sex_age": "牝5",
@@ -164,14 +44,134 @@
    "trainer": "藤原 英昭"
   },
   {
-   "frame": null,
-   "number": null,
+   "frame": 2,
+   "number": 4,
+   "name": "タイセイボーグ",
+   "horse_url": null,
+   "sex_age": "牝3",
+   "weight": 54.0,
+   "jockey": "西村 淳也",
+   "trainer": "松下 武士"
+  },
+  {
+   "frame": 3,
+   "number": 5,
+   "name": "ランフォーヴァウ",
+   "horse_url": null,
+   "sex_age": "牝4",
+   "weight": 54.0,
+   "jockey": "石川 裕紀人",
+   "trainer": "福永 祐一"
+  },
+  {
+   "frame": 3,
+   "number": 6,
+   "name": "リラボニート",
+   "horse_url": null,
+   "sex_age": "牝5",
+   "weight": 54.0,
+   "jockey": "丹内 祐次",
+   "trainer": "須貝 尚介"
+  },
+  {
+   "frame": 4,
+   "number": 7,
+   "name": "サキドリトッケン",
+   "horse_url": null,
+   "sex_age": "牝3",
+   "weight": 51.0,
+   "jockey": "永野 猛蔵",
+   "trainer": "真島 元徳"
+  },
+  {
+   "frame": 4,
+   "number": 8,
+   "name": "セフィロ",
+   "horse_url": null,
+   "sex_age": "牝6",
+   "weight": 55.0,
+   "jockey": "三浦 皇成",
+   "trainer": "菊沢 隆徳"
+  },
+  {
+   "frame": 5,
+   "number": 9,
+   "name": "ナムラコスモス",
+   "horse_url": null,
+   "sex_age": "牝3",
+   "weight": 53.0,
+   "jockey": "田口 貫太",
+   "trainer": "大橋 勇樹"
+  },
+  {
+   "frame": 5,
+   "number": 10,
+   "name": "マピュース",
+   "horse_url": null,
+   "sex_age": "牝4",
+   "weight": 55.0,
+   "jockey": "戸崎 圭太",
+   "trainer": "和田 勇介"
+  },
+  {
+   "frame": 6,
+   "number": 11,
+   "name": "ウイントワイライト",
+   "horse_url": null,
+   "sex_age": "牝4",
+   "weight": 53.0,
+   "jockey": "横山 典弘",
+   "trainer": "西園 翔太"
+  },
+  {
+   "frame": 6,
+   "number": 12,
+   "name": "ジョイフルニュース",
+   "horse_url": null,
+   "sex_age": "牝4",
+   "weight": 55.0,
+   "jockey": "C.ルメール",
+   "trainer": "大竹 正博"
+  },
+  {
+   "frame": 7,
+   "number": 13,
+   "name": "ドロップオブライト",
+   "horse_url": null,
+   "sex_age": "牝7",
+   "weight": 56.5,
+   "jockey": "岩田 康誠",
+   "trainer": "福永 祐一"
+  },
+  {
+   "frame": 7,
+   "number": 14,
+   "name": "マスターソアラ",
+   "horse_url": null,
+   "sex_age": "牝3",
+   "weight": 54.0,
+   "jockey": "大野 拓弥",
+   "trainer": "蛯名 正義"
+  },
+  {
+   "frame": 8,
+   "number": 15,
    "name": "ワタシマツワ",
    "horse_url": null,
    "sex_age": "牝4",
    "weight": 53.0,
    "jockey": "小林 美駒",
    "trainer": "竹内 正洋"
+  },
+  {
+   "frame": 8,
+   "number": 16,
+   "name": "ルージュソリテール",
+   "horse_url": null,
+   "sex_age": "牝4",
+   "weight": 54.0,
+   "jockey": "横山 武史",
+   "trainer": "藤原 英昭"
   }
  ],
  "source": "yahoo"
