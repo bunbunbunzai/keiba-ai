@@ -123,7 +123,12 @@ def collect(preds_by_date: dict[str, list[dict]], stats_from: str) -> dict[str, 
             continue
         for p in preds:
             sc = p.get("_score")
-            if not sc or "stake" not in sc or sc.get("voided") or not sc["stake"]:
+            if not sc or "stake" not in sc or sc.get("voided"):
+                continue
+            # 12/12から、AIと人気の見立てが割れたレースは買わない（購入額0円）。サイトの買い目の集計には入れないが、
+            # 型の比較（全レースのワイド・割れたレースだけのワイドなど）には入れる（入れないと割れたレースが比べから抜ける）
+            bought = bool(sc["stake"])
+            if not bought and p.get("bet_note") != _BT.SPLIT_NOTE:
                 continue
             res = p.get("_result") or {}
             if not res.get("payouts"):
@@ -134,9 +139,10 @@ def collect(preds_by_date: dict[str, list[dict]], stats_from: str) -> dict[str, 
                 continue
             jra = str(p["race_id"]).startswith("jra_")
             conf = p.get("confidence") or "-"
-            add("base", "サイトの買い目すべて", sc["stake"], sc["return"])
-            add("conf", f"自信度{conf}のレースだけ", sc["stake"], sc["return"])
-            add("src", "中央（JRA）だけ" if jra else "地方だけ", sc["stake"], sc["return"])
+            if bought:
+                add("base", "サイトの買い目すべて", sc["stake"], sc["return"])
+                add("conf", f"自信度{conf}のレースだけ", sc["stake"], sc["return"])
+                add("src", "中央（JRA）だけ" if jra else "地方だけ", sc["stake"], sc["return"])
             # 券種別（サイトの買い目のうち、その券種だけ）
             hit = {}
             for h in sc.get("hits", []):
@@ -217,7 +223,7 @@ def collect(preds_by_date: dict[str, list[dict]], stats_from: str) -> dict[str, 
                 add("tmpl", "3連複 ◎→印全部（2頭流し）", 100 * len(ng), sum(_pay(res, "3連複", "-".join(map(str, c))) for c in ng))
             # ◎の人気
             pop = next((h.get("popularity") for h in p["_race"].get("horses", []) or [] if h.get("number") == hon), None)
-            if pop:
+            if pop and bought:
                 band = "◎が1番人気" if pop == 1 else "◎が2〜3番人気" if pop <= 3 else "◎が4〜6番人気" if pop <= 6 else "◎が7番人気以下"
                 add("pop", band, sc["stake"], sc["return"])
                 add("pop_win", band + "（単勝1点）", 100, _pay(res, "単勝", str(hon)))
@@ -229,7 +235,7 @@ def collect(preds_by_date: dict[str, list[dict]], stats_from: str) -> dict[str, 
                 val = float(wp) / 100 * float(od) if wp is not None and od else None
             except (TypeError, ValueError):
                 val = None
-            if val is not None:
+            if val is not None and bought:
                 band = "期待値1.5以上" if val >= 1.5 else "期待値1.0〜1.5" if val >= 1.0 else "期待値0.7〜1.0" if val >= 0.7 else "期待値0.7未満"
                 add("val", band, sc["stake"], sc["return"])
                 add("val_win", band + "（◎単勝1点）", 100, _pay(res, "単勝", str(hon)))
