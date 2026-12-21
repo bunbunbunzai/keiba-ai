@@ -1,6 +1,6 @@
 {
  "date": "20261221",
- "updated": "2026-12-21 13:45",
+ "updated": "2026-12-21 13:51",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -694,8 +694,8 @@
     "field": 4,
     "popularity": null
    },
-   "odds": 40.2,
-   "popularity": 6
+   "odds": 31.3,
+   "popularity": 5
   },
   {
    "race_id": "202612210304190302",
@@ -715,7 +715,7 @@
     "field": 9,
     "popularity": 9
    },
-   "odds": 28.4,
+   "odds": 30.9,
    "popularity": 9
   },
   {
@@ -736,7 +736,7 @@
     "field": 9,
     "popularity": 6
    },
-   "odds": 18.9,
+   "odds": 23.2,
    "popularity": 7
   },
   {
@@ -757,22 +757,8 @@
     "field": 9,
     "popularity": 1
    },
-   "odds": 10.8,
+   "odds": 8.7,
    "popularity": 5
-  },
-  {
-   "race_id": "202612210304190302",
-   "results_key": "202612210304190302",
-   "venue": "帯広ば",
-   "race_no": 2,
-   "post_time": "14:25",
-   "number": 9,
-   "name": "ファンタジスタ",
-   "types": [
-    "aitop"
-   ],
-   "odds": 17.4,
-   "popularity": 6
   },
   {
    "race_id": "202612212433190101",
@@ -884,8 +870,8 @@
     "field": 12,
     "popularity": 10
    },
-   "odds": 12.8,
-   "popularity": 6
+   "odds": 21.4,
+   "popularity": 8
   },
   {
    "race_id": "202612211813090106",
@@ -905,7 +891,7 @@
     "field": 11,
     "popularity": 5
    },
-   "odds": 32.9,
+   "odds": 60.3,
    "popularity": 11
   },
   {
@@ -1041,6 +1027,41 @@
    "venue": "佐賀",
    "race_no": 2,
    "post_time": "15:15",
+   "number": 4,
+   "name": "ニシノマティーニ",
+   "types": [
+    "letdown"
+   ],
+   "gap_days": 8,
+   "last": {
+    "date": "2026-12-13",
+    "finish": 6,
+    "field": 12,
+    "popularity": 3
+   },
+   "odds": 24.0,
+   "popularity": 6
+  },
+  {
+   "race_id": "202612213230160302",
+   "results_key": "202612213230160302",
+   "venue": "佐賀",
+   "race_no": 2,
+   "post_time": "15:15",
+   "number": 5,
+   "name": "ラッキーリップス",
+   "types": [
+    "aitop"
+   ],
+   "odds": 96.0,
+   "popularity": 10
+  },
+  {
+   "race_id": "202612213230160302",
+   "results_key": "202612213230160302",
+   "venue": "佐賀",
+   "race_no": 2,
+   "post_time": "15:15",
    "number": 6,
    "name": "マナラニアケア",
    "types": [
@@ -1053,8 +1074,8 @@
     "field": 12,
     "popularity": 9
    },
-   "odds": null,
-   "popularity": null
+   "odds": 2.2,
+   "popularity": 1
   },
   {
    "race_id": "202612211813090107",
