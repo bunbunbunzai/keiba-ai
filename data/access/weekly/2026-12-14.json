@@ -1,0 +1,179 @@
+{
+ "week": {
+  "start": "2026-12-14",
+  "end": "2026-12-20"
+ },
+ "prev_week": {
+  "start": "2026-12-07",
+  "end": "2026-12-13"
+ },
+ "generated_at": "2026-12-21T21:10+09:00",
+ "today": "2026-12-21",
+ "ga4": {
+  "users_week": 441,
+  "users_prev_week": 301,
+  "users_28d": 1215,
+  "users_28d_range": [
+   "2026-11-23",
+   "2026-12-20"
+  ],
+  "users_cum": 1630,
+  "users_cum_range": [
+   "2026-10-01",
+   "2026-12-20"
+  ],
+  "groups_week": {
+   "Google": 10,
+   "Yahoo": 2,
+   "Bing": 298,
+   "AI": 101,
+   "直接": 84,
+   "その他": 35
+  },
+  "groups_prev_week": {
+   "Google": 18,
+   "Yahoo": 4,
+   "Bing": 213,
+   "AI": 59,
+   "直接": 73,
+   "その他": 30
+  },
+  "source_medium_week": [
+   {
+    "sessionSourceMedium": "bing / organic",
+    "sessions": 298
+   },
+   {
+    "sessionSourceMedium": "(direct) / (none)",
+    "sessions": 84
+   },
+   {
+    "sessionSourceMedium": "chatgpt.com / ai-assistant",
+    "sessions": 79
+   },
+   {
+    "sessionSourceMedium": "openai / organic",
+    "sessions": 19
+   },
+   {
+    "sessionSourceMedium": "t.co / referral",
+    "sessions": 11
+   },
+   {
+    "sessionSourceMedium": "google / organic",
+    "sessions": 10
+   },
+   {
+    "sessionSourceMedium": "facebook.com / referral",
+    "sessions": 9
+   },
+   {
+    "sessionSourceMedium": "duckduckgo / organic",
+    "sessions": 6
+   },
+   {
+    "sessionSourceMedium": "horserace.blogmura.com / referral",
+    "sessions": 3
+   },
+   {
+    "sessionSourceMedium": "openai / (not set)",
+    "sessions": 3
+   },
+   {
+    "sessionSourceMedium": "ecosia.org / organic",
+    "sessions": 2
+   },
+   {
+    "sessionSourceMedium": "m.facebook.com / referral",
+    "sessions": 2
+   },
+   {
+    "sessionSourceMedium": "yahoo / organic",
+    "sessions": 2
+   },
+   {
+    "sessionSourceMedium": "(not set)",
+    "sessions": 1
+   },
+   {
+    "sessionSourceMedium": "l.threads.com / referral",
+    "sessions": 1
+   }
+  ]
+ },
+ "goal": {
+  "goal": 10000,
+  "goal_end": "2027-03-31",
+  "remaining": 8370,
+  "days_left": 101,
+  "per_day": 83
+ },
+ "gsc": null,
+ "bing": {
+  "last7": {
+   "start": "2026-12-12",
+   "end": "2026-12-18",
+   "impressions": 7366,
+   "clicks": 298
+  },
+  "prev7": {
+   "impressions": 6546,
+   "clicks": 213
+  },
+  "top_queries": [
+   {
+    "Query": "有馬記念 2026ファン投票",
+    "impressions": 456,
+    "clicks": 2
+   },
+   {
+    "Query": "有馬記念 ファン投票",
+    "impressions": 394,
+    "clicks": 3
+   },
+   {
+    "Query": "有馬記念2026ファン投票結果",
+    "impressions": 345,
+    "clicks": 8
+   },
+   {
+    "Query": "中山大障害",
+    "impressions": 132,
+    "clicks": 2
+   },
+   {
+    "Query": "阪神ジュベナイルフィリーズ",
+    "impressions": 113,
+    "clicks": 2
+   },
+   {
+    "Query": "朝日杯フューチュリティステークス 過去",
+    "impressions": 93,
+    "clicks": 5
+   },
+   {
+    "Query": "ダノンデサイル 有馬記念 2026",
+    "impressions": 93,
+    "clicks": 2
+   }
+  ],
+  "queries_week": [
+   "2026-12-17"
+  ]
+ },
+ "change": {
+  "label": "Bingから来た回数",
+  "cur": 298,
+  "prev": 213
+ },
+ "errors": {
+  "gsc": "HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'sc-domain:ai-keiba-log.com'. See also: https://support.google.com/webmasters/answer/2451999.\",\n    \"errors\": [\n      {\n        \"message\": \"User does not have sufficient permission for site 'sc-domain:a"
+ },
+ "report": [
+  "先週（12/14〜12/20）の人数は441人で、前の週（301人）から140人増。直近28日は1,215人です。",
+  "10/1からの累計は1,630人で、目標の1万人まで残り8,370人。3/31まで101日あるので、1日あたり83人が必要です。",
+  "先週の訪問はGoogle10回（-8）、Bing298回（+85）、AI101回（+42）でした（Yahoo2回・直接84回・その他35回）。",
+  "Googleの表示回数はサーチコンソールから読めなかった（HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'sc-domain:ai-keiba-log.com'. See also: https://support.google.com/webmasters/answer/2451999.\",\n    \"errors\": [\n      {\n        \"message\": \"User does not have sufficient permission for site 'sc-domain:a）。",
+  "目立った変化：Bingから来た回数が298回で、前の週の213回から85回増。"
+ ]
+}
