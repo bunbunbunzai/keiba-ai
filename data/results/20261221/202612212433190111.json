@@ -1,0 +1,156 @@
+{
+ "source": "rakuten",
+ "date": "20261221",
+ "race_id": "202612212433190111",
+ "tries": 1,
+ "payouts": {
+  "単勝": [
+   {
+    "combo": "6",
+    "yen": 130
+   }
+  ],
+  "馬単": [
+   {
+    "combo": "6-8",
+    "yen": 520
+   }
+  ],
+  "複勝": [
+   {
+    "combo": "6",
+    "yen": 100
+   },
+   {
+    "combo": "8",
+    "yen": 130
+   },
+   {
+    "combo": "7",
+    "yen": 160
+   }
+  ],
+  "ワイド": [
+   {
+    "combo": "6-8",
+    "yen": 180
+   },
+   {
+    "combo": "6-7",
+    "yen": 160
+   },
+   {
+    "combo": "7-8",
+    "yen": 360
+   }
+  ],
+  "3連複": [
+   {
+    "combo": "6-7-8",
+    "yen": 510
+   }
+  ],
+  "3連単": [
+   {
+    "combo": "6-8-7",
+    "yen": 1590
+   }
+  ],
+  "馬連": [
+   {
+    "combo": "6-8",
+    "yen": 350
+   }
+  ]
+ },
+ "rows": [
+  {
+   "finish": "1",
+   "frame": 6,
+   "number": 6,
+   "name": "ブラッドムーン",
+   "time": "1:50.7",
+   "margin": "",
+   "pos4": 1,
+   "last3f": 38.3,
+   "popularity": null
+  },
+  {
+   "finish": "2",
+   "frame": 8,
+   "number": 8,
+   "name": "メイショウハンゾウ",
+   "time": "1:50.7",
+   "margin": "クビ",
+   "pos4": 2,
+   "last3f": 38.3,
+   "popularity": null
+  },
+  {
+   "finish": "3",
+   "frame": 7,
+   "number": 7,
+   "name": "マイネルスラーヴァ",
+   "time": "1:51.2",
+   "margin": "２ １／２",
+   "pos4": 2,
+   "last3f": 38.8,
+   "popularity": null
+  },
+  {
+   "finish": "4",
+   "frame": 3,
+   "number": 3,
+   "name": "マンデーロウリュウ",
+   "time": "1:51.9",
+   "margin": "３",
+   "pos4": 4,
+   "last3f": 39.2,
+   "popularity": null
+  },
+  {
+   "finish": "5",
+   "frame": 1,
+   "number": 1,
+   "name": "ミラクルカイザー",
+   "time": "1:52.1",
+   "margin": "１ １／２",
+   "pos4": 6,
+   "last3f": 39.3,
+   "popularity": null
+  },
+  {
+   "finish": "6",
+   "frame": 5,
+   "number": 5,
+   "name": "マイネルモンテュス",
+   "time": "1:52.3",
+   "margin": "１",
+   "pos4": 6,
+   "last3f": 39.3,
+   "popularity": null
+  },
+  {
+   "finish": "7",
+   "frame": 4,
+   "number": 4,
+   "name": "シヴァールバーニ",
+   "time": "1:52.7",
+   "margin": "２",
+   "pos4": 5,
+   "last3f": 39.1,
+   "popularity": null
+  },
+  {
+   "finish": "8",
+   "frame": 2,
+   "number": 2,
+   "name": "スフレ",
+   "time": "1:52.9",
+   "margin": "１ １／２",
+   "pos4": 8,
+   "last3f": 39.6,
+   "popularity": null
+  }
+ ]
+}
