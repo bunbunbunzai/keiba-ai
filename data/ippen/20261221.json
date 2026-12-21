@@ -1,6 +1,6 @@
 {
  "date": "20261221",
- "updated": "2026-12-21 13:27",
+ "updated": "2026-12-21 13:33",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -828,8 +828,8 @@
     "field": 12,
     "popularity": 2
    },
-   "odds": 29.2,
-   "popularity": 9
+   "odds": 22.7,
+   "popularity": 7
   },
   {
    "race_id": "202612211106090508",
@@ -842,7 +842,7 @@
    "types": [
     "aitop"
    ],
-   "odds": 11.2,
+   "odds": 9.5,
    "popularity": 3
   },
   {
@@ -907,6 +907,41 @@
    },
    "odds": 32.9,
    "popularity": 11
+  },
+  {
+   "race_id": "202612212433190102",
+   "results_key": "202612212433190102",
+   "venue": "名古屋",
+   "race_no": 2,
+   "post_time": "15:00",
+   "number": 2,
+   "name": "グリーズキャット",
+   "types": [
+    "letdown"
+   ],
+   "gap_days": 14,
+   "last": {
+    "date": "2026-12-07",
+    "finish": 7,
+    "field": 11,
+    "popularity": 2
+   },
+   "odds": 13.9,
+   "popularity": 9
+  },
+  {
+   "race_id": "202612212433190102",
+   "results_key": "202612212433190102",
+   "venue": "名古屋",
+   "race_no": 2,
+   "post_time": "15:00",
+   "number": 4,
+   "name": "プリンセスナツキ",
+   "types": [
+    "aitop"
+   ],
+   "odds": 9.0,
+   "popularity": 5
   },
   {
    "race_id": "202612210304190303",
