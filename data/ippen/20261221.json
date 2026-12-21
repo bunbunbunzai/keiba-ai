@@ -1,6 +1,6 @@
 {
  "date": "20261221",
- "updated": "2026-12-21 13:33",
+ "updated": "2026-12-21 13:38",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -949,10 +949,25 @@
    "venue": "帯広ば",
    "race_no": 3,
    "post_time": "15:05",
+   "number": 1,
+   "name": "オータムクイーン",
+   "types": [
+    "aitop"
+   ],
+   "odds": 17.6,
+   "popularity": 6
+  },
+  {
+   "race_id": "202612210304190303",
+   "results_key": "202612210304190303",
+   "venue": "帯広ば",
+   "race_no": 3,
+   "post_time": "15:05",
    "number": 3,
    "name": "ヒノクニゴールド",
    "types": [
-    "rebound"
+    "rebound",
+    "letdown"
    ],
    "gap_days": 8,
    "last": {
@@ -961,8 +976,8 @@
     "field": 9,
     "popularity": 3
    },
-   "odds": null,
-   "popularity": null
+   "odds": 19.3,
+   "popularity": 8
   },
   {
    "race_id": "202612210304190303",
@@ -982,8 +997,8 @@
     "field": 9,
     "popularity": 9
    },
-   "odds": null,
-   "popularity": null
+   "odds": 19.3,
+   "popularity": 8
   },
   {
    "race_id": "202612211106090509",
