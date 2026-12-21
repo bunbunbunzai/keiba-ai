@@ -12,7 +12,7 @@ def test_slot_has_pr_and_loads_only_on_pc():
     assert 'hidden aria-label="広告"' in h  # 既定は隠したまま
     assert build.IMOBILE_PC in h and "matchMedia" in h
     assert build.IMOBILE_JS in h and f'id="{build.IMOBILE["el"]}"' in h
-    assert "pid:85801,mid:598783,asid:1958513" in h
+    assert "pid:85801,mid:598783,asid:1958770" in h
 
 
 def test_slot_only_on_ad_pages():

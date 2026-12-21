@@ -59,8 +59,8 @@ ADSENSE_PUB = "ca-pub-2715397557499691"
 ADSENSE_TAG = f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADSENSE_PUB}" crossorigin="anonymous"></script>'
 # i-mobile（アドネットワーク。2026-12-20〜）。管理画面のサイト「全頭競馬ログ」はプラットフォームが PC なので、
 # 規約上スマホには出せない（別のプラットフォームでタグを使うのは禁止）。広い画面でマウス操作の端末のときだけ読み込む。
-# 置き場所は本文の下の1か所（スポット「記事下_レクタングル」300x250）。AdSense と同じく、検索に載せないページには置かない。
-IMOBILE = {"pid": 85801, "mid": 598783, "asid": 1958513, "el": "im-c22f32ea1e0d47b0ac2d3821fe18d2da"}
+# 置き場所は本文の下の1か所（スポット「記事下_ビッグバナー」728x90。12/21 に 300x250 の「記事下_レクタングル」から替えた：PCの幅で小さく見えたため）。AdSense と同じく、検索に載せないページには置かない。
+IMOBILE = {"pid": 85801, "mid": 598783, "asid": 1958770, "el": "im-c2a625a3fd7e4529af4a9e98fb455a5d"}
 IMOBILE_JS = "https://imp-adedge.i-mobile.co.jp/script/v1/spot.js?20220104"
 IMOBILE_PC = "(min-width:1024px) and (hover:hover) and (pointer:fine)"
 
@@ -124,7 +124,7 @@ AFF_NTA_JR = ('<a href="https://h.accesstrade.net/sp/cc?rk=0100ocb900p1zg" rel="
 
 # 押しやすさ：小さな文字リンク（パンくず・フッター・出典の一覧）に、指で押せる高さを持たせる
 EXTRA_CSS = """
-.imad{margin:24px auto 8px;text-align:center;min-height:250px}.imad .pr{display:block;margin:0 0 4px}
+.imad{margin:24px auto 8px;text-align:center;min-height:90px}.imad .pr{display:inline-block;margin:0 0 4px}
 .crumb a,.foot .sitemap-links a,.card ul.meta li a{display:inline-block;padding:5px 0;min-height:24px}
 .foot .sitemap-links a{padding:6px 2px}.card ul.meta li{margin:2px 0}
 .rtoc{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none}.rtoc a{display:inline-block;border:1px solid var(--line);background:var(--panel);color:var(--fg);padding:6px 10px;font-size:13px;border-radius:2px;text-decoration:none}
