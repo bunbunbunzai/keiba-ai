@@ -1,6 +1,6 @@
 {
  "date": "20261221",
- "updated": "2026-12-21 15:29",
+ "updated": "2026-12-21 15:34",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -1601,8 +1601,8 @@
     "field": 12,
     "popularity": 2
    },
-   "odds": 7.5,
-   "popularity": 4
+   "odds": 7.6,
+   "popularity": 5
   },
   {
    "race_id": "202612211813090109",
@@ -1615,7 +1615,7 @@
    "types": [
     "aitop"
    ],
-   "odds": 4.7,
+   "odds": 5.1,
    "popularity": 2
   },
   {
@@ -1636,7 +1636,7 @@
     "field": 10,
     "popularity": 5
    },
-   "odds": 6.7,
+   "odds": 7.0,
    "popularity": 3
   },
   {
@@ -1791,8 +1791,8 @@
     "field": 9,
     "popularity": 8
    },
-   "odds": 15.7,
-   "popularity": 8
+   "odds": 24.1,
+   "popularity": 6
   },
   {
    "race_id": "202612211106090512",
@@ -1812,8 +1812,8 @@
     "field": 10,
     "popularity": 8
    },
-   "odds": 11.8,
-   "popularity": 7
+   "odds": 40.9,
+   "popularity": 8
   },
   {
    "race_id": "202612211106090512",
@@ -1833,7 +1833,7 @@
     "field": 11,
     "popularity": 10
    },
-   "odds": 47.2,
+   "odds": 79.4,
    "popularity": 10
   },
   {
@@ -1854,8 +1854,43 @@
     "field": 14,
     "popularity": 7
    },
-   "odds": null,
-   "popularity": null
+   "odds": 17.2,
+   "popularity": 7
+  },
+  {
+   "race_id": "202612213230160305",
+   "results_key": "202612213230160305",
+   "venue": "佐賀",
+   "race_no": 5,
+   "post_time": "17:00",
+   "number": 4,
+   "name": "クーレスト",
+   "types": [
+    "aitop"
+   ],
+   "odds": 35.9,
+   "popularity": 8
+  },
+  {
+   "race_id": "202612213230160305",
+   "results_key": "202612213230160305",
+   "venue": "佐賀",
+   "race_no": 5,
+   "post_time": "17:00",
+   "number": 9,
+   "name": "ユクサキタ",
+   "types": [
+    "letdown"
+   ],
+   "gap_days": 16,
+   "last": {
+    "date": "2026-12-05",
+    "finish": 6,
+    "field": 9,
+    "popularity": 3
+   },
+   "odds": 53.9,
+   "popularity": 10
   },
   {
    "race_id": "202612213230160305",
@@ -1875,8 +1910,8 @@
     "field": 12,
     "popularity": 12
    },
-   "odds": null,
-   "popularity": null
+   "odds": 5.7,
+   "popularity": 2
   },
   {
    "race_id": "202612211813090110",
