@@ -3,6 +3,9 @@ name: x_schedule (決めた時刻にXへ投稿：有馬記念の連投など)
 # social/schedule/<名前>.json の予定表から、時刻を過ぎた投稿を1回に1件ずつ X に出す（scraper/x_schedule.py）。
 # 2026-12-20：有馬記念の週（12/20〜12/27）に1日5件ほど出すために追加。東京大賞典（〜12/29）も同じ仕組みで出す。予定表が全部済んだら、この起動は何もしない。
 # GitHub の定時起動は数分〜数十分遅れることがある。3時間を過ぎた投稿は出さずに飛ばす。
+# 2026-12-22：定時起動が1日4回ほどしか動かず、12/21は予定5件のうち1件しか出なかった。そこで、1回の起動が最長5時間半ほど
+#   動き続け、次の投稿の時刻まで待っては出すようにした。終わるときに予定が残っていれば、次の回を自分で起動する（workflow_dispatch）。
+#   下の schedule は、その流れが途切れたときの予備。同時に動くのは1つだけ（concurrency）。予定が全部済めば、どの起動もすぐ終わる。
 on:
   schedule:
     - cron: "5,35 * * * *"
@@ -15,6 +18,7 @@ on:
 
 permissions:
   contents: write
+  actions: write   # 終わるときに次の回を自分で起動する
 
 concurrency:
   group: x_schedule
@@ -23,6 +27,7 @@ concurrency:
 jobs:
   post:
     runs-on: ubuntu-latest
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
         with:
@@ -51,21 +56,39 @@ jobs:
           python-version: "3.12"
       - if: steps.c.outputs.left != '0'
         run: pip install requests==2.32.3 requests-oauthlib==2.0.0
-      - name: 投稿
+      - name: 投稿（次の投稿の時刻まで待っては出す。最長330分。予定が残っていれば次の回を起動して終わる）
         if: steps.c.outputs.left != '0'
         env:
           X_API_KEY: ${{ secrets.X_API_KEY }}
           X_API_SECRET: ${{ secrets.X_API_SECRET }}
           X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
           X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           N: ${{ inputs.name }}
-        run: python scraper/x_schedule.py ${N:+--name "$N"}
-      - name: 保存
-        if: ${{ always() && steps.c.outputs.left != '0' }}
         run: |
           git config user.name "keiba-ai-bot"
           git config user.email "keiba-ai-bot@users.noreply.github.com"
-          git add social/schedule
-          if git diff --cached --quiet; then echo "変更なし"; exit 0; fi
-          git commit -m "x_schedule $(TZ=Asia/Tokyo date +%m%d-%H%M)"
-          bash scripts/push_retry.sh -X theirs
+          end=$(( $(date +%s) + 330 * 60 ))
+          fails=0
+          while :; do
+            git pull --rebase -q -X theirs || git rebase --abort 2>/dev/null || true   # 予定表に足された投稿も拾う
+            if python scraper/x_schedule.py ${N:+--name "$N"}; then fails=0; else fails=$((fails + 1)); fi
+            git add social/schedule
+            if ! git diff --cached --quiet; then
+              git commit -q -m "x_schedule $(TZ=Asia/Tokyo date +%m%d-%H%M)"
+              bash scripts/push_retry.sh -X theirs || true
+            fi
+            wait=$(python scraper/x_schedule.py ${N:+--name "$N"} --next-wait)
+            if [ "$wait" -lt 0 ]; then echo "予定は全部済んだ"; exit "$(( fails > 0 ))"; fi
+            # 失敗したら5分おいてやり直す（3時間を過ぎたら x_schedule.py が飛ばす）。続けて出す分は1分あける
+            if [ "$fails" -gt 0 ] && [ "$wait" -lt 300 ]; then wait=300; fi
+            if [ "$wait" -lt 60 ]; then wait=60; fi
+            if [ "$wait" -gt 1800 ]; then wait=1800; fi   # 30分ごとに起きて、予定表の追加を見る
+            if [ $(( $(date +%s) + wait )) -gt "$end" ]; then
+              echo "次の投稿まで $wait 秒。この回は終えて、次の回を起動する"
+              gh api -X POST "repos/${{ github.repository }}/actions/workflows/x_schedule.yml/dispatches" -f ref=main ${N:+-f "inputs[name]=$N"}
+              exit "$(( fails > 0 ))"
+            fi
+            echo "次の投稿まで $wait 秒待つ"
+            sleep "$wait"
+          done

@@ -70,6 +70,25 @@ def test_dry_without_keys(tmp=None):
             XS.DIR = old
 
 
+def test_next_wait():
+    import tempfile
+    d = Path(tempfile.mkdtemp())
+    old = XS.DIR
+    XS.DIR = d
+    try:
+        (d / "t.json").write_text(json.dumps({"posts": [
+            {"id": "a", "at": "2026-12-22 07:30", "text": "a"},
+            {"id": "b", "at": "2026-12-22 12:10", "text": "b"}]}), encoding="utf-8")
+        assert XS.next_wait(["t"], XS.parse_at("2026-12-22 07:00")) == 1800
+        assert XS.next_wait(["t"], XS.parse_at("2026-12-22 08:00")) == 0  # 時刻を過ぎた a が残っている
+        (d / "t.status.json").write_text(json.dumps({"a": {"x_id": "1"}}), encoding="utf-8")
+        assert XS.next_wait(["t"], XS.parse_at("2026-12-22 08:00")) == 4 * 3600 + 600
+        (d / "t.status.json").write_text(json.dumps({"a": {"x_id": "1"}, "b": {"skipped": "late"}}), encoding="utf-8")
+        assert XS.next_wait(["t"], XS.parse_at("2026-12-22 08:00")) == -1
+    finally:
+        XS.DIR = old
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

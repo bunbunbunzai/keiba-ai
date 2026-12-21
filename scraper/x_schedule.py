@@ -7,7 +7,7 @@
 
 出した記録 social/schedule/<名前>.status.json：{"<id>": {"x_id": "...", "x_at": "..."} | {"skipped": "late"}}
 
-動き（.github/workflows/x_schedule.yml から30分ごと）
+動き（.github/workflows/x_schedule.yml。1回の起動が最長5時間半ほど動き続け、次の投稿の時刻まで待っては出す。終わるときに次の回を自分で起動する）
 - 時刻を過ぎて、まだ出していない投稿を古い順に出す。1回に出すのは MAX_PER_RUN 件まで（まとめて連投しない）
 - 予定時刻から LATE_HOURS 時間を過ぎたものは出さずに「遅すぎ」と記録する（マージが遅れた・起動が止まっていたときに古い話題を出さない）
 - 鍵（X_API_KEY ほか）が無ければ何も出さない（--dry-run と同じ）
@@ -132,6 +132,23 @@ def plan_names() -> list[str]:
     return sorted(f.stem for f in DIR.glob("*.json") if not f.name.endswith(".status.json"))
 
 
+def next_wait(names: list[str], now: datetime) -> int:
+    """まだ出していない投稿のうち、いちばん早いものまでの秒数（時刻を過ぎていれば0）。残りが無ければ -1。
+    3時間を過ぎて飛ばすものも、次の回に「遅すぎ」と記録するために0として数える。
+    .github/workflows/x_schedule.yml が、次の投稿の時刻まで待つのに使う（GitHub の定時起動が数時間遅れるため。2026-12-22〜）。"""
+    best = -1
+    for n in names:
+        plan = json.loads((DIR / f"{n}.json").read_text(encoding="utf-8"))["posts"]
+        sp = DIR / f"{n}.status.json"
+        status = json.loads(sp.read_text(encoding="utf-8")) if sp.exists() else {}
+        for q in plan:
+            if q["id"] in status:
+                continue
+            w = max(0, int((parse_at(q["at"]) - now).total_seconds()))
+            best = w if best < 0 else min(best, w)
+    return best
+
+
 def check_print(name: str) -> None:
     posts = json.loads((DIR / f"{name}.json").read_text(encoding="utf-8"))["posts"]
     for p in sorted(posts, key=lambda p: p["at"]):
@@ -148,8 +165,12 @@ def main() -> None:
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--now", default="")
     ap.add_argument("--check", action="store_true", help="予定表を確かめて、全部の本文と字数を表示するだけ")
+    ap.add_argument("--next-wait", action="store_true", help="次の投稿までの秒数を表示するだけ（残りが無ければ -1）")
     a = ap.parse_args()
     names = [a.name] if a.name else plan_names()
+    if a.next_wait:
+        print(next_wait(names, parse_at(a.now) if a.now else datetime.now(JST)))
+        return
     if a.check:
         for n in names:
             check_print(n)
