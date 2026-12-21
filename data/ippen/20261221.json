@@ -1,6 +1,6 @@
 {
  "date": "20261221",
- "updated": "2026-12-21 12:30",
+ "updated": "2026-12-21 12:32",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -609,7 +609,7 @@
     "field": 12,
     "popularity": 3
    },
-   "odds": 8.0,
+   "odds": 7.2,
    "popularity": 4
   },
   {
@@ -630,8 +630,8 @@
     "field": 10,
     "popularity": 9
    },
-   "odds": 4.0,
-   "popularity": 2
+   "odds": 15.1,
+   "popularity": 7
   },
   {
    "race_id": "202612211106090507",
@@ -651,8 +651,29 @@
     "field": 12,
     "popularity": 8
    },
-   "odds": null,
-   "popularity": null
+   "odds": 3.2,
+   "popularity": 1
+  },
+  {
+   "race_id": "202612211106090507",
+   "results_key": "202612211106090507",
+   "venue": "水沢",
+   "race_no": 7,
+   "post_time": "14:00",
+   "number": 9,
+   "name": "ビップブレット",
+   "types": [
+    "letdown"
+   ],
+   "gap_days": 27,
+   "last": {
+    "date": "2026-11-24",
+    "finish": 6,
+    "field": 10,
+    "popularity": 3
+   },
+   "odds": 14.0,
+   "popularity": 6
   },
   {
    "race_id": "202612211106090507",
@@ -672,8 +693,8 @@
     "field": 12,
     "popularity": 10
    },
-   "odds": null,
-   "popularity": null
+   "odds": 12.3,
+   "popularity": 5
   },
   {
    "race_id": "202612211813090105",
