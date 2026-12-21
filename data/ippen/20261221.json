@@ -1,6 +1,6 @@
 {
  "date": "20261221",
- "updated": "2026-12-21 16:39",
+ "updated": "2026-12-21 16:40",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -1919,6 +1919,20 @@
    "venue": "浦和",
    "race_no": 10,
    "post_time": "17:10",
+   "number": 5,
+   "name": "グラッツェ",
+   "types": [
+    "aitop"
+   ],
+   "odds": 3.5,
+   "popularity": 2
+  },
+  {
+   "race_id": "202612211813090110",
+   "results_key": "202612211813090110",
+   "venue": "浦和",
+   "race_no": 10,
+   "post_time": "17:10",
    "number": 8,
    "name": "ズンガリプテルス",
    "types": [
@@ -2019,6 +2033,20 @@
    "popularity": 1
   },
   {
+   "race_id": "202612212433190106",
+   "results_key": "202612212433190106",
+   "venue": "名古屋",
+   "race_no": 6,
+   "post_time": "17:20",
+   "number": 11,
+   "name": "テイスティング",
+   "types": [
+    "aitop"
+   ],
+   "odds": 5.4,
+   "popularity": 3
+  },
+  {
    "race_id": "202612210304190307",
    "results_key": "202612210304190307",
    "venue": "帯広ば",
@@ -2101,20 +2129,6 @@
    },
    "odds": 19.0,
    "popularity": 7
-  },
-  {
-   "race_id": "202612211813090111",
-   "results_key": "202612211813090111",
-   "venue": "浦和",
-   "race_no": 11,
-   "post_time": "17:45",
-   "number": 6,
-   "name": "アパタイトテソーロ",
-   "types": [
-    "aitop"
-   ],
-   "odds": 2.9,
-   "popularity": 1
   },
   {
    "race_id": "202612211813090111",
