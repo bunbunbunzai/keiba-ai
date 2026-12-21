@@ -297,7 +297,9 @@ def check_even_badge(site: Path) -> list[str]:
     if not f.exists():
         return ["data/results_ledger.csv が無い"]
     with f.open(encoding="utf-8") as fh:
-        rows = [r for r in csv.DictReader(fh) if r.get("stake") and r.get("stake") != "0" and r.get("stake") == r.get("return")]
+        # 当たり券があって払戻が購入額と同じ行だけ（取消・除外の返還だけで同額が戻った行は不的中なので除く）
+        rows = [r for r in csv.DictReader(fh) if r.get("stake") and r.get("stake") != "0" and r.get("stake") == r.get("return")
+                and (int(r["hit_n"]) > 0 if str(r.get("hit_n") or "").strip() else True)]
     for r in reversed(rows):
         d = r["date"]
         s = read(site, f"{d[:4]}/{d[4:6]}/{d[6:8]}/index.html")

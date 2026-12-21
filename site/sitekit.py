@@ -72,11 +72,18 @@ def removed_sitemap(removed: dict[str, list[str]], exists: Callable[[str], bool]
             + "".join(rows) + "</urlset>\n")
 
 
-def result_badge(stake: int, ret: int, roi: str) -> tuple[str, str]:
+def result_badge(stake: int, ret: int, roi: str, hit: bool | None = None) -> tuple[str, str]:
     """レースの結果の一言。（CSSのクラス名, 文言）を返す。
-    払戻が購入額と同じときは「元返し」。当日の自動更新が .res.hit を結果の印に使うので、クラスには hit を残す。"""
-    if not ret:
-        return "miss", f"不的中 −{stake:,}円"
+    払戻が購入額と同じときは「元返し」。当日の自動更新が .res.hit を結果の印に使うので、クラスには hit を残す。
+    hit は当たり券があるか（None なら払戻の有無で見る）。取消・除外の返還だけで払戻があるレースは不的中にする
+    （ワイドの相手が除外されて100円が戻っただけなのに「的中・元返し」と出ていた。2026-12-21）。"""
+    if hit is None:
+        hit = bool(ret)
+    if not hit:
+        if not ret:
+            return "miss", f"不的中 −{stake:,}円"
+        diff = ret - stake
+        return "miss", f"不的中・返還あり {'±0' if diff == 0 else f'{diff:+,}'.replace('-', '−')}円"
     if ret < stake:
         return "tg", f"的中 {ret - stake:+,}円（トリガミ）"
     if ret == stake:

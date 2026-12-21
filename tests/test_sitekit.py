@@ -101,6 +101,13 @@ def test_result_badge_even_keeps_hit_class():
     assert sitekit.result_badge(100, 100, "100.0%") == ("hit even", "的中・元返し ±0円")
 
 
+def test_result_badge_refund_only_is_miss():
+    # 取消・除外の返還だけで購入額が戻ったレースは「元返し」ではなく不的中
+    assert sitekit.result_badge(100, 100, "100.0%", hit=False) == ("miss", "不的中・返還あり ±0円")
+    assert sitekit.result_badge(300, 100, "33.3%", hit=False) == ("miss", "不的中・返還あり −200円")
+    assert sitekit.result_badge(100, 100, "100.0%", hit=True) == ("hit even", "的中・元返し ±0円")
+
+
 def test_result_badge_hit():
     assert sitekit.result_badge(100, 190, "190.0%") == ("hit", "的中 +90円・190.0%")
 

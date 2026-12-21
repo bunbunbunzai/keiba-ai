@@ -1702,7 +1702,7 @@ def race_item(date: str, p: dict) -> str:
     if cancelled(p):  # 取りやめ：印を出しておく（無いと、画面のスクリプトが発走時刻のあとに「結果待ち」を足す）
         badge = f"<span class='res void'>{VOID_TXT}</span>"
     elif sc and sc["stake"]:
-        cls, txt = sitekit.result_badge(sc["stake"], sc["return"], roi_txt(sc["stake"], sc["return"]))
+        cls, txt = sitekit.result_badge(sc["stake"], sc["return"], roi_txt(sc["stake"], sc["return"]), is_hit(sc))
         badge = f"<span class='res {cls}'>{esc(txt)}</span>"
     hon = p.get("marks", {}).get("◎")
     # 見送りの行は、右の印が「見送り」なので、◎の欄は「買い目なし」にする（同じ言葉が2つ並んでいた。2026-12-07）
