@@ -2,7 +2,7 @@
  "source": "rakuten",
  "date": "20261221",
  "race_id": "202612212433190105",
- "tries": 1,
+ "tries": 2,
  "payouts": {
   "単勝": [
    {
@@ -69,5 +69,127 @@
    }
   ]
  },
- "rows": []
+ "rows": [
+  {
+   "finish": "1",
+   "frame": 8,
+   "number": 11,
+   "name": "ヨザクラブルース",
+   "time": "1:40.3",
+   "margin": "",
+   "pos4": 1,
+   "last3f": 39.4,
+   "popularity": null
+  },
+  {
+   "finish": "2",
+   "frame": 1,
+   "number": 1,
+   "name": "シャンジュマン",
+   "time": "1:40.6",
+   "margin": "１ １／２",
+   "pos4": 2,
+   "last3f": 40.0,
+   "popularity": null
+  },
+  {
+   "finish": "3",
+   "frame": 5,
+   "number": 5,
+   "name": "ヴィクトリアビーチ",
+   "time": "1:41.2",
+   "margin": "３",
+   "pos4": 4,
+   "last3f": 40.0,
+   "popularity": null
+  },
+  {
+   "finish": "4",
+   "frame": 8,
+   "number": 10,
+   "name": "ファリナータ",
+   "time": "1:41.6",
+   "margin": "２",
+   "pos4": 7,
+   "last3f": 40.3,
+   "popularity": null
+  },
+  {
+   "finish": "5",
+   "frame": 4,
+   "number": 4,
+   "name": "フークストロンガー",
+   "time": "1:41.6",
+   "margin": "アタマ",
+   "pos4": 5,
+   "last3f": 40.1,
+   "popularity": null
+  },
+  {
+   "finish": "6",
+   "frame": 6,
+   "number": 6,
+   "name": "スピーディワンダー",
+   "time": "1:41.7",
+   "margin": "１／２",
+   "pos4": 3,
+   "last3f": 41.1,
+   "popularity": null
+  },
+  {
+   "finish": "7",
+   "frame": 7,
+   "number": 9,
+   "name": "オーキデパフュメ",
+   "time": "1:43.2",
+   "margin": "７",
+   "pos4": 7,
+   "last3f": 41.6,
+   "popularity": null
+  },
+  {
+   "finish": "8",
+   "frame": 2,
+   "number": 2,
+   "name": "トリプルアイ",
+   "time": "1:43.9",
+   "margin": "３",
+   "pos4": 9,
+   "last3f": 42.1,
+   "popularity": null
+  },
+  {
+   "finish": "9",
+   "frame": 3,
+   "number": 3,
+   "name": "クールフレア",
+   "time": "1:44.4",
+   "margin": "２ １／２",
+   "pos4": 5,
+   "last3f": 43.6,
+   "popularity": null
+  },
+  {
+   "finish": "10",
+   "frame": 6,
+   "number": 7,
+   "name": "ナムラアダム",
+   "time": "1:44.7",
+   "margin": "１ １／２",
+   "pos4": 10,
+   "last3f": 41.5,
+   "popularity": null
+  },
+  {
+   "finish": "-",
+   "frame": 7,
+   "number": 8,
+   "name": "シロイヤツ",
+   "time": "-",
+   "margin": "取消",
+   "pos4": null,
+   "last3f": null,
+   "popularity": null
+  }
+ ]
 }
