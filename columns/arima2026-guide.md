@@ -65,6 +65,7 @@ hero: g-turf-winter
 - [リピーターは来る？前の年も出た馬の成績](/column/arima2026-repeater/)
 - [勝ち時計と上がり3ハロン：上がり最速の馬は3着内率60%](/column/arima2026-time/)
 - [前に行った人気薄は残るのか：通過順で見る逃げ・先行の穴馬と、今年の候補](/column/arima2026-mae-nokori/)
+- [サイン馬券は当たる？西暦・回数・前年の勝ち馬番を過去20年で確かめた](/column/arima2026-sign/)
 - [過去20年の結果一覧（2006〜2025年）](/column/arima-kinen-kako-kekka/)
 - [人気と枠順の傾向（過去20年）](/column/arima-kinen-ninki-waku/)
 - [年齢・性別・騎手の傾向（過去20年）](/column/arima-kinen-nenrei-kishu/)
