@@ -1,6 +1,6 @@
 {
  "date": "20261221",
- "updated": "2026-12-21 13:38",
+ "updated": "2026-12-21 13:45",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -863,8 +863,8 @@
     "field": 8,
     "popularity": 7
    },
-   "odds": 6.5,
-   "popularity": 2
+   "odds": 7.4,
+   "popularity": 3
   },
   {
    "race_id": "202612211813090106",
@@ -1006,6 +1006,20 @@
    "venue": "水沢",
    "race_no": 9,
    "post_time": "15:10",
+   "number": 6,
+   "name": "ラジエル",
+   "types": [
+    "aitop"
+   ],
+   "odds": 11.3,
+   "popularity": 7
+  },
+  {
+   "race_id": "202612211106090509",
+   "results_key": "202612211106090509",
+   "venue": "水沢",
+   "race_no": 9,
+   "post_time": "15:10",
    "number": 7,
    "name": "ナイトバード",
    "types": [
@@ -1018,8 +1032,8 @@
     "field": 18,
     "popularity": 4
    },
-   "odds": 3.6,
-   "popularity": 1
+   "odds": 8.8,
+   "popularity": 5
   },
   {
    "race_id": "202612213230160302",
