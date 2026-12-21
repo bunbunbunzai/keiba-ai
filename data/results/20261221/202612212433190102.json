@@ -2,7 +2,7 @@
  "source": "rakuten",
  "date": "20261221",
  "race_id": "202612212433190102",
- "tries": 1,
+ "tries": 2,
  "payouts": {
   "単勝": [
    {
@@ -69,5 +69,127 @@
    }
   ]
  },
- "rows": []
+ "rows": [
+  {
+   "finish": "1",
+   "frame": 7,
+   "number": 8,
+   "name": "サンヨウイニシャル",
+   "time": "1:39.9",
+   "margin": "",
+   "pos4": 4,
+   "last3f": 40.2,
+   "popularity": null
+  },
+  {
+   "finish": "2",
+   "frame": 5,
+   "number": 5,
+   "name": "ササクレナイ",
+   "time": "1:40.1",
+   "margin": "１ １／２",
+   "pos4": 1,
+   "last3f": 40.8,
+   "popularity": null
+  },
+  {
+   "finish": "3",
+   "frame": 8,
+   "number": 10,
+   "name": "ニシキマカヒキ",
+   "time": "1:40.6",
+   "margin": "２ １／２",
+   "pos4": 2,
+   "last3f": 41.2,
+   "popularity": null
+  },
+  {
+   "finish": "4",
+   "frame": 8,
+   "number": 11,
+   "name": "ヘルツクライス",
+   "time": "1:41.4",
+   "margin": "４",
+   "pos4": 6,
+   "last3f": 41.4,
+   "popularity": null
+  },
+  {
+   "finish": "5",
+   "frame": 1,
+   "number": 1,
+   "name": "モッツァレラ",
+   "time": "1:41.9",
+   "margin": "２ １／２",
+   "pos4": 3,
+   "last3f": 42.5,
+   "popularity": null
+  },
+  {
+   "finish": "6",
+   "frame": 7,
+   "number": 9,
+   "name": "アヴェンタ",
+   "time": "1:42.3",
+   "margin": "２",
+   "pos4": 6,
+   "last3f": 42.2,
+   "popularity": null
+  },
+  {
+   "finish": "7",
+   "frame": 6,
+   "number": 7,
+   "name": "ディルンウィン",
+   "time": "1:42.8",
+   "margin": "２ １／２",
+   "pos4": 10,
+   "last3f": 41.7,
+   "popularity": null
+  },
+  {
+   "finish": "8",
+   "frame": 2,
+   "number": 2,
+   "name": "グリーズキャット",
+   "time": "1:43.5",
+   "margin": "３",
+   "pos4": 9,
+   "last3f": 43.6,
+   "popularity": null
+  },
+  {
+   "finish": "9",
+   "frame": 3,
+   "number": 3,
+   "name": "ダイユーホーク",
+   "time": "1:44.2",
+   "margin": "３",
+   "pos4": 8,
+   "last3f": 44.4,
+   "popularity": null
+  },
+  {
+   "finish": "10",
+   "frame": 4,
+   "number": 4,
+   "name": "プリンセスナツキ",
+   "time": "1:44.3",
+   "margin": "クビ",
+   "pos4": 4,
+   "last3f": 44.9,
+   "popularity": null
+  },
+  {
+   "finish": "-",
+   "frame": 6,
+   "number": 6,
+   "name": "リトルジョイ",
+   "time": "-",
+   "margin": "中止",
+   "pos4": null,
+   "last3f": null,
+   "popularity": null
+  }
+ ]
 }
