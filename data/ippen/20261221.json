@@ -1,6 +1,6 @@
 {
  "date": "20261221",
- "updated": "2026-12-21 16:53",
+ "updated": "2026-12-21 16:59",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -1987,29 +1987,8 @@
     "field": 11,
     "popularity": 2
    },
-   "odds": 77.0,
-   "popularity": 10
-  },
-  {
-   "race_id": "202612212433190106",
-   "results_key": "202612212433190106",
-   "venue": "名古屋",
-   "race_no": 6,
-   "post_time": "17:20",
-   "number": 8,
-   "name": "ダゴベルト",
-   "types": [
-    "letdown"
-   ],
-   "gap_days": 14,
-   "last": {
-    "date": "2026-12-07",
-    "finish": 6,
-    "field": 12,
-    "popularity": 1
-   },
-   "odds": 8.1,
-   "popularity": 5
+   "odds": 107.1,
+   "popularity": 11
   },
   {
    "race_id": "202612212433190106",
@@ -2029,8 +2008,8 @@
     "field": 12,
     "popularity": 6
    },
-   "odds": 3.2,
-   "popularity": 1
+   "odds": 3.5,
+   "popularity": 2
   },
   {
    "race_id": "202612212433190106",
@@ -2043,7 +2022,7 @@
    "types": [
     "aitop"
    ],
-   "odds": 5.4,
+   "odds": 6.5,
    "popularity": 3
   },
   {
@@ -2106,8 +2085,8 @@
     "field": 10,
     "popularity": 5
    },
-   "odds": 33.1,
-   "popularity": 7
+   "odds": 38.2,
+   "popularity": 8
   },
   {
    "race_id": "202612211813090111",
@@ -2212,8 +2191,8 @@
     "field": 12,
     "popularity": 4
    },
-   "odds": 11.4,
-   "popularity": 4
+   "odds": 3.7,
+   "popularity": 2
   },
   {
    "race_id": "202612210304190308",
@@ -2275,8 +2254,8 @@
     "field": 12,
     "popularity": 1
    },
-   "odds": 4.5,
-   "popularity": 2
+   "odds": 4.7,
+   "popularity": 3
   },
   {
    "race_id": "202612211813090112",
@@ -2296,7 +2275,7 @@
     "field": 13,
     "popularity": 10
    },
-   "odds": 39.7,
+   "odds": 40.9,
    "popularity": 11
   },
   {
@@ -2317,7 +2296,7 @@
     "field": 12,
     "popularity": 7
    },
-   "odds": 21.9,
+   "odds": 20.5,
    "popularity": 7
   },
   {
@@ -2338,7 +2317,7 @@
     "field": 12,
     "popularity": 7
    },
-   "odds": 7.9,
+   "odds": 10.0,
    "popularity": 4
   },
   {
@@ -2360,7 +2339,7 @@
     "field": 12,
     "popularity": 5
    },
-   "odds": 30.2,
+   "odds": 31.4,
    "popularity": 8
   },
   {
@@ -2397,6 +2376,20 @@
    },
    "odds": 13.2,
    "popularity": 5
+  },
+  {
+   "race_id": "202612210304190309",
+   "results_key": "202612210304190309",
+   "venue": "帯広ば",
+   "race_no": 9,
+   "post_time": "18:35",
+   "number": 6,
+   "name": "オーカンペガサス",
+   "types": [
+    "aitop"
+   ],
+   "odds": 15.8,
+   "popularity": 3
   },
   {
    "race_id": "202612210304190309",
@@ -2657,6 +2650,20 @@
    "venue": "佐賀",
    "race_no": 10,
    "post_time": "19:45",
+   "number": 2,
+   "name": "ヴィジュイイジャン",
+   "types": [
+    "aitop"
+   ],
+   "odds": 21.8,
+   "popularity": 5
+  },
+  {
+   "race_id": "202612213230160310",
+   "results_key": "202612213230160310",
+   "venue": "佐賀",
+   "race_no": 10,
+   "post_time": "19:45",
    "number": 11,
    "name": "オロブランコ",
    "types": [
@@ -2671,6 +2678,20 @@
    },
    "odds": 29.1,
    "popularity": 7
+  },
+  {
+   "race_id": "202612212433190111",
+   "results_key": "202612212433190111",
+   "venue": "名古屋",
+   "race_no": 11,
+   "post_time": "20:05",
+   "number": 3,
+   "name": "マンデーロウリュウ",
+   "types": [
+    "aitop"
+   ],
+   "odds": 11.9,
+   "popularity": 3
   },
   {
    "race_id": "202612212433190111",
@@ -2784,6 +2805,20 @@
    "venue": "佐賀",
    "race_no": 11,
    "post_time": "20:20",
+   "number": 5,
+   "name": "スペシャルホリデー",
+   "types": [
+    "aitop"
+   ],
+   "odds": 5.7,
+   "popularity": 3
+  },
+  {
+   "race_id": "202612213230160311",
+   "results_key": "202612213230160311",
+   "venue": "佐賀",
+   "race_no": 11,
+   "post_time": "20:20",
    "number": 9,
    "name": "オペラアリア",
    "types": [
@@ -2798,6 +2833,20 @@
    },
    "odds": 15.6,
    "popularity": 5
+  },
+  {
+   "race_id": "202612212433190112",
+   "results_key": "202612212433190112",
+   "venue": "名古屋",
+   "race_no": 12,
+   "post_time": "20:40",
+   "number": 1,
+   "name": "テルレーヌ",
+   "types": [
+    "aitop"
+   ],
+   "odds": 10.9,
+   "popularity": 6
   },
   {
    "race_id": "202612212433190112",
@@ -2861,6 +2910,20 @@
    },
    "odds": 83.8,
    "popularity": 9
+  },
+  {
+   "race_id": "202612213230160312",
+   "results_key": "202612213230160312",
+   "venue": "佐賀",
+   "race_no": 12,
+   "post_time": "20:50",
+   "number": 7,
+   "name": "カンフージョン",
+   "types": [
+    "aitop"
+   ],
+   "odds": 19.6,
+   "popularity": 3
   }
  ]
 }
