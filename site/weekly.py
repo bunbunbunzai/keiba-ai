@@ -1045,8 +1045,10 @@ def hub_top(slug: str, year: str, anchors: dict | None = None, post_hint: str = 
                        f"暫定の上位は{'、'.join(pe['top'])}。{pe['kind']}{pe['n']}頭を採点（枠順が出る前）", W, "preeval")
         vt = (meta or {}).get("vote") or {}
         if vt.get("href") and len(vt.get("top") or []) >= 3:  # ファン投票の最新の順位（有馬記念。記事の頭書き vote: で指した記事から）
-            btns += _a(vt["href"], "ファン投票の最新の順位",
-                       f"{vt.get('label') or ''}：" + "、".join(f"{i}位{x}" for i, x in enumerate(vt["top"][:3], 1)), W, "vote")
+            fin = "最終" in (vt.get("label") or "")  # 投票が締め切られたあとは「最新の順位」と書かない（今から投票できるように読めた。2026-12-21）
+            btns += _a(vt["href"], "ファン投票の最終結果" if fin else "ファン投票の最新の順位",
+                       ((vt.get("label") or "").replace("最終結果", "").strip("（）") + "：" if fin and vt.get("label") else f"{vt.get('label') or ''}：")
+                       + "、".join(f"{i}位{x}" for i, x in enumerate(vt["top"][:3], 1)), W, "vote")
         btns += f"<div class='nbtn wait'><b>AI予想は{esc(pub)}</b><small>枠順が決まってから公開します。公開後はここから見られます</small></div>"
         if live and trend:
             btns += tr_btn(False)
@@ -1220,7 +1222,7 @@ def _buy_guide_btn(slug: str, where: str) -> str:
 
 
 def next_card(where: str, slug: str | None = None, race: tuple | None = None, here_graded: bool = False,
-              kekka_year: str = "", kekka_name: str = "") -> str:
+              kekka_year: str = "", kekka_name: str = "", hub: str | None = None) -> str:
     """ページの下（馬のページは上）に置く「次に見る」。race=(日付, 予想) を渡せばそのレースへ、slug なら重賞の今年のレースへ。
     「過去の結果」の記事（kekka_year を渡す）は、レースが遠くても同じレースの答え合わせ・特集・重賞ページへ（2026-12-11）。"""
     if _B is None:
@@ -1253,8 +1255,10 @@ def next_card(where: str, slug: str | None = None, race: tuple | None = None, he
         else:
             note = f"<p class='meta'>{esc(day_jp(d))}の{esc(name)}のAI予想は、{esc(publish_when(d, slug))}（枠順の確定後）。公開したら下のまとめページにも載ります。</p>"
             btns = ""
+            if hub:  # 特集の中の記事：まず特集まとめへ（予想の公開後は、まとめの冒頭の箱が予想への入口になる。2026-12-21）
+                btns = _a(hub, f"{name}の特集まとめ", "日程・出走馬・過去10年の傾向。予想を公開したらここから見られる", where, "hub", True)
             if slug in ENTRIES and ENTRIES[slug]["date"] == d:
-                btns = _a(f"/graded/{slug}/#entries", f"{name}の出走予定馬{len(ENTRIES[slug]['horses'])}頭", "JRA発表の登録馬。直近の出走・今年の重賞成績つき", where, "entries", True)
+                btns += _a(f"/graded/{slug}/#entries", f"{name}の出走予定馬{len(ENTRIES[slug]['horses'])}頭", "JRA発表の登録馬。直近の出走・今年の重賞成績つき", where, "entries", not btns)
             btns += _weekend_btn(where, main=not btns)
             if not here_graded and _has_graded(slug):
                 btns += _a(f"/graded/{slug}/", f"{name}の傾向と過去のAI予想", "予想を公開したらこのページにも追加", where, "graded")
@@ -1267,8 +1271,9 @@ def next_card(where: str, slug: str | None = None, race: tuple | None = None, he
     return f"<section class='card nstep'><h2>次に見る</h2>{note}<div class='nbtns'>{btns}</div></section>"
 
 
-def next_mini(where: str, slug: str) -> str:
-    """特集・データ記事の冒頭に置く1行（本文の前に大きな箱を置くと読みにくいので、箱は記事の下に置く）。"""
+def next_mini(where: str, slug: str, hub: str | None = None) -> str:
+    """特集・データ記事の冒頭に置く1行（本文の前に大きな箱を置くと読みにくいので、箱は記事の下に置く）。
+    hub は特集まとめのパス（特集の中の記事だけ）。予想の公開前は、今週末のまとめの代わりに特集まとめへ案内する（2026-12-21）。"""
     if _B is None or not (t := target(slug)):
         return ""
     B, esc = _B, _B.esc
@@ -1284,6 +1289,9 @@ def next_mini(where: str, slug: str) -> str:
         return (f"<p class='notice nmini'><b>{esc(name)}の出走予定馬{len(e['horses'])}頭</b>（JRA発表）："
                 f"<a href='/graded/{slug}/#entries' data-ns='{esc(where)}-top' data-ns-to='entries'>直近の出走・今年の成績つきの一覧を見る</a>"
                 f"　AI予想は{esc(publish_when(d, slug))}</p>")
+    if hub:
+        return (f"<p class='notice nmini'>{esc(name)}（{esc(day_jp(d))}）のAI予想は{esc(publish_when(d, slug))}。"
+                f"<a href='{esc(hub)}' data-ns='{esc(where)}-top' data-ns-to='hub'>{esc(name)}の特集まとめ（日程・出走馬・傾向・予想の入口）</a></p>")
     return (f"<p class='notice nmini'>{esc(name)}（{esc(day_jp(d))}）のAI予想は{esc(publish_when(d, slug))}。"
             f"<a href='/weekend/' data-ns='{esc(where)}-top' data-ns-to='weekend'>今週末の競馬まとめ（毎週更新）</a></p>")
 

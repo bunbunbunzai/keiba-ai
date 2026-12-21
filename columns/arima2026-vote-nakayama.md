@@ -5,7 +5,7 @@ lead: 有馬記念は中山の芝2500mで行われ、コースの向き不向き
 date: 2026-11-19
 updated: 2026-12-13
 draft: false
-order: 6
+order: 24
 series: arima2026
 hero: col-arima-vote
 ---

@@ -5,7 +5,7 @@ lead: 真っ白な馬体で目を引く白毛の馬。2020年にソダシが白�
 date: 2026-11-20
 updated: 2026-12-13
 draft: false
-order: 10
+order: 28
 series: arima2026
 hero: g-turf-winter
 ---

@@ -5,7 +5,7 @@ lead: 有馬記念のファン投票は、強い馬だけに入れるもので�
 date: 2026-11-20
 updated: 2026-12-13
 draft: false
-order: 11
+order: 29
 series: arima2026
 hero: g-turf-winter
 ---

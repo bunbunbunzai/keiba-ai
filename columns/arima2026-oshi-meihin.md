@@ -5,7 +5,7 @@ lead: G1を勝った牝馬の子どもは、生まれたときから注目を集
 date: 2026-11-20
 updated: 2026-12-13
 draft: false
-order: 8
+order: 26
 series: arima2026
 hero: g-turf-winter
 ---

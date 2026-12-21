@@ -5,7 +5,7 @@ lead: 有馬記念は2024年・2025年と2年続けて3歳馬が勝っている�
 date: 2026-11-19
 updated: 2026-12-13
 draft: false
-order: 4
+order: 22
 series: arima2026
 hero: col-arima-vote
 ---

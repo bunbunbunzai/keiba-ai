@@ -5,7 +5,7 @@ lead: 障害レースを走る馬も、有馬記念のファン投票で投票�
 date: 2026-11-20
 updated: 2026-12-13
 draft: false
-order: 12
+order: 30
 series: arima2026
 hero: g-turf-winter
 ---

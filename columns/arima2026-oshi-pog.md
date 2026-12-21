@@ -5,7 +5,7 @@ lead: 1年前、POG（ペーパーオーナーゲーム）で指名が集中し�
 date: 2026-11-20
 updated: 2026-12-13
 draft: false
-order: 7
+order: 25
 series: arima2026
 hero: g-turf-winter
 ---

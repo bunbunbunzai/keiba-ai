@@ -5,7 +5,7 @@ lead: 有馬記念を勝ったイクイノックスやエフフォーリア、�
 date: 2026-11-20
 updated: 2026-12-13
 draft: false
-order: 9
+order: 27
 series: arima2026
 hero: g-turf-winter
 ---

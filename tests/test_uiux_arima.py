@@ -52,3 +52,29 @@ def test_small_banner_only_where_asked():
         return
     assert "class='banner slim'" in build.banner("results", slim=True)
     assert "class='banner'" in build.banner("results")
+
+
+def _asahi_as(d: str):
+    """朝日杯FS（12/20）の予想を、日付だけ置き換えて使う（有馬記念の予想の代わり）。"""
+    p = next(x for x in build.predictions("20261220") if "朝日杯" in (x.get("race_name") or x["_race"].get("race_name") or ""))
+    return {d: [p]}
+
+
+def test_pinned_feature_switches_to_the_prediction_once_published():
+    """有馬記念のAI予想を公開したら、トップの特集枠の見出しが予想へのリンクになる（「AI予想は24日の夜から」が残らない。2026-12-21）。"""
+    by = _asahi_as("20261220")
+    saved = list(build.FEATURES_PINNED)
+    build.FEATURES_PINNED[:] = [("20261201", "20261220", "/column/arima2026-guide/", "特集：有馬記念2026（12月27日）", build.ARIMA_TEXT,
+                                 "asahi-hai-fs")]
+    try:
+        with today("20261219"):
+            top = build.pinned_top(by)
+            before = build.pinned_top({})
+    finally:
+        build.FEATURES_PINNED[:] = saved
+    p = by["20261220"][0]
+    assert f"href='{build.race_path('20261220', p)}'" in top
+    assert ("のAI予想を公開中" if build.before_post("20261220", p) else "の結果とAIの予想") in top, "発走のあとは結果の案内に"
+    assert "href='/column/arima2026-guide/'" in top, "特集まとめへのリンクも残す"
+    assert "夜から" not in top
+    assert "AI予想は12月24日" in before, "予想が無いうちは今までどおり"

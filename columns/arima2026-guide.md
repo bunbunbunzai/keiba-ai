@@ -3,7 +3,7 @@ title: 有馬記念2026はいつ？日程・ファン投票の仕組みと過去
 description: 第71回有馬記念（G1・中山芝2500m）は2026年12月27日（日）。ファン投票の最終結果は1位ダノンデサイル、2位ロブチェン、3位クロワデュノール。過去10年は3歳馬が6勝、1番人気は5勝したが直近3年は勝てていない。出走馬・AI予想・過去の傾向をまとめた特集のトップページ。
 lead: 第71回有馬記念は2026年12月27日（日）、中山競馬場の芝2500mで行われる。出走できるのは最大16頭で、そのうち上位10頭はファン投票の結果で優先的に出走が決まる。過去10年の勝ち馬は3歳馬が6頭と最も多く、2024年のレガレイラ、2025年のミュージアムマイルと2年続けて3歳馬が勝った。1番人気は5勝しているが、直近3年は4着・6着・4着と崩れている。
 date: 2026-11-13
-updated: 2026-12-20
+updated: 2026-12-21
 draft: false
 order: 1
 series: arima2026
@@ -51,25 +51,31 @@ hero: g-turf-winter
 
 ## 特集の記事
 
+レースの前に読む記事：
+
 - [出走予定馬（登録21頭）：出走馬決定順と、今年の重賞の成績・有馬記念の出走歴](/column/arima2026-shusso-yotei/)
 - [発走は15時40分：中山競馬場の入場券・指定席の取り方と当日の注意](/column/arima2026-toujitsu/)
+- [馬券の買い方：スマホで単勝・複勝を100円から](/column/arima2026-baken-kaikata/)
+- [有馬記念のレースガイド（歴史・条件・AI予想の公開先）](/graded/arima-kinen/)
+
+過去のデータ：
+
 - [3歳馬は強い？過去20年で9勝、前走の菊花賞の着順と今年の3歳](/column/arima2026-3sai/)
 - [牝馬の成績：過去20年で5勝、レガレイラとジュウリョクピエロ](/column/arima2026-hinba/)
 - [リピーターは来る？前の年も出た馬の成績](/column/arima2026-repeater/)
 - [勝ち時計と上がり3ハロン：上がり最速の馬は3着内率60%](/column/arima2026-time/)
-- [ファン投票2026の最終結果（1位ダノンデサイル）と、過去10年の1位馬の成績](/column/arima2026-fan-vote/)
-- [投票する馬を選ぶ①：4歳以上の有力馬](/column/arima2026-vote-koba/)
-- [投票する馬を選ぶ②：3歳の有力馬](/column/arima2026-vote-3sai/)
-- [投票する馬を選ぶ③：昨年の投票上位20頭の今年](/column/arima2026-vote-kyonen/)
-- [投票する馬を選ぶ④：中山の重賞で成績の良い馬](/column/arima2026-vote-nakayama/)
-- JRAの一覧に出てこない馬：[POG人気馬](/column/arima2026-oshi-pog/)・[名牝の子](/column/arima2026-oshi-meihin/)・[名馬の弟・妹](/column/arima2026-oshi-kyodai/)・[白毛](/column/arima2026-oshi-shiroge/)・[名前が面白い馬](/column/arima2026-oshi-namae/)・[障害の名馬](/column/arima2026-oshi-shogai/)
 - [前に行った人気薄は残るのか：通過順で見る逃げ・先行の穴馬と、今年の候補](/column/arima2026-mae-nokori/)
 - [過去20年の結果一覧（2006〜2025年）](/column/arima-kinen-kako-kekka/)
 - [人気と枠順の傾向（過去20年）](/column/arima-kinen-ninki-waku/)
 - [年齢・性別・騎手の傾向（過去20年）](/column/arima-kinen-nenrei-kishu/)
 - [秋のG1で3歳馬を比べる](/column/aki-g1-3sai/)
 - [中山芝2500mのコースの特徴](/course/nakayama-turf-2500/)
-- [有馬記念のレースガイド（歴史・条件・ファン投票）](/graded/arima-kinen/)
+
+ファン投票（投票は12月6日に締め切り、結果は12月10日に発表済み）：
+
+- [ファン投票2026の最終結果（1位ダノンデサイル）と、過去10年の1位馬の成績](/column/arima2026-fan-vote/)
+- 有力馬の今年の成績：[4歳以上の有力馬](/column/arima2026-vote-koba/)・[3歳の有力馬](/column/arima2026-vote-3sai/)・[昨年の投票上位20頭の今年](/column/arima2026-vote-kyonen/)・[中山の重賞で成績の良い馬](/column/arima2026-vote-nakayama/)
+- 投票の企画記事（JRAの一覧に出てこない馬）：[POG人気馬](/column/arima2026-oshi-pog/)・[名牝の子](/column/arima2026-oshi-meihin/)・[名馬の弟・妹](/column/arima2026-oshi-kyodai/)・[白毛](/column/arima2026-oshi-shiroge/)・[名前が面白い馬](/column/arima2026-oshi-namae/)・[障害の名馬](/column/arima2026-oshi-shogai/)
 
 有力馬の今年の重賞の成績は、ジャパンカップの結果まで入れて「[4歳以上の有力馬](/column/arima2026-vote-koba/)」「[3歳の有力馬](/column/arima2026-vote-3sai/)」にまとめている。ほかのG1の特集は[秋のG1 2026の日程とまとめ](/column/aki-g1-2026/)から。
 

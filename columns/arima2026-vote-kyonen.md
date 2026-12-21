@@ -5,7 +5,7 @@ lead: 昨年の有馬記念ファン投票で上位20頭に入った馬のうち
 date: 2026-11-19
 updated: 2026-12-13
 draft: false
-order: 5
+order: 23
 series: arima2026
 hero: col-arima-vote
 ---

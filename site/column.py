@@ -508,6 +508,10 @@ def _feature_rel(c: dict, pub: list[dict], tk: str) -> list[tuple[str, list[dict
         return [(f"{c.get('race_name') or 'このレース'}のデータ記事", data), ("近く行われるG1の特集まとめ", upcoming(g1, 4)),
                 ("ほかの重賞（G2・G3）の特集まとめ", upcoming([o for o in firsts if o["series"] in autos], 4))]
     same = sorted((o for o in pub if o is not c and o.get("series") == c.get("series")), key=order)
+    if str(c.get("order")) == "1" and same:
+        body = c.get("body") or ""
+        if sum(f"/column/{o['slug']}/" in body for o in same) * 2 >= len(same):
+            same = []  # 特集まとめの本文に手で並べた記事の一覧がある：同じ記事の一覧を下にもう一度出さない（有馬記念で2回並んでいた。2026-12-21）
     # ほかの特集：これから行われるレースの特集（日付の近い順）を先に、6つまで
     others = [o for o in firsts if o["series"] not in autos]
     hd = {o["slug"]: day(o) for o in others}
@@ -911,12 +915,19 @@ def build(write, page, jsonld, base_url: str, site_name: str, stats_from: str, t
         import weekly  # noqa: PLC0415
         rslug = weekly.FEATURE_RACE.get(c.get("series")) or (c.get("race") if c.get("series") == "gdata" else None)
         ns_where = "feature" if c.get("series") in FEATURE_IDS else "gdata" if c.get("series") == "gdata" else "column"
-        ns_top = weekly.next_mini(ns_where, rslug) if rslug else ("" if auto_c or c["draft"] else weekly.today_mini(ns_where))
+        # 特集の中の記事（まとめ以外）から特集まとめへ戻る入口。検索やAIの回答から来る人は、まとめではなく個々の記事に着くことが多い（2026-12-21）
+        hub = None
+        if c.get("series") in weekly.FEATURE_RACE and not c["slug"].endswith("-guide"):
+            hs = f"{c['series']}-guide"
+            hc = next((o for o in pub if o["slug"] == hs), None)
+            if hc:
+                hub = f"/column/{hs}/"
+        ns_top = weekly.next_mini(ns_where, rslug, hub=hub) if rslug else ("" if auto_c or c["draft"] else weekly.today_mini(ns_where))
         hub_top = hub_after = ""
         # 「過去の結果」の記事は、レースが遠い時期も同じレース（その年の答え合わせ・特集・重賞ページ）へ。今日のAI予想は勧めない（2026-12-11）
         ky = next((x for x in (str(c.get("year") or ""), str(c.get("race_date") or "")[:4], str(c.get("series") or "")[-4:])
                    if len(x) == 4 and x.isdigit()), "") if kekka else ""
-        ns_box = "" if auto_c else weekly.next_card(ns_where, slug=rslug, kekka_year=ky, kekka_name=c.get("race_name") or "")
+        ns_box = "" if auto_c else weekly.next_card(ns_where, slug=rslug, kekka_year=ky, kekka_name=c.get("race_name") or "", hub=hub)
         # 特集まとめ（〇〇2026-guide）には、JRA発表の馬の表（枠順・出走馬・出走予定馬・特別登録馬のうち新しいもの）を自動で差し込む。
         # 位置は「レースの基本情報」のすぐ後（2つ目の見出しの前）。登録の発表前は何も出さない。
         # レースが終わったら、表の代わりに結果の箱（上位5頭・払戻・AIの◎の着順）を記事の冒頭に出す

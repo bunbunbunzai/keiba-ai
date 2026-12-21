@@ -1374,8 +1374,9 @@ def race_page(date: str, p: dict, prev_next: tuple) -> str:
 ARIMA_TEXT = "ファン投票の最終結果（1位ダノンデサイル）と、過去の全着順から見た人気・枠・年齢・騎手の傾向。AI予想は12月24日（木）の夜から。"
 # いちばん近い特集とは別に、期間中はずっと出す特集：(表示を始める日, 表示する最終日, リンク, 見出し, 説明)。
 # 有馬記念は年でいちばん検索されるレースなのに、上の「最初に当てはまる1つ」だと前の週のG1に隠れてレースの日まで出なかった（2026-12-13）
+# 6つ目はそのレースの重賞の slug：AI予想を公開したら、見出しとリンクを予想そのものへ切り替える（pinned_top。2026-12-21〜）
 FEATURES_PINNED = [
-    ("20261201", "20261227", "/column/arima2026-guide/", "特集：有馬記念2026（12月27日）", ARIMA_TEXT),
+    ("20261201", "20261227", "/column/arima2026-guide/", "特集：有馬記念2026（12月27日）", ARIMA_TEXT, "arima-kinen"),
 ]
 # 上のメニューに期間中だけ出す特集：(出し始める日, 最終日, リンク, メニューの文字)。出している間は「AI vs あなた」の枠を譲る
 # （有馬記念の特集が、トップでは一覧のずっと下、メニューには無く、入口が遠かった。2026-12-18〜）
@@ -1396,10 +1397,36 @@ def nav_slot() -> str:
     return '<a href="/vs/">AI vs あなた</a>' if VS_FOOT else ""
 
 
-def pinned_top() -> str:
-    """トップの最初の画面（入口のボタンのすぐ下）に出す、期間中ずっとの特集。2026-12-18 に一覧の下から上へ移した。"""
-    return "".join(f"<p class='notice feature pin'><a href='{href}' data-ns='top' data-ns-to='pinned'><b>{esc(title)}</b></a>　{esc(text)}</p>"
-                   for first, last, href, title, text in FEATURES_PINNED if first <= TODAY <= last and _col_ok(href))
+def _pinned_pred(by_date: dict | None, d: str, slug: str) -> dict | None:
+    """期間中ずっとの特集のレース（d の重賞 slug）の予想。まだ無ければ None。"""
+    for p in (by_date or {}).get(d) or []:
+        name = p.get("race_name") or p["_race"].get("race_name") or p["_race"].get("title_text") or ""
+        if extra.grade_of(p["_race"], name) and extra.graded_slug(name, VENUE_SLUG.get(venue_of(p), "venue")) == slug:
+            return p
+    return None
+
+
+def pinned_top(by_date: dict | None = None) -> str:
+    """トップの最初の画面（入口のボタンのすぐ下）に出す、期間中ずっとの特集。2026-12-18 に一覧の下から上へ移した。
+    AI予想を公開したら、見出しを予想へのリンクに切り替え、特集まとめは後ろのリンクにする（「AI予想は〇日の夜から」が残っていたため。2026-12-21）。"""
+    out = ""
+    for first, last, href, title, text, slug in FEATURES_PINNED:
+        if not (first <= TODAY <= last and _col_ok(href)):
+            continue
+        p = _pinned_pred(by_date, last, slug) if slug else None
+        if p:
+            nm = re.sub(r"[（(].*$", "", title.replace("特集：", "")).strip()
+            hon = (p.get("marks") or {}).get("◎")
+            done = not before_post(last, p)
+            head = f"{nm}の結果とAIの予想" if done else f"{nm}のAI予想を公開中"
+            sub = ("AIの◎は何着だったか・払戻" if done
+                   else "全頭の評価点と印" if p.get("confidence") == "見送り" or hon is None
+                   else f"◎{hon} {horse_name(p, hon)}・全頭の評価点と買い目")
+            out += (f"<p class='notice feature pin'><a href='{race_path(last, p)}' data-ns='top' data-ns-to='pinned-race'><b>{esc(head)}</b></a>"
+                    f"　{esc(sub)}。<a href='{href}' data-ns='top' data-ns-to='pinned'>特集まとめ（過去10年の傾向・出走馬）</a></p>")
+        else:
+            out += f"<p class='notice feature pin'><a href='{href}' data-ns='top' data-ns-to='pinned'><b>{esc(title)}</b></a>　{esc(text)}</p>"
+    return out
 
 
 FEATURES = [  # トップに出す特集（期間限定）：(表示する最終日, リンク, 見出し, 説明)。日付の近い順に並べ、最初に当てはまる1つを出す
@@ -3724,7 +3751,7 @@ def build() -> None:
                + ("<a href='/vs/guide/' data-ns='top-tile' data-ns-to='vsguide'><b>AIと◎で勝負する（無料）</b></a>" if VS_FOOT
                   else "<a href='/about/' data-ns='top-tile' data-ns-to='about'><b>予想の方法を知る</b></a>")
                + "</span></nav>")
-            + pinned_top()
+            + pinned_top(by_date)
             + top_list + (f"<section id='past'><h2>過去の予想</h2><ul class='days'>{past}</ul></section>" if past else ""))
     site_ld = [{"@context": "https://schema.org", "@type": "Organization", "name": SITE_NAME, "url": BASE_URL + "/", "logo": BASE_URL + "/assets/logo-mark.png",
                 "sameAs": [X_URL, IG_URL], "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "url": BASE_URL + "/contact/"}},

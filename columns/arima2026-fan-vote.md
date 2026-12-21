@@ -5,7 +5,7 @@ lead: 第71回有馬記念（12月27日・中山芝2500m）のファン投票の
 date: 2026-12-10
 updated: 2026-12-13
 draft: false
-order: 2
+order: 20
 series: arima2026
 hero: col-arima-vote
 ---
