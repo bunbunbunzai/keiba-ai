@@ -1,6 +1,6 @@
 {
  "date": "20261221",
- "updated": "2026-12-21 12:55",
+ "updated": "2026-12-21 12:59",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -598,27 +598,6 @@
    "venue": "水沢",
    "race_no": 7,
    "post_time": "14:00",
-   "number": 4,
-   "name": "スワトウ",
-   "types": [
-    "letdown"
-   ],
-   "gap_days": 13,
-   "last": {
-    "date": "2026-12-08",
-    "finish": 6,
-    "field": 12,
-    "popularity": 3
-   },
-   "odds": 7.2,
-   "popularity": 4
-  },
-  {
-   "race_id": "202612211106090507",
-   "results_key": "202612211106090507",
-   "venue": "水沢",
-   "race_no": 7,
-   "post_time": "14:00",
    "number": 5,
    "name": "ルーナ",
    "types": [
@@ -631,7 +610,7 @@
     "field": 10,
     "popularity": 9
    },
-   "odds": 15.1,
+   "odds": 14.5,
    "popularity": 7
   },
   {
@@ -652,7 +631,7 @@
     "field": 12,
     "popularity": 8
    },
-   "odds": 3.2,
+   "odds": 4.4,
    "popularity": 1
   },
   {
@@ -673,8 +652,8 @@
     "field": 10,
     "popularity": 3
    },
-   "odds": 14.0,
-   "popularity": 6
+   "odds": 17.1,
+   "popularity": 8
   },
   {
    "race_id": "202612211106090507",
@@ -694,7 +673,7 @@
     "field": 12,
     "popularity": 10
    },
-   "odds": 12.3,
+   "odds": 10.7,
    "popularity": 5
   },
   {
@@ -715,8 +694,8 @@
     "field": 4,
     "popularity": null
    },
-   "odds": 28.8,
-   "popularity": 5
+   "odds": 46.8,
+   "popularity": 7
   },
   {
    "race_id": "202612210304190302",
@@ -736,8 +715,8 @@
     "field": 9,
     "popularity": 9
    },
-   "odds": null,
-   "popularity": null
+   "odds": 22.9,
+   "popularity": 8
   },
   {
    "race_id": "202612210304190302",
@@ -757,8 +736,43 @@
     "field": 9,
     "popularity": 6
    },
-   "odds": null,
-   "popularity": null
+   "odds": 17.2,
+   "popularity": 5
+  },
+  {
+   "race_id": "202612210304190302",
+   "results_key": "202612210304190302",
+   "venue": "帯広ば",
+   "race_no": 2,
+   "post_time": "14:25",
+   "number": 7,
+   "name": "ジェイカイン",
+   "types": [
+    "letdown"
+   ],
+   "gap_days": 8,
+   "last": {
+    "date": "2026-12-13",
+    "finish": 6,
+    "field": 9,
+    "popularity": 1
+   },
+   "odds": 19.6,
+   "popularity": 6
+  },
+  {
+   "race_id": "202612210304190302",
+   "results_key": "202612210304190302",
+   "venue": "帯広ば",
+   "race_no": 2,
+   "post_time": "14:25",
+   "number": 9,
+   "name": "ファンタジスタ",
+   "types": [
+    "aitop"
+   ],
+   "odds": 15.2,
+   "popularity": 4
   },
   {
    "race_id": "202612212433190101",
