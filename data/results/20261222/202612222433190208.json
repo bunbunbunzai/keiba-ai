@@ -2,7 +2,7 @@
  "source": "rakuten",
  "date": "20261222",
  "race_id": "202612222433190208",
- "tries": 1,
+ "tries": 2,
  "payouts": {
   "単勝": [
    {
@@ -69,5 +69,127 @@
    }
   ]
  },
- "rows": []
+ "rows": [
+  {
+   "finish": "1",
+   "frame": 2,
+   "number": 2,
+   "name": "ヴァルドグラース",
+   "time": "1:30.1",
+   "margin": "",
+   "pos4": null,
+   "last3f": 39.2,
+   "popularity": null
+  },
+  {
+   "finish": "2",
+   "frame": 6,
+   "number": 6,
+   "name": "トリスティ",
+   "time": "1:30.4",
+   "margin": "１ １／２",
+   "pos4": null,
+   "last3f": 39.4,
+   "popularity": null
+  },
+  {
+   "finish": "3",
+   "frame": 7,
+   "number": 8,
+   "name": "ホウオウシーザー",
+   "time": "1:30.8",
+   "margin": "２",
+   "pos4": null,
+   "last3f": 39.7,
+   "popularity": null
+  },
+  {
+   "finish": "4",
+   "frame": 7,
+   "number": 9,
+   "name": "イチトゼロノアイダ",
+   "time": "1:30.9",
+   "margin": "１／２",
+   "pos4": null,
+   "last3f": 39.3,
+   "popularity": null
+  },
+  {
+   "finish": "5",
+   "frame": 6,
+   "number": 7,
+   "name": "アスキステソーロ",
+   "time": "1:31.1",
+   "margin": "１",
+   "pos4": null,
+   "last3f": 39.2,
+   "popularity": null
+  },
+  {
+   "finish": "6",
+   "frame": 8,
+   "number": 10,
+   "name": "グラスビジョン",
+   "time": "1:31.4",
+   "margin": "１ １／２",
+   "pos4": null,
+   "last3f": 39.8,
+   "popularity": null
+  },
+  {
+   "finish": "7",
+   "frame": 1,
+   "number": 1,
+   "name": "アフロビート",
+   "time": "1:31.8",
+   "margin": "２",
+   "pos4": null,
+   "last3f": 39.4,
+   "popularity": null
+  },
+  {
+   "finish": "8",
+   "frame": 5,
+   "number": 5,
+   "name": "アカツキロットリー",
+   "time": "1:32.1",
+   "margin": "１ １／２",
+   "pos4": null,
+   "last3f": 40.2,
+   "popularity": null
+  },
+  {
+   "finish": "9",
+   "frame": 8,
+   "number": 11,
+   "name": "パルヴェニュー",
+   "time": "1:32.7",
+   "margin": "３",
+   "pos4": null,
+   "last3f": 40.8,
+   "popularity": null
+  },
+  {
+   "finish": "10",
+   "frame": 4,
+   "number": 4,
+   "name": "サンマイメ",
+   "time": "1:33.5",
+   "margin": "４",
+   "pos4": null,
+   "last3f": 42.2,
+   "popularity": null
+  },
+  {
+   "finish": "11",
+   "frame": 3,
+   "number": 3,
+   "name": "アルデスト",
+   "time": "1:33.6",
+   "margin": "１／２",
+   "pos4": null,
+   "last3f": 40.6,
+   "popularity": null
+  }
+ ]
 }
