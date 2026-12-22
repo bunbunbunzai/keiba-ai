@@ -1,6 +1,6 @@
 {
  "date": "20261222",
- "updated": "2026-12-22 16:49",
+ "updated": "2026-12-22 16:55",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -1349,8 +1349,8 @@
    "types": [
     "aitop"
    ],
-   "odds": 5.5,
-   "popularity": 3
+   "odds": 8.0,
+   "popularity": 4
   },
   {
    "race_id": "202612221813090211",
@@ -1370,7 +1370,7 @@
     "field": 9,
     "popularity": 1
    },
-   "odds": 39.1,
+   "odds": 40.1,
    "popularity": 6
   },
   {
@@ -1391,7 +1391,7 @@
     "field": 12,
     "popularity": 12
    },
-   "odds": 152.7,
+   "odds": 169.6,
    "popularity": 11
   },
   {
@@ -1412,8 +1412,8 @@
     "field": 12,
     "popularity": 10
    },
-   "odds": 136.2,
-   "popularity": 9
+   "odds": 148.6,
+   "popularity": 10
   },
   {
    "race_id": "202612222218170111",
@@ -1454,7 +1454,7 @@
     "field": 12,
     "popularity": 2
    },
-   "odds": 6.3,
+   "odds": 5.9,
    "popularity": 3
   },
   {
@@ -1498,20 +1498,6 @@
    },
    "odds": 8.6,
    "popularity": 4
-  },
-  {
-   "race_id": "202612222433190208",
-   "results_key": "202612222433190208",
-   "venue": "名古屋",
-   "race_no": 8,
-   "post_time": "18:35",
-   "number": 9,
-   "name": "イチトゼロノアイダ",
-   "types": [
-    "aitop"
-   ],
-   "odds": 2.8,
-   "popularity": 1
   },
   {
    "race_id": "202612222218170112",
@@ -1667,20 +1653,6 @@
    "venue": "名古屋",
    "race_no": 10,
    "post_time": "19:40",
-   "number": 5,
-   "name": "ヨッシーリオ",
-   "types": [
-    "aitop"
-   ],
-   "odds": 4.7,
-   "popularity": 1
-  },
-  {
-   "race_id": "202612222433190210",
-   "results_key": "202612222433190210",
-   "venue": "名古屋",
-   "race_no": 10,
-   "post_time": "19:40",
    "number": 6,
    "name": "アオカミ",
    "types": [
@@ -1748,7 +1720,8 @@
    "number": 1,
    "name": "レマンノソヨカゼ",
    "types": [
-    "rebound"
+    "rebound",
+    "aitop"
    ],
    "gap_days": 54,
    "last": {
