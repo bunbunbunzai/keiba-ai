@@ -2,7 +2,7 @@
  "source": "rakuten",
  "date": "20261222",
  "race_id": "202612222433190205",
- "tries": 1,
+ "tries": 2,
  "payouts": {
   "単勝": [
    {
@@ -69,5 +69,127 @@
    }
   ]
  },
- "rows": []
+ "rows": [
+  {
+   "finish": "1",
+   "frame": 6,
+   "number": 6,
+   "name": "シュトルムカイザー",
+   "time": "1:38.7",
+   "margin": "",
+   "pos4": 1,
+   "last3f": 40.0,
+   "popularity": null
+  },
+  {
+   "finish": "2",
+   "frame": 3,
+   "number": 3,
+   "name": "ハウスオンファイア",
+   "time": "1:38.9",
+   "margin": "１",
+   "pos4": 7,
+   "last3f": 38.3,
+   "popularity": null
+  },
+  {
+   "finish": "3",
+   "frame": 4,
+   "number": 4,
+   "name": "ウメミライ",
+   "time": "1:39.4",
+   "margin": "２ １／２",
+   "pos4": 1,
+   "last3f": 40.7,
+   "popularity": null
+  },
+  {
+   "finish": "4",
+   "frame": 8,
+   "number": 10,
+   "name": "ラスブリサス",
+   "time": "1:39.7",
+   "margin": "１ １／２",
+   "pos4": 8,
+   "last3f": 40.2,
+   "popularity": null
+  },
+  {
+   "finish": "5",
+   "frame": 7,
+   "number": 9,
+   "name": "ハスカップジャム",
+   "time": "1:39.7",
+   "margin": "アタマ",
+   "pos4": 3,
+   "last3f": 40.9,
+   "popularity": null
+  },
+  {
+   "finish": "6",
+   "frame": 1,
+   "number": 1,
+   "name": "ショウナンライラ",
+   "time": "1:40.0",
+   "margin": "１ １／２",
+   "pos4": 3,
+   "last3f": 41.3,
+   "popularity": null
+  },
+  {
+   "finish": "7",
+   "frame": 7,
+   "number": 8,
+   "name": "ジーティーフクフク",
+   "time": "1:40.4",
+   "margin": "２",
+   "pos4": 6,
+   "last3f": 41.1,
+   "popularity": null
+  },
+  {
+   "finish": "8",
+   "frame": 8,
+   "number": 11,
+   "name": "ソパデアホ",
+   "time": "1:40.9",
+   "margin": "２ １／２",
+   "pos4": 5,
+   "last3f": 42.1,
+   "popularity": null
+  },
+  {
+   "finish": "9",
+   "frame": 5,
+   "number": 5,
+   "name": "メイショウウミカゼ",
+   "time": "1:41.6",
+   "margin": "３",
+   "pos4": 11,
+   "last3f": 40.4,
+   "popularity": null
+  },
+  {
+   "finish": "10",
+   "frame": 6,
+   "number": 7,
+   "name": "ガムピーリング",
+   "time": "1:41.6",
+   "margin": "アタマ",
+   "pos4": 9,
+   "last3f": 41.0,
+   "popularity": null
+  },
+  {
+   "finish": "11",
+   "frame": 2,
+   "number": 2,
+   "name": "ルージュシャラポワ",
+   "time": "1:42.1",
+   "margin": "２ １／２",
+   "pos4": 10,
+   "last3f": 41.1,
+   "popularity": null
+  }
+ ]
 }
