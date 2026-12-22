@@ -1,6 +1,6 @@
 {
  "date": "20261222",
- "updated": "2026-12-22 15:10",
+ "updated": "2026-12-22 15:21",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -995,7 +995,8 @@
    "number": 2,
    "name": "レディアグレッサー",
    "types": [
-    "rebound"
+    "rebound",
+    "letdown"
    ],
    "gap_days": 11,
    "last": {
@@ -1004,8 +1005,8 @@
     "field": 8,
     "popularity": 3
    },
-   "odds": 5.7,
-   "popularity": 3
+   "odds": 6.2,
+   "popularity": 4
   },
   {
    "race_id": "202612221813090208",
@@ -1130,7 +1131,7 @@
     "field": 11,
     "popularity": 7
    },
-   "odds": 20.4,
+   "odds": 20.6,
    "popularity": 7
   },
   {
@@ -1144,8 +1145,8 @@
    "types": [
     "aitop"
    ],
-   "odds": 9.5,
-   "popularity": 5
+   "odds": 7.9,
+   "popularity": 4
   },
   {
    "race_id": "202612222218170108",
@@ -1221,8 +1222,8 @@
    "types": [
     "aitop"
    ],
-   "odds": 20.5,
-   "popularity": 9
+   "odds": 7.1,
+   "popularity": 5
   },
   {
    "race_id": "202612222726210112",
@@ -1242,7 +1243,7 @@
     "field": 11,
     "popularity": 6
    },
-   "odds": 19.3,
+   "odds": 24.4,
    "popularity": 8
   },
   {
