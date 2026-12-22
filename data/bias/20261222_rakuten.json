@@ -1,18 +1,19 @@
 {
  "date": "20261222",
- "updated": "2026-12-22 11:51",
+ "updated": "2026-12-22 11:56",
  "bias": {
   "園田ダ": {
-   "judgement": "先行有利",
-   "confidence": "弱",
+   "judgement": "先行有利・外",
+   "confidence": "中",
    "races": [
     1,
-    2
+    2,
+    3
    ],
-   "front_share": 1.0,
-   "inner_share": 0.5,
-   "outer_share": 0.5,
-   "horses": 2
+   "front_share": 0.75,
+   "inner_share": 0.25,
+   "outer_share": 0.75,
+   "horses": 4
   }
  }
 }
