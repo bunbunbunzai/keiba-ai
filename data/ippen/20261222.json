@@ -1,6 +1,6 @@
 {
  "date": "20261222",
- "updated": "2026-12-22 12:25",
+ "updated": "2026-12-22 12:27",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -412,8 +412,22 @@
     "field": 12,
     "popularity": 8
    },
-   "odds": 15.8,
-   "popularity": 6
+   "odds": 25.8,
+   "popularity": 8
+  },
+  {
+   "race_id": "202612222726210106",
+   "results_key": "202612222726210106",
+   "venue": "園田",
+   "race_no": 6,
+   "post_time": "13:20",
+   "number": 5,
+   "name": "ウエルカムキリシマ",
+   "types": [
+    "aitop"
+   ],
+   "odds": 4.8,
+   "popularity": 2
   },
   {
    "race_id": "202612221813090203",
@@ -667,6 +681,20 @@
    },
    "odds": 6.2,
    "popularity": 4
+  },
+  {
+   "race_id": "202612222433190201",
+   "results_key": "202612222433190201",
+   "venue": "名古屋",
+   "race_no": 1,
+   "post_time": "14:35",
+   "number": 7,
+   "name": "サノノスレーヴ",
+   "types": [
+    "aitop"
+   ],
+   "odds": 5.5,
+   "popularity": 2
   },
   {
    "race_id": "202612222433190201",
@@ -1161,6 +1189,20 @@
    "venue": "園田",
    "race_no": 12,
    "post_time": "16:45",
+   "number": 3,
+   "name": "ケイアイブラック",
+   "types": [
+    "aitop"
+   ],
+   "odds": 20.5,
+   "popularity": 9
+  },
+  {
+   "race_id": "202612222726210112",
+   "results_key": "202612222726210112",
+   "venue": "園田",
+   "race_no": 12,
+   "post_time": "16:45",
    "number": 12,
    "name": "サウンドアンフィニ",
    "types": [
@@ -1451,6 +1493,20 @@
    "popularity": 5
   },
   {
+   "race_id": "202612222433190208",
+   "results_key": "202612222433190208",
+   "venue": "名古屋",
+   "race_no": 8,
+   "post_time": "18:35",
+   "number": 9,
+   "name": "イチトゼロノアイダ",
+   "types": [
+    "aitop"
+   ],
+   "odds": 5.4,
+   "popularity": 2
+  },
+  {
    "race_id": "202612222218170112",
    "results_key": "202612222218170112",
    "venue": "金沢",
@@ -1596,6 +1652,20 @@
    },
    "odds": null,
    "popularity": null
+  },
+  {
+   "race_id": "202612222433190210",
+   "results_key": "202612222433190210",
+   "venue": "名古屋",
+   "race_no": 10,
+   "post_time": "19:40",
+   "number": 5,
+   "name": "ヨッシーリオ",
+   "types": [
+    "aitop"
+   ],
+   "odds": 54.4,
+   "popularity": 9
   },
   {
    "race_id": "202612222433190210",
@@ -1765,6 +1835,20 @@
    },
    "odds": 26.4,
    "popularity": 10
+  },
+  {
+   "race_id": "202612222433190212",
+   "results_key": "202612222433190212",
+   "venue": "名古屋",
+   "race_no": 12,
+   "post_time": "20:50",
+   "number": 8,
+   "name": "ミヤムーブメント",
+   "types": [
+    "aitop"
+   ],
+   "odds": 17.6,
+   "popularity": 7
   }
  ]
 }
