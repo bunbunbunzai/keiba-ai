@@ -1,6 +1,6 @@
 {
  "date": "20261222",
- "updated": "2026-12-22 13:47",
+ "updated": "2026-12-22 13:54",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -657,7 +657,7 @@
     "field": 10,
     "popularity": 7
    },
-   "odds": 69.3,
+   "odds": 76.2,
    "popularity": 10
   },
   {
@@ -896,6 +896,20 @@
    "post_time": "15:10",
    "number": 10,
    "name": "エコロガルダ",
+   "types": [
+    "aitop"
+   ],
+   "odds": 10.0,
+   "popularity": 4
+  },
+  {
+   "race_id": "202612222218170106",
+   "results_key": "202612222218170106",
+   "venue": "金沢",
+   "race_no": 6,
+   "post_time": "15:20",
+   "number": 6,
+   "name": "マジックオーラ",
    "types": [
     "aitop"
    ],
