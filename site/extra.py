@@ -590,7 +590,7 @@ def build_pages(B, by_date: dict, today: str) -> dict[str, str]:
     write("/jockey/", page(f"騎手別 AI予想◎の成績｜{B.SITE_NAME}",
                            "<p class='crumb'><a href='/'>トップ</a> › 騎手別</p><h1>騎手別：AI予想の◎に乗ったときの成績</h1>" + B.banner("jockey") +
                            "<p class='answer'>AIが◎（本命）にした馬の騎手ごとに、勝率・3着内率をまとめている（5回以上の騎手のみ）。</p>"
-                           "<div class='scroll'><table><thead><tr><th>騎手</th><th>主な騎乗場</th><th>◎騎乗</th><th>勝率</th><th>3着内率</th></tr></thead><tbody>"
+                           "<div class='scroll wr'><table><thead><tr><th>騎手</th><th>主な騎乗場</th><th>◎騎乗</th><th>勝率</th><th>3着内率</th></tr></thead><tbody>"
                            + "".join(f"<tr><td>{esc(j[0])}</td><td>{esc(j[1])}</td><td>{j[2]}</td><td>{j[3]}</td><td>{j[4]}</td></tr>" for j in jlist)
                            + "</tbody></table></div>", "/jockey/", desc="騎手別のデータ。AI予想で◎（本命）になった馬に乗った騎手ごとの勝率・3着内率と主な騎乗場を、中央・地方の全レースの予想記録から集計している（5回以上の騎手）。", noindex=not jlist))
     if jlist:

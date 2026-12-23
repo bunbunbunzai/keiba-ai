@@ -70,7 +70,7 @@ def _past_html(past: list, esc) -> str:
         + (f"<td>{esc(r.get('popularity'))}番人気</td>" if has_pop and r.get('popularity') else "<td>-</td>" if has_pop else "")
         + f"<td><b>{esc(r.get('finish') or '-')}{'着' if str(r.get('finish') or '').isdigit() else ''}</b></td><td>{esc(r.get('corners') or '-')}</td><td>{esc(r.get('last3f') or '-')}</td></tr>"
         for r in rs)
-    return ("<section class='card'><h2>近走（直近5走）</h2><div class='scroll'><table><thead><tr><th>日付</th><th>レース</th><th>コース・馬場</th><th>頭数</th>"
+    return ("<section class='card'><h2>近走（直近5走）</h2><div class='scroll wr'><table><thead><tr><th>日付</th><th>レース</th><th>コース・馬場</th><th>頭数</th>"
             + ("<th>人気</th>" if has_pop else "")
             + f"<th>着順</th><th>通過</th><th>上がり</th></tr></thead><tbody>{rows}</tbody></table></div>"
             "<p class='meta'>最後に評価したレースの出馬表に載っていた近走。</p></section>")
@@ -122,7 +122,7 @@ def _info_runs_html(x: dict, esc) -> str:
     other = rec.get("starts", 0) - rec.get("wins", 0) - rec.get("second", 0) - rec.get("third", 0)
     return ("<section class='card'><h2>これまでの成績（JRAの記録）</h2>"
             f"<p>通算{rec.get('starts', 0)}戦{rec.get('wins', 0)}勝（{rec.get('wins', 0)}-{rec.get('second', 0)}-{rec.get('third', 0)}-{max(other, 0)}）。新しい順に{len(rs)}走。</p>"
-            "<div class='scroll'><table><thead><tr><th>日付</th><th>レース</th><th>コース</th><th>頭数</th><th>人気</th><th>着順</th><th>騎手</th></tr></thead>"
+            "<div class='scroll wr'><table><thead><tr><th>日付</th><th>レース</th><th>コース</th><th>頭数</th><th>人気</th><th>着順</th><th>騎手</th></tr></thead>"
             f"<tbody>{rows}</tbody></table></div>"
             f"<p class='meta'>JRAの競走馬情報（{esc((x.get('fetched') or '')[:10])}時点）。地方・海外のレースを含む。レース名は短く省略されていることがある。</p></section>")
 
@@ -335,7 +335,7 @@ def build_pages(B, by_date: dict, today: str) -> dict[str, str]:
         if items:
             kpis = (f"<div class='kpis'><div><b>{len(items)}</b><span>評価回数</span></div><div><b>{n_hon}</b><span>◎の回数</span></div>"
                     f"<div><b>{wins}・{top3}</b><span>1着・3着内（{len(runs)}走）</span></div></div>")
-            evals = (f"<section class='card'><h2>出走ごとのAI評価</h2><div class='scroll'><table><thead><tr><th>レース</th><th>印</th><th>評価点</th><th>想定勝率</th><th>単勝</th><th>着順</th><th>騎手</th></tr></thead>"
+            evals = (f"<section class='card'><h2>出走ごとのAI評価</h2><div class='scroll wr'><table><thead><tr><th>レース</th><th>印</th><th>評価点</th><th>想定勝率</th><th>単勝</th><th>着順</th><th>騎手</th></tr></thead>"
                      f"<tbody>{''.join(rows)}</tbody></table></div></section>")
         else:
             kpis = (f"<div class='kpis'><div><b>{rec.get('starts', 0)}</b><span>通算の出走</span></div><div><b>{rec.get('wins', 0)}</b><span>1着</span></div>"

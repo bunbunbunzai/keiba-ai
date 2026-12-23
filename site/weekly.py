@@ -1495,7 +1495,7 @@ def build_page(by_date: dict) -> dict[str, str]:
                      f"<td>{'的中' if sc['return'] else '不的中'}</td></tr>")
         hits = sum(1 for x in last if B.scored(x[1])["return"])
         body += (f"<section class='card'><h2>この1週間の重賞の結果（AIの◎）</h2><p>{len(last)}レース中{hits}レースで的中。外れも含めてすべて載せています。</p>"
-                 f"<div class='scroll'><table><thead><tr><th>日付</th><th>レース</th><th>AIの◎</th><th>着順</th><th>買い目</th></tr></thead><tbody>{rows}</tbody></table></div>"
+                 f"<div class='scroll wr'><table><thead><tr><th>日付</th><th>レース</th><th>AIの◎</th><th>着順</th><th>買い目</th></tr></thead><tbody>{rows}</tbody></table></div>"
                  "<p class='meta'><a href='/review/'>重賞回顧の一覧</a>・<a href='/results/'>全レースの成績</a></p></section>")
     body += ("<section class='card'><h2>毎週の流れ</h2><ol>"
              "<li>レースの約2週間前：その重賞の過去20年のデータ記事を公開</li>"

@@ -232,7 +232,7 @@ def guide_page(page, jsonld, zk_art, site_name: str, base_url: str) -> str:
         "<p class='meta'>何レース選んでもかまいません。1日1レースでも、全レースでも参加できます。</p></section>"
         "<section class='card'><h2>順位の決まり方</h2>"
         "<p>順位は<b>回収率</b>で決まります。その月に選んだ◎の単勝を、1レース100円ずつ買ったとして計算します。</p>"
-        "<div class='scroll'><table><thead><tr><th>例</th><th>選んだレース</th><th>的中</th><th>払戻の合計</th><th>回収率</th></tr></thead><tbody>"
+        "<div class='scroll wr'><table><thead><tr><th>例</th><th>選んだレース</th><th>的中</th><th>払戻の合計</th><th>回収率</th></tr></thead><tbody>"
         "<tr><td>Aさん</td><td>10レース（1,000円）</td><td>3回（単勝2.1倍・3.4倍・1.8倍）</td><td>730円</td><td>73.0%</td></tr>"
         "<tr><td>Bさん</td><td>10レース（1,000円）</td><td>1回（単勝15.2倍）</td><td>1,520円</td><td>152.0%</td></tr>"
         "</tbody></table></div>"

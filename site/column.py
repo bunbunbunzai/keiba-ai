@@ -93,7 +93,7 @@ def stats(stats_from: str) -> tuple[dict, dict]:
         v[f"bet_{key}_roi"] = pct(r, pts * 100)
         if pts:
             rows.append(f"<tr><td>{t}</td><td>{pts:,}点</td><td>{h:,}点</td><td>{pct(h, pts)}</td><td>{pct(r, pts * 100)}</td></tr>")
-    tables["table_bets"] = ("<div class='scroll'><table><thead><tr><th>券種</th><th>買った点数</th><th>的中</th><th>的中率</th><th>回収率</th></tr></thead>"
+    tables["table_bets"] = ("<div class='scroll wr'><table><thead><tr><th>券種</th><th>買った点数</th><th>的中</th><th>的中率</th><th>回収率</th></tr></thead>"
                             f"<tbody>{''.join(rows)}</tbody></table></div>"
                             f"<p class='meta'>このサイトのAI予想の買い目（{v['since']}〜{v['asof']}、各点100円）。点数が少ない券種は偶然の影響が大きい。</p>")
     # 人気別（全レースの確定結果。単勝回収率は「その人気の馬の単勝を毎レース100円」）
@@ -129,7 +129,7 @@ def stats(stats_from: str) -> tuple[dict, dict]:
         v[f"pop{k}_wins"] = f"{w:,}"
         if n:
             rows.append(f"<tr><td>{k}番人気</td><td>{n:,}</td><td>{pct(w, n)}</td><td>{pct(t3, n)}</td><td>{pct(y, n * 100)}</td></tr>")
-    tables["table_popularity"] = ("<div class='scroll'><table><thead><tr><th>人気</th><th>頭数</th><th>勝率</th><th>3着内率</th><th>単勝回収率</th></tr></thead>"
+    tables["table_popularity"] = ("<div class='scroll wr'><table><thead><tr><th>人気</th><th>頭数</th><th>勝率</th><th>3着内率</th><th>単勝回収率</th></tr></thead>"
                                   f"<tbody>{''.join(rows)}</tbody></table></div>"
                                   f"<p class='meta'>{v['since']}〜{v['asof']}の確定結果{v['pop_races']}レース（人気の記録があるレース）。単勝回収率は、その人気の馬の単勝を毎レース100円ずつ買った場合。</p>")
     # バイアス判定
@@ -146,7 +146,7 @@ def stats(stats_from: str) -> tuple[dict, dict]:
     v["bias_front"], v["bias_front_pct"] = f"{front:,}", pct(front, nb, 0)
     v["bias_closer"], v["bias_flat"] = f"{closer:,}", f"{bc.get('フラット', 0):,}"
     rows = "".join(f"<tr><td>{esc(j)}</td><td>{c}</td><td>{pct(c, nb, 0)}</td></tr>" for j, c in bc.most_common())
-    tables["table_bias"] = ("<div class='scroll'><table><thead><tr><th>判定</th><th>件数</th><th>割合</th></tr></thead>"
+    tables["table_bias"] = ("<div class='scroll wr'><table><thead><tr><th>判定</th><th>件数</th><th>割合</th></tr></thead>"
                             f"<tbody>{rows}</tbody></table></div>"
                             f"<p class='meta'>{v['since']}〜{v['asof']}、場×芝ダートごとの当日判定{nb}件（判定の方法は本文）。</p>")
     # 全レースの確定結果から：単勝オッズ帯別・4角位置別・枠別・頭数別（1番人気）・馬体重増減別・間隔別
@@ -225,7 +225,7 @@ def stats(stats_from: str) -> tuple[dict, dict]:
             if not x or not x[0]:
                 continue
             rows.append(f"<tr><td>{k}</td><td>{x[0]:,}</td><td>{pct(x[1], x[0])}</td><td>{pct(x[2], x[0])}</td>" + (f"<td>{pct(x[3], x[0] * 100)}</td>" if roi else "") + "</tr>")
-        return (f"<div class='scroll'><table><thead><tr><th>{label}</th><th>頭数</th><th>勝率</th><th>3着内率</th>{'<th>単勝回収率</th>' if roi else ''}</tr></thead>"
+        return (f"<div class='scroll wr'><table><thead><tr><th>{label}</th><th>頭数</th><th>勝率</th><th>3着内率</th>{'<th>単勝回収率</th>' if roi else ''}</tr></thead>"
                 f"<tbody>{''.join(rows)}</tbody></table></div><p class='meta'>{v['since']}〜{v['asof']}の確定結果{n_all:,}レース。{note}</p>")
     tables["table_odds_band"] = tbl(ob, ["1.9倍以下", "2.0〜3.9倍", "4.0〜9.9倍", "10〜19.9倍", "20〜49.9倍", "50倍以上"], "単勝オッズ（予想時点）", "単勝回収率は、その帯の馬の単勝を毎回100円買った場合。オッズは予想時点のもので最終オッズとは異なる。", roi=True)
     tables["table_pos4"] = tbl(p4, ["先頭（4角1番手）", "2〜3番手", "4〜6番手", "7番手以降"], "4コーナーの位置", "通過順の記録があるレースのみ（ばんえいを除く）。")
@@ -256,7 +256,7 @@ def stats(stats_from: str) -> tuple[dict, dict]:
                 v[f"st:{grp}:{k}:hit"] = pct(b.hit, b.n)
                 v[f"st:{grp}:{k}:diff"] = f"{b.ret - b.stake:+,}円"
                 rows.append(f"<tr><td>{esc(k)}</td><td>{b.n:,}</td><td>{pct(b.hit, b.n)}</td><td>{pct(b.ret, b.stake)}</td><td>{b.ret - b.stake:+,}円</td></tr>")
-            tables[f"table_st_{grp}"] = ("<div class='scroll'><table><thead><tr><th>買い方・区分</th><th>レース</th><th>的中率</th><th>回収率</th><th>収支</th></tr></thead>"
+            tables[f"table_st_{grp}"] = ("<div class='scroll wr'><table><thead><tr><th>買い方・区分</th><th>レース</th><th>的中率</th><th>回収率</th><th>収支</th></tr></thead>"
                                         f"<tbody>{''.join(rows)}</tbody></table></div><p class='meta'>{v['since']}〜{v['asof']}。買い目を1点100円ずつ買った計算で、「見送り」のレースは除く。</p>")
         # 較正：◎の想定勝率の帯ごとに、実際に◎が勝った割合・3着内の割合
         cal = defaultdict(lambda: [0, 0, 0])
@@ -284,7 +284,7 @@ def stats(stats_from: str) -> tuple[dict, dict]:
             v[f"cal_{key}_n"], v[f"cal_{key}_win"], v[f"cal_{key}_top3"] = f"{n:,}", pct(w, n), pct(t, n)
             if n:
                 rows.append(f"<tr><td>{band}</td><td>{n:,}</td><td>{pct(w, n)}</td><td>{pct(t, n)}</td></tr>")
-        tables["table_calibration"] = ("<div class='scroll'><table><thead><tr><th>AIの想定勝率（◎）</th><th>レース</th><th>実際の◎勝率</th><th>◎3着内率</th></tr></thead>"
+        tables["table_calibration"] = ("<div class='scroll wr'><table><thead><tr><th>AIの想定勝率（◎）</th><th>レース</th><th>実際の◎勝率</th><th>◎3着内率</th></tr></thead>"
                                        f"<tbody>{''.join(rows)}</tbody></table></div><p class='meta'>{v['since']}〜{v['asof']}。想定勝率はAIが予想時に付けた数字、実際の勝率は確定結果。</p>")
         rows = []
         for c in ("A", "B", "C"):
@@ -292,7 +292,7 @@ def stats(stats_from: str) -> tuple[dict, dict]:
             v[f"conf_{c}_n"], v[f"conf_{c}_win"], v[f"conf_{c}_top3"] = f"{n:,}", pct(w, n), pct(t, n)
             if n:
                 rows.append(f"<tr><td>自信度{c}</td><td>{n:,}</td><td>{pct(w, n)}</td><td>{pct(t, n)}</td><td>{v.get(f'st:conf:自信度{c}のレースだけ:hit', '―')}</td><td>{v.get(f'st:conf:自信度{c}のレースだけ:roi', '―')}</td></tr>")
-        tables["table_confidence"] = ("<div class='scroll'><table><thead><tr><th>自信度</th><th>レース</th><th>◎勝率</th><th>◎3着内率</th><th>的中率</th><th>回収率</th></tr></thead>"
+        tables["table_confidence"] = ("<div class='scroll wr'><table><thead><tr><th>自信度</th><th>レース</th><th>◎勝率</th><th>◎3着内率</th><th>的中率</th><th>回収率</th></tr></thead>"
                                       f"<tbody>{''.join(rows)}</tbody></table></div><p class='meta'>{v['since']}〜{v['asof']}、見送りは除く。</p>")
     except Exception as e:  # noqa: BLE001
         print("column stats (strategy) error:", e)
@@ -365,7 +365,7 @@ def render(text: str, tables: dict) -> str:
             cells = [[c.strip() for c in r.strip().strip("|").split("|")] for r in tbl if not re.fullmatch(r"\|?[\s:\-|]+\|?", r.strip())]
             head, body = cells[0], cells[1:]
             cls = table_class(head)
-            wrap = cls in ("", "yr") and len(head) <= 7  # スマホで折り返して横幅に収める（CSSは build.py の .scroll.wr。2026-12-24）
+            wrap = cls in ("", "yr") and len(head) <= 8  # スマホで折り返して横幅に収める（CSSは build.py の .scroll.wr。2026-12-24）
             td = [_wrap_td(h) for h in head] if wrap else []
             out.append(f"<div class='scroll{' wr' if wrap else ''}'><table{f' class={chr(39)}{cls}{chr(39)}' if cls else ''}><thead><tr>" + "".join(f"<th>{inline(c)}</th>" for c in head) + "</tr></thead><tbody>"
                        + "".join("<tr>" + "".join(f"<td{(NUM_CELL.fullmatch(c) and NW) or (td[i] if i < len(td) else '') if wrap else ''}>{inline(c)}</td>" for i, c in enumerate(r)) + "</tr>" for r in body) + "</tbody></table></div>")
