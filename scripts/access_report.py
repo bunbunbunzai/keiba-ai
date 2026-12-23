@@ -309,6 +309,13 @@ class Bing:
             a = agg.setdefault(x.get(key, ""), {key: x.get(key, ""), "impressions": 0, "clicks": 0})
             a["impressions"] += int(x.get("Impressions", 0))
             a["clicks"] += int(x.get("Clicks", 0))
+            if (x.get("AvgImpressionPosition") or 0) > 0:  # 平均の掲載順位（表示回数で重みづけ。取れない行は入れない）
+                a["_pos"] = a.get("_pos", 0) + x["AvgImpressionPosition"] * int(x.get("Impressions", 0))
+                a["_n"] = a.get("_n", 0) + int(x.get("Impressions", 0))
+        for a in agg.values():
+            t, n = a.pop("_pos", 0), a.pop("_n", 0)
+            if n:
+                a["position"] = round(t / n, 1)
         return sorted(agg.values(), key=lambda a: (-a["impressions"], -a["clicks"])), sorted(weeks)
 
 
@@ -412,11 +419,13 @@ def weekly(today: date) -> dict:
     if bd:
         last = max(bd)
         bq = safe(err, "bing", bing.weekly, "GetQueryStats", "Query", 1)
+        bp = safe(err, "bing", bing.weekly, "GetPageStats", "Query", 1)  # ページのURLも Query という名前で返る
         bing_out = {"last7": {"start": d2s(last - timedelta(days=6)), "end": d2s(last),
                               "impressions": sum_window(bd, last, 7, "impressions"), "clicks": sum_window(bd, last, 7, "clicks")},
                     "prev7": {"impressions": sum_window(bd, last - timedelta(days=7), 7, "impressions"),
                               "clicks": sum_window(bd, last - timedelta(days=7), 7, "clicks")},
                     "top_queries": bq[0][:30] if bq else None,
+                    "top_pages": bp[0][:30] if bp else None,
                     "queries_week": [d2s(w) for w in bq[1]] if bq else None}
 
     goal = goal_math(users_cum, today) if users_cum is not None else None
@@ -506,8 +515,12 @@ def render_weekly_md(d: dict) -> str:
                 f"（前の7日は表示 {num(b['prev7']['impressions'])}回・クリック {num(b['prev7']['clicks'])}回）", ""]
         if b.get("top_queries"):
             out += [f"言葉の上位7つ（{bing_weeks_note([parse_day(w) for w in b['queries_week']])}）", "",
-                    "| 言葉 | 表示 | クリック |", "|---|---:|---:|"]
-            out += [f"| {q['Query']} | {q['impressions']:,} | {q['clicks']:,} |" for q in b["top_queries"][:7]]
+                    "| 言葉 | 表示 | クリック | 平均の順位 |", "|---|---:|---:|---:|"]
+            out += [f"| {q['Query']} | {q['impressions']:,} | {q['clicks']:,} | {q.get('position', '―')} |" for q in b["top_queries"][:7]]
+            out.append("")
+        if b.get("top_pages"):
+            out += ["表示の多いページの上位10", "", "| ページ | 表示 | クリック | 平均の順位 |", "|---|---:|---:|---:|"]
+            out += [f"| {re.sub(r'^https?://[^/]+', '', q['Query'])} | {q['impressions']:,} | {q['clicks']:,} | {q.get('position', '―')} |" for q in b["top_pages"][:10]]
             out.append("")
     g = d["ga4"]
     if g["groups_week"]:
