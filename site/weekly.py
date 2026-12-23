@@ -1093,6 +1093,34 @@ def publish_when(d: str, slug: str = "") -> str:
     return f"{day_jp(first.strftime('%Y%m%d'))}の{tm}〜{day_jp(prev.strftime('%Y%m%d'))}の夜に公開予定"
 
 
+def coming(days: int = 14) -> list[dict]:
+    """この先 days 日の重賞のうち、AI予想がまだのもの（日付順）：[{date, name, grade, venue, when, href}]。
+    重賞の一覧（/graded/）の「これからの重賞」に、予想を出したレースと並べる（2026-12-24〜。それまでは予想を出すまで載らず、
+    有馬記念の週でも有馬記念が無かった）。中央はJRAの重賞の日程、地方は特集まとめのあるレース（頭書きの race_date）だけ。"""
+    end = (_dt(TODAY) + timedelta(days=days)).strftime("%Y%m%d")
+    has = {(s, d) for s, v in PREDS.items() for d, *_ in v}
+    rows = [{**r, "jra": True} for r in SCHED]
+    known = {(r["slug"], r["date"]) for r in rows}
+    for slug, cols in FEAT.items():
+        for c in cols:
+            d = str(c.get("race_date") or "")
+            if re.fullmatch(r"\d{8}", d) and (slug, d) not in known and str(c.get("race_venue") or "") not in JRA:
+                known.add((slug, d))
+                rows.append({"date": d, "slug": slug, "name": _guide_name(slug) or c.get("title", ""), "grade": c.get("race_grade") or "",
+                             "venue": c.get("race_venue") or "", "jra": False})
+    out = []
+    for r in sorted(rows, key=lambda r: (r["date"], r["slug"])):
+        d, slug = r["date"], r["slug"]
+        if not TODAY <= d <= end or (slug, d) in has:
+            continue
+        hub = _hub_col(slug, d[:4])
+        when = publish_when(d, slug) if r["jra"] else f"{day_jp((_dt(d) - timedelta(days=1)).strftime('%Y%m%d'))}の夜に公開予定"
+        out.append({"date": d, "name": r["name"], "grade": r["grade"], "venue": r["venue"], "when": when,
+                    "href": f"/graded/{slug}/" if _has_graded(slug) else f"/column/{hub}/" if hub
+                    else f"/column/{GDATA[slug][0]['slug']}/" if GDATA.get(slug) else "/weekend/"})
+    return out
+
+
 # ---------- どのレースへ案内するか ----------
 SCHED_SOON, SCHED_FAR = 14, 120  # 「次のレース」を案内する範囲（日）。日程には来年の分も入るので、遠いレースは案内しない
 

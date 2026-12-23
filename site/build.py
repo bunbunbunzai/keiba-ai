@@ -3460,6 +3460,33 @@ header nav.ovf.end{-webkit-mask-image:linear-gradient(to right,transparent,#000 
 @media (max-width:720px){.scroll table.fit{white-space:normal;font-size:13px}.scroll table.fit th,.scroll table.fit td{padding:6px 5px}
 .scroll table.fit th:first-child,.scroll table.fit td:first-child{position:static;box-shadow:none}}
 .kpis b{overflow-wrap:anywhere}
+/* 年の一覧（yk）：1行を「日付・レース｜勝ち馬・騎手・単勝｜2着｜3着・3連単」の4つに組む */
+.scroll table.yk,.yk thead,.yk tbody{display:block}.scroll table.yk{white-space:normal;font-size:14px}
+.yk tr{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;grid-template-rows:auto auto auto 1fr;column-gap:10px;padding:8px 6px;border-bottom:1px solid var(--line)}
+.scroll .yk th,.scroll .yk td{display:block;position:static;box-shadow:none;background:none;border:0;padding:0;min-width:0;max-width:none;white-space:normal;overflow-wrap:anywhere}
+.yk thead th:nth-child(1),.yk thead th:nth-child(n+6){display:none!important}
+.yk thead th:nth-child(2){grid-column:1}
+.yk td:nth-child(1){grid-area:1/1}.yk td:nth-child(2){grid-area:2/1/5/2}.yk td:nth-child(3){grid-area:1/2/3/3}
+.yk td:nth-child(4){grid-area:1/3/3/4}.yk td:nth-child(5){grid-area:1/4/3/5}.yk td:nth-child(6){grid-area:3/2}
+.yk td:nth-child(7){grid-area:4/2}.yk td:nth-child(8){grid-area:3/4/5/5}
+.yk td:nth-child(1),.yk td:nth-child(n+6){font-size:12px;color:var(--mut)}
+.yk td:nth-child(7)::before{content:"単勝 "}.yk td:nth-child(8)::before{content:"3連単 "}
+.scroll .yk .ailink{display:inline;white-space:normal}
+.scroll .zs td:first-child,.scroll .zs th:first-child{min-width:0}@media (min-width:721px){.scroll .zs th,.scroll .zs td{padding-left:6px;padding-right:6px}}
+.soonp{display:block;color:var(--mut);font-size:12px}
+@media (max-width:720px){.scroll table.yk{font-size:13px}.yk tr{column-gap:8px;padding:8px 2px}.yk td:nth-child(8)::before{display:block}
+/* 全頭診断（zs）：1頭を2段に。上段は印・馬番・馬名・評価点・想定勝率・単勝、下段は枠・騎手・斤量・判定 */
+.scroll table.zs,.zs thead,.zs tbody{display:block}.scroll table.zs{white-space:normal;font-size:14px}
+.zs tr{display:grid;grid-template-columns:20px 24px minmax(0,1fr) auto 44px 44px 44px;column-gap:4px;align-items:baseline;padding:7px 2px;border-bottom:1px solid var(--line)}
+.scroll .zs th,.scroll .zs td{display:block;position:static;box-shadow:none;background:none;border:0;padding:0;min-width:0;max-width:none;width:auto;white-space:normal}
+.zs th:nth-child(1),.zs th:nth-child(4),.zs th:nth-child(5),.zs th:nth-child(6),.zs th:nth-child(10){display:none!important}
+.zs th{font-size:11px;line-height:1.3}.zs th:nth-child(2){grid-area:1/1/2/3}
+.zs td:nth-child(1){grid-area:1/1}.zs td:nth-child(2){grid-area:1/2}.zs :is(th,td):nth-child(3){grid-area:1/3/2/5}
+.zs :is(th,td):nth-child(7){grid-area:1/5;text-align:right}.zs :is(th,td):nth-child(8){grid-area:1/6;text-align:right}.zs :is(th,td):nth-child(9){grid-area:1/7;text-align:right}
+.zs td:nth-child(4){grid-area:2/1/3/3}.zs td:nth-child(6){grid-area:2/3}.zs td:nth-child(5){grid-area:2/4}.zs td:nth-child(10){grid-area:2/5/3/8;text-align:right}
+.zs td:nth-child(4),.zs td:nth-child(5),.zs td:nth-child(6),.zs td:nth-child(10){font-size:12px;color:var(--mut)}
+.zs td:nth-child(4):not(:empty)::after{content:"枠"}.zs td:nth-child(5):not(:empty)::after{content:"kg"}
+.zs td:nth-child(7){font-weight:700}}
 .jumpnav{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px;font-size:13px}
 .jumpnav a{border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:2px;padding:3px 10px}
 .jumpnav a:hover{text-decoration:none;border-color:var(--acc);color:var(--acc)}
