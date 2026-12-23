@@ -1015,6 +1015,8 @@ def build(write, page, jsonld, base_url: str, site_name: str, stats_from: str, t
         elif hub_after:
             lead_html += hub_after
         # 「過去の結果」の記事は、最初の節（今年の結果の箱と、勝ち馬の表）を前文より先に出す。探されているのは表そのものなので
+        if auto_c and c.get("race_id"):
+            lead_html += weekly.sim_line(c["race_id"])
         cut = next((body_html.find(x) for x in ("<nav class='toc'", "<h2 id='s2'>") if first and x in body_html), -1)
         main_html = body_html[:cut] + lead_html + body_html[cut:] if cut > 0 else lead_html + body_html
         html_ = (("<p class='draft'>下書き（検索エンジンには出ず、一覧にも載らない）</p>" if c["draft"] else "")

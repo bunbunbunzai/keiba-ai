@@ -168,7 +168,7 @@ def section(p: dict, frame_of: Callable, js_v: str, d3: str | None = None) -> st
     data = json.dumps(d, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     label = html.escape(f"{d['dist']}m {d['surface']}のレースを上から見た図")
     return (
-        '<section class="card rsim">'
+        '<section class="card rsim" id="rsim">'
         '<h2>レースシミュレーション<small class="rsim-tag">演出</small></h2>'
         '<p class="meta">AIの補正勝率をもとに着順を決め、過去のレースの通過順から読んだ脚質で道中の動きを描いています。'
         '走らせるたびに結果は変わります。実際のレース展開を予想するものではありません。</p>'

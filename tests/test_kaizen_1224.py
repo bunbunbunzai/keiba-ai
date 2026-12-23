@@ -175,3 +175,19 @@ def test_runners_become_next_race_of_horse_pages(week, monkeypatch):
     weekly._entries_from_waku()
     assert set(weekly.ENTRY_BY_HORSE) == {"ダノンデサイル", "ロブチェン"} and weekly.ENTRY_BY_HORSE["ロブチェン"]["kind"] == "run"
     assert set(weekly.NOM_BY_HORSE) == {"ダノンデサイル", "ほかの馬"}
+
+
+def test_sim_entrance_only_when_the_page_has_it(week, monkeypatch):
+    """シミュレーションへの入口は、発走日までで、予想ページにシミュレーションがあるレースだけに出す。"""
+    from types import SimpleNamespace
+    has = {"v": {"horses": []}}
+    import racesim
+    monkeypatch.setattr(racesim, "sim_data", lambda p, f: has["v"])
+    monkeypatch.setattr(weekly, "_B", SimpleNamespace(race_path=lambda d, p: "/2026/12/27/nakayama/11r/", esc=lambda x: str(x)))
+    p = {"race_id": "jra_20261227_中山_11"}
+    assert "/2026/12/27/nakayama/11r/#rsim" in weekly._sim_btn("20261227", p, "有馬記念", "hub")
+    assert weekly._sim_btn("20261223", p, "有馬記念", "hub") == ""
+    monkeypatch.setattr(weekly, "PREDS", {"arima-kinen": [("20261227", p, "有馬記念", "G1")]})
+    assert "有馬記念のレースシミュレーションを見る" in weekly.sim_line("jra_20261227_中山_11") and weekly.sim_line("ほか") == ""
+    has["v"] = None
+    assert weekly._sim_btn("20261227", p, "有馬記念", "hub") == "" and weekly.sim_line("jra_20261227_中山_11") == ""

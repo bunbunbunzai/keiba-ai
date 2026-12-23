@@ -1047,6 +1047,7 @@ def hub_top(slug: str, year: str, anchors: dict | None = None, post_hint: str = 
             btns += _a(f"/column/{auto}/", "全頭診断を読む", "1頭ずつの短評・展開の読み・外れる形", W, "shindan")
         if _vs_ok() and open_ and not skip:
             btns += _a(path + "#vs", "このレースでAIと単勝勝負", "あなたの◎を1頭選ぶだけ・無料。月間ランキングに載る", W, "vs")
+        btns += _sim_btn(d, pred, name, W)
         if w:
             btns += _a("#entries", "枠順とAIの印の表", "このページの下にあります", W, "entries")
     else:
@@ -1185,7 +1186,31 @@ def _race_btns(d: str, p: dict, name: str, where: str) -> str:
     out = _a(path, f"{day_jp(d)} {name}のAI予想", sub, where, "race", main=True)
     if _vs_ok() and p.get("confidence") != "見送り" and (d > TODAY or B.before_post(d, p)):
         out += _a(path + "#vs", "このレースでAIと単勝勝負", "あなたの◎を1頭選ぶだけ・無料。月間ランキングに載る", where, "vs")
-    return out
+    return out + _sim_btn(d, p, name, where)
+
+
+SIM_SUB = "AIの勝率と脚質をもとに全頭が走る演出。走らせるたびに結果が変わる"
+
+
+def _sim_btn(d: str, p: dict, name: str, where: str) -> str:
+    """予想ページの中のレースシミュレーション（演出）への入口。全レースにあるのに、特集・重賞・全頭診断のどこからも案内が無かった（2026-12-24）。"""
+    import racesim  # noqa: PLC0415
+    B = _B
+    if d < TODAY or not racesim.sim_data(p, getattr(B, "frame_of", None)):
+        return ""
+    return _a(B.race_path(d, p) + "#rsim", f"{name}のシミュレーションを見る", SIM_SUB, where, "sim")
+
+
+def sim_line(race_id: str) -> str:
+    """全頭診断（自動の記事）の前文のあとに置く、シミュレーションへの1行。発走前の重賞だけ。"""
+    if _B is None:
+        return ""
+    for rows in PREDS.values():
+        for d, p, name, _g in rows:
+            if p.get("race_id") == race_id and _sim_btn(d, p, name, "shindan"):
+                return (f"<p class='notice nmini'><a href='{_B.race_path(d, p)}#rsim' data-ns='shindan' data-ns-to='sim'>"
+                        f"{_B.esc(name)}のレースシミュレーションを見る</a>　{SIM_SUB}</p>")
+    return ""
 
 
 def _today_btn(where: str, main: bool = False) -> str:
