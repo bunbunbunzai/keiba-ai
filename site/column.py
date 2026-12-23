@@ -310,6 +310,7 @@ def inline(s: str) -> str:
 PODIUM_HEAD = ["年", "1着", "2着", "3着"]
 
 
+YEAR_LIST_RE = re.compile(r"year(\d{4})-(g1|juusho)-kekka")  # 年の一覧（全レースの結果）
 YEAR_HEAD = ["日付", "レース", "勝ち馬（人気）", "2着", "3着"]
 SHINDAN_HEAD = ["印", "馬番", "馬名", "枠", "斤量", "騎手", "評価点"]
 
@@ -883,11 +884,12 @@ def build(write, page, jsonld, base_url: str, site_name: str, stats_from: str, t
         body_md, faq_ld = _with_faq(c, tables)  # 特集まとめには、レースの前だけ「よくある質問」を差し込む
         # 「過去の結果」の記事は、最初の節（勝ち馬の表）をスマホの最初の画面に出す：目次と見出し画像は、その節のあとに置く
         kekka = is_kekka(c)
+        first = kekka or bool(YEAR_LIST_RE.fullmatch(c["slug"]))  # 結果の表が目当ての記事（年の一覧も。2026-12-24〜）
         if c.get("_kekka"):
             body_md = kekka_after(body_md, str(c["year"]))
-        body_html = add_toc(render(subst(body_md, v), tables), after=1 if kekka else 0)
+        body_html = add_toc(render(subst(body_md, v), tables), after=1 if first else 0)
         body_html = link_horses(body_html, HORSE_NAMES, lambda nm: f"/horse/{_B.extra.short_id(nm)}/")
-        if (ym := re.fullmatch(r"year(\d{4})-(g1|juusho)-kekka", c["slug"])):  # 年の一覧：レースごとに、AI予想の答え合わせ・特集への入口
+        if (ym := YEAR_LIST_RE.fullmatch(c["slug"])):  # 年の一覧：レースごとに、AI予想の答え合わせ・特集への入口
             body_html = weekly.year_ai_links(body_html, ym.group(1), g1_only=ym.group(2) == "g1")
         if c.get("_kekka"):  # レースが終わったら、今年の着順と払戻を冒頭に（検索で探されるのは「結果・配当」）
             body_html = weekly.result_box(c["race"], str(c["year"]), full=True) + body_html
@@ -987,7 +989,7 @@ def build(write, page, jsonld, base_url: str, site_name: str, stats_from: str, t
         elif hub_after:
             lead_html += hub_after
         # 「過去の結果」の記事は、最初の節（今年の結果の箱と、勝ち馬の表）を前文より先に出す。探されているのは表そのものなので
-        cut = next((body_html.find(x) for x in ("<nav class='toc'", "<h2 id='s2'>") if kekka and x in body_html), -1)
+        cut = next((body_html.find(x) for x in ("<nav class='toc'", "<h2 id='s2'>") if first and x in body_html), -1)
         main_html = body_html[:cut] + lead_html + body_html[cut:] if cut > 0 else lead_html + body_html
         html_ = (("<p class='draft'>下書き（検索エンジンには出ず、一覧にも載らない）</p>" if c["draft"] else "")
                  + f"<p class='crumb'><a href='/'>トップ</a> › <a href='/column/'>コラム</a></p><article class='col'>"
@@ -1012,7 +1014,7 @@ def build(write, page, jsonld, base_url: str, site_name: str, stats_from: str, t
             vs = webp_variants(ROOT / "site" / "assets" / f"{hero}.jpg", ROOT / "_site" / "assets", widths=(720, 1200))
             src = (f"<source type='image/webp' srcset='{', '.join(f'/assets/{n} {w}w' for w, n in vs)}' sizes='(max-width: 760px) 100vw, 720px'>"
                    if vs else "")
-            late = next((x for x in ("<nav class='toc'", "<h2 id='s2'>") if kekka and x in html_), "")
+            late = next((x for x in ("<nav class='toc'", "<h2 id='s2'>") if first and x in html_), "")
             if late:  # 「過去の結果」の記事：画像は最初の節（表）のあと。最初の画面には入らないので、急いで読み込まない
                 html_ = html_.replace(late, f"<picture>{src}<img class='hero' src='/assets/{hero}.jpg' alt='' width='1200' height='800' loading='lazy'></picture>{late}", 1)
             elif "<!--hero-->" in html_:  # 特集まとめ：画像は前文のあと
