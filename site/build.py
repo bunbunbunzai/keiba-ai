@@ -2570,7 +2570,7 @@ def venue_pages(by_date: dict, led: list[dict], venue_of_race: dict) -> dict[str
                     if key.startswith(v):
                         brows.append(f"<tr><td><a href='{day_path(d)}'>{fmt_date(d)}</a></td><td>{esc(key)}</td><td>{esc(b['judgement'])}</td>"
                                      f"<td>{esc(b['confidence'])}</td><td>{int(b['front_share'] * 100)}%</td><td>{len(b.get('races', []))}</td></tr>")
-        bias_html = ("<section class='card'><h2>当日バイアスの履歴</h2><div class='scroll'><table><thead><tr><th>日付</th><th>コース</th><th>傾向</th><th>強さ</th>"
+        bias_html = ("<section class='card'><h2>当日バイアスの履歴</h2><div class='scroll wr'><table><thead><tr><th>日付</th><th>コース</th><th>傾向</th><th>強さ</th>"
                      "<th>連対馬の先行率</th><th>参照R</th></tr></thead><tbody>" + "".join(brows) + "</tbody></table></div>"
                      "<p class='meta'>その日のレースで1・2着に来た馬の、4コーナーでの位置と馬番から見極めている（その日の最終的な判定）。</p></section>") if brows else ""
         path = f"/venue/{slug}/"
@@ -3487,6 +3487,8 @@ header nav.ovf.end{-webkit-mask-image:linear-gradient(to right,transparent,#000 
 @media (max-width:720px){.scroll table.fit{white-space:normal;font-size:13px}.scroll table.fit th,.scroll table.fit td{padding:6px 5px}
 .scroll table.fit th:first-child,.scroll table.fit td:first-child{position:static;box-shadow:none}
 .scroll table.dt td:first-child{min-width:4.4em}.scroll table.st th,.scroll table.st td{white-space:nowrap}.scroll table.st th:first-child,.scroll table.st td:first-child{min-width:0;max-width:7.5em;white-space:normal}}
+@media (max-width:720px){.scroll.wr table{white-space:normal;font-size:13px}.scroll.wr th,.scroll.wr td{padding:6px 5px}
+.scroll.wr th:first-child,.scroll.wr td:first-child{position:static;box-shadow:none;min-width:0;max-width:none}.scroll.wr td:first-child:not(.nw){min-width:4em}.scroll.wr th{min-width:2.2em}.scroll.wr td.hm{min-width:5.2em}.scroll.wr td.hj{min-width:3.8em}.scroll.wr .ailink{white-space:normal;display:inline}}
 .scroll table.dt{white-space:normal}.scroll table.dt td:first-child{min-width:4.4em;max-width:none}.scroll .dt .ailink{white-space:normal;display:inline}
 .kpis b{overflow-wrap:anywhere}
 /* 年の一覧（yk）：1行を「日付・レース｜勝ち馬・騎手・単勝｜2着｜3着・3連単」の4つに組む */

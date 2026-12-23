@@ -122,7 +122,7 @@ def tables_html(a, esc) -> str:
                    + "</tbody></table></div>")
     pays = [(t, a["pay"][t]) for t in PAY_TYPES if a["pay"][t]]
     if pays:
-        out.append("<h3>払戻（100円あたり）</h3><div class='scroll'><table><thead><tr><th>券種</th><th>中央値</th><th>平均</th><th>最高</th></tr></thead><tbody>"
+        out.append("<h3>払戻（100円あたり）</h3><div class='scroll wr'><table><thead><tr><th>券種</th><th>中央値</th><th>平均</th><th>最高</th></tr></thead><tbody>"
                    + "".join(f"<tr><td>{t}</td><td>{med(v):,}円</td><td>{sum(v) // len(v):,}円</td><td>{max(v):,}円</td></tr>" for t, v in pays)
                    + "</tbody></table></div>")
     return "".join(out)

@@ -341,6 +341,16 @@ def table_class(head: list[str]) -> str:
     return "yr fit" if head == PODIUM_HEAD else "yr"
 
 
+NW = " class='nw'"
+NUM_CELL = re.compile(r"[\d,.:%％\-−+〜~/万]+[円頭回勝票着位番年倍秒]?")  # 数字だけのマス（途中で折り返さない）
+NAME_HEAD = re.compile(r"馬名|馬|勝ち馬.*|騎手|調教師")
+
+
+def _wrap_td(head: str) -> str:
+    """折り返す表で、縦に細長くならないよう幅を持たせる列（馬名・人の名前）。"""
+    return "" if not NAME_HEAD.fullmatch(head) else " class='hj'" if head in ("騎手", "調教師") else " class='hm'"
+
+
 def render(text: str, tables: dict) -> str:
     text = re.sub(r"<!--.*?-->", "", text, flags=re.S)
     out, para, lst, ltype, tbl = [], [], [], None, []
@@ -355,8 +365,10 @@ def render(text: str, tables: dict) -> str:
             cells = [[c.strip() for c in r.strip().strip("|").split("|")] for r in tbl if not re.fullmatch(r"\|?[\s:\-|]+\|?", r.strip())]
             head, body = cells[0], cells[1:]
             cls = table_class(head)
-            out.append(f"<div class='scroll'><table{f' class={chr(39)}{cls}{chr(39)}' if cls else ''}><thead><tr>" + "".join(f"<th>{inline(c)}</th>" for c in head) + "</tr></thead><tbody>"
-                       + "".join("<tr>" + "".join(f"<td>{inline(c)}</td>" for c in r) + "</tr>" for r in body) + "</tbody></table></div>")
+            wrap = cls in ("", "yr") and len(head) <= 7  # スマホで折り返して横幅に収める（CSSは build.py の .scroll.wr。2026-12-24）
+            td = [_wrap_td(h) for h in head] if wrap else []
+            out.append(f"<div class='scroll{' wr' if wrap else ''}'><table{f' class={chr(39)}{cls}{chr(39)}' if cls else ''}><thead><tr>" + "".join(f"<th>{inline(c)}</th>" for c in head) + "</tr></thead><tbody>"
+                       + "".join("<tr>" + "".join(f"<td{(NUM_CELL.fullmatch(c) and NW) or (td[i] if i < len(td) else '') if wrap else ''}>{inline(c)}</td>" for i, c in enumerate(r)) + "</tr>" for r in body) + "</tbody></table></div>")
         para, lst, ltype, tbl = [], [], None, []
 
     for line in text.splitlines():

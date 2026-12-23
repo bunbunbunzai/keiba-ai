@@ -141,3 +141,12 @@ def test_table_class_stat_tables_fit_the_phone():
     assert column.table_class(["人気", "成績", "勝率", "連対率", "3着内率", "頭数"]) == "fit st"
     assert column.table_class(["騎手", "成績", "騎乗数", "3着以内に入った馬"]) == ""
     assert column.table_class(["年", "勝ち馬", "人気", "騎手", "調教師", "単勝", "3連単"]) == "yr fit"
+
+
+def test_other_article_tables_wrap_on_the_phone():
+    """記事のふつうの表（7列まで）は、スマホで折り返して横幅に収める。数字だけのマスは途中で折り返さない。"""
+    h = column.render("| 馬名 | 票数 | 調教師 | メモ |\n|---|---|---|---|\n| ダノンデサイル | 628,118票 | 安田翔伍 | 1位 |\n", {})
+    assert "<div class='scroll wr'>" in h
+    assert "<td class='hm'>ダノンデサイル</td><td class='nw'>628,118票</td><td class='hj'>安田翔伍</td>" in h
+    wide = "|" + "|".join("abcdefgh") + "|\n|" + "---|" * 8 + "\n|" + "|".join("12345678") + "|\n"
+    assert "<div class='scroll'>" in column.render(wide, {})
