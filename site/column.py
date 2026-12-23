@@ -1142,7 +1142,7 @@ def _aff_for(c: dict, tables: dict) -> str:
     """
     if "{aff_" in c.get("body", "") or c.get("_faq_pr"):  # _faq_pr：「よくある質問」の中に、そのレースを買えるサイトのPRを出した
         return ""
-    if c.get("series") == "gdata":
+    if c.get("series") == "gdata" or YEAR_LIST_RE.fullmatch(c.get("slug", "")):  # 年の一覧は入口で2番目に人が来るのに、PRが1つも無かった（2026-12-24〜）
         return tables.get("aff_saikyo", "")
     if c.get("slug", "").endswith("-guide"):  # 特集まとめ：地方のレース（front matter に race_venue がある）は楽天競馬、中央は競馬最強の法則WEB
         v = c.get("race_venue") or ""

@@ -129,3 +129,9 @@ def test_past_plans_turn_into_past_tense():
     assert f("2026年の第149回は12月26日（土）に行われる予定", "20261227") == "2026年の第149回は12月26日（土）に行われた"
     j = "JRAが発表した2027年度の日程では、2027年1月17日（日）に京都で行われる予定"
     assert f(j, "20261224") == j
+
+
+def test_year_list_has_a_pr_at_the_end():
+    t = {"aff_saikyo": "S", "aff_rakuten": "R"}
+    assert column._aff_for({"slug": "year2026-g1-kekka", "series": "year2026", "body": ""}, t) == "S"
+    assert column._aff_for({"slug": "year2026-kishu", "series": "year2026", "body": ""}, t) == ""
