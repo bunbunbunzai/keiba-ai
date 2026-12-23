@@ -150,3 +150,15 @@ def test_other_article_tables_wrap_on_the_phone():
     assert "<td class='hm'>ダノンデサイル</td><td class='nw'>628,118票</td><td class='hj'>安田翔伍</td>" in h
     wide = "|" + "|".join("abcdefgh") + "|\n|" + "---|" * 8 + "\n|" + "|".join("12345678") + "|\n"
     assert "<div class='scroll'>" in column.render(wide, {})
+
+
+def test_hub_of_points_to_this_years_feature(week, monkeypatch):
+    """データ記事・重賞ページの案内は、これから行われる年の特集まとめへ。去年の特集や、特集の無いレースには付けない。"""
+    monkeypatch.setattr(weekly, "SCHED_BY_SLUG", {r["slug"]: [r] for r in weekly.SCHED})
+    monkeypatch.setattr(weekly, "FEAT", {
+        "arima-kinen": [{"slug": "arima2026-guide", "series": "arima2026"}, {"slug": "arima2026-time", "series": "arima2026"}],
+        "february-stakes": [{"slug": "feb2026-guide", "series": "feb2026"}]})
+    assert weekly.hub_of("arima-kinen") == "/column/arima2026-guide/"
+    assert weekly.hub_of("february-stakes") is None and weekly.hub_of("hopeful-stakes") is None and weekly.hub_of(None) is None
+    monkeypatch.setattr(weekly, "target", lambda slug: ("pred", "20261227", {}, "有馬記念"))
+    assert weekly.hub_of("arima-kinen") is None  # 予想を公開したら、特集ではなく予想へ案内する

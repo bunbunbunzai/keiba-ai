@@ -1235,6 +1235,18 @@ def mid_line(where: str, slug: str | None = None, kekka_year: str = "", kekka_na
             f"<a href='/weekend/' data-ns='{w}' data-ns-to='weekend'>今週末の重賞まとめ</a></p>")
 
 
+def hub_of(slug: str | None) -> str | None:
+    """その重賞の、これから行われる年の特集まとめのパス（無ければ None）。過去の結果などのデータ記事・重賞ページ・馬のページから、
+    「今週末の競馬まとめ」より先に、そのレースの特集へつなぐ（2026-12-24）。"""
+    t = target(slug) if slug else None
+    if not t or t[0] != "sched":
+        return None
+    for c in FEAT.get(slug) or []:
+        if c["slug"].endswith(f"{t[1][:4]}-guide") and not c.get("draft"):
+            return f"/column/{c['slug']}/"
+    return None
+
+
 def _weekend_btn(where: str, main: bool = False) -> str:
     return _a("/weekend/", "今週末の競馬まとめ", "重賞のAI予想・特集・先週の結果を毎週入れ替え。ブックマークに", where, "weekend", main)
 

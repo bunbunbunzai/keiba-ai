@@ -173,7 +173,7 @@ def gdata_notice(esc, slug: str) -> str:
 def _next(slug: str) -> str:
     """重賞ページの冒頭：今年のこのレースのAI予想と「AI vs あなた」へ（予想がまだなら公開予定と今週末のまとめへ）。"""
     import weekly  # noqa: PLC0415
-    return weekly.next_card("graded", slug=slug, here_graded=True)
+    return weekly.next_card("graded", slug=slug, here_graded=True, hub=weekly.hub_of(slug))
 
 
 def feature_notice(esc, name: str, links: dict) -> str:

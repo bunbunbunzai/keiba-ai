@@ -958,6 +958,8 @@ def build(write, page, jsonld, base_url: str, site_name: str, stats_from: str, t
             hc = next((o for o in pub if o["slug"] == hs), None)
             if hc:
                 hub = f"/column/{hs}/"
+        if not hub and ns_where == "gdata":
+            hub = weekly.hub_of(rslug)
         ns_top = weekly.next_mini(ns_where, rslug, hub=hub) if rslug else ("" if auto_c or c["draft"] else weekly.today_mini(ns_where))
         hub_top = hub_after = ""
         # 「過去の結果」の記事は、レースが遠い時期も同じレース（その年の答え合わせ・特集・重賞ページ）へ。今日のAI予想は勧めない（2026-12-11）

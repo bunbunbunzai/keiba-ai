@@ -316,7 +316,7 @@ def build_pages(B, by_date: dict, today: str) -> dict[str, str]:
             next_html = (f"<p class='notice'>次走予定：{esc(weekly.day_jp(ent['date']))} {esc(ent['name'])}"
                          f"{'（JRAの特別登録馬に掲載）' if ent.get('kind') == 'nom' else '（JRA発表の出走予定馬に掲載）'}。AI予想は枠順が出たあとに公開する。</p>")
         if ent:
-            nstep = weekly.next_card("horse", slug=ent["slug"])
+            nstep = weekly.next_card("horse", slug=ent["slug"], hub=weekly.hub_of(ent["slug"]))
         else:
             nstep = weekly.next_card("horse", race=(nxt[0]["d"], nxt[0]["p"]) if nxt else ((items[0]["d"], items[0]["p"]) if items and items[0]["d"] >= B.TODAY else None))
         rows = []
