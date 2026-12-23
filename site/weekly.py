@@ -729,7 +729,9 @@ def year_ai_links(body_html: str, year: str, g1_only: bool = True) -> str:
     out = re.sub(r"(<tr>\s*<td[^>]*>(\d{1,2})月(\d{1,2})日[^<]*</td>\s*)(<td[^>]*>)([^<]+)</td>", coming, out)
     i = out.find("class='ailink'")
     if out != body_html and i >= 0:
-        note = "<p class='meta'>レース名の下のリンクから、このサイトのAIがそのレースをどう予想したか（◎の着順と全頭の評価）を見られる。</p>"
+        txt = ("このサイトのAIがそのレースをどう予想したか（◎の着順と全頭の評価）を見られる" if "｜答え合わせ</a>" in out
+               else "過去の傾向をまとめた特集と、AI予想を見られる")
+        note = f"<p class='meta'>レース名の下のリンクから、{txt}。</p>"
         j = out.rfind("</h2>", 0, i)
         out = out[:j + 5] + note + out[j + 5:] if j >= 0 else note + out
     return out

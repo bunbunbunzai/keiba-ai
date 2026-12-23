@@ -71,3 +71,49 @@ def test_glossary_keeps_last_year_until_new_year_columns_exist(tmp_path):
     for k in ("g1-kekka", "chokyoshi", "hinba", "waku"):
         (tmp_path / f"year2027-{k}.md").write_text("x", encoding="utf-8")
     assert glossdata._year_of("20270310", tmp_path) == 2027
+
+
+def test_table_class_date_tables_fit_the_phone():
+    for h in (["日付", "レース", "1着", "2着", "3着"], ["日付", "レース", "コース", "2026年の勝ち馬"],
+              ["日付", "レース", "競馬場・コース", "出られる馬", "2026年の勝ち馬"]):
+        assert column.table_class(h) == "fit dt"
+
+
+def _race(date, abbr, done=False, grade="G3"):
+    r = {"date": date, "abbr": abbr, "name": abbr, "grade": grade, "venue": "中山", "surface": "芝", "distance": 2000, "cond": "4歳以上"}
+    if done:
+        r["rows"] = [{"fin": i, "name": f"馬{i}", "pop": i, "jockey": f"騎手{i}"} for i in (1, 2, 3)]
+        r["pay"] = {}
+    return r
+
+
+def test_new_year_starts_with_schedule_page(monkeypatch, tmp_path):
+    """年明け：新しい年は「日程と結果」の1本だけを書き、前の年の記事は「〇月〇日時点」を外して仕上げる。"""
+    import json
+    import sys
+    import year_cols as Y
+    hist, cols = tmp_path / "h", tmp_path / "c"
+    hist.mkdir(), cols.mkdir()
+    sched = [_race("20270104", "中山金杯"), _race("20270117", "日経新春杯", grade="G2"), _race("20271129", "LキャピタルS", grade="")]
+    prev = [_race("20260104", "中山金杯", done=True)]
+    monkeypatch.setattr(Y, "HIST", hist), monkeypatch.setattr(Y, "COLS", cols)
+    monkeypatch.setattr(sys, "argv", ["year_cols.py", "--year", "2027"])
+
+    def run():
+        for y, rs in ((2026, prev), (2027, sched)):
+            (hist / f"{y}.json").write_text(json.dumps({"year": y, "races": rs}), encoding="utf-8")
+        Y.main()
+        assert [f.name for f in cols.iterdir()] == ["year2027-juusho-kekka.md"]
+        return (cols / "year2027-juusho-kekka.md").read_text(encoding="utf-8")
+    t = run()
+    assert "重賞は2レース" in t and "| 1月4日（月） | 中山金杯（G3） | 中山芝2000m | 馬1（1） |" in t
+    assert "キャピタルS（L）" in t and "終わった重賞の結果" not in t and "時点" not in t
+    sched[0] = _race("20270104", "中山金杯", done=True)
+    t = run()
+    assert "（1月4日時点）" in t and "| 1/4 | 中山金杯（G3） | 馬1（1） |" in t and "| 1月4日（月） |" not in t
+
+
+def test_finish_drops_as_of_when_the_year_is_over():
+    import year_cols as Y
+    fm, body = Y.finish({"title": "2026年のG1一覧（12月27日時点）", "lead": "2026年のG1は、12月27日までに24レースが終わった。", "description": "一覧。"}, "本文\n" + Y.CAUTION)
+    assert fm["title"] == "2026年のG1一覧" and fm["lead"] == "2026年のG1は全24レース。" and "残りのレース" not in body

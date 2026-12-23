@@ -3458,7 +3458,9 @@ header nav.ovf.end{-webkit-mask-image:linear-gradient(to right,transparent,#000 
 .kpis b{font-size:clamp(19px,5.6vw,26px)}}
 .scroll table.yr th:first-child,.scroll table.yr td:first-child{min-width:0;max-width:none;white-space:nowrap}
 @media (max-width:720px){.scroll table.fit{white-space:normal;font-size:13px}.scroll table.fit th,.scroll table.fit td{padding:6px 5px}
-.scroll table.fit th:first-child,.scroll table.fit td:first-child{position:static;box-shadow:none}}
+.scroll table.fit th:first-child,.scroll table.fit td:first-child{position:static;box-shadow:none}
+.scroll table.dt td:first-child{min-width:4.4em}}
+.scroll table.dt{white-space:normal}.scroll table.dt td:first-child{min-width:4.4em;max-width:none}.scroll .dt .ailink{white-space:normal;display:inline}
 .kpis b{overflow-wrap:anywhere}
 /* 年の一覧（yk）：1行を「日付・レース｜勝ち馬・騎手・単勝｜2着｜3着・3連単」の4つに組む */
 .scroll table.yk,.yk thead,.yk tbody{display:block}.scroll table.yk{white-space:normal;font-size:14px}
