@@ -33,7 +33,7 @@ def test_guide_links_every_new_article():
 
 def test_shusso_yotei_has_16_selected_horses():
     body = _col("tokyo-daishoten2026-shusso-yotei")["body"]
-    sec = body.split("## 選定馬16頭と前走")[1].split("\n## ")[0]
+    sec = body.split("## 出走予定の16頭と前走")[1].split("\n## ")[0]
     rows = [l for l in sec.splitlines() if l.startswith("| ") and not l.startswith("| 馬名") and not l.startswith("|---")]
     assert len(rows) == 16
     assert sum("JRA" in r.split("|")[2] for r in rows) == 7
