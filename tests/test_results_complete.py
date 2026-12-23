@@ -58,3 +58,38 @@ def test_failed_refetch_keeps_previous_payouts_and_rows(monkeypatch, tmp_path):
     assert saved["tries"] == 3 and "timeout" in saved["last_error"]
     assert results.has_payouts(tmp_path / "results" / date / f"{KANAZAWA}.json")
     assert out == saved
+
+
+def _late_race(monkeypatch, tmp_path, tries, minutes_after):
+    """発走から minutes_after 分たった、まだ結果の出ていないレースを1つ置く。"""
+    date = "20261218"
+    monkeypatch.setattr(results, "DATA_DIR", tmp_path)
+    for k in ("races", "results"):
+        (tmp_path / k / date).mkdir(parents=True)
+    (tmp_path / "races" / date / f"{KANAZAWA}.json").write_text(json.dumps({"post_time": "10:25"}), encoding="utf-8")
+    put(tmp_path / "results" / date, KANAZAWA, payouts={}, rows=[], tries=tries)
+    monkeypatch.setattr(results, "_finished", lambda t, r, m=15: minutes_after >= m)
+    return date
+
+
+def test_given_up_race_is_retried_an_hour_after_the_start(monkeypatch, tmp_path):
+    """1分おきの取り直しで上限を使い切っても、発走の1時間後に取り直す（2026-12-18 笠松1R・園田1R が「結果待ち」のまま残った）。"""
+    date = _late_race(monkeypatch, tmp_path, results.LIVE_TRIES, 20)
+    assert results.next_unconfirmed(date) is None
+    monkeypatch.setattr(results, "_finished", lambda t, r, m=15: 61 >= m)
+    assert results.next_unconfirmed(date)[0] == KANAZAWA
+
+
+def test_cancelled_race_is_given_up_in_the_end(monkeypatch, tmp_path):
+    date = _late_race(monkeypatch, tmp_path, results.LIVE_TRIES + results.LATE_TRIES, 300)
+    assert results.next_unconfirmed(date) is None
+
+
+def test_night_run_retries_races_given_up_during_the_day(monkeypatch, tmp_path):
+    date = _late_race(monkeypatch, tmp_path, results.LIVE_TRIES + results.LATE_TRIES, 300)
+    got = []
+    monkeypatch.setattr(results, "fetch_one", lambda s, t, rid, prev: got.append(rid))
+    results.rakuten(date, local=True, finished_only=True)
+    assert got == []
+    results.rakuten(date, local=True)
+    assert got == [KANAZAWA]
