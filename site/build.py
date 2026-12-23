@@ -3476,6 +3476,7 @@ header nav.ovf.end{-webkit-mask-image:linear-gradient(to right,transparent,#000 
 .chart.narrow{display:none}
 @media (max-width:600px){.chart.wide{display:none}.chart.narrow{display:block}}
 .scroll{background:linear-gradient(to right,var(--panel) 30%,transparent) left center/24px 100% no-repeat local,linear-gradient(to left,var(--panel) 30%,transparent) right center/24px 100% no-repeat local,radial-gradient(farthest-side at 0 50%,rgba(127,127,127,.4),transparent) left center/10px 100% no-repeat scroll,radial-gradient(farthest-side at 100% 50%,rgba(127,127,127,.4),transparent) right center/10px 100% no-repeat scroll;background-color:var(--panel)}
+@media (min-width:721px){.scroll table{white-space:normal}.scroll td:first-child{min-width:4.5em}}
 .scroll>table{background:transparent}
 .scroll table.facts{white-space:normal}.facts td{min-width:8em}.scroll td.nw{white-space:nowrap;min-width:0}
 @media (max-width:720px){.scroll th:first-child,.scroll td:first-child{position:sticky;left:0;z-index:1;background:var(--panel);box-shadow:inset -1px 0 0 var(--line)}
