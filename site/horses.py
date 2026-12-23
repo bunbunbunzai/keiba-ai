@@ -309,7 +309,10 @@ def build_pages(B, by_date: dict, today: str) -> dict[str, str]:
             next_html = (f"<p class='notice'>次走：<a href='{B.race_path(x['d'], x['p'])}'>{esc(B.md(x['d']))} {esc(B.race_label(x['p']))}</a>"
                          f"（AIの印：{esc(x['mark'] or '無印')}{'・想定勝率' + str(x['win_pct']) + '%' if x['win_pct'] is not None else ''}）→ 全頭の評価と買い目を見る</p>")
         # 馬名で調べた人の次の1クリック：次走があればそのレースの予想と対戦、G1の出走予定馬ならその一覧、無ければ今週末のまとめ
-        if ent and weekly._has_graded(ent["slug"]):
+        if ent and ent.get("kind") == "run" and weekly._has_graded(ent["slug"]):  # 出走馬が決まった重賞（2026-12-24）
+            next_html = (f"<p class='notice'>次走：<a href='/graded/{ent['slug']}/#entries'>{esc(weekly.day_jp(ent['date']))} {esc(ent['name'])}</a>"
+                         "（出走馬に掲載）→ 出走馬の一覧と、過去の傾向を見る</p>")
+        elif ent and weekly._has_graded(ent["slug"]):
             next_html = (f"<p class='notice'>次走予定：<a href='/graded/{ent['slug']}/#entries'>{esc(weekly.day_jp(ent['date']))} {esc(ent['name'])}</a>"
                          f"{'（JRAの特別登録馬に掲載）' if ent.get('kind') == 'nom' else '（JRA発表の出走予定馬に掲載）'}→ ほかの登録馬と、直近の出走・成績の一覧を見る</p>")
         elif ent:  # その重賞のページが無い（予想もレースガイドもまだ無いG2・G3など）：リンクを付けずに予定だけ書く（2026-12-04。鳴尾記念でリンク切れ）

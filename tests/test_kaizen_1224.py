@@ -162,3 +162,16 @@ def test_hub_of_points_to_this_years_feature(week, monkeypatch):
     assert weekly.hub_of("february-stakes") is None and weekly.hub_of("hopeful-stakes") is None and weekly.hub_of(None) is None
     monkeypatch.setattr(weekly, "target", lambda slug: ("pred", "20261227", {}, "有馬記念"))
     assert weekly.hub_of("arima-kinen") is None  # 予想を公開したら、特集ではなく予想へ案内する
+
+
+def test_runners_become_next_race_of_horse_pages(week, monkeypatch):
+    """出走馬が決まった重賞の馬は、JRAの登録馬のデータが無くても「次走」が分かる。登録だけで出走しない馬は外す。"""
+    monkeypatch.setattr(weekly, "SCHED_BY_SLUG", {r["slug"]: [r] for r in weekly.SCHED})
+    old = {"date": "20261227", "slug": "arima-kinen", "name": "有馬記念", "kind": "nom"}
+    other = {"date": "20270104", "slug": "nakayama-kimpai", "name": "中山金杯", "kind": "nom"}
+    monkeypatch.setattr(weekly, "ENTRY_BY_HORSE", {})
+    monkeypatch.setattr(weekly, "NOM_BY_HORSE", {"ダノンデサイル": old, "キングスコール": old, "ほかの馬": other})
+    monkeypatch.setattr(weekly, "WAKU", {"arima-kinen": {"date": "20261227", "race_name": "有馬記念", "horses": [{"name": "ダノンデサイル"}, {"name": "ロブチェン"}]}})
+    weekly._entries_from_waku()
+    assert set(weekly.ENTRY_BY_HORSE) == {"ダノンデサイル", "ロブチェン"} and weekly.ENTRY_BY_HORSE["ロブチェン"]["kind"] == "run"
+    assert set(weekly.NOM_BY_HORSE) == {"ダノンデサイル", "ほかの馬"}

@@ -545,6 +545,22 @@ def _load_waku(B) -> None:
                 continue
             WAKU[slug] = {**x, "date": d, "src": src, "numbered": num,
                           "since": (x.get("fetched") or "")[:10] or _iso(min(TODAY, _waku_day(d)))}
+    _entries_from_waku()
+
+
+def _entries_from_waku() -> None:
+    """出走馬が決まった重賞の馬を「次走予定」に入れる（馬のページの案内と、Googleに見せる馬のページの判定に使う。2026-12-24）。
+    JRAが自動の取得を断るようになり（2026-12-09〜）、出走予定馬・特別登録馬が入らないので、有馬記念の週でも馬のページから有馬記念へ行けなかった。
+    出走馬が決まったら、登録だけして出走しない馬は外す。"""
+    for slug, w in sorted(WAKU.items(), key=lambda kv: kv[1]["date"]):
+        names = {_nf(h["name"]) for h in w["horses"]}
+        for by in (ENTRY_BY_HORSE, NOM_BY_HORSE):
+            for n in [n for n, e in by.items() if e["slug"] == slug and e["date"] == w["date"] and n not in names]:
+                del by[n]
+        name = _sched_of(slug, w["date"]).get("name") or w.get("race_name", "")
+        for n in names:
+            if (ENTRY_BY_HORSE.get(n) or {}).get("date", "9") >= w["date"]:
+                ENTRY_BY_HORSE[n] = {"date": w["date"], "slug": slug, "name": name, "kind": "run"}
 
 
 def waku_section(slug: str) -> str:
