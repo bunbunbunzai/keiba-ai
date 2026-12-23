@@ -99,7 +99,7 @@ def prepare(B, by_date: dict, today: str) -> None:
     import extra  # noqa: PLC0415
     SCHED = _schedule(B.ROOT, today)
     for r in SCHED:
-        g = B.load_json(B.ROOT / "data" / "race_guides" / f"{r['slug']}.json") or {}
+        g = B.load_guide(B.ROOT / "data" / "race_guides" / f"{r['slug']}.json") or {}
         r["name"] = g.get("name") or _full_name(r["abbr"])
         SCHED_BY_SLUG.setdefault(r["slug"], []).append(r)
     PREDS.clear()

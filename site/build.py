@@ -290,6 +290,32 @@ def load_json(p: Path):
         return None
 
 
+
+_PLAN_RE = re.compile(r"((?P<y>20\d\d)年[^。\d]{0,10}(?:第\d+回[^。\d]{0,3})?(?P<m>\d{1,2})月(?P<d>\d{1,2})日[^。]{0,60}?)行われる予定(?P<e>だ|である|で、)?")
+
+
+def past_plans(x, today: str):
+    """ガイドの文の「2026年は12月13日（日）に第78回が行われる予定だ」を、その日が過ぎたら「行われた」にする（2026-12-24）。
+    レースガイド・競馬場ガイドは調べた日の文のままなので、終わったレースが「予定」のまま残っていた。"""
+    if isinstance(x, dict):
+        return {k: past_plans(v, today) for k, v in x.items()}
+    if isinstance(x, list):
+        return [past_plans(v, today) for v in x]
+    if not isinstance(x, str) or not today:
+        return x
+
+    def f(m):
+        if f"{m['y']}{int(m['m']):02d}{int(m['d']):02d}" >= today:
+            return m[0]
+        return m[1] + ("行われ、" if m["e"] == "で、" else "行われた")
+    return _PLAN_RE.sub(f, x)
+
+
+def load_guide(path):
+    """レースガイド・競馬場ガイドを読む（終わった予定の言い方を直す）。"""
+    return past_plans(load_json(path), TODAY or "")
+
+
 def fmt_date(d: str) -> str:
     return f"{d[:4]}年{int(d[4:6])}月{int(d[6:8])}日"
 
@@ -2465,7 +2491,7 @@ def results_page(rows: list[dict], venue_of_race: dict) -> str:
 # ---------------- 競馬場ページ ----------------
 def venue_guide_html(slug: str) -> str:
     """競馬場ガイド（data/venue_notes、AIがWeb検索で調べて書いたもの）。"""
-    g = load_json(ROOT / "data" / "venue_notes" / f"{slug}.json")
+    g = load_guide(ROOT / "data" / "venue_notes" / f"{slug}.json")
     if not g:
         return ""
     facts = "".join(f"<tr><th>{esc(x.get('k'))}</th><td>{esc(x.get('v'))}</td></tr>" for x in g.get("facts") or [])

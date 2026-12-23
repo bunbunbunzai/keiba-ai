@@ -117,3 +117,15 @@ def test_finish_drops_as_of_when_the_year_is_over():
     import year_cols as Y
     fm, body = Y.finish({"title": "2026年のG1一覧（12月27日時点）", "lead": "2026年のG1は、12月27日までに24レースが終わった。", "description": "一覧。"}, "本文\n" + Y.CAUTION)
     assert fm["title"] == "2026年のG1一覧" and fm["lead"] == "2026年のG1は全24レース。" and "残りのレース" not in body
+
+
+def test_past_plans_turn_into_past_tense():
+    import build
+    f = lambda t, today: build.past_plans({"a": [t]}, today)["a"][0]
+    t = "2026年は12月13日（日）に阪神競馬場の芝1600m（外回り）で第78回が行われる予定だ。次。"
+    assert f(t, "20261213") == t
+    assert f(t, "20261214") == "2026年は12月13日（日）に阪神競馬場の芝1600m（外回り）で第78回が行われた。次。"
+    assert f("2026年は11月29日に第46回が行われる予定で、1着賞金は5億円である。", "20261224") == "2026年は11月29日に第46回が行われ、1着賞金は5億円である。"
+    assert f("2026年の第149回は12月26日（土）に行われる予定", "20261227") == "2026年の第149回は12月26日（土）に行われた"
+    j = "JRAが発表した2027年度の日程では、2027年1月17日（日）に京都で行われる予定"
+    assert f(j, "20261224") == j

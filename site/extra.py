@@ -101,7 +101,7 @@ def _course_inputs(B, by_date: dict):
 def race_guide_html(B, slug: str, show_lead: bool = True) -> str:
     """重賞のレースガイド（data/race_guides、AIがWeb検索で調べて書いたもの）。
     show_lead=False：ページの冒頭ですでにガイドの導入文を出しているとき（同じ文を2回並べない）。"""
-    g = B.load_json(B.ROOT / "data" / "race_guides" / f"{slug}.json")
+    g = B.load_guide(B.ROOT / "data" / "race_guides" / f"{slug}.json")
     if not g:
         return ""
     esc = B.esc
@@ -444,7 +444,7 @@ def build_pages(B, by_date: dict, today: str) -> dict[str, str]:
     for slug, name, g, venue, *_ in _RG:
         if slug in graded or not (B.ROOT / "data" / "race_guides" / f"{slug}.json").exists():
             continue
-        gd = B.load_json(B.ROOT / "data" / "race_guides" / f"{slug}.json") or {}
+        gd = B.load_guide(B.ROOT / "data" / "race_guides" / f"{slug}.json") or {}
         path = f"/graded/{slug}/"
         import weekly  # noqa: PLC0415
         et = weekly.entries_title(slug)
