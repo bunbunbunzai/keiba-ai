@@ -995,6 +995,9 @@ def build(write, page, jsonld, base_url: str, site_name: str, stats_from: str, t
             elif live:
                 i = [m.start() for m in re.finditer(r"<h2[ >]", body_html)]
                 body_html = (body_html[:i[1]] + live + body_html[i[1]:]) if len(i) >= 2 else body_html + live
+        elif rslug and c["slug"].endswith("-shusso-yotei") and c.get("series") in weekly.FEATURE_RACE:
+            # 出走予定馬の記事（登録の時点の表）は、出走馬が決まったら、騎手つきの確定した表（枠順が出たら枠順）を先に出す（2026-12-24）
+            body_html = weekly.waku_section(rslug) + body_html
         # 導線（2026-11-25）：入口の多いコラムは1ページで帰る人がほとんどだった（特集まとめで1人あたり1.0〜1.25ページ）。
         # 記事の途中に1行、「次に見る」の箱は出典の一覧より上に置く（出典は長く、箱が画面7つ分ほど下になっていた）
         if not auto_c:

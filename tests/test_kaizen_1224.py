@@ -191,3 +191,19 @@ def test_sim_entrance_only_when_the_page_has_it(week, monkeypatch):
     assert "有馬記念のレースシミュレーションを見る" in weekly.sim_line("jra_20261227_中山_11") and weekly.sim_line("ほか") == ""
     has["v"] = None
     assert weekly._sim_btn("20261227", p, "有馬記念", "hub") == "" and weekly.sim_line("jra_20261227_中山_11") == ""
+
+
+def test_waku_table_fits_phone_and_shown_in_entry_article(monkeypatch):
+    """出走馬・枠順の表はスマホで折り返す（wr・wk）。出走予定馬の記事（〜-shusso-yotei）にも差し込む。"""
+    class B:
+        esc = staticmethod(str)
+        link_horse = staticmethod(str)
+    monkeypatch.setattr(weekly, "_B", B)
+    monkeypatch.setattr(weekly, "TODAY", "20261224")
+    monkeypatch.setattr(weekly, "SCHED", [])
+    monkeypatch.setattr(weekly, "WAKU", {"arima-kinen": {"date": "20261227", "race_name": "有馬記念", "numbered": True, "horses": [
+        {"number": 1, "frame": 1, "name": "ダノンデサイル", "sex_age": "牡5", "weight": 58.0, "jockey": "騎手A", "trainer": "安田翔伍"}]}})
+    out = weekly.waku_section("arima-kinen")
+    assert "<div class='scroll wr'><table class='ent nfix wk'>" in out and "騎手A" in out
+    src = (ROOT / "site" / "column.py").read_text(encoding="utf-8")
+    assert 'endswith("-shusso-yotei")' in src

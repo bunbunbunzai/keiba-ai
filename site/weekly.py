@@ -598,7 +598,7 @@ def waku_section(slug: str) -> str:
                  f"このサイトのAI予想は{esc(publish_when(d, slug))}（枠順の確定後）。")
     at = (w.get("fetched") or "")[:16]
     return (f"<section class='card' id='entries'><h2>{esc(head)}</h2><p>{intro}</p>"
-            f"<div class='scroll'><table class='ent nfix'><thead><tr>{th}</tr></thead><tbody>{rows}</tbody></table></div>"
+            f"<div class='scroll wr'><table class='ent nfix wk'><thead><tr>{th}</tr></thead><tbody>{rows}</tbody></table></div>"
             f"<p class='meta'>出典：JRA「出馬表」{f'（{esc(at)}時点）' if at else ''}。出走取消・競走除外などで変わることがある。</p></section>")
 
 
@@ -1573,6 +1573,7 @@ CSS = """
 .ent td,.ent th{vertical-align:top}.ent td.nm{white-space:nowrap}.ent small{color:var(--mut);font-size:12px}.bm details{margin:6px 0}.bm summary{cursor:pointer;color:var(--acc)}
 /* 枠順・結果の表：1列目が枠・着順なので、馬名用の1列目の幅と固定をやめる */
 .scroll table.ent.nfix td:first-child,.scroll table.ent.nfix th:first-child{min-width:0;position:static;box-shadow:none}
+@media (max-width:720px){.scroll.wr table.wk :is(th,td){padding:7px 3px;min-width:0}.scroll.wr table.wk td.nm{white-space:normal;min-width:6em}.scroll.wr table.wk td:nth-last-child(-n+2){min-width:3.2em}}
 """
 
 JS = r"""
