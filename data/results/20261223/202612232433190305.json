@@ -2,7 +2,7 @@
  "source": "rakuten",
  "date": "20261223",
  "race_id": "202612232433190305",
- "tries": 1,
+ "tries": 2,
  "payouts": {
   "単勝": [
    {
@@ -69,5 +69,127 @@
    }
   ]
  },
- "rows": []
+ "rows": [
+  {
+   "finish": "1",
+   "frame": 8,
+   "number": 11,
+   "name": "ポセイドンテソーロ",
+   "time": "1:38.4",
+   "margin": "",
+   "pos4": 1,
+   "last3f": 40.1,
+   "popularity": null
+  },
+  {
+   "finish": "2",
+   "frame": 3,
+   "number": 3,
+   "name": "サンライズハリー",
+   "time": "1:38.7",
+   "margin": "１ １／２",
+   "pos4": 3,
+   "last3f": 39.7,
+   "popularity": null
+  },
+  {
+   "finish": "3",
+   "frame": 7,
+   "number": 8,
+   "name": "ワルツプリンセス",
+   "time": "1:38.9",
+   "margin": "１",
+   "pos4": 1,
+   "last3f": 40.6,
+   "popularity": null
+  },
+  {
+   "finish": "4",
+   "frame": 4,
+   "number": 4,
+   "name": "マイネルカイザー",
+   "time": "1:39.0",
+   "margin": "１／２",
+   "pos4": 5,
+   "last3f": 39.8,
+   "popularity": null
+  },
+  {
+   "finish": "5",
+   "frame": 5,
+   "number": 5,
+   "name": "メーテルリンク",
+   "time": "1:39.0",
+   "margin": "アタマ",
+   "pos4": 4,
+   "last3f": 40.3,
+   "popularity": null
+  },
+  {
+   "finish": "6",
+   "frame": 1,
+   "number": 1,
+   "name": "フランキンローズ",
+   "time": "1:40.1",
+   "margin": "５",
+   "pos4": 7,
+   "last3f": 41.0,
+   "popularity": null
+  },
+  {
+   "finish": "7",
+   "frame": 7,
+   "number": 9,
+   "name": "フィロンドール",
+   "time": "1:40.5",
+   "margin": "２",
+   "pos4": 7,
+   "last3f": 41.1,
+   "popularity": null
+  },
+  {
+   "finish": "8",
+   "frame": 8,
+   "number": 10,
+   "name": "アンジェララヴ",
+   "time": "1:40.9",
+   "margin": "２",
+   "pos4": 9,
+   "last3f": 40.6,
+   "popularity": null
+  },
+  {
+   "finish": "9",
+   "frame": 6,
+   "number": 7,
+   "name": "フレアリングベリー",
+   "time": "1:41.3",
+   "margin": "２",
+   "pos4": 6,
+   "last3f": 42.7,
+   "popularity": null
+  },
+  {
+   "finish": "10",
+   "frame": 2,
+   "number": 2,
+   "name": "フェイントライト",
+   "time": "1:42.2",
+   "margin": "４",
+   "pos4": 10,
+   "last3f": 41.5,
+   "popularity": null
+  },
+  {
+   "finish": "-",
+   "frame": 6,
+   "number": 6,
+   "name": "リーガルスプレンダ",
+   "time": "-",
+   "margin": "取消",
+   "pos4": null,
+   "last3f": null,
+   "popularity": null
+  }
+ ]
 }
