@@ -10,6 +10,7 @@ name: access (アクセス週報：GA4・サーチコンソール・Bing)
 on:
   schedule:
     - cron: "27 4 * * 1"   # 月曜 13:27 JST（毎時0分・30分は混んで遅れやすいので少し前にずらす）
+    - cron: "17 0 12 1 *"  # 1/12 9:17 JST：年末年始の入口の確認の回（check 0112）。パソコンが無くても動くように、ここで起動する
   workflow_dispatch:
     inputs:
       mode:
@@ -39,6 +40,9 @@ jobs:
   report:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      MODE: ${{ inputs.mode || (github.event.schedule == '17 0 12 1 *' && 'check') || 'weekly' }}
+      NAME: ${{ inputs.name || (github.event.schedule == '17 0 12 1 *' && '0112') || '' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -55,8 +59,6 @@ jobs:
           GA4_PROPERTY: ${{ vars.GA4_PROPERTY }}
           GSC_SITE: ${{ vars.GSC_SITE }}
           BING_SITE: ${{ vars.BING_SITE }}
-          MODE: ${{ inputs.mode || 'weekly' }}
-          NAME: ${{ inputs.name }}
           TODAY: ${{ inputs.today }}
         run: |
           if [ -z "$GA_SA_KEY" ] && [ -z "$BING_API_KEY" ]; then
@@ -80,10 +82,10 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/access
           git diff --cached --quiet && { echo "変更なし"; exit 0; }
-          git commit -q -m "access: アクセスの数字（${{ inputs.mode || 'weekly' }} ${{ inputs.name }}）"
+          git commit -q -m "access: アクセスの数字（$MODE $NAME）"
           bash scripts/push_retry.sh -n 5 -s 7
       - name: 週報を Issue に書き足す
-        if: steps.r.outputs.skip != '1' && (inputs.mode || 'weekly') == 'weekly'
+        if: steps.r.outputs.skip != '1' && env.MODE == 'weekly'
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}

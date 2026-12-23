@@ -72,6 +72,10 @@ class FakeGA4:
         if dims == ["landingPage"]:
             return [{"landingPage": "/column/capella-stakes-kako-kekka/", "sessions": 4},
                     {"landingPage": "/venue/oi/", "sessions": 7}, {"landingPage": "/", "sessions": 30}]
+        if dims == ["deviceCategory"]:
+            return [{"deviceCategory": "mobile", "sessions": 30, "totalUsers": 20}, {"deviceCategory": "desktop", "sessions": 11, "totalUsers": 9}]
+        if dims == ["eventName"]:
+            return [{"eventName": "page_view", "eventCount": 90, "totalUsers": 29}, {"eventName": "affiliate_click", "eventCount": 5, "totalUsers": 4}]
         if dims == ["pagePath"]:
             return [{"pagePath": "/keisan/kitaichi/", "screenPageViews": 9, "totalUsers": 5},
                     {"pagePath": "/column/year2025-g1-kekka/", "screenPageViews": 3, "totalUsers": 3}]
@@ -129,6 +133,22 @@ def test_weekly_with_fakes(monkeypatch, tmp_path):
     assert "Google100回（+50）" in d["report"][2]
     md = ar.render_weekly_md(d)
     assert "カペラステークス 過去" in md
+    x = d["detail"]
+    assert x["landing"][0] == {"page": "/", "sessions": 30, "prev": 30}
+    assert x["device"]["mobile"]["sessions"] == 30
+    assert x["events"]["affiliate_click"]["count"] == 5 and x["events"]["promo_show"]["count"] == 0
+    assert x["next_step_from"] == {"yearlist": 2, "resbox": 1}
+    assert "## 入口のページ" in md and "| 広告（アフィリエイト） | 5 | 4 |" in md
+
+
+def test_weekly_keeps_the_rest_when_a_detail_fails(monkeypatch):
+    class NoDim(FakeGA4):
+        def custom_dim(self, *names):
+            raise ar.SourceError("カスタム ディメンションが見つからない")
+    fake(monkeypatch, NoDim)
+    d = ar.weekly(date(2026, 12, 14))
+    assert d["detail"]["next_step_from"] is None and d["detail"]["device"] and d["ga4"]["users_week"] is not None
+    assert "## 端末ごとのセッション数" in ar.render_weekly_md(d)
 
 
 def test_weekly_when_ga4_fails(monkeypatch):

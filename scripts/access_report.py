@@ -346,6 +346,27 @@ def sessions_matching(rows: list[dict] | None, pred) -> int | None:
 
 # ---------------------------------------------------------------- 週報
 
+EVENTS = ("next_step", "affiliate_click", "promo_show", "promo_close")  # サイトの中で押された数（週報に残すもの）
+
+
+def detail(ga: GA4, err: dict, ws: date, we: date, lp_w: list[dict] | None, lp_p: list[dict] | None) -> dict:
+    """週報に残す内訳（2026-12-24〜）：入口のページ・端末・サイトの中のクリック。施策の前後をあとから比べるため。
+    読めなかったものだけ None にして、ほかの数字は残す。"""
+    prev = {r["landingPage"]: r["sessions"] for r in lp_p or []}
+    landing = None if lp_w is None else [
+        {"page": r["landingPage"], "sessions": r["sessions"], "prev": prev.get(r["landingPage"], 0) if lp_p is not None else None}
+        for r in sorted(lp_w, key=lambda r: (-r["sessions"], r["landingPage"]))[:40]]
+    dev = safe(err, "ga4_device", ga.report, ws, we, ["sessions", "totalUsers"], ["deviceCategory"])
+    ev = safe(err, "ga4_events", ga.report, ws, we, ["eventCount", "totalUsers"], ["eventName"])
+    dim = safe(err, "ga4_next_step", ga.custom_dim, "next_step_from", "from")
+    ns = safe(err, "ga4_next_step", ga.report, ws, we, ["eventCount"], [dim], f_eq("eventName", "next_step")) if dim else None
+    by = {r["eventName"]: r for r in ev or []}
+    return {"landing": landing,
+            "device": None if dev is None else {r["deviceCategory"]: {"sessions": r["sessions"], "users": r["totalUsers"]} for r in dev},
+            "events": None if ev is None else {k: {"count": by.get(k, {}).get("eventCount", 0), "users": by.get(k, {}).get("totalUsers", 0)} for k in EVENTS},
+            "next_step_from": None if ns is None else {r[dim]: r["eventCount"] for r in sorted(ns, key=lambda r: -r["eventCount"])}}
+
+
 def weekly(today: date) -> dict:
     ws, we = last_week(today)
     ps, pe = ws - timedelta(days=7), we - timedelta(days=7)
@@ -395,7 +416,7 @@ def weekly(today: date) -> dict:
                               "impressions": sum_window(bd, last, 7, "impressions"), "clicks": sum_window(bd, last, 7, "clicks")},
                     "prev7": {"impressions": sum_window(bd, last - timedelta(days=7), 7, "impressions"),
                               "clicks": sum_window(bd, last - timedelta(days=7), 7, "clicks")},
-                    "top_queries": bq[0][:7] if bq else None,
+                    "top_queries": bq[0][:30] if bq else None,
                     "queries_week": [d2s(w) for w in bq[1]] if bq else None}
 
     goal = goal_math(users_cum, today) if users_cum is not None else None
@@ -423,6 +444,7 @@ def weekly(today: date) -> dict:
                     "users_cum": users_cum, "users_cum_range": [d2s(CUM_START), d2s(yday)],
                     "groups_week": grp_w, "groups_prev_week": grp_p,
                     "source_medium_week": sorted(sm_w or [], key=lambda r: -r["sessions"])[:30] if sm_w is not None else None},
+            "detail": detail(ga, err, ws, we, lp_w, lp_p) if users_w is not None else None,
             "goal": goal, "gsc": gsc_out, "bing": bing_out, "change": change, "errors": err}
     data["report"] = render_weekly(data)
     return data
@@ -485,13 +507,26 @@ def render_weekly_md(d: dict) -> str:
         if b.get("top_queries"):
             out += [f"言葉の上位7つ（{bing_weeks_note([parse_day(w) for w in b['queries_week']])}）", "",
                     "| 言葉 | 表示 | クリック |", "|---|---:|---:|"]
-            out += [f"| {q['Query']} | {q['impressions']:,} | {q['clicks']:,} |" for q in b["top_queries"]]
+            out += [f"| {q['Query']} | {q['impressions']:,} | {q['clicks']:,} |" for q in b["top_queries"][:7]]
             out.append("")
     g = d["ga4"]
     if g["groups_week"]:
         out += ["## 参照元ごとのセッション数", "", "| | 先週 | 前の週 |", "|---|---:|---:|"]
         out += [f"| {k} | {g['groups_week'][k]:,} | {num((g['groups_prev_week'] or {}).get(k))} |" for k in GROUPS]
         out.append("")
+    x = d.get("detail") or {}
+    if x.get("landing"):
+        out += ["## 入口のページ（上位15）", "", "| ページ | 先週 | 前の週 |", "|---|---:|---:|"]
+        out += [f"| {r['page']} | {r['sessions']:,} | {num(r['prev'])} |" for r in x["landing"][:15]] + [""]
+    if x.get("device"):
+        out += ["## 端末ごとのセッション数", "", "| 端末 | 先週 |", "|---|---:|"]
+        out += [f"| {k} | {v['sessions']:,} |" for k, v in sorted(x["device"].items(), key=lambda kv: -kv[1]["sessions"])] + [""]
+    if x.get("events"):
+        label = {"next_step": "次のページへの案内", "affiliate_click": "広告（アフィリエイト）", "promo_show": "左下の小窓が出た", "promo_close": "左下の小窓を閉じた"}
+        out += ["## サイトの中で押された数", "", "| | 回数 | 人数 |", "|---|---:|---:|"]
+        out += [f"| {label[k]} | {v['count']:,} | {v['users']:,} |" for k, v in x["events"].items()] + [""]
+    if x.get("next_step_from"):
+        out += ["「次のページへの案内」が押された場所：" + "、".join(f"{k} {v:,}" for k, v in list(x["next_step_from"].items())[:15]), ""]
     if d["errors"]:
         out += ["## 読めなかったもの", ""] + [f"- {k}: {v}" for k, v in d["errors"].items()] + [""]
     return "\n".join(out)
