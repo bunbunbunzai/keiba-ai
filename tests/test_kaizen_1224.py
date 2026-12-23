@@ -135,3 +135,9 @@ def test_year_list_has_a_pr_at_the_end():
     t = {"aff_saikyo": "S", "aff_rakuten": "R"}
     assert column._aff_for({"slug": "year2026-g1-kekka", "series": "year2026", "body": ""}, t) == "S"
     assert column._aff_for({"slug": "year2026-kishu", "series": "year2026", "body": ""}, t) == ""
+
+
+def test_table_class_stat_tables_fit_the_phone():
+    assert column.table_class(["人気", "成績", "勝率", "連対率", "3着内率", "頭数"]) == "fit st"
+    assert column.table_class(["騎手", "成績", "騎乗数", "3着以内に入った馬"]) == ""
+    assert column.table_class(["年", "勝ち馬", "人気", "騎手", "調教師", "単勝", "3連単"]) == "yr fit"

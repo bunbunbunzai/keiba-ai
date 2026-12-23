@@ -314,6 +314,7 @@ YEAR_LIST_RE = re.compile(r"year(\d{4})-(g1|juusho)-kekka")  # 年の一覧（�
 YEAR_HEAD = ["日付", "レース", "勝ち馬（人気）", "2着", "3着"]
 DATE_FIT_HEADS = (["日付", "レース", "1着", "2着", "3着"], ["日付", "レース", "コース", "前年の勝ち馬"],
                   ["日付", "レース", "競馬場・コース", "出られる馬", "前年の勝ち馬"])
+WINNERS_HEAD = ["年", "勝ち馬", "人気", "騎手", "調教師", "単勝", "3連単"]  # 特集まとめの「過去10年の勝ち馬」
 SHINDAN_HEAD = ["印", "馬番", "馬名", "枠", "斤量", "騎手", "評価点"]
 
 
@@ -323,6 +324,7 @@ def table_class(head: list[str]) -> str:
     いちばん読まれている「過去の結果」の記事の最初の画面で見えなかった。2026-12-07）。
     yk：年の一覧の結果の表（8列。障害は6列）。騎手・単勝を勝ち馬の下、3連単を3着の下に置いて、横に流さず全部見せる。
     fit dt：日付で始まる前哨戦の結果・重賞の日程の表。スマホでは折り返して横幅に収める（右の列＝勝ち馬・3着が画面の外になっていた。2026-12-24）。
+    fit st：人気別・枠別などの成績の表（6列まで）。スマホで3着内率と頭数が画面の外だったので、文字を少し詰めて全部見せる（2026-12-24）。
     zs：全頭診断の表（10列）。スマホだけ、1頭を2段にして評価点・判定まで見せる（どちらもHTMLの列はそのままで、並べ方はCSS。2026-12-24）。"""
     if head[:5] == YEAR_HEAD:
         return "yk"
@@ -330,6 +332,10 @@ def table_class(head: list[str]) -> str:
         return "fit dt"
     if len(head) == 10 and head[:7] == SHINDAN_HEAD and head[9] == "判定":
         return "zs"
+    if len(head) <= 6 and head[1:2] == ["成績"] and "3着内率" in head:
+        return "fit st"
+    if head == WINNERS_HEAD:
+        return "yr fit"
     if not head or head[0] != "年":
         return ""
     return "yr fit" if head == PODIUM_HEAD else "yr"
