@@ -1,6 +1,6 @@
 {
  "date": "20261223",
- "updated": "2026-12-23 13:42",
+ "updated": "2026-12-23 13:48",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -801,8 +801,8 @@
     "field": 12,
     "popularity": 2
    },
-   "odds": 14.0,
-   "popularity": 7
+   "odds": 14.8,
+   "popularity": 8
   },
   {
    "race_id": "202612231813090306",
@@ -822,8 +822,8 @@
     "field": 13,
     "popularity": 7
    },
-   "odds": 19.6,
-   "popularity": 8
+   "odds": 13.0,
+   "popularity": 6
   },
   {
    "race_id": "202612231813090306",
@@ -843,7 +843,7 @@
     "field": 14,
     "popularity": 9
    },
-   "odds": 8.0,
+   "odds": 8.5,
    "popularity": 4
   },
   {
@@ -920,22 +920,8 @@
     "field": 11,
     "popularity": 9
    },
-   "odds": null,
-   "popularity": null
-  },
-  {
-   "race_id": "202612232433190302",
-   "results_key": "202612232433190302",
-   "venue": "名古屋",
-   "race_no": 2,
-   "post_time": "15:15",
-   "number": 8,
-   "name": "ムーヴザニードル",
-   "types": [
-    "aitop"
-   ],
-   "odds": 9.8,
-   "popularity": 4
+   "odds": 3.0,
+   "popularity": 2
   },
   {
    "race_id": "202612232433190302",
@@ -946,7 +932,8 @@
    "number": 9,
    "name": "ハタノグランクリュ",
    "types": [
-    "layoff"
+    "layoff",
+    "letdown"
    ],
    "gap_days": 98,
    "last": {
@@ -955,8 +942,8 @@
     "field": 11,
     "popularity": 2
    },
-   "odds": 4.9,
-   "popularity": 2
+   "odds": 12.0,
+   "popularity": 6
   },
   {
    "race_id": "202612232433190302",
@@ -976,8 +963,8 @@
     "field": 11,
     "popularity": 8
    },
-   "odds": 29.6,
-   "popularity": 8
+   "odds": 9.9,
+   "popularity": 4
   },
   {
    "race_id": "202612231813090307",
