@@ -11,6 +11,8 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT / "site"), str(ROOT / "scraper")]
 
 import column  # noqa: E402
+import glossdata  # noqa: E402
+import graded_cols  # noqa: E402
 import weekly  # noqa: E402
 
 
@@ -51,3 +53,21 @@ def test_coming_lists_races_without_predictions(week):
 def test_coming_skips_published(week, monkeypatch):
     monkeypatch.setattr(weekly, "PREDS", {"arima-kinen": [("20261227", {}, "有馬記念", "G1")]})
     assert "有馬記念" not in [r["name"] for r in weekly.coming()]
+
+
+def test_two_corner_records_of_long_races_are_not_the_4th_corner():
+    def race(dist, corners, surface="芝"):
+        r = {"distance": dist, "surface": surface, "rows": [{"corners": corners}]}
+        graded_cols.drop_half_corners(r)
+        return graded_cols.pos4(r["rows"][0])
+    assert race(2500, "13-13") is None  # 2013年の有馬記念：前半の2つだけ
+    assert race(2500, "13-13-12-2") == 2
+    assert race(1600, "5-4") == 4  # 1600mはもともと2つ
+    assert race(4100, "3-2", "障害") == 2
+
+
+def test_glossary_keeps_last_year_until_new_year_columns_exist(tmp_path):
+    assert glossdata._year_of("20270105", tmp_path) == 2026  # 記事がまだ無い：前の年のまま（リンク切れで公開が止まらない）
+    for k in ("g1-kekka", "chokyoshi", "hinba", "waku"):
+        (tmp_path / f"year2027-{k}.md").write_text("x", encoding="utf-8")
+    assert glossdata._year_of("20270310", tmp_path) == 2027
