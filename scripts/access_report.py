@@ -368,7 +368,14 @@ def detail(ga: GA4, err: dict, ws: date, we: date, lp_w: list[dict] | None, lp_p
     dim = safe(err, "ga4_next_step", ga.custom_dim, "next_step_from", "from")
     ns = safe(err, "ga4_next_step", ga.report, ws, we, ["eventCount"], [dim], f_eq("eventName", "next_step")) if dim else None
     by = {r["eventName"]: r for r in ev or []}
+    # ChatGPT などのAIから来た人の入口。Bing の次に多い参照元なのに、どのページが紹介されているかが分からなかった
+    ai = safe(err, "ga4_ai_landing", ga.report, ws, we, ["sessions"], ["landingPage", "sessionSourceMedium"])
+    ai_lp: dict[str, int] = {}
+    for r in ai or []:
+        if classify(r["sessionSourceMedium"]) == "AI":
+            ai_lp[r["landingPage"]] = ai_lp.get(r["landingPage"], 0) + r["sessions"]
     return {"landing": landing,
+            "landing_ai": None if ai is None else dict(sorted(ai_lp.items(), key=lambda kv: (-kv[1], kv[0]))[:20]),
             "device": None if dev is None else {r["deviceCategory"]: {"sessions": r["sessions"], "users": r["totalUsers"]} for r in dev},
             "events": None if ev is None else {k: {"count": by.get(k, {}).get("eventCount", 0), "users": by.get(k, {}).get("totalUsers", 0)} for k in EVENTS},
             "next_step_from": None if ns is None else {r[dim]: r["eventCount"] for r in sorted(ns, key=lambda r: -r["eventCount"])}}
@@ -531,6 +538,9 @@ def render_weekly_md(d: dict) -> str:
     if x.get("landing"):
         out += ["## 入口のページ（上位15）", "", "| ページ | 先週 | 前の週 |", "|---|---:|---:|"]
         out += [f"| {r['page']} | {r['sessions']:,} | {num(r['prev'])} |" for r in x["landing"][:15]] + [""]
+    if x.get("landing_ai"):
+        out += ["## AI（ChatGPTなど）から来た人の入口（上位10）", "", "| ページ | 先週 |", "|---|---:|"]
+        out += [f"| {k} | {v:,} |" for k, v in list(x["landing_ai"].items())[:10]] + [""]
     if x.get("device"):
         out += ["## 端末ごとのセッション数", "", "| 端末 | 先週 |", "|---|---:|"]
         out += [f"| {k} | {v['sessions']:,} |" for k, v in sorted(x["device"].items(), key=lambda kv: -kv[1]["sessions"])] + [""]

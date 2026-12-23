@@ -72,6 +72,10 @@ class FakeGA4:
         if dims == ["landingPage"]:
             return [{"landingPage": "/column/capella-stakes-kako-kekka/", "sessions": 4},
                     {"landingPage": "/venue/oi/", "sessions": 7}, {"landingPage": "/", "sessions": 30}]
+        if dims == ["landingPage", "sessionSourceMedium"]:
+            return [{"landingPage": "/a/", "sessionSourceMedium": "chatgpt.com / ai-assistant", "sessions": 5},
+                    {"landingPage": "/a/", "sessionSourceMedium": "openai / organic", "sessions": 2},
+                    {"landingPage": "/b/", "sessionSourceMedium": "bing / organic", "sessions": 9}]
         if dims == ["deviceCategory"]:
             return [{"deviceCategory": "mobile", "sessions": 30, "totalUsers": 20}, {"deviceCategory": "desktop", "sessions": 11, "totalUsers": 9}]
         if dims == ["eventName"]:
@@ -138,6 +142,7 @@ def test_weekly_with_fakes(monkeypatch, tmp_path):
     assert x["device"]["mobile"]["sessions"] == 30
     assert x["events"]["affiliate_click"]["count"] == 5 and x["events"]["promo_show"]["count"] == 0
     assert x["next_step_from"] == {"yearlist": 2, "resbox": 1}
+    assert x["landing_ai"] == {"/a/": 7} and "| /a/ | 7 |" in md
     assert "## 入口のページ" in md and "| 広告（アフィリエイト） | 5 | 4 |" in md
 
 
