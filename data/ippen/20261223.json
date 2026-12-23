@@ -1,6 +1,6 @@
 {
  "date": "20261223",
- "updated": "2026-12-23 11:05",
+ "updated": "2026-12-23 11:14",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -90,8 +90,8 @@
     "field": 10,
     "popularity": 9
    },
-   "odds": 57.0,
-   "popularity": 9
+   "odds": 77.5,
+   "popularity": 10
   },
   {
    "race_id": "202612232726210203",
@@ -111,22 +111,8 @@
     "field": 10,
     "popularity": 2
    },
-   "odds": 9.5,
-   "popularity": 3
-  },
-  {
-   "race_id": "202612232218170201",
-   "results_key": "202612232218170201",
-   "venue": "金沢",
-   "race_no": 1,
-   "post_time": "12:05",
-   "number": 4,
-   "name": "セントポールヒロ",
-   "types": [
-    "aitop"
-   ],
-   "odds": 7.7,
-   "popularity": 3
+   "odds": 5.6,
+   "popularity": 2
   },
   {
    "race_id": "202612232218170201",
@@ -137,7 +123,8 @@
    "number": 7,
    "name": "シティプロスパー",
    "types": [
-    "rebound"
+    "rebound",
+    "letdown"
    ],
    "gap_days": 46,
    "last": {
@@ -146,8 +133,8 @@
     "field": 10,
     "popularity": 2
    },
-   "odds": 7.7,
-   "popularity": 3
+   "odds": 11.3,
+   "popularity": 5
   },
   {
    "race_id": "202612232726210204",
@@ -230,8 +217,8 @@
     "field": 9,
     "popularity": 5
    },
-   "odds": 39.2,
-   "popularity": 10
+   "odds": 29.2,
+   "popularity": 6
   },
   {
    "race_id": "202612231813090301",
@@ -251,8 +238,22 @@
     "field": 12,
     "popularity": 8
    },
-   "odds": 13.0,
-   "popularity": 5
+   "odds": 47.5,
+   "popularity": 9
+  },
+  {
+   "race_id": "202612231813090301",
+   "results_key": "202612231813090301",
+   "venue": "浦和",
+   "race_no": 1,
+   "post_time": "12:20",
+   "number": 10,
+   "name": "フルオブポップス",
+   "types": [
+    "aitop"
+   ],
+   "odds": 6.5,
+   "popularity": 3
   },
   {
    "race_id": "202612232218170202",
@@ -272,7 +273,7 @@
     "field": 7,
     "popularity": 6
    },
-   "odds": 12.8,
+   "odds": 12.9,
    "popularity": 2
   },
   {
