@@ -5,6 +5,8 @@ JRAは2026-12-09ごろから自動の取得に403を返している。重賞の�
 レースの結果そのものは毎日の回がスポーツナビから取って data/results に置いているので、同じ形に直して入れる。
 - 新しくページを取りに行くことはしない（置いてある結果を読むだけ）
 - 埋めたレースには src: "yahoo" を付ける。JRAの成績を読めるようになったら、公式のものに置き換える（keep_old）
+- 確定の直後の結果は上位5頭だけ（通過順なし）のことがある。それでは埋めず、前に埋めてしまった分は全頭の結果で入れ直す（2026-12-24。
+  12/13の阪神ジュベナイルFが5頭立てとして集計に入ったままだった）
 - 競馬場・芝ダート・距離が合い、重賞の表示がある結果だけを使う。候補が2つあって格付けでも決まらなければ埋めない
 """
 from __future__ import annotations
@@ -62,14 +64,17 @@ def fill(races: list[dict], prev: list[dict], today: str, data_dir: Path = DATA_
     last = {r["abbr"]: r for r in prev}
     n = 0
     for r in races:
-        if r["date"] > today or (r.get("rows") and r.get("pay")):
+        have = bool(r.get("rows") and r.get("pay"))
+        if r["date"] > today or (have and r.get("src") != "yahoo"):
             continue
         j = _find(r, data_dir)
-        if not j:
+        if not j or (have and len(j.get("rows") or []) <= len(r["rows"])):
             continue
         rows = [_row(x) for x in j.get("rows") or []]
         if not rows or any(x is None for x in rows) or not any(isinstance(x["fin"], int) for x in rows):
             continue
+        if len(rows) <= 5 and not any(x["corners"] for x in rows):
+            continue  # 上位5頭だけの速報。人気も頭数も分からないので、全頭の結果がそろうまで待つ
         p = last.get(r["abbr"]) or {}
         m = re.match(r"第(\d+)回", p.get("title") or "")
         if m and p.get("name") and p.get("slug"):
