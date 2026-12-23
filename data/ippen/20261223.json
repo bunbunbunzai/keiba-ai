@@ -1,6 +1,6 @@
 {
  "date": "20261223",
- "updated": "2026-12-23 12:12",
+ "updated": "2026-12-23 12:25",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -378,8 +378,8 @@
     "field": 10,
     "popularity": 3
    },
-   "odds": 4.8,
-   "popularity": 2
+   "odds": 2.3,
+   "popularity": 1
   },
   {
    "race_id": "202612232218170203",
@@ -399,8 +399,8 @@
     "field": 7,
     "popularity": 5
    },
-   "odds": 24.0,
-   "popularity": 7
+   "odds": 35.2,
+   "popularity": 9
   },
   {
    "race_id": "202612232726210206",
@@ -420,7 +420,7 @@
     "field": 15,
     "popularity": 3
    },
-   "odds": 2.0,
+   "odds": 1.2,
    "popularity": 1
   },
   {
@@ -441,8 +441,8 @@
     "field": 12,
     "popularity": 11
    },
-   "odds": 20.3,
-   "popularity": 7
+   "odds": 74.4,
+   "popularity": 9
   },
   {
    "race_id": "202612232726210206",
@@ -462,8 +462,8 @@
     "field": 10,
     "popularity": 3
    },
-   "odds": 18.3,
-   "popularity": 6
+   "odds": 70.3,
+   "popularity": 8
   },
   {
    "race_id": "202612232726210206",
@@ -483,7 +483,7 @@
     "field": 11,
     "popularity": 11
    },
-   "odds": 45.8,
+   "odds": 126.5,
    "popularity": 11
   },
   {
@@ -504,8 +504,8 @@
     "field": 9,
     "popularity": 5
    },
-   "odds": null,
-   "popularity": null
+   "odds": 8.2,
+   "popularity": 4
   },
   {
    "race_id": "202612231813090303",
@@ -516,7 +516,8 @@
    "number": 12,
    "name": "コパノハクシュウ",
    "types": [
-    "rebound"
+    "rebound",
+    "letdown"
    ],
    "gap_days": 51,
    "last": {
@@ -525,8 +526,8 @@
     "field": 12,
     "popularity": 3
    },
-   "odds": null,
-   "popularity": null
+   "odds": 21.7,
+   "popularity": 9
   },
   {
    "race_id": "202612231813090304",
@@ -546,8 +547,8 @@
     "field": 12,
     "popularity": 7
    },
-   "odds": null,
-   "popularity": null
+   "odds": 28.0,
+   "popularity": 10
   },
   {
    "race_id": "202612232218170204",
@@ -590,6 +591,20 @@
    },
    "odds": 5.2,
    "popularity": 3
+  },
+  {
+   "race_id": "202612232726210207",
+   "results_key": "202612232726210207",
+   "venue": "園田",
+   "race_no": 7,
+   "post_time": "14:00",
+   "number": 6,
+   "name": "アコーダンス",
+   "types": [
+    "aitop"
+   ],
+   "odds": 10.3,
+   "popularity": 4
   },
   {
    "race_id": "202612232726210207",
