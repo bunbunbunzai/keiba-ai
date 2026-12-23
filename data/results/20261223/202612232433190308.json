@@ -2,7 +2,7 @@
  "source": "rakuten",
  "date": "20261223",
  "race_id": "202612232433190308",
- "tries": 1,
+ "tries": 2,
  "payouts": {
   "単勝": [
    {
@@ -69,5 +69,116 @@
    }
   ]
  },
- "rows": []
+ "rows": [
+  {
+   "finish": "1",
+   "frame": 4,
+   "number": 4,
+   "name": "ビップジョワ",
+   "time": "2:16.8",
+   "margin": "",
+   "pos4": 4,
+   "last3f": 38.0,
+   "popularity": null
+  },
+  {
+   "finish": "2",
+   "frame": 8,
+   "number": 10,
+   "name": "テレヴァカ",
+   "time": "2:17.1",
+   "margin": "１ １／２",
+   "pos4": 2,
+   "last3f": 38.5,
+   "popularity": null
+  },
+  {
+   "finish": "3",
+   "frame": 8,
+   "number": 9,
+   "name": "テーオーニルソン",
+   "time": "2:17.4",
+   "margin": "１ １／２",
+   "pos4": 1,
+   "last3f": 38.8,
+   "popularity": null
+  },
+  {
+   "finish": "4",
+   "frame": 7,
+   "number": 8,
+   "name": "インフォーマント",
+   "time": "2:17.8",
+   "margin": "２",
+   "pos4": 5,
+   "last3f": 38.8,
+   "popularity": null
+  },
+  {
+   "finish": "5",
+   "frame": 1,
+   "number": 1,
+   "name": "テーオーパーソナル",
+   "time": "2:17.8",
+   "margin": "アタマ",
+   "pos4": 5,
+   "last3f": 39.0,
+   "popularity": null
+  },
+  {
+   "finish": "6",
+   "frame": 6,
+   "number": 6,
+   "name": "ヤマカツライコウ",
+   "time": "2:17.9",
+   "margin": "クビ",
+   "pos4": 2,
+   "last3f": 38.9,
+   "popularity": null
+  },
+  {
+   "finish": "7",
+   "frame": 2,
+   "number": 2,
+   "name": "シャイニーセーラー",
+   "time": "2:18.8",
+   "margin": "４",
+   "pos4": 7,
+   "last3f": 40.0,
+   "popularity": null
+  },
+  {
+   "finish": "8",
+   "frame": 3,
+   "number": 3,
+   "name": "ビナカントー",
+   "time": "2:19.1",
+   "margin": "１ １／２",
+   "pos4": 8,
+   "last3f": 39.7,
+   "popularity": null
+  },
+  {
+   "finish": "9",
+   "frame": 5,
+   "number": 5,
+   "name": "ゴラッソゴール",
+   "time": "2:19.1",
+   "margin": "クビ",
+   "pos4": 9,
+   "last3f": 39.8,
+   "popularity": null
+  },
+  {
+   "finish": "-",
+   "frame": 7,
+   "number": 7,
+   "name": "ザボドフスキー",
+   "time": "-",
+   "margin": "取消",
+   "pos4": null,
+   "last3f": null,
+   "popularity": null
+  }
+ ]
 }
