@@ -542,7 +542,7 @@ def build_pages(B, by_date: dict, today: str) -> dict[str, str]:
             parts.append(f"<section class='card'><h2>このサイトのAI予想の成績</h2><div class='kpis'><div><b>{len(done)}</b><span>予想したレース</span></div>"
                          f"<div><b>{B.roi_txt(st_, rt)}</b><span>回収率</span></div><div><b>{pct(win, len(done))}</b><span>◎の勝率</span></div>"
                          f"<div><b>{pct(top3, len(done))}</b><span>◎の3着内率</span></div></div>"
-                         f"<ul class='races'>{''.join(B.race_item(d, p) for d, p in recent)}</ul>"
+                         f"<ul class='races rlist'>{''.join(B.race_item(d, p) for d, p in recent)}</ul>"
                          f"<p class='meta'>{esc(B.fmt_date(B.STATS_FROM))}以降のレース（「見送り」は除く）。買い目を1点100円ずつ買ったとして計算。</p></section>")
         lead = "".join(lead_bits) or f"{name}の過去のレース結果の集計。"
         body = (f"<p class='crumb'><a href='/'>トップ</a> › <a href='/course/'>コース別</a> › {esc(name)}</p>"

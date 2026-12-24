@@ -408,7 +408,7 @@ def build_pages(B, by_date: dict, today: str) -> dict[str, str]:
     write("/horse/", page(f"馬別 AI評価の履歴一覧｜{B.SITE_NAME}",
                           "<p class='crumb'><a href='/'>トップ</a> › 馬別</p><h1>馬別のAI評価履歴</h1>" + B.banner("horses") +
                           f"<p class='answer'>重賞に出た馬と、これからの重賞に登録した馬など{len(index_rows):,}頭の、AIの印・想定勝率・着順の履歴。最近出走した順。"
-                          "ほかの馬は、上の検索欄に馬名を入れると、その馬が走ったレースのAI予想を見られる。</p>"
+                          "ほかの馬は、上の虫めがねの印から馬名で検索すると、その馬が走ったレースのAI予想を見られる。</p>"
                           f"<ul class='days'>{lis}</ul>" + ("<p class='meta'>300頭まで表示。</p>" if len(index_rows) > 300 else ""),
                           "/horse/", desc="AI予想で評価した馬とG1の出走予定馬の、印・評価点・想定勝率と実際の着順の履歴。", noindex=not index_rows))
     if index_rows:

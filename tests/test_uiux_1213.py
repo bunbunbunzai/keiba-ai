@@ -66,14 +66,15 @@ def test_gensen_today_puts_upcoming_first(monkeypatch):
 def test_list_comes_before_scoreboard_and_mid(past_day):
     preds = [pred("A", 1, score=DONE)] + [pred("B", n) for n in range(2, 5)]
     html = build.day_list(DAY, preds, mid="<p id='MID'></p>", pre="<p id='PRE'></p>")
-    i_pre, i_all, i_list = html.index("id='PRE'"), html.index("id='all'"), html.rindex("<ul class='races rlist")
+    i_pre, i_all = html.index("id='PRE'"), html.index("id='all'")
     i_live, i_mid = html.index("class='card live'"), html.index("id='MID'")
-    assert html.index("gensen-box") < i_pre < i_all < i_list < i_live < i_mid
+    # 2026-12-24〜：全レースの一覧 → 厳選 → PR → 当日の成績 → 案内
+    assert i_all < html.index("<ul class='races rlist paged'>") < html.index("gensen-box") < i_pre < i_live < i_mid
 
 
 def test_legend_explains_marks(past_day):
     html = build.day_list(DAY, [pred("B", 1), pred("C", 2)])
-    assert "A・B・Cは自信度" in html and "厳選" in html.split("id='all'")[1].split("</p>")[0]
+    assert "A・B・Cは自信度" in html and "厳選" in html.split("legend'>")[1].split("</p>")[0]
 
 
 def test_picks_only_without_gensen(past_day):
