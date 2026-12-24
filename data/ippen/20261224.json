@@ -1,6 +1,6 @@
 {
  "date": "20261224",
- "updated": "2026-12-24 14:25",
+ "updated": "2026-12-24 14:34",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -991,7 +991,7 @@
     "field": 7,
     "popularity": 4
    },
-   "odds": 16.0,
+   "odds": 19.1,
    "popularity": 5
   },
   {
@@ -1013,7 +1013,7 @@
     "field": 12,
     "popularity": 3
    },
-   "odds": 23.8,
+   "odds": 22.2,
    "popularity": 6
   },
   {
@@ -1211,7 +1211,7 @@
     "field": 11,
     "popularity": 6
    },
-   "odds": 17.0,
+   "odds": 10.0,
    "popularity": 5
   },
   {
@@ -1232,7 +1232,21 @@
     "field": 12,
     "popularity": 3
    },
-   "odds": 4.6,
+   "odds": 4.2,
+   "popularity": 1
+  },
+  {
+   "race_id": "202612242433190404",
+   "results_key": "202612242433190404",
+   "venue": "名古屋",
+   "race_no": 4,
+   "post_time": "15:58",
+   "number": 9,
+   "name": "グレヴィレア",
+   "types": [
+    "aitop"
+   ],
+   "odds": 7.0,
    "popularity": 3
   },
   {
@@ -1244,7 +1258,8 @@
    "number": 10,
    "name": "ナガノキングダイヤ",
    "types": [
-    "rebound"
+    "rebound",
+    "letdown"
    ],
    "gap_days": 14,
    "last": {
@@ -1253,8 +1268,8 @@
     "field": 12,
     "popularity": 2
    },
-   "odds": null,
-   "popularity": null
+   "odds": 13.5,
+   "popularity": 8
   },
   {
    "race_id": "202612242433190404",
@@ -1274,8 +1289,8 @@
     "field": 10,
     "popularity": 4
    },
-   "odds": 17.0,
-   "popularity": 5
+   "odds": 10.3,
+   "popularity": 6
   },
   {
    "race_id": "202612242726210311",
