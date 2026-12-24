@@ -68,6 +68,19 @@ function randomId(bytes = 24) {
   return btoa(String.fromCharCode(...a)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 }
 
+// 回数制限で送信元を見分ける鍵。IPv6 は1契約に /64 が配られ、下位64ビットは利用者が自由に変えられるので、
+// 先頭64ビットにまとめる。IPv4 と、IPv4 を IPv6 の形で書いたもの（::ffff:a.b.c.d）は IPv4 のアドレスそのまま。
+export function ipKey(ip) {
+  const s = String(ip || "").trim().toLowerCase().replace(/%.*$/, "");
+  const v4 = s.match(/^(?:::ffff:)?(\d+\.\d+\.\d+\.\d+)$/);
+  if (v4) return v4[1];
+  if (!s.includes(":")) return s;
+  const [head, tail] = s.split("::");
+  const a = head ? head.split(":") : [], b = tail ? tail.split(":") : [];
+  const groups = tail === undefined ? a : [...a, ...Array(Math.max(0, 8 - a.length - b.length)).fill("0"), ...b];
+  return groups.slice(0, 4).map(g => g.replace(/^0+(?=.)/, "")).join(":") + "::/64";
+}
+
 export class League {
   /** sql: { exec(query, ...binds) → { toArray() } }、now: () => epoch ms */
   constructor(sql, now = () => Date.now(), atomic = fn => fn()) {
@@ -109,6 +122,11 @@ export class League {
     const key = await crypto.subtle.importKey("raw", enc.encode(row.secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
     const tag = new Uint8Array(await crypto.subtle.sign("HMAC", key, enc.encode(source)));
     return "h1:" + Array.from(tag, b => b.toString(16).padStart(2, "0")).join("");
+  }
+  // 未登録の利用者を更新の回数制限で見分ける識別子。IPアドレスそのものは保存しない（登録制限と同じ、日ごとの鍵で変換する）。
+  // 送信元が分からないときは空文字（全員で1つの枠）。
+  async visitorKey(ip) {
+    return ip ? this.registrationKey("visitor:" + ip, nextJstMidnight(Math.floor(this.now() / 1000))) : "";
   }
   migrateRegistrationLimit(source, key, now, exp) {
     // 旧版の当日有効な回数だけ引き継ぐ。中断後に同じ行を読み直しても二重には足さない。

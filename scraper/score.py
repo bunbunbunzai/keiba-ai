@@ -20,6 +20,7 @@ from common import DATA_DIR
 
 ROOT = DATA_DIR.parent
 UNORDERED = {"複勝", "枠連", "ワイド", "馬連", "3連複"}
+EXIT_BAD_PREDICTION = 2  # 採点と保存は済んだが、読めない予想ファイルがあった（live.py と daily.yml は保存を続けたうえで失敗にする）
 
 
 def norm(kind: str, combo: str) -> str:
@@ -88,7 +89,10 @@ def score_race(pred: dict, res: dict) -> dict:
     hon = pred.get("marks", {}).get("◎")
     pl = placings(rows)
     top3 = [n for _, n in pl]
-    return {
+    # 払戻はあるのに、買った券種の行が払戻表に無い（発売なし、または読み落とし）。金額は外れのまま数えるが、気づけるように残す（監査 M6）
+    missing = sorted({b["type"] for b in bets if pay and b["type"] not in pay
+                      and not (b["type"] in HORSE_NO_TYPES and refund & set(norm(b["type"], b["combo"]).split("-")))})
+    out = {
         "race_id": pred["race_id"],
         "confidence": pred.get("confidence"),
         "honmei": hon,
@@ -104,20 +108,32 @@ def score_race(pred: dict, res: dict) -> dict:
         "hits": hits,
         "voided": not res.get("payouts") or all(k.startswith("_") for k in res.get("payouts", {})),
     }
+    if missing:
+        out["missing_types"] = missing
+    return out
 
 
 def run(date: str) -> dict:
     pdir = ROOT / "predictions" / date
     rdir = DATA_DIR / "results" / date
     races = []
+    bad = []  # 読めない・形のおかしい予想ファイル。1件のためにその日の採点を全部止めない（監査 H4）
     for pf in sorted(pdir.glob("*.json")):
-        pred = json.loads(pf.read_text(encoding="utf-8"))
-        rf = rdir / f'{pred.get("results_key", pred["race_id"])}.json'
-        if not rf.exists():
-            races.append({"race_id": pred["race_id"], "status": "結果未取得"})
-            continue
-        races.append(score_race(pred, json.loads(rf.read_text(encoding="utf-8"))))
+        try:
+            pred = json.loads(pf.read_text(encoding="utf-8"))
+            rf = rdir / f'{pred.get("results_key", pred["race_id"])}.json'
+            if not rf.exists():
+                races.append({"race_id": pred["race_id"], "status": "結果未取得"})
+                continue
+            races.append(score_race(pred, json.loads(rf.read_text(encoding="utf-8"))))
+        except Exception as e:  # noqa: BLE001
+            print(f"::warning::予想ファイルの異常（採点からとばす）: {pf.name}: {type(e).__name__}: {e}")
+            races.append({"race_id": pf.stem, "status": f"予想ファイルの異常: {type(e).__name__}: {e}"})
+            bad.append(pf.name)
     done = [r for r in races if "stake" in r and not r["voided"]]
+    for r in done:
+        if r.get("missing_types"):
+            print(f"::warning::{r['race_id']}: 払戻表に {'・'.join(r['missing_types'])} の行が無い（その買い目は外れとして数えた。発売なしか読み落としかを確認）")
     stake = sum(r["stake"] for r in done)
     ret = sum(r["return"] for r in done)
     from datetime import datetime, timedelta, timezone
@@ -132,6 +148,7 @@ def run(date: str) -> dict:
         "hit_races": sum(1 for r in done if r["hit_count"] > 0),
         "honmei_win": sum(1 for r in done if str(r["honmei_finish"]) == "1"),
         "honmei_top3": sum(1 for r in done if str(r["honmei_finish"]) in ("1", "2", "3")),
+        "bad_predictions": bad,
         "races": races,
     }
     (rdir).mkdir(parents=True, exist_ok=True)
@@ -157,3 +174,6 @@ if __name__ == "__main__":
     ap.add_argument("--date", required=True)
     s = run(ap.parse_args().date)
     print({k: v for k, v in s.items() if k != "races"})
+    if s["bad_predictions"]:  # ほかのレースの採点・保存は済んでいる
+        print(f"::error::採点できない予想ファイルが{len(s['bad_predictions'])}件:", " ".join(s["bad_predictions"][:20]))
+        raise SystemExit(EXIT_BAD_PREDICTION)

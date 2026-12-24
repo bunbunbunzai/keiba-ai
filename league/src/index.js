@@ -4,7 +4,7 @@
  * 認証：読者は登録時に発行するトークン（ブラウザに保存）。管理者は ADMIN_TOKEN（wrangler secret）。
  * 一般公開前（LEAGUE_PUBLIC が "1" でない間）は、PREVIEW_CODE を知っている人と管理者だけが使える。
  */
-import { League, LeagueError } from "./core.js";
+import { League, LeagueError, ipKey } from "./core.js";
 import { Versus, MIN_PICKS } from "./versus.js";
 
 const JSON_HEADERS = { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" };
@@ -57,8 +57,10 @@ export class LeagueDO {
         return Response.json({ ok: true });
       }
       if (WRITE_OPS.has(op)) {
-        const who=admin ? "admin" : token ? await uid().catch(() => "visitor") : "visitor";
-        this.allowUpdate("user:"+who);
+        // 未登録（トークンが無い・無効）の人は送信元ごとに数える。全員を1つの枠にすると、1人が連続で送るだけで
+        // ほかの人の新規登録と端末の引き継ぎが止まる（監査 M1）。
+        const who=admin ? "admin" : token ? await uid().catch(() => null) : null;
+        this.allowUpdate(who ? "user:"+who : "visitor:"+await lg.visitorKey(ip));
       }
       let out;
       switch (op) {
@@ -205,7 +207,7 @@ export default {
     const token = admin ? "" : bearer;
     const stub = env.LEAGUE.get(env.LEAGUE.idFromName("league"));
     const res = await stub.fetch("https://league/", { method: "POST",
-      body: JSON.stringify({ op, args, token, admin, ip: req.headers.get("CF-Connecting-IP") || "" }) });
+      body: JSON.stringify({ op, args, token, admin, ip: ipKey(req.headers.get("CF-Connecting-IP") || "") }) });
     return new Response(res.body, { status: res.status, headers: { ...JSON_HEADERS, ...h } });
   },
 };
