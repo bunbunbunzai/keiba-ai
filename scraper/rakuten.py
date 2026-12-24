@@ -26,14 +26,17 @@ PAGES = {
 }
 
 
-def venue_lists(sess: PoliteSession, target: str) -> list[str]:
-    """対象日の開催場ごとのレース一覧RACEID（末尾00）を集める。"""
+def venue_lists(sess: PoliteSession, target: str, errors: list[str] | None = None) -> list[str]:
+    """対象日の開催場ごとのレース一覧RACEID（末尾00）を集める。
+    errors を渡すと、開けなかった一覧ページの理由を足す（0件が「開催なし」か「開けない」かを呼ぶ側で分けるため）。"""
     ids: set[str] = set()
     # トップ（本日分）→ 日付指定の一覧、の順に試す
     for name, url in (("top", f"{BASE}/"), ("index", f"{BASE}/race_card/list/RACEID/{target}0000000000")):
         try:
             html = sess.get(url).text
-        except Exception:  # noqa: BLE001
+        except Exception as e:  # noqa: BLE001
+            if errors is not None:
+                errors.append(f"{name}: {e}")
             continue
         save_raw("rakuten_index", target, name, html)
         ids |= {m for m in RACEID_RE.findall(html) if m.startswith(target)}
@@ -73,8 +76,8 @@ def discover(target: str, kinds: list[str], limit_races: int | None = None, afte
              side=None) -> dict:
     """side: 各ページを取る前に呼ぶ関数（同じセッションで当日の確定結果を取り込む。live.Interleaver）"""
     sess = PoliteSession(min_interval=60.0)
-    log = {"date": target, "venues": [], "pages": []}
-    for v in venue_lists(sess, target):
+    log = {"date": target, "venues": [], "pages": [], "index_errors": []}
+    for v in venue_lists(sess, target, log["index_errors"]):
         rids = race_ids(sess, target, v)
         log["venues"].append({"venue_rid": v, "races": rids})
         for rid in rids[:limit_races]:
@@ -98,8 +101,14 @@ def discover(target: str, kinds: list[str], limit_races: int | None = None, afte
 
 
 def failed_pages(log: dict) -> list[str]:
-    """取得ログのうち失敗したもの（ページの取得エラーと、レースIDが0件の開催場）。"""
-    bad = [f"venue {v['venue_rid']}: レースIDが0件" for v in log.get("venues", []) if not v.get("races")]
+    """取得ログのうち失敗したもの（ページの取得エラーと、レースIDが0件の開催場、開催場そのものが0件）。
+    開催場が0件なのは、楽天が開けない（403・接続不可）か、一覧のリンクの形が変わったとき。以前はどちらも成功扱いで
+    完了印が付き、翌日の地方の出馬表が1件も無いまま終わっていた（監査 H1）。地方競馬が1場も無い日もここで失敗になる。"""
+    bad = []
+    if not log.get("venues"):
+        errs = log.get("index_errors") or []
+        bad.append("開催場が0件" + (f"（一覧を開けない: {'; '.join(errs)}）" if errs else "（一覧は開けたが、開催場へのリンクが無い）"))
+    bad += [f"venue {v['venue_rid']}: レースIDが0件" for v in log.get("venues", []) if not v.get("races")]
     bad += [f"{p['kind']} {p['rid']}: {p['error']}" for p in log.get("pages", []) if p.get("error")]
     return bad
 

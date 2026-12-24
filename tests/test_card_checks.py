@@ -58,3 +58,46 @@ def test_parse_keeps_previous_card_when_new_html_has_no_horses(monkeypatch, tmp_
     n, empty = parse_rakuten.run(date)
     assert empty == [rid]
     assert json.loads(cur.read_text(encoding="utf-8"))["horses"] == [{"number": 1}]
+
+
+# --- 地方：一覧そのものが開けない（監査 H1） ---
+class _Down:
+    """楽天が全部落ちている（403・接続不可）ときのセッション。"""
+
+    def get(self, url, **kw):
+        raise RuntimeError("403 Client Error: Forbidden")
+
+
+class _NoLinks:
+    """ページは開けるが、開催場へのリンクが1つも無い（リンクの形が変わった・開催なし）。"""
+
+    def get(self, url, **kw):
+        return type("R", (), {"text": "<html><body>メンテナンス中</body></html>"})()
+
+
+def _discover(monkeypatch, tmp_path, sess):
+    monkeypatch.setattr(common, "DATA_DIR", tmp_path)
+    monkeypatch.setattr(rakuten, "PoliteSession", lambda **kw: sess)
+    return rakuten.discover("20991231", ["card"])
+
+
+def test_rakuten_total_outage_is_a_failure(monkeypatch, tmp_path):
+    bad = rakuten.failed_pages(_discover(monkeypatch, tmp_path, _Down()))
+    assert len(bad) == 1 and "開催場が0件" in bad[0] and "403" in bad[0]
+
+
+def test_rakuten_no_venue_links_is_a_failure(monkeypatch, tmp_path):
+    bad = rakuten.failed_pages(_discover(monkeypatch, tmp_path, _NoLinks()))
+    assert len(bad) == 1 and "開催場が0件" in bad[0]
+
+
+def test_rakuten_top_page_error_is_ignored_when_the_dated_index_works(monkeypatch, tmp_path):
+    rid = "209912313601130201"
+
+    class TopDown:
+        def get(self, url, **kw):
+            if url.rstrip("/") == rakuten.BASE:
+                raise RuntimeError("503")
+            return type("R", (), {"text": f'<a href="/race_card/list/RACEID/{rid}">1R</a>'})()
+
+    assert rakuten.failed_pages(_discover(monkeypatch, tmp_path, TopDown())) == []
