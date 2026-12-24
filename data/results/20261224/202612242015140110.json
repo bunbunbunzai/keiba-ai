@@ -2,7 +2,7 @@
  "source": "rakuten",
  "date": "20261224",
  "race_id": "202612242015140110",
- "tries": 1,
+ "tries": 2,
  "payouts": {
   "単勝": [
    {
@@ -69,5 +69,105 @@
    }
   ]
  },
- "rows": []
+ "rows": [
+  {
+   "finish": "1",
+   "frame": 3,
+   "number": 3,
+   "name": "マルカンラニ",
+   "time": "2:56.0",
+   "margin": "",
+   "pos4": 5,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "2",
+   "frame": 8,
+   "number": 8,
+   "name": "グリューヴルム",
+   "time": "2:56.1",
+   "margin": "１／２",
+   "pos4": 1,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "3",
+   "frame": 1,
+   "number": 1,
+   "name": "サラトガチップス",
+   "time": "2:56.6",
+   "margin": "２ １／２",
+   "pos4": 3,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "4",
+   "frame": 5,
+   "number": 5,
+   "name": "ミヤギザオウ",
+   "time": "2:56.8",
+   "margin": "１ １／４",
+   "pos4": 1,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "5",
+   "frame": 2,
+   "number": 2,
+   "name": "グロリアムンディ",
+   "time": "2:57.1",
+   "margin": "１ ３／４",
+   "pos4": 5,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "6",
+   "frame": 7,
+   "number": 7,
+   "name": "フロインフォッサル",
+   "time": "2:57.2",
+   "margin": "クビ",
+   "pos4": 7,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "7",
+   "frame": 6,
+   "number": 6,
+   "name": "セイカメテオポリス",
+   "time": "2:57.3",
+   "margin": "１／２",
+   "pos4": 9,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "8",
+   "frame": 4,
+   "number": 4,
+   "name": "オメガタキシード",
+   "time": "2:58.2",
+   "margin": "４",
+   "pos4": 8,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "9",
+   "frame": 8,
+   "number": 9,
+   "name": "マウンテンローレル",
+   "time": "3:03.8",
+   "margin": "大差",
+   "pos4": 3,
+   "last3f": null,
+   "popularity": null
+  }
+ ]
 }
