@@ -110,3 +110,27 @@ def test_yahoo_check_fails_when_some_races_could_not_be_fetched():
 
 def test_yahoo_check_ok_when_nothing_failed():
     assert jra_cards.yahoo_check("20261213", scheduled=3, written=36, failed=[]) is None
+
+
+def test_rakuten_stops_asking_after_three_page_errors_in_a_row(monkeypatch, tmp_path):
+    """楽天が途中で落ちたら、残りのページは取りに行かずに失敗に数える（再試行つきで全ページに当たり続けない。監査 M1）。"""
+    venue = "209912313601130200"
+    rids = [f"2099123136011302{n:02d}" for n in range(1, 11)]
+    asked, sides = [], []
+
+    class DownAfterTwo:
+        def get(self, url, **kw):
+            rid = url.rstrip("/").split("/")[-1]
+            if rid in (venue, "") or url.rstrip("/") == rakuten.BASE or rid.endswith("0000000000"):
+                return type("R", (), {"text": "".join(f'<a href="/race_card/list/RACEID/{r}">R</a>' for r in rids)})()
+            asked.append(rid)
+            if len(asked) > 2:
+                raise RuntimeError("503 Server Error")
+            return type("R", (), {"text": "<html></html>"})()
+
+    monkeypatch.setattr(common, "DATA_DIR", tmp_path)
+    monkeypatch.setattr(rakuten, "PoliteSession", lambda **kw: DownAfterTwo())
+    log = rakuten.discover("20991231", ["card"], side=lambda sess: sides.append(1))
+    assert asked == rids[:5]                      # 2件は取れ、3件続けて失敗したところでやめる
+    assert len(sides) == 5                        # 合間の結果取得も、やめたあとは行わない
+    assert len(rakuten.failed_pages(log)) == 8    # 取りに行かなかった5件も失敗に数える

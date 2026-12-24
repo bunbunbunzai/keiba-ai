@@ -26,6 +26,9 @@ PAGES = {
 }
 
 
+MISS_RUN = 3  # ページの取得がこの回数続けて失敗したら、残りは取りに行かない（1ページの失敗は再試行つきで約3分かかる。common.PoliteSession）
+
+
 def venue_lists(sess: PoliteSession, target: str, errors: list[str] | None = None) -> list[str]:
     """対象日の開催場ごとのレース一覧RACEID（末尾00）を集める。
     errors を渡すと、開けなかった一覧ページの理由を足す（0件が「開催なし」か「開けない」かを呼ぶ側で分けるため）。"""
@@ -77,6 +80,7 @@ def discover(target: str, kinds: list[str], limit_races: int | None = None, afte
     """side: 各ページを取る前に呼ぶ関数（同じセッションで当日の確定結果を取り込む。live.Interleaver）"""
     sess = PoliteSession(min_interval=60.0)
     log = {"date": target, "venues": [], "pages": [], "index_errors": []}
+    miss_run = 0  # 続けて開けなかったページの数
     for v in venue_lists(sess, target, log["index_errors"]):
         rids = race_ids(sess, target, v)
         log["venues"].append({"venue_rid": v, "races": rids})
@@ -85,6 +89,9 @@ def discover(target: str, kinds: list[str], limit_races: int | None = None, afte
                 continue
             for kind in kinds:
                 url = BASE + PAGES[kind].format(rid=rid)
+                if miss_run >= MISS_RUN:  # 楽天が落ちている。残りは取りに行かず失敗に数える（予備の回で取り直す）
+                    log["pages"].append({"kind": kind, "rid": rid, "error": f"通信エラーが{MISS_RUN}回続いたので取りに行かなかった"})
+                    continue
                 if side:
                     try:
                         side(sess)
@@ -94,8 +101,10 @@ def discover(target: str, kinds: list[str], limit_races: int | None = None, afte
                     html = sess.get(url).text
                     save_raw(f"rakuten_{kind}", target, rid, html)
                     log["pages"].append({"kind": kind, "rid": rid})
+                    miss_run = 0
                 except Exception as e:  # noqa: BLE001
                     log["pages"].append({"kind": kind, "rid": rid, "error": str(e)})
+                    miss_run += 1
     save_json(f"raw/{target}/rakuten_discover_log.json", log)
     return log
 
