@@ -44,7 +44,7 @@ import jitsuryoku  # AI予想の実力と限界・重賞の成績の数字（202
 import ippen as IPPEN  # scraper/（strategy が sys.path に入れる）
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "_site"
+OUT = Path(os.environ.get("SITE_OUT") or ROOT / "_site")  # 出力先。SITE_OUT で変えられる（試しのビルドやテストでリポジトリの中に作らないため）
 SITE_NAME = "競馬全頭ログ"
 X_URL = "https://x.com/zentou_log"
 X_FOLLOW_URL = "https://x.com/intent/follow?screen_name=zentou_log"  # 開くとフォローの確認が出る
@@ -542,6 +542,13 @@ def banner(slug: str, alt: str = "", slim: bool = False) -> str:
            if vs else "")
     return (f"<div class='banner{' slim' if slim else ''}'><picture>{src}<img src='/assets/ban-{slug}.jpg' alt='{esc(alt)}' width='1600' height='580' "
             f"loading='eager' fetchpriority='high' decoding='async'></picture></div>")
+
+
+def with_banner(html: str) -> str:
+    """固定ページの文字列（ABOUT など）に書いた <!--banner:名前--> を、見出しの挿絵に置き換える。
+    モジュールの定数の中で banner() を呼ぶと、import しただけで _site/assets/ と .imgcache/ に画像を書いてしまう
+    （pytest を流すだけでリポジトリに _site/ ができていた。監査 M11）。ページを書き出すときにここを通す。"""
+    return re.sub(r"<!--banner:([a-z0-9_-]+)-->", lambda m: banner(m.group(1)), html)
 
 
 NOINDEX_PAGES: dict[str, str] = {}  # Google にだけ載せないページ → その設定に変わった日（"" は最初から）。/sitemap-noindex.xml を作る
@@ -2824,7 +2831,7 @@ def social_page() -> None:
 
 
 # ---------------- 固定ページ ----------------
-ABOUT = f"""<h1>予想の方法</h1>{banner("about")}
+ABOUT = f"""<h1>予想の方法</h1><!--banner:about-->
 <p class="answer">{SITE_NAME}は、AI（Anthropic社のClaude）が日本の中央競馬（JRA）と地方競馬の全レースを毎日予想し、外れも含めた全予想の回収率を公開するサイトである。</p>
 <section class="card"><h2>更新のタイミング</h2><ul>
 <li>前日夜：翌日の出馬表と各馬の近5走をもとに、午前に発走するレースと、重賞・WIN5の対象レースを予想</li>
@@ -2870,7 +2877,7 @@ FAQ_LD = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
     {"@type": "Question", "name": "「AI vs あなた」とは何ですか",
      "acceptedAnswer": {"@type": "Answer", "text": "レースごとに自分の◎を1頭選んで、AIの◎と勝負する遊びです。月間ランキングに参加すると、単勝の回収率で順位が付きます。"}}]}
 
-CONTACT = f"""<h1>お問い合わせ</h1>{banner("contact")}
+CONTACT = f"""<h1>お問い合わせ</h1><!--banner:contact-->
 <p class="answer">予想の内容についてのご意見、データの誤り、サイトの不具合、広告掲載や取材のご相談などは、このフォームからお送りください。通常2〜3日以内に返信します。</p>
 <form class="contact" action="https://formsubmit.co/{CONTACT_MAIL}" method="POST">
 <input type="hidden" name="_subject" value="【競馬全頭ログ】お問い合わせ">
@@ -3257,7 +3264,7 @@ def changelog_page() -> str:
     return page(f"更新履歴 | {SITE_NAME}", body, "/changelog/", desc="競馬全頭ログの予想ルール（買い目・自信度・見送りの基準）とサイト機能の変更履歴。いつから何を変えたかを日付つきで記録し、成績の数字がどのルールのものかを確かめられる。")
 
 
-OPERATOR = f"""<h1>運営者情報</h1>{banner("operator")}
+OPERATOR = f"""<h1>運営者情報</h1><!--banner:operator-->
 <section class="card"><table>
 <tr><th>サイト名</th><td>{SITE_NAME}（{SITE_SUB}）</td></tr>
 <tr><th>URL</th><td>{BASE_URL}/</td></tr>
@@ -3975,12 +3982,12 @@ def build() -> None:
     _meiba_mod = meiba_pages() if MEIBA.get("items") else {}
     write("/limits/", limits_page(t, (VENUE_NAME.get(_wv[0], _wv[0]), roi_txt(_wv[1][0], _wv[1][1])) if _wv else None, JROWS))
     write("/changelog/", changelog_page())
-    write("/contact/", page(f"お問い合わせ | {SITE_NAME}", f"<p class='crumb'><a href='/'>トップ</a> › お問い合わせ</p>" + CONTACT, "/contact/",
+    write("/contact/", page(f"お問い合わせ | {SITE_NAME}", f"<p class='crumb'><a href='/'>トップ</a> › お問い合わせ</p>" + with_banner(CONTACT), "/contact/",
                             desc="競馬全頭ログへのお問い合わせフォーム。予想やデータについてのご意見、不具合の報告、広告掲載・取材のご相談。"))
     write("/contact/thanks/", page(f"送信しました | {SITE_NAME}", THANKS, "/contact/thanks/", noindex=True))
-    write("/about/", page(f"予想の方法とよくある質問 | {SITE_NAME}", ABOUT, "/about/", head_extra=jsonld(FAQ_LD),
+    write("/about/", page(f"予想の方法とよくある質問 | {SITE_NAME}", with_banner(ABOUT), "/about/", head_extra=jsonld(FAQ_LD),
                           desc="競馬全頭ログの予想の作り方（評価の5軸・印・自信度・買い目）と、回収率の計算方法。"))
-    write("/operator/", page(f"運営者情報 | {SITE_NAME}", OPERATOR, "/operator/", desc=f"{SITE_NAME}の運営者情報。個人で運営しているAI競馬予想サイトで、運営者がサイトを始めた理由、AI（Claude）による予想の作り方、連絡先・SNS・運営の支援をまとめている。"))
+    write("/operator/", page(f"運営者情報 | {SITE_NAME}", with_banner(OPERATOR), "/operator/", desc=f"{SITE_NAME}の運営者情報。個人で運営しているAI競馬予想サイトで、運営者がサイトを始めた理由、AI（Claude）による予想の作り方、連絡先・SNS・運営の支援をまとめている。"))
     write("/privacy/", page(f"プライバシーポリシー | {SITE_NAME}", PRIVACY, "/privacy/", desc=f"{SITE_NAME}のプライバシーポリシー。アクセス解析・広告（Google AdSense）・アフィリエイト・お問い合わせ・全頭くんへの質問で扱う情報と、その使い方。Cookieの使い方と、アクセス解析やパーソナライズ広告を止める方法も載せている。"))
     today_iso = now.strftime("%Y-%m-%d")
     column.HORSE_NAMES = LINK_HORSES
