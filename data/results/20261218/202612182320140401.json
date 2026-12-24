@@ -2,7 +2,140 @@
  "source": "rakuten",
  "date": "20261218",
  "race_id": "202612182320140401",
- "tries": 8,
- "payouts": {},
- "rows": []
+ "tries": 9,
+ "payouts": {
+  "単勝": [
+   {
+    "combo": "2",
+    "yen": 140
+   }
+  ],
+  "馬単": [
+   {
+    "combo": "2-7",
+    "yen": 180
+   }
+  ],
+  "複勝": [
+   {
+    "combo": "2",
+    "yen": 100
+   },
+   {
+    "combo": "7",
+    "yen": 120
+   }
+  ],
+  "ワイド": [
+   {
+    "combo": "2-7",
+    "yen": 120
+   },
+   {
+    "combo": "2-5",
+    "yen": 130
+   },
+   {
+    "combo": "5-7",
+    "yen": 140
+   }
+  ],
+  "3連複": [
+   {
+    "combo": "2-5-7",
+    "yen": 290
+   }
+  ],
+  "3連単": [
+   {
+    "combo": "2-7-5",
+    "yen": 540
+   }
+  ],
+  "馬連": [
+   {
+    "combo": "2-7",
+    "yen": 120
+   }
+  ]
+ },
+ "rows": [
+  {
+   "finish": "1",
+   "frame": 2,
+   "number": 2,
+   "name": "オセアフェアモント",
+   "time": "1:45.0",
+   "margin": "",
+   "pos4": 1,
+   "last3f": 40.6,
+   "popularity": 1
+  },
+  {
+   "finish": "2",
+   "frame": 7,
+   "number": 7,
+   "name": "レディソフィア",
+   "time": "1:45.5",
+   "margin": "２ １／２",
+   "pos4": 2,
+   "last3f": 40.5,
+   "popularity": 2
+  },
+  {
+   "finish": "3",
+   "frame": 5,
+   "number": 5,
+   "name": "オガル",
+   "time": "1:46.3",
+   "margin": "４",
+   "pos4": 3,
+   "last3f": 41.6,
+   "popularity": 4
+  },
+  {
+   "finish": "4",
+   "frame": 6,
+   "number": 6,
+   "name": "ミラクルボーン",
+   "time": "1:46.7",
+   "margin": "２",
+   "pos4": 4,
+   "last3f": 41.7,
+   "popularity": 3
+  },
+  {
+   "finish": "5",
+   "frame": 1,
+   "number": 1,
+   "name": "サブノフクムスメ",
+   "time": "1:47.2",
+   "margin": "２ １／２",
+   "pos4": 6,
+   "last3f": 39.6,
+   "popularity": 7
+  },
+  {
+   "finish": "6",
+   "frame": 4,
+   "number": 4,
+   "name": "ルベライトテソーロ",
+   "time": "1:48.2",
+   "margin": "５",
+   "pos4": 5,
+   "last3f": 41.0,
+   "popularity": 5
+  },
+  {
+   "finish": "7",
+   "frame": 3,
+   "number": 3,
+   "name": "キタノアンシェル",
+   "time": "1:48.2",
+   "margin": "ハナ",
+   "pos4": 7,
+   "last3f": 40.6,
+   "popularity": 6
+  }
+ ]
 }
