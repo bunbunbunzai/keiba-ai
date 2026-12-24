@@ -3582,9 +3582,11 @@ document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)
 (function(){var p=location.pathname,best=null;document.querySelectorAll('header nav a').forEach(function(a){var h=a.getAttribute('href');if(h==='/'?(p==='/'||/^[/]\\d{4}[/]/.test(p)):p.indexOf(h)===0){if(!best||h.length>best.getAttribute('href').length)best=a;}});if(best)best.classList.add('on');})();
 (function(){var f=document.querySelector('.srch'),inp=f&&f.querySelector('input'),box=f&&f.querySelector('.sres'),idx=null,t;
  function norm(x){return (x||'').normalize('NFKC').replace(/[\\s　]/g,'').toLowerCase();}
+ /* 名前（馬名・レース名）やラベルは外から来る文字列。HTML として解釈させない（監査 M3） */
+ function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
  function load(cb){if(idx)return cb(idx);fetch('/search.json').then(function(r){return r.json()}).then(function(j){idx=j;cb(j)}).catch(function(){cb({})});}
  function render(q,el,limit){var k=norm(q);if(!k){el.innerHTML='';el.hidden=true;return;}load(function(j){var E=j.e||[],R=j.r||[];var hits=E.filter(function(e){return norm(e[0]).indexOf(k)>=0}).slice(0,limit);
-  el.innerHTML=hits.length?hits.map(function(e){var r=R[e[2]]||['#',''];return "<a href='"+r[0]+"'><b>"+e[0]+"</b><small>"+e[1]+(r[1]?'・'+r[1]:'')+"</small></a>"}).join(''):"<p class='meta'>見つかりませんでした。</p>";el.hidden=false;});}
+  el.innerHTML=hits.length?hits.map(function(e){var r=R[e[2]]||['#',''];return "<a href='"+esc(r[0])+"'><b>"+esc(e[0])+"</b><small>"+esc(e[1])+(r[1]?'・'+esc(r[1]):'')+"</small></a>"}).join(''):"<p class='meta'>見つかりませんでした。</p>";el.hidden=false;});}
  if(inp){inp.addEventListener('input',function(){clearTimeout(t);t=setTimeout(function(){render(inp.value,box,8)},120)});
   inp.addEventListener('blur',function(e){if(e.relatedTarget&&box.contains(e.relatedTarget))return;setTimeout(function(){if(!box.contains(document.activeElement))box.hidden=true},200)});box&&box.addEventListener('focusout',function(e){if(!e.relatedTarget||(!box.contains(e.relatedTarget)&&e.relatedTarget!==inp))box.hidden=true;});inp.addEventListener('focus',function(){if(inp.value)render(inp.value,box,8)});
   f.addEventListener('submit',function(e){if(!inp.value.trim())e.preventDefault();});}
@@ -3599,7 +3601,7 @@ function matchText(number,rc) {
  var outcome={win:'あなたの勝ち',lose:'AIの勝ち',draw:'引き分け'}[j.vs];
  return {vs:j.vs,text:'あなたの◎'+number+'番は'+finish(j.finish)+'、AIの◎'+rc.ai+'番は'+finish(j.ai_finish)+' → '+outcome};
 }
-(function(){var el=document.getElementById('me');if(!el)return;var picks=[];try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf('vs:')===0){var m=k.match(/^vs:(\\d{8}):(.+)$/);if(m)picks.push({d:m[1],path:m[2],pick:localStorage.getItem(k)});}}}catch(e){}
+(function(){var el=document.getElementById('me');if(!el)return;var picks=[];/* 端末に保存した鍵とレース名は HTML として解釈させない（監査 M3） */function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf('vs:')===0){var m=k.match(/^vs:(\\d{8}):(.+)$/);if(m)picks.push({d:m[1],path:m[2],pick:localStorage.getItem(k)});}}}catch(e){}
  if(!picks.length){el.innerHTML="<p>まだ選んだレースがありません。<a href='/'>今日の予想</a>のレースページで、発走前に自分の◎を選べます。</p>";return;}
  var dates=picks.map(function(p){return p.d}).filter(function(v,i,a){return a.indexOf(v)===i});var win=0,lose=0,draw=0,pend=0,rows=[];
  Promise.all(dates.map(function(d){return fetch('/vsdata/'+d+'.json').then(function(r){return r.ok?r.json():{}}).catch(function(){return {}}).then(function(j){return [d,j]})})).then(function(all){var data={};all.forEach(function(x){data[x[0]]=x[1]});
@@ -3608,7 +3610,7 @@ function matchText(number,rc) {
    if(out.vs==='win')win++;else if(out.vs==='lose')lose++;else if(out.vs==='draw')draw++;else if(out.pending)pend++;
    rows.push([p,r?r.label:p.path,out.text]);});
   var html="<div class='kpis'><div><b>"+win+"勝"+lose+"敗"+(draw?draw+"分":"")+"</b><span>あなた vs AI</span></div><div><b>"+(win+lose?Math.round(100*win/(win+lose)):0)+"%</b><span>あなたの勝率</span></div><div><b>"+pend+"</b><span>結果待ち</span></div></div>";
-  html+="<ul class='days'>"+rows.map(function(x){var p=x[0],lab=x[1],t=x[2];return "<li><a href='"+p.path+"'><span>"+p.d.slice(4,6).replace(/^0/,'')+"/"+p.d.slice(6).replace(/^0/,'')+" "+lab+"</span><span>"+t+"</span></a></li>"}).join('')+"</ul>";el.innerHTML=html;});})();
+  html+="<ul class='days'>"+rows.map(function(x){var p=x[0],lab=x[1],t=x[2];return "<li><a href='"+esc(p.path)+"'><span>"+p.d.slice(4,6).replace(/^0/,'')+"/"+p.d.slice(6).replace(/^0/,'')+" "+esc(lab)+"</span><span>"+esc(t)+"</span></a></li>"}).join('')+"</ul>";el.innerHTML=html;});})();
 var st={venue:'all',conf:'all'};try{var sv=JSON.parse(localStorage.getItem('filters')||'{}');if(sv.venue&&document.querySelector(".filters button[data-venue='"+sv.venue+"']"))st.venue=sv.venue;if(sv.conf&&document.querySelector(".filters button[data-conf='"+sv.conf+"']"))st.conf=sv.conf;}catch(e){}
 document.querySelectorAll('.filters[data-kind]').forEach(function(f){var k=f.dataset.kind;f.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset[k]===st[k])});});if(st.venue!=='all'||st.conf!=='all')setTimeout(function(){apply()},0);
 (function(){var b=document.querySelector('.totop');if(!b)return;window.addEventListener('scroll',function(){b.hidden=window.scrollY<800},{passive:true});})();
