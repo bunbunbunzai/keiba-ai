@@ -1,9 +1,9 @@
 {
  "date": "20261224",
- "updated": "2026-12-24 18:22",
+ "updated": "2026-12-24 18:35",
  "bias": {
   "浦和ダ": {
-   "judgement": "先行有利",
+   "judgement": "先行有利・外",
    "confidence": "強",
    "races": [
     1,
@@ -16,12 +16,13 @@
     8,
     9,
     10,
-    11
+    11,
+    12
    ],
    "front_share": 1.0,
-   "inner_share": 0.25,
+   "inner_share": 0.12,
    "outer_share": 0.5,
-   "horses": 4
+   "horses": 8
   },
   "大井ダ": {
    "judgement": "先行有利",
@@ -34,10 +35,10 @@
     5,
     6
    ],
-   "front_share": 0.9,
-   "inner_share": 0.3,
+   "front_share": 0.92,
+   "inner_share": 0.33,
    "outer_share": 0.5,
-   "horses": 10
+   "horses": 12
   },
   "名古屋ダ": {
    "judgement": "先行有利",
@@ -52,9 +53,9 @@
     7
    ],
    "front_share": 1.0,
-   "inner_share": 0.2,
-   "outer_share": 0.4,
-   "horses": 10
+   "inner_share": 0.17,
+   "outer_share": 0.42,
+   "horses": 12
   },
   "園田ダ": {
    "judgement": "先行有利",
