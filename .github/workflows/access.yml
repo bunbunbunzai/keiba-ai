@@ -50,7 +50,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install requests==2.32.3 google-auth==2.40.3
+      - run: pip install requests==2.32.3 google-auth==2.40.3 requests-oauthlib==2.0.0
       - name: 数字を読む
         id: r
         env:
@@ -75,6 +75,17 @@ jobs:
           cat out.txt
           { echo "### アクセス：$MODE $NAME"; echo; cat out.txt; } >> "$GITHUB_STEP_SUMMARY"
           echo "rc=$rc" >> "$GITHUB_OUTPUT"
+      - name: Xの投稿の表示回数（週報だけ。読めなくても週報は出す）
+        if: steps.r.outputs.skip != '1' && env.MODE == 'weekly'
+        continue-on-error: true
+        env:
+          X_API_KEY: ${{ secrets.X_API_KEY }}
+          X_API_SECRET: ${{ secrets.X_API_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}
+        run: |
+          python scripts/x_metrics.py > x.txt
+          if [ -s x.txt ]; then { echo; cat x.txt; } | tee -a out.txt; fi
       - name: 数字を保存
         if: steps.r.outputs.skip != '1'
         run: |

@@ -8,6 +8,7 @@ card = {"label": "的中", "kind": "hit|grade_pre|grade_res|summary", "date": "1
 """
 from __future__ import annotations
 
+import io
 from pathlib import Path
 
 from PIL import Image, ImageDraw
@@ -109,3 +110,76 @@ def render(out: Path, card: dict) -> None:
     d.text((W // 2, H - 36), "※予想は情報提供です。馬券は20歳から。", font=og.font(26, False), fill=(220, 236, 226), anchor="mm")
     out.parent.mkdir(parents=True, exist_ok=True)
     im.convert("RGB").save(out, "JPEG", quality=88, optimize=True, progressive=True)
+
+
+# ---------------- 数字の表の画像（時刻指定の連投 scraper/x_schedule.py が使う。2026-12-24） ----------------
+TW, TH_ART, T_FOOT = 1200, 230, 84
+
+
+def table_jpeg(card: dict, art: str = "") -> bytes:
+    """数字の表を1枚の画像にする（幅1200、高さは行数しだい。4:5 より縦長にはしない）。
+
+    card = {"title": 見出し, "sub": 期間など, "cols": 列名, "rows": 行の一覧, "hot": 目立たせる行の番号, "note": 出典}
+    art は上の帯に敷く絵（site/assets/<art>.jpg）。無ければ緑の無地。
+    """
+    rows, cols, hot = card["rows"], card["cols"], set(card.get("hot") or [])
+    n = len(rows)
+    rh = max(56, min(118, 760 // n))
+    top = TH_ART + (190 if card.get("sub") else 140)
+    h = max(675, top + 62 + rh * n + 24 + (50 if card.get("note") else 0) + T_FOOT)
+    im = Image.new("RGB", (TW, h), og.CREAM)
+    src = HERE / "assets" / f"{art}.jpg"
+    if art and src.exists():
+        a = Image.open(src).convert("RGB")
+        r = TW / a.width
+        a = a.resize((TW, round(a.height * r)), Image.LANCZOS)
+        y0 = max(0, min(a.height - TH_ART, round((a.height - TH_ART) * 0.55)))
+        im.paste(a.crop((0, y0, TW, y0 + TH_ART)), (0, 0))
+    else:
+        im.paste(og.GREEN, (0, 0, TW, TH_ART))
+    d = ImageDraw.Draw(im)
+    d.text((56, TH_ART + 30), card["title"], font=og.fit(d, card["title"], 68, TW - 112), fill=og.GREEN)
+    if card.get("sub"):
+        d.text((58, TH_ART + 122), card["sub"], font=og.fit(d, card["sub"], 36, TW - 112, False), fill=og.MUT)
+    # 列の幅は中身の長さで割り振る。はみ出すときは文字を小さくする
+    size = min(48, rh - (26 if rh >= 70 else 18))
+    left, right, gap = 72, TW - 72, 36
+    while True:
+        fb, fh = og.font(size), og.font(max(24, round(size * 0.68)), False)
+        w = [max([d.textlength(str(r[i]), font=fb) for r in rows] + [d.textlength(cols[i], font=fh)]) for i in range(len(cols))]
+        if sum(w) + gap * (len(cols) - 1) <= right - left or size <= 24:
+            break
+        size -= 2
+    extra = max(0, right - left - sum(w)) / max(1, len(cols) - 1)
+    # 1列目は左ぞろえ、最後の列は右ぞろえ、間の列は左ぞろえ
+    xs, x = [], left
+    for i, wi in enumerate(w):
+        xs.append(x)
+        x += wi + extra
+    last = len(cols) - 1
+
+    def cell(i: int, y: float, txt: str, f, fill) -> None:
+        if i == last and i > 0:
+            d.text((right, y), txt, font=f, fill=fill, anchor="rm")
+        else:
+            d.text((xs[i], y), txt, font=f, fill=fill, anchor="lm")
+
+    for i, c in enumerate(cols):
+        cell(i, top + 28, c, fh, og.MUT)
+    y = top + 62
+    for k, r in enumerate(rows):
+        if k in hot:
+            d.rounded_rectangle((40, y + 3, TW - 40, y + rh - 3), radius=14, fill=(214, 232, 220))
+        elif k:
+            d.line((56, y, TW - 56, y), fill=(226, 222, 210), width=2)
+        for i, v in enumerate(r):
+            cell(i, y + rh / 2, str(v), fb, og.GREEN if k in hot else og.INK)
+        y += rh
+    if card.get("note"):
+        d.text((right, y + 34), card["note"], font=og.font(26, False), fill=og.MUT, anchor="rm")
+    d.rectangle((0, h - T_FOOT, TW, h), fill=og.GREEN)
+    d.text((56, h - T_FOOT / 2), "競馬全頭ログ", font=og.font(38), fill=(255, 255, 255), anchor="lm")
+    d.text((TW - 56, h - T_FOOT / 2), "www.ai-keiba-log.com", font=og.font(34, False), fill=(255, 255, 255), anchor="rm")
+    b = io.BytesIO()
+    im.save(b, "JPEG", quality=90)
+    return b.getvalue()
