@@ -1338,7 +1338,7 @@ def race_page(date: str, p: dict, prev_next: tuple) -> str:
                     f"<h2 class='zkh'>{zk('normal', 48)}<span>全頭くんに質問<small>{esc(race_label(p))}について答えます</small></span><button type='button' class='zkclose' aria-label='閉じる'>×</button></h2><p class='meta'>出走馬の近走やAIの評価、これまでの予想の記録をもとに答えます。下の質問をタップして聞けます。続けて質問できるよう、会話開始から30分だけ直近3往復を一時保存します。氏名や連絡先は入力しないでください。{'結果についての質問は、レースの日から7日間受け付けます。' if ask_done else '発走前の質問は5分前まで受け付けます。'}日ごとの上限や混雑状況により、早めに受付を終えることがあります{'' if ask_done else '（予想そのものは発走20分前以降は変わりません）'}。<span class='zkquota'></span></p>"
                     f"<div class='zkchips' role='group' aria-label='質問の例'>{''.join(f"<button type='button' class='zkchip'>{esc(c)}</button>" for c in (ASK_CHIPS_DONE if ask_done else ASK_CHIPS))}</div>"
                     f"<div class='pick'><input type='text' maxlength='200' placeholder='{'「なぜ外れた？」など、結果について質問' if ask_done else '自分の言葉で質問してもOK'}' aria-label='質問'> <button type='button' class='go'>聞く</button></div>"
-                    f"<div class='alog'></div><p class='meta'>答えはAIの見立てで、的中を保証するものではありません。サイトの記録に無いことはWebで調べて答えることがあり、そのときは出典を表示します。質問の内容は回答にだけ使い、保存しません。</p></section>")
+                    f"<div class='alog'></div><p class='meta'>答えはAIの見立てで、的中を保証するものではありません。サイトの記録に無いことはWebで調べて答えることがあり、そのときは出典を表示します。質問の内容は回答に使い、続きの質問のために30分だけ保存します。</p></section>")
     updates = "".join(f"<li><b>{esc(u.get('at'))}</b> {esc(u.get('text'))}</li>" for u in p.get("updates", []))
     meta = "・".join(x for x in [
         fmt_date(date),
