@@ -1,12 +1,12 @@
 {
  "date": "20261224",
- "updated": "2026-12-24 13:57",
+ "updated": "2026-12-24 14:11",
  "races_total": 47,
- "races_scored": 10,
- "stake": 400,
- "return": 740,
- "roi": 185.0,
- "hit_races": 2,
+ "races_scored": 11,
+ "stake": 500,
+ "return": 840,
+ "roi": 168.0,
+ "hit_races": 3,
  "honmei_win": 4,
  "honmei_top3": 8,
  "races": [
@@ -470,7 +470,21 @@
   },
   {
    "race_id": "202612242726210307",
-   "status": "結果未取得"
+   "confidence": "A",
+   "honmei": 5,
+   "honmei_finish": null,
+   "top3": [],
+   "stake": 100,
+   "return": 100,
+   "hit_return": 100,
+   "refund": 0,
+   "hit_count": 1,
+   "placings": [],
+   "roi": 100.0,
+   "hits": [
+    "ワイド 3-5 100円"
+   ],
+   "voided": false
   },
   {
    "race_id": "202612242726210308",
