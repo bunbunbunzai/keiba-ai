@@ -89,7 +89,10 @@ def score_race(pred: dict, res: dict) -> dict:
     hon = pred.get("marks", {}).get("◎")
     pl = placings(rows)
     top3 = [n for _, n in pl]
-    return {
+    # 払戻はあるのに、買った券種の行が払戻表に無い（発売なし、または読み落とし）。金額は外れのまま数えるが、気づけるように残す（監査 M6）
+    missing = sorted({b["type"] for b in bets if pay and b["type"] not in pay
+                      and not (b["type"] in HORSE_NO_TYPES and refund & set(norm(b["type"], b["combo"]).split("-")))})
+    out = {
         "race_id": pred["race_id"],
         "confidence": pred.get("confidence"),
         "honmei": hon,
@@ -105,6 +108,9 @@ def score_race(pred: dict, res: dict) -> dict:
         "hits": hits,
         "voided": not res.get("payouts") or all(k.startswith("_") for k in res.get("payouts", {})),
     }
+    if missing:
+        out["missing_types"] = missing
+    return out
 
 
 def run(date: str) -> dict:
@@ -125,6 +131,9 @@ def run(date: str) -> dict:
             races.append({"race_id": pf.stem, "status": f"予想ファイルの異常: {type(e).__name__}: {e}"})
             bad.append(pf.name)
     done = [r for r in races if "stake" in r and not r["voided"]]
+    for r in done:
+        if r.get("missing_types"):
+            print(f"::warning::{r['race_id']}: 払戻表に {'・'.join(r['missing_types'])} の行が無い（その買い目は外れとして数えた。発売なしか読み落としかを確認）")
     stake = sum(r["stake"] for r in done)
     ret = sum(r["return"] for r in done)
     from datetime import datetime, timedelta, timezone
