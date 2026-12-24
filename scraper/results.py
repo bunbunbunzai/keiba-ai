@@ -37,6 +37,12 @@ POS4_TRIES = 3        # 平地でも4角位置が出ないレースがあるの�
 LIVE_TRIES = 8
 LATE_MIN, LATE_TRIES = 60, 2
 NIGHT_TRIES = LIVE_TRIES + LATE_TRIES + 2
+# 上の回数（tries）に数えるのは「ページは開けたが成績がまだ出ていない」取得だけ。通信エラー（403・5xx・タイムアウト）は
+# net_errors に別に数える。以前はエラーも tries に数えたので、楽天が15〜20分落ちると上限を使い切り、結果を取らないまま
+# 「取り止め」と同じ扱い（払戻なし）で回収率から黙って外れていた（監査 H3）
+NET_ERROR_TRIES = 30  # 日中、同じレースのページがこの回数開けなければ、その日の日中は取りに行かない（夜の回は必ず取りに行く）
+ERROR_RUN = 2         # 1回の取得で通信エラーがこの回数続いたら、残りは次の回に回す（落ちている相手に当たり続けない）
+STOPPED: list[str] = []  # 直前の rakuten() で、通信エラーが続いたために取りに行かなかったレース
 
 
 def has_full_result(f) -> bool:
@@ -235,7 +241,12 @@ def rakuten(target: str, limit_races: int | None = None, finished_only: bool = F
         max_tries = LIVE_TRIES if finished_only else NIGHT_TRIES
     sess = PoliteSession(min_interval=60.0)
     n = 0
-    groups = local_race_ids(target) if local else [race_ids(sess, target, v) for v in venue_lists(sess, target)]
+    STOPPED.clear()
+    errs: list[str] = []
+    groups = local_race_ids(target) if local else [race_ids(sess, target, v) for v in venue_lists(sess, target, errs)]
+    if not groups and errs:
+        raise RuntimeError("楽天の一覧を開けない: " + "; ".join(errs))
+    run = 0
     for ids in groups:
         for rid in ids[:limit_races]:
             done = DATA_DIR / "results" / target / f"{rid}.json"
@@ -244,10 +255,18 @@ def rakuten(target: str, limit_races: int | None = None, finished_only: bool = F
                 continue  # 確定済みはとばす（払戻か着順が出ていなければ取り直す）
             if prev.get("tries", 0) >= max_tries:
                 continue  # 取消・中止などで払戻が出ないレースは打ち切る
+            if finished_only and prev.get("net_errors", 0) >= NET_ERROR_TRIES:
+                continue  # 日中ずっと開けないページ。夜の回（finished_only でない）は取りに行く
             if finished_only and not _finished(target, rid, after_min):
                 continue
-            fetch_one(sess, target, rid, prev)
+            if run >= ERROR_RUN:
+                STOPPED.append(rid)
+                continue
+            out = fetch_one(sess, target, rid, prev) or {}
+            run = run + 1 if (out.get("error") or out.get("last_error")) else 0
             n += 1
+    if STOPPED:
+        print(f"楽天の通信エラーが{ERROR_RUN}回続いたので、残り{len(STOPPED)}レースは次の回に回す", flush=True)
     return n
 
 
@@ -256,6 +275,8 @@ def fetch_one(sess, target: str, rid: str, prev: dict | None = None) -> dict:
 
     prev = prev or {}
     out = {"source": "rakuten", "date": target, "race_id": rid, "tries": prev.get("tries", 0) + 1}
+    if prev.get("net_errors"):
+        out["net_errors"] = prev["net_errors"]
     try:
         ph = sess.get(BASE + PAGES["performance"].format(rid=rid)).text
         save_raw("rakuten_performance", target, rid, ph)
@@ -263,6 +284,8 @@ def fetch_one(sess, target: str, rid: str, prev: dict | None = None) -> dict:
         out["rows"] = parse_rakuten_performance(ph)
     except Exception as e:  # noqa: BLE001
         out["error"] = str(e)
+        out["tries"] = prev.get("tries", 0)  # 通信エラーは取り直しの回数に数えない
+        out["net_errors"] = prev.get("net_errors", 0) + 1
     # 取り直しで通信に失敗したり、前より少ししか読めなかったりしたら、前に取れた払戻・着順を残す
     for k in ("payouts", "rows"):
         if prev.get(k) and not out.get(k):
@@ -275,15 +298,34 @@ def fetch_one(sess, target: str, rid: str, prev: dict | None = None) -> dict:
 
 def next_unconfirmed(target: str, after_min: int = 8, max_tries: int = LIVE_TRIES):
     """発走から after_min 分たって、まだ払戻が取れていない楽天のレースを1つ返す。
-    日中の上限まで取っても出ていなければ、発走から LATE_MIN 分たったあとに LATE_TRIES 回だけ取り直す。"""
+    日中の上限まで取っても出ていなければ、発走から LATE_MIN 分たったあとに LATE_TRIES 回だけ取り直す。
+    通信エラーの少ないレースを先に返す（1つのレースのページだけ開けないときに、ほかのレースを待たせない）。"""
+    cands = []
     for rid in local_race_ids(target)[0]:
         done = DATA_DIR / "results" / target / f"{rid}.json"
         if has_full_result(done) or not _finished(target, rid, after_min):
             continue
         prev = json.loads(done.read_text(encoding="utf-8")) if done.exists() else {}
+        if prev.get("net_errors", 0) >= NET_ERROR_TRIES:
+            continue
         if prev.get("tries", 0) < max_tries + (LATE_TRIES if _finished(target, rid, LATE_MIN) else 0):
-            return rid, prev
-    return None
+            cands.append((rid, prev))
+    return min(cands, key=lambda c: c[1].get("net_errors", 0)) if cands else None
+
+
+def incomplete(target: str, source: str) -> list[str]:
+    """直前の取得で、通信エラーのために結果を取れないまま残ったレース。夜の回はこれが1件でもあれば失敗で終える
+    （完了印を付けず、予備の回で取り直す）。ページは開けたが払戻が無いレース（取り止めなど）は含めない。"""
+    if source == "jra":
+        import yahoo_jra
+        return list(yahoo_jra.LAST.get("result_failed") or [])
+    bad = []
+    for f in sorted((DATA_DIR / "results" / target).glob("*.json")):
+        if f.name == "score.json" or f.stem.startswith("jra_"):
+            continue
+        if json.loads(f.read_text(encoding="utf-8")).get("error"):
+            bad.append(f.stem)
+    return bad + [r for r in STOPPED if r not in bad]
 
 
 if __name__ == "__main__":
@@ -294,8 +336,16 @@ if __name__ == "__main__":
     ap.add_argument("--finished-only", action="store_true", help="発走済みのレースだけ（日中のバイアス判定用）")
     ap.add_argument("--local", action="store_true", help="レース一覧を取得済みの出馬表から作る")
     ap.add_argument("--after-min", type=int, default=15)
+    ap.add_argument("--require-complete", action="store_true",
+                    help="通信エラーで結果を取れないレースが残ったら失敗で終える（夜の回用）")
     a = ap.parse_args()
+    bad = []
     if a.source in ("jra", "both"):
         print("JRA results:", jra(a.date))
+        bad += incomplete(a.date, "jra")
     if a.source in ("rakuten", "both"):
         print("rakuten results:", rakuten(a.date, a.limit_races, a.finished_only, a.local, a.after_min))
+        bad += incomplete(a.date, "rakuten")
+    if bad and a.require_complete:
+        print(f"::error::通信エラーで結果を取れないレースが{len(bad)}件:", " ".join(bad[:20]))
+        raise SystemExit(1)

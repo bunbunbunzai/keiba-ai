@@ -108,6 +108,8 @@ def kick_social(date: str, t: datetime | None = None) -> bool:
 
 
 PUSH_FAILED = False   # 最後の保存に失敗したままなら、終了時に失敗で終える
+SCORE_PROBLEM = ""    # 最後の採点が失敗した・採点できない予想ファイルがあった理由。残ったままなら、終了時に失敗で終える（監査 H4）
+SCORE_BAD_PREDICTION = 2  # score.py の終了コード（score.EXIT_BAD_PREDICTION）：採点と保存は済んだが、読めない予想ファイルがあった
 
 
 def push(date: str, n: int) -> bool:
@@ -135,15 +137,23 @@ def push(date: str, n: int) -> bool:
 
 
 def flush(date: str, before: tuple[int, str]) -> tuple[int, str]:
-    """結果の内容が変わっていれば採点・保存する。採点か保存に失敗したら基準を進めず、次の周回でやり直す。"""
+    """結果の内容が変わっていれば採点・保存する。採点か保存に失敗したら基準を進めず、次の周回でやり直す。
+    読めない予想ファイルがあるだけなら（score.py が 2 で終わる）、ほかのレースの結果は保存して公開する。"""
+    global SCORE_PROBLEM
     after = state(date)
     print(f"{now():%H:%M} 確定 {before[0]}→{after[0]}{'（内容の訂正あり）' if after[0] == before[0] and after != before else ''}")
     if after == before:
         return before
     r = sh("python", "scraper/score.py", "--date", date)
-    if r.returncode != 0:
+    if r.returncode == SCORE_BAD_PREDICTION:
+        SCORE_PROBLEM = "採点できない予想ファイルがある: " + (r.stdout or "").strip()[-300:]
+        print("::warning::" + SCORE_PROBLEM.replace("\n", " "))
+    elif r.returncode != 0:
+        SCORE_PROBLEM = "採点（score.py）が失敗した: " + (r.stderr or "").strip()[-300:]
         print("score failed:", (r.stderr or "").strip()[-300:])
         return before
+    else:
+        SCORE_PROBLEM = ""
     for src in ("jra", "rakuten"):
         sh("python", "scraper/bias.py", "--date", date, "--source", src)
     if os.environ.get("ANTHROPIC_API_KEY"):
@@ -330,8 +340,11 @@ def main() -> None:
     cycle(a.date)
     if successor_needed(now(), target):
         relay(a.date, a.until)
+    if SCORE_PROBLEM:
+        print("::error::ライブ集計の最後の採点に問題が残った：" + SCORE_PROBLEM.replace("\n", " "))
     if PUSH_FAILED:
         print("::error::ライブ集計の最後の保存（push）に失敗した")
+    if PUSH_FAILED or SCORE_PROBLEM:
         raise SystemExit(1)
 
 

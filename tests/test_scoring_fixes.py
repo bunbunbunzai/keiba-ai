@@ -97,3 +97,32 @@ def test_is_hit_helper():
     assert score.is_hit({"return": 450, "hit_count": 1}) is True
     assert score.is_hit({"return": 450}) is True  # hit_count の無い古い採点
     assert score.is_hit({"return": 0}) is False
+
+
+# --- 払戻表に買った券種の行が無いとき（監査 M6）：金額の扱いは変えず、気づけるように記録する ---
+def _wide_bet_without_wide_payouts():
+    import score
+    pred = {"race_id": "X", "marks": {"◎": 1}, "bets": [{"type": "ワイド", "combo": "1-2"}, {"type": "単勝", "combo": "1"}]}
+    res = {"payouts": {"単勝": [{"combo": "1", "yen": 150}], "複勝": [{"combo": "1", "yen": 100}]},
+           "rows": [{"finish": "1", "number": 1}, {"finish": "2", "number": 2}]}
+    return score.score_race(pred, res)
+
+
+def test_bet_type_missing_from_payout_table_is_recorded():
+    sc = _wide_bet_without_wide_payouts()
+    assert sc["missing_types"] == ["ワイド"]
+    assert (sc["stake"], sc["return"], sc["hit_count"]) == (200, 150, 1)   # 金額はこれまでどおり（外れとして数える）
+
+
+def test_no_missing_types_key_on_a_normal_race():
+    import score
+    pred = {"race_id": "X", "marks": {"◎": 1}, "bets": [{"type": "単勝", "combo": "2"}]}
+    res = {"payouts": {"単勝": [{"combo": "1", "yen": 150}]}, "rows": []}
+    assert "missing_types" not in score.score_race(pred, res)
+
+
+def test_no_missing_types_for_a_race_without_any_payouts():
+    import score
+    pred = {"race_id": "X", "marks": {"◎": 1}, "bets": [{"type": "単勝", "combo": "2"}]}
+    sc = score.score_race(pred, {"payouts": {}, "rows": []})
+    assert sc["voided"] and "missing_types" not in sc

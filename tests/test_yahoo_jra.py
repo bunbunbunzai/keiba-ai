@@ -117,3 +117,80 @@ def test_quick_result_has_no_popularity():
                 tr.decompose()
     rows = y.parse_result(str(s))["rows"]
     assert len(rows) == 5 and all(r["odds"] and r["popularity"] is None for r in rows)
+
+
+# --- 途中のレースが一時的に開けないとき（監査 H2） ---
+def _cards_with_failures(monkeypatch, tmp_path, fail: set[int], gone_from: int = 99):
+    """12R ぶん同じ出馬表を返す。fail のレース番号は一時的な失敗、gone_from 以降はページが無い（どちらも例外）。"""
+    import common
+
+    monkeypatch.setattr(y, "DATA_DIR", tmp_path)
+    monkeypatch.setattr(common, "DATA_DIR", tmp_path)
+    monkeypatch.setattr(y, "meetings", lambda sess, t: ["26090504"])
+    monkeypatch.setattr(y, "session", lambda: None)
+    card = page("denma_2609050411")
+    asked = []
+
+    def fake(sess, path):
+        rno = int(path.split("?")[0][-2:])
+        if "?" not in path:  # 近走のページ（?detail=1）は数えない
+            asked.append(rno)
+        if rno in fail or rno >= gone_from:
+            raise RuntimeError("503 Server Error")
+        return card
+
+    monkeypatch.setattr(y, "get", fake)
+    return y.cards("20261213", past=0), asked
+
+
+def test_one_transient_failure_does_not_drop_the_rest_of_the_meeting(monkeypatch, tmp_path):
+    (written, published, empty), _ = _cards_with_failures(monkeypatch, tmp_path, {5})
+    assert (written, published, empty) == (11, 1, [])
+    assert y.LAST["failed"] == ["2609050405"]
+
+
+def test_first_race_failure_does_not_hide_a_published_meeting(monkeypatch, tmp_path):
+    (written, published, _), _ = _cards_with_failures(monkeypatch, tmp_path, {1})
+    assert (written, published) == (11, 1)
+    assert y.LAST["failed"] == ["2609050401"]
+
+
+def test_meeting_whose_first_two_pages_are_missing_is_unpublished_not_failed(monkeypatch, tmp_path):
+    (written, published, empty), asked = _cards_with_failures(monkeypatch, tmp_path, set(), gone_from=1)
+    assert (written, published, empty) == (0, 0, [])
+    assert y.LAST["failed"] == [] and asked == [1, 2]
+
+
+def test_gives_up_a_meeting_after_three_failures_in_a_row(monkeypatch, tmp_path):
+    (written, published, _), asked = _cards_with_failures(monkeypatch, tmp_path, set(), gone_from=5)
+    assert (written, published) == (4, 1)
+    assert asked == [1, 2, 3, 4, 5, 6, 7]
+    assert y.LAST["failed"] == [f"26090504{r:02d}" for r in range(5, 13)]
+
+
+# --- 発走前のレースの結果ページは取りに行かない（監査 M2） ---
+def _result_pages_asked(monkeypatch, tmp_path, date, post_time):
+    monkeypatch.setattr(y, "DATA_DIR", tmp_path)
+    d = tmp_path / "races" / date
+    d.mkdir(parents=True)
+    for rno in (1, 2):
+        (d / f"jra_{date}_阪神_{rno:02d}.json").write_text(
+            __import__("json").dumps({"yahoo_id": f"26090504{rno:02d}", "post_time": post_time}), encoding="utf-8")
+    asked = []
+    monkeypatch.setattr(y, "session", lambda: None)
+    monkeypatch.setattr(y, "try_get", lambda sess, path: asked.append(path) or page("denma_unpublished_2609050611"))
+    assert y.results(date) == 0
+    return asked
+
+
+def test_result_pages_are_not_fetched_before_the_start(monkeypatch, tmp_path):
+    assert _result_pages_asked(monkeypatch, tmp_path, "20991231", "15:40") == []
+    assert y.LAST["result_failed"] == []
+
+
+def test_result_pages_are_fetched_after_the_start(monkeypatch, tmp_path):
+    assert len(_result_pages_asked(monkeypatch, tmp_path, "20200101", "15:40")) == 2
+
+
+def test_result_pages_are_fetched_when_the_start_time_is_unknown(monkeypatch, tmp_path):
+    assert len(_result_pages_asked(monkeypatch, tmp_path, "20991231", None)) == 2

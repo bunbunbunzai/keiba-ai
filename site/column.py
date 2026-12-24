@@ -1047,7 +1047,7 @@ def build(write, page, jsonld, base_url: str, site_name: str, stats_from: str, t
         og_img = f"/assets/{hero}.jpg" if hero else "/og/default.jpg"
         if hero:
             from imgutil import webp_variants  # 見出しの画像は WebP の縮小版を先に読む（記事の最初に見える画像）
-            vs = webp_variants(ROOT / "site" / "assets" / f"{hero}.jpg", ROOT / "_site" / "assets", widths=(720, 1200))
+            vs = webp_variants(ROOT / "site" / "assets" / f"{hero}.jpg", _B.OUT / "assets", widths=(720, 1200))
             src = (f"<source type='image/webp' srcset='{', '.join(f'/assets/{n} {w}w' for w, n in vs)}' sizes='(max-width: 760px) 100vw, 720px'>"
                    if vs else "")
             late = next((x for x in ("<nav class='toc'", "<h2 id='s2'>") if first and x in html_), "")

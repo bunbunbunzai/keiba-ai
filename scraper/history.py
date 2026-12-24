@@ -142,6 +142,8 @@ def local_days(sess: PoliteSession, days: list[str], deadline: float, night_only
             continue
         ok = True
         for v in venues:
+            if not ok:
+                break  # この日は書けない。残りは取りに行かない（次の回でこの日を取り直す）
             try:
                 ids = race_ids(sess, d, v)
             except Exception as e:  # noqa: BLE001
@@ -152,8 +154,10 @@ def local_days(sess: PoliteSession, days: list[str], deadline: float, night_only
                 try:
                     html = sess.get(BASE + PAGES["performance"].format(rid=rid)).text
                 except Exception as e:  # noqa: BLE001
-                    print("skip", rid, e, flush=True)
-                    continue
+                    # 取れなかったレースがある日は書かない。以前は欠けたまま書き、次回は「取得済み」でとばしていた（監査 M7）
+                    print("failed", rid, e, flush=True)
+                    ok = False
+                    break
                 rows = parse_rakuten_performance(html)
                 if not rows:
                     continue
