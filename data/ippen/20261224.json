@@ -1,6 +1,6 @@
 {
  "date": "20261224",
- "updated": "2026-12-24 17:06",
+ "updated": "2026-12-24 17:10",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -1784,6 +1784,27 @@
    "venue": "浦和",
    "race_no": 12,
    "post_time": "18:10",
+   "number": 3,
+   "name": "グレゴリオ",
+   "types": [
+    "letdown"
+   ],
+   "gap_days": 17,
+   "last": {
+    "date": "2026-12-07",
+    "finish": 11,
+    "field": 14,
+    "popularity": 3
+   },
+   "odds": 8.2,
+   "popularity": 4
+  },
+  {
+   "race_id": "202612241813090412",
+   "results_key": "202612241813090412",
+   "venue": "浦和",
+   "race_no": 12,
+   "post_time": "18:10",
    "number": 9,
    "name": "ハイテイラオユエ",
    "types": [
@@ -1797,7 +1818,7 @@
     "field": 11,
     "popularity": 3
    },
-   "odds": 10.1,
+   "odds": 10.5,
    "popularity": 5
   },
   {
@@ -1818,7 +1839,7 @@
     "field": 12,
     "popularity": 3
    },
-   "odds": 23.0,
+   "odds": 27.3,
    "popularity": 9
   },
   {
