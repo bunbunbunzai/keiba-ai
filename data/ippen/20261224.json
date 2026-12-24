@@ -1,6 +1,6 @@
 {
  "date": "20261224",
- "updated": "2026-12-24 16:45",
+ "updated": "2026-12-24 16:55",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -1848,6 +1848,20 @@
    "venue": "名古屋",
    "race_no": 8,
    "post_time": "18:20",
+   "number": 5,
+   "name": "ミスティブルー",
+   "types": [
+    "aitop"
+   ],
+   "odds": 7.1,
+   "popularity": 3
+  },
+  {
+   "race_id": "202612242433190408",
+   "results_key": "202612242433190408",
+   "venue": "名古屋",
+   "race_no": 8,
+   "post_time": "18:20",
    "number": 10,
    "name": "タッチザシーリング",
    "types": [
@@ -1957,7 +1971,8 @@
    "number": 3,
    "name": "ベイデンフラッシュ",
    "types": [
-    "layoff"
+    "layoff",
+    "aitop"
    ],
    "gap_days": 98,
    "last": {
