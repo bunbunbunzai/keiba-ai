@@ -729,6 +729,29 @@ def has_threads() -> bool:
 THREADS_API = "https://graph.threads.net/v1.0"
 
 
+_SECRET_ENV = ("X_API_KEY", "X_API_SECRET", "X_ACCESS_TOKEN", "X_ACCESS_SECRET", "IG_ACCESS_TOKEN", "THREADS_ACCESS_TOKEN")
+_SECRET_PARAM = re.compile(r"(?i)\b(access_token|client_secret|fb_exchange_token|appsecret_proof|oauth_[a-z_]+)=[^&\s'\"<>()]+")
+_BEARER = re.compile(r"(?i)\b(bearer)\s+[A-Za-z0-9._~+/%=-]+")
+
+
+def safe_err(ex, limit: int | None = None) -> str:
+    """例外の文から鍵を伏せる。保存（posts.json・status.json はリポジトリと /social/ に出る）や出力の前に必ず通す。
+
+    requests は接続の失敗やタイムアウトのとき、例外の文に URL 全体（クエリの access_token=... を含む）を入れる。
+    伏せてから limit 字に切る（先に切ると、途中で切れた鍵が残る）。
+    """
+    from urllib.parse import quote, quote_plus
+    s = str(ex)
+    for k in _SECRET_ENV:
+        v = os.environ.get(k, "").strip()
+        if len(v) >= 8:
+            for form in {v, quote(v, safe=""), quote_plus(v)}:
+                s = s.replace(form, "***")
+    s = _SECRET_PARAM.sub(lambda m: m.group(1) + "=***", s)
+    s = _BEARER.sub(lambda m: m.group(1) + " ***", s)
+    return s if limit is None else s[:limit]
+
+
 def _threads_err(r) -> str:
     try:
         return str((r.json() or {}).get("error", r.text))[:300]  # Threads側の理由をそのまま残す（鍵は含まれない）
@@ -760,8 +783,11 @@ def threads_refresh(out: Path) -> dict:
     """鍵（60日で切れる）を延長し、新しい鍵を out に書く。中身は表示しない。戻り値は期限の日付だけ。"""
     import requests
 
-    r = requests.get("https://graph.threads.net/refresh_access_token", timeout=30,
-                     params={"grant_type": "th_refresh_token", "access_token": os.environ["THREADS_ACCESS_TOKEN"].strip()})
+    try:
+        r = requests.get("https://graph.threads.net/refresh_access_token", timeout=30,
+                         params={"grant_type": "th_refresh_token", "access_token": os.environ["THREADS_ACCESS_TOKEN"].strip()})
+    except requests.RequestException as ex:  # 例外の文には URL（鍵つき）が入る。伏せた文だけを上へ渡す（失敗で終わるのは同じ）
+        raise RuntimeError(safe_err(ex, 300)) from None
     if not r.ok:
         return {"error": f"{r.status_code}: {_threads_err(r)}"}
     j = r.json()
@@ -982,18 +1008,18 @@ def publish(date: str, dry: bool = False, only: str = "") -> int:
                             prev = post_x_reply(t_, prev)
                             ids.append(prev)
                         except Exception as ex2:  # noqa: BLE001
-                            e["x_thread_error"] = str(ex2)[:200]
+                            e["x_thread_error"] = safe_err(ex2, 200)
                             break
                     e["x_thread_ids"] = ids
             except Exception as ex:  # noqa: BLE001
                 if k == "threads":
                     TH["fail_streak"] = TH.get("fail_streak", 0) + 1
                     th_paused = TH["fail_streak"] >= THREADS_STOP_AFTER
-                e[f"{k}_error"] = str(ex)[:300]
+                e[f"{k}_error"] = safe_err(ex, 300)
                 e[f"{k}_tries"] = e.get(f"{k}_tries", 0) + 1
                 if e[f"{k}_tries"] >= 3:
                     e[k] = "failed"
-                print(f"{pid} {k} error: {ex}")
+                print(f"{pid} {k} error: {safe_err(ex)}")
     save_state(date, st)
     return n
 
@@ -1042,7 +1068,7 @@ if __name__ == "__main__":
             if PROBE:
                 status["ig_probe"] = PROBE[:]
         except Exception as ex:  # noqa: BLE001
-            status["ig_check_error"] = str(ex)[:200]
+            status["ig_check_error"] = safe_err(ex, 200)
     if has_x():  # どのアカウントに投稿しているか（1日1回だけ確かめる。中身は公開情報だけ）
         old = load(SOCIAL / "status.json", {}) or {}
         today = now().strftime("%Y%m%d")
@@ -1062,7 +1088,7 @@ if __name__ == "__main__":
                     status["x_user"] = {"error": f"{r.status_code} {r.text[:150]}"}
                 status["x_checked"] = today
             except Exception as ex:  # noqa: BLE001
-                status["x_user"] = {"error": str(ex)[:150]}
+                status["x_user"] = {"error": safe_err(ex, 150)}
     sp = SOCIAL / "status.json"
     if load(sp, {}) != status:
         sp.write_text(json.dumps(status), encoding="utf-8")
