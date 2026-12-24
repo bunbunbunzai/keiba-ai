@@ -7,6 +7,9 @@
   このとき url は本文に入れず、自分への返信に付ける（2026-12-24から。12月の投稿の表示回数は、画像付きの真ん中の値が48回、
   本文にURLを入れてリンクのカードになったものは9回だった）。画像を作れない・送れないときは、これまでどおり本文に url を足して出す。
 
+  "workflow": "social.yml" と書いた行は、投稿ではなく、その時刻に GitHub の workflow を起動する（G1当日の発走前の予想を、
+  遅れがちな定時起動に頼らずに出すため。2026-12-24）。
+
 出した記録 social/schedule/<名前>.status.json：
   {"<id>": {"x_id": "...", "x_at": "...", "image": 付いたか, "reply_id": "..."} | {"skipped": "late"}}
 
@@ -49,6 +52,8 @@ def parse_at(s: str) -> datetime:
 
 
 def full_text(p: dict) -> str:
+    if p.get("workflow"):
+        return f"（{p['workflow']} を起動）"
     t = p["text"].strip()
     if p.get("url"):
         t += "\n" + BASE_URL + p["url"]
@@ -72,6 +77,8 @@ def check(posts: list[dict], cards: dict | None = None) -> list[str]:
             parse_at(p["at"])
         except ValueError:
             errs.append(f"{p['id']}: at の書式が違う（{p['at']}）")
+        if p.get("workflow"):
+            continue
         n = x_len(full_text(p))
         if n > 280:
             errs.append(f"{p['id']}: {n}字（280字まで）")
@@ -133,8 +140,20 @@ def post_text(text: str, media_id: str = "", reply_to: str = "") -> str:
     return r.json()["data"]["id"]
 
 
+def start_workflow(name: str) -> None:
+    import requests
+    repo, tok = os.environ["GITHUB_REPOSITORY"], os.environ["GH_TOKEN"]
+    r = requests.post(f"https://api.github.com/repos/{repo}/actions/workflows/{name}/dispatches", timeout=30,
+                      headers={"Authorization": f"Bearer {tok}", "Accept": "application/vnd.github+json"}, json={"ref": "main"})
+    if not r.ok:
+        raise RuntimeError(f"workflow {r.status_code}: {r.text[:200]}")
+
+
 def send_one(p: dict, plan: dict) -> dict:
     """1件出して、記録する中身を返す。本文が出たあとの返信の失敗は記録だけ残す（同じ本文を出し直さない）。"""
+    if p.get("workflow"):
+        start_workflow(p["workflow"])
+        return {"started": datetime.now(JST).strftime("%Y-%m-%d %H:%M")}
     media, st = "", {}
     if p.get("card"):
         try:

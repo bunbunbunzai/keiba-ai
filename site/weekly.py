@@ -1527,7 +1527,7 @@ def build_page(by_date: dict) -> dict[str, str]:
              "<li>G1の週の前半：特集（日程・有力馬・傾向）を更新</li>"
              "<li>レースの前日（日曜・祝日のレースは2日前）の昼〜夜：枠順の確定後に重賞のAI予想を公開</li>"
              "<li>レース当日：朝と昼のオッズで見直し、レース後に結果と回顧を追加</li></ol></section>"
-             + B.share_links(B.BASE_URL + "/weekend/", f"今週末の競馬まとめ（{span}）重賞のAI予想と特集"))
+             + B.x_follow("weekend") + B.share_links(B.BASE_URL + "/weekend/", f"今週末の競馬まとめ（{span}）重賞のAI予想と特集"))
     title = f"今週末の競馬まとめ｜重賞のAI予想・G1特集・先週の結果（毎週更新）｜{B.SITE_NAME}"
     desc = lead[:120]
     ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
