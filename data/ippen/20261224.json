@@ -1,6 +1,6 @@
 {
  "date": "20261224",
- "updated": "2026-12-24 11:02",
+ "updated": "2026-12-24 11:04",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -184,6 +184,20 @@
    "venue": "浦和",
    "race_no": 1,
    "post_time": "12:10",
+   "number": 8,
+   "name": "コンバットリリイ",
+   "types": [
+    "aitop"
+   ],
+   "odds": 9.7,
+   "popularity": 5
+  },
+  {
+   "race_id": "202612241813090401",
+   "results_key": "202612241813090401",
+   "venue": "浦和",
+   "race_no": 1,
+   "post_time": "12:10",
    "number": 11,
    "name": "ランメルト",
    "types": [
@@ -241,6 +255,20 @@
    },
    "odds": 44.9,
    "popularity": 8
+  },
+  {
+   "race_id": "202612242726210304",
+   "results_key": "202612242726210304",
+   "venue": "園田",
+   "race_no": 4,
+   "post_time": "12:20",
+   "number": 6,
+   "name": "トゥームレイダー",
+   "types": [
+    "aitop"
+   ],
+   "odds": 4.5,
+   "popularity": 2
   },
   {
    "race_id": "202612242726210304",
