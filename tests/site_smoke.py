@@ -306,7 +306,7 @@ def check_even_badge(site: Path) -> list[str]:
         if not s:
             continue  # 一覧のページを作っていない古い日
         out = []
-        if "的中・元返し ±0円" not in s:
+        if not re.search(r"的中・元返し\s*±0円", text_of(s)):
             out.append(f"{d[:4]}/{d[4:6]}/{d[6:8]}/：払戻が購入額と同じレース（{r['race_id']}）があるのに、一覧に「元返し」が無い")
         hrefs = re.findall(r"<a href='(/\d{4}/\d{2}/\d{2}/[^']+/)'>(?:(?!</a>).)*?res hit even", s, re.S)
         if hrefs and "元返し：払戻が購入額と同じ" not in read(site, hrefs[0].lstrip("/") + "index.html"):
@@ -736,21 +736,22 @@ def check_kaime_rule(site: Path) -> list[str]:
 
 
 def check_uiux_1213(site: Path) -> list[str]:
-    """uiux：トップは全レースの一覧が当日の成績・案内より前にあり、最初のボタンは1つ。どのページのフッターもリンクを4つに分けてある。"""
+    """uiux：トップは全レースの一覧が当日の成績・案内より前にあり、右の欄に成績などの入口がある。どのページのフッターもリンクを4つに分けてある。"""
     out = []
     s = read(site, "index.html")
     day = s[s.find("<section class='today' id='today'"):]
     day = day[:day.find("</section><template")] if "</section><template" in day else day[:day.find("<section id='past'>")]
     i_all = day.find("id='all'")
     if i_all < 0:
-        out.append("index.html：一覧の上の記号の説明（id='all'）が無い（最初のボタンの飛び先）")
+        out.append("index.html：全レースの一覧（id='all'）が無い（ほかのページからの飛び先）")
     for mark, name in (("class='card live'", "当日の成績"), ("class='card picks hits'", "直近の的中"), ("class='notice'><a href='/weekend/'", "今週末の案内")):
         j = day.find(mark)
         if 0 <= j < i_all:
             out.append(f"index.html：{name}が全レースの一覧より前にある")
-    t = re.search(r"<nav class='tiles one'.*?</nav>", s, re.S)
-    if not t or t.group(0).count("class='main'") != 1 or "href='#all'" not in t.group(0) or t.group(0).count("data-ns='top-tile'") != 3:
-        out.append("index.html：最初のボタン（主役1つ＋小さなリンク2つ）の形が違う")
+    if "<ul class='races rlist paged'>" not in day or day.find("class='card gensen-box'") >= 0 and day.find("class='card gensen-box'") < i_all:
+        out.append("index.html：全レースの一覧（12件ずつ）が無いか、厳選より後ろにある")
+    if s.count("data-ns='top-tile'") != 2 or "<span class='cnt'>" not in s:
+        out.append("index.html：成績と「AIと◎で勝負する」への入口、またはレース数の表示が無い")
     races = race_pages(site)
     for rel in ["index.html", "results/index.html", "column/index.html", "404.html"] + ([str(races[-1].relative_to(site))] if races else []):
         foot = read(site, rel); foot = foot[foot.find("<footer"):]

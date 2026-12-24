@@ -194,7 +194,7 @@ CSS = (".rsim-stage{position:relative;margin:8px 0 6px;border:1px solid var(--li
        ".rsim-res p{margin:2px 0}"
        ".rsim-tally{margin-top:14px}.rsim-tally h3{margin-top:0}"
        ".rsim-tally td.n,.rsim-tally th.n{text-align:right;white-space:nowrap}"
-       ".rsim-tally .bar{display:inline-block;height:8px;background:var(--acc);border-radius:2px;margin-left:6px;vertical-align:middle;opacity:.7}"
+       ".rsim-tally .bar{display:inline-block;height:8px;background:var(--acc);border-radius:8px;margin-left:6px;vertical-align:middle;opacity:.7}"
        ".rsim-tally details{margin-top:6px}.rsim-tally summary{cursor:pointer;font-size:14px;color:var(--acc)}"
        "@media (max-width:520px){.rsim-tally .bar{display:none}.rsim-tally th,.rsim-tally td{padding:6px 5px}}"
        # 3D（重賞）
