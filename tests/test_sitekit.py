@@ -149,15 +149,15 @@ def test_favorite_baseline_totals_and_split():
     rows = [_row({"1": 1, "2": 2}, {"1": 110, "2": 150}, {"1": 180}, 100, 110, "1"),
             _row({"3": 1, "4": 2}, {"4": 300}, {"4": 900}, 100, 0, "4", jra=True)]
     b = sitekit.favorite_baseline(rows)
-    assert b["all"] == {"n": 2, "fuku": 55.0, "tan": 90.0, "wide": 0.0, "site": 55.0, "same": 1}
-    assert b["nar"] == {"n": 1, "fuku": 110.0, "tan": 180.0, "wide": 0.0, "site": 110.0, "same": 1}
-    assert b["jra"] == {"n": 1, "fuku": 0.0, "tan": 0.0, "wide": 0.0, "site": 0.0, "same": 0}
+    assert b["all"] == {"n": 2, "fuku": 55.0, "tan": 90.0, "wide": 0.0, "mirror": 0.0, "site": 55.0, "same": 1}
+    assert b["nar"] == {"n": 1, "fuku": 110.0, "tan": 180.0, "wide": 0.0, "mirror": 0.0, "site": 110.0, "same": 1}
+    assert b["jra"] == {"n": 1, "fuku": 0.0, "tan": 0.0, "wide": 0.0, "mirror": 0.0, "site": 0.0, "same": 0}
 
 
 def test_favorite_baseline_accepts_numeric_keys():
     rows = [{"pop": {1: 1, 2: 2}, "stake": 100, "ret": 0, "honmei": 2, "jra": False,
              "payouts": {"複勝": [{"combo": 1, "yen": 120}], "単勝": [{"combo": "1", "yen": 250}]}}]
-    assert sitekit.favorite_baseline(rows)["all"] == {"n": 1, "fuku": 120.0, "tan": 250.0, "wide": 0.0, "site": 0.0, "same": 0}
+    assert sitekit.favorite_baseline(rows)["all"] == {"n": 1, "fuku": 120.0, "tan": 250.0, "wide": 0.0, "mirror": 0.0, "site": 0.0, "same": 0}
 
 
 def test_favorite_baseline_wide_and_bought_only():
@@ -167,6 +167,17 @@ def test_favorite_baseline_wide_and_bought_only():
     b = sitekit.favorite_baseline(rows)
     assert b["all"]["n"] == 1
     assert b["all"]["wide"] == 230.0
+
+
+def test_favorite_baseline_mirror_uses_same_ticket():
+    # 12/26から：3連複を買ったレースは人気順の3連複（1→2・3→2〜5番人気の5点）、ワイドのレースは1・2番人気のワイド
+    pop = {str(n): n for n in range(1, 7)}
+    trio = _row(pop, {"1": 110}, {"1": 180}, 500, 0, "1", wide={"1-2": 230})
+    trio["trio"], trio["payouts"]["3連複"] = True, [{"combo": "5-1-3", "yen": 1200}]
+    out = _row(pop, {"1": 110}, {"1": 180}, 500, 0, "1")
+    out["trio"], out["payouts"]["3連複"] = True, [{"combo": "1-4-5", "yen": 9000}]
+    b = sitekit.favorite_baseline([trio, out, _row(pop, {"1": 110}, {"1": 180}, 100, 0, "1", wide={"1-2": 230})])
+    assert b["all"]["mirror"] == round((1200 + 230) / 1100 * 100, 1)
 
 
 def test_favorite_baseline_skips_rows_without_popularity_or_payout():

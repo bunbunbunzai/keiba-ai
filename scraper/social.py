@@ -480,8 +480,12 @@ def texts(date: str, c: dict, cfg: dict) -> dict:
 
 # ---------------- 画像の中身 ----------------
 def kaime_txt(date: str, short: bool = False) -> str:
-    """その日の買い目の決まりの説明（12/12からワイド◎-〇の1点、それより前は◎の単勝か複勝1点）。short は画像のカード用。"""
-    if BT.rule_for(date) != "wide":
+    """その日の買い目の決まりの説明（12/26から自信度A・Bは3連複・Cはワイド、12/12〜12/25はワイド◎-〇の1点、それより前は◎の単勝か複勝1点）。short は画像のカード用。"""
+    rule = BT.rule_for(date)
+    if rule == "mix":
+        return ("買い目は3連複◎→〇▲→〇▲△" if short  # 画像のカードは厳選（自信度A）だけに使う
+                else "買い目は自信度A・Bが3連複◎→〇▲→〇▲△、Cがワイド◎-〇の1点。AIと人気の見立てが割れたレースは買わない")
+    if rule == "tanpuku":
         return "買い目は◎の単勝か複勝1点"
     return "買い目はワイド◎-〇の1点" + ("" if short else "。AIと人気の見立てが割れたレースは買わない")
 

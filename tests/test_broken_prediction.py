@@ -111,7 +111,7 @@ def test_bets_apply_skips_the_broken_file_and_writes_the_rest(repo, capsys):
     put(repo, good("A", blend={"kind": "オッズ込み", "ai_marks": {"◎": 3, "〇": 7, "▲": 5, "△": [1, 8]}}))
     put(repo, good("C", blend={"kind": "オッズ込み", "ai_marks": {"◎": 3, "〇": 7, "▲": 5, "△": [1, 8]}}))
     assert bets.apply(D, write=True) == ["A", "C"]
-    assert pred_on_disk(repo, "C")["bets"] == [{"type": "ワイド", "combo": "3-7"}]
+    assert [b["combo"] for b in pred_on_disk(repo, "C")["bets"]] == ["1-3-5", "1-3-7", "3-5-7", "3-5-8", "3-7-8"]  # 自信度Bなので3連複
     assert "::warning::" in capsys.readouterr().out
     assert (repo / "predictions" / D / "B.json").read_text(encoding="utf-8") == BROKEN   # 壊れたファイルには触らない
 

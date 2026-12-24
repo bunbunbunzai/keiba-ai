@@ -1,4 +1,4 @@
-"""買い目の決まり（2026-12-12から）：ワイド◎-〇の1点。AIと人気の見立てが割れたレースは買わない。
+"""買い目の決まり（2026-12-12〜25、12-26からは自信度C）：ワイド◎-〇の1点。AIと人気の見立てが割れたレースは買わない。
 設計：docs/superpowers/specs/2026-12-11-wide-kaime-design.md"""
 import json
 import sys
@@ -91,6 +91,9 @@ def test_rule_for_boundary():
     assert bets.WIDE_FROM == "20261212"
     assert bets.rule_for("20261211") == "tanpuku"
     assert bets.rule_for("20261212") == "wide"
+    assert bets.MIX_FROM == "20261226"
+    assert bets.rule_for("20261225") == "wide"
+    assert bets.rule_for("20261226") == "mix"
 
 
 def test_tanpuku_rule_unchanged():
@@ -115,14 +118,14 @@ def _last_update(pf: Path) -> str:
 
 
 def test_apply_rewrites_old_rule_with_note(monkeypatch, tmp_path):
-    pf = _setup(monkeypatch, tmp_path, pred(bets=[{"type": "複勝", "combo": "3"}], bet_note=""), FULL)
+    pf = _setup(monkeypatch, tmp_path, pred(confidence="C", bets=[{"type": "複勝", "combo": "3"}], bet_note=""), FULL)
     assert bets.apply(D, write=True) == ["r1"]
     assert json.loads(pf.read_text(encoding="utf-8"))["bets"] == wide(3, 7)
-    assert _last_update(pf) == "買い目の決まりを12月12日から変えたため、ワイドに組み直した"
+    assert _last_update(pf) == "買い目の決まりを12月26日から変えたため、ワイドに組み直した"
 
 
 def test_apply_split_change_note(monkeypatch, tmp_path):
-    p = pred(ai_marks={"◎": 7, "〇": 3, "▲": 5, "△": [1, 8]}, bets=wide(3, 7), bet_note="")
+    p = pred(confidence="C", ai_marks={"◎": 7, "〇": 3, "▲": 5, "△": [1, 8]}, bets=wide(3, 7), bet_note="")
     pf = _setup(monkeypatch, tmp_path, p, FULL)
     bets.apply(D, write=True)
     q = json.loads(pf.read_text(encoding="utf-8"))
@@ -131,7 +134,7 @@ def test_apply_split_change_note(monkeypatch, tmp_path):
 
 
 def test_apply_agree_again_note(monkeypatch, tmp_path):
-    pf = _setup(monkeypatch, tmp_path, pred(bets=[], bet_note=bets.SPLIT_NOTE), FULL)
+    pf = _setup(monkeypatch, tmp_path, pred(confidence="C", bets=[], bet_note=bets.SPLIT_NOTE), FULL)
     bets.apply(D, write=True)
     assert json.loads(pf.read_text(encoding="utf-8"))["bets"] == wide(3, 7)
     assert _last_update(pf) == "オッズの変化でAIと人気の見立てがそろったため、ワイドを入れた"
