@@ -358,7 +358,8 @@ def with_local(h: dict, runs: list[dict], target: str) -> list[dict]:
 
 
 # 直前の cards で見つけた開催の数（出馬表がまだ出ていない開催も数える）と、出馬表が出ている開催で開けなかったレース（10桁のID）
-LAST = {"scheduled": 0, "failed": []}
+# result_failed は直前の results で結果のページを開けなかったレース
+LAST = {"scheduled": 0, "failed": [], "result_failed": []}
 MISS_RUN = 3  # 同じ開催でこの回数続けて開けなければ、その開催の残りは取りに行かない（取得元が落ちているときに当たり続けない）
 
 
@@ -574,6 +575,7 @@ def results(target: str) -> int:
 
     sess = session()
     n = 0
+    LAST["result_failed"] = []
     files = {}
     for f in (DATA_DIR / "races" / target).glob("jra_*.json"):
         d = json.loads(f.read_text(encoding="utf-8"))
@@ -587,6 +589,7 @@ def results(target: str) -> int:
             continue
         html = try_get(sess, f"/race/result/{yid}")
         if not html:
+            LAST["result_failed"].append(yid)
             continue
         res = parse_result(html)
         if not res["payouts"]:

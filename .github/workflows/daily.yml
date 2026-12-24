@@ -104,8 +104,8 @@ jobs:
             eve-rakuten)  need python rakuten.py --date "$D" --kinds card $IL; need python parse_rakuten.py --date "$D" ;;
             noon-rakuten) need python rakuten.py --date "$D" --kinds card --after-now $IL; need python parse_rakuten.py --date "$D" ;;
             mid-rakuten)  need python results.py --date "$D" --source rakuten --finished-only; opt python bias.py --date "$D" --source "$SRC"; need python rakuten.py --date "$D" --kinds card --after-now $IL; need python parse_rakuten.py --date "$D" ;;
-            night-jra)    need python results.py --date "$D" --source jra; opt python bias.py --date "$D" --source jra; opt python final_odds.py --date "$D" --source jra ;;
-            night-*)      need python results.py --date "$D" --source "$SRC"; opt python bias.py --date "$D" --source "$SRC" ;;
+            night-jra)    need python results.py --date "$D" --source jra --require-complete; opt python bias.py --date "$D" --source jra; opt python final_odds.py --date "$D" --source jra ;;
+            night-*)      need python results.py --date "$D" --source "$SRC" --require-complete; opt python bias.py --date "$D" --source "$SRC" ;;
             *)            echo "::error::未知のフェーズ: $PHASE-$SRC"; rc=1 ;;
           esac
           exit $rc
