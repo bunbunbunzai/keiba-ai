@@ -1,6 +1,6 @@
 name: worker (「AIに質問」のCloudflare Workersを配備)
 
-# worker/ 配下が変わったとき、または手動で起動。
+# worker/ 配下が変わったとき、または手動で起動。先に worker/test のテストを流し、通ったときだけ配備する。
 # 必要なSecrets：CLOUDFLARE_API_TOKEN（Workers編集権限）、CLOUDFLARE_ACCOUNT_ID、ANTHROPIC_API_KEY
 on:
   push:
@@ -12,7 +12,18 @@ permissions:
   contents: read
 
 jobs:
+  # 回数制限・費用の上限・受付元の確認を守るテスト。通らなければ配備しない（監査 H3）
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: cd worker && node --no-warnings --test test/*.test.mjs
   deploy:
+    needs: test
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

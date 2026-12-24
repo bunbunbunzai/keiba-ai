@@ -3,6 +3,8 @@ name: tests (pytest)
 # 取得・採点・サイト生成のコードやワークフローを変えたら、tests/ の pytest を全部流す（監査 M9。それまでは
 # pages.yml が tests/test_scoring.py を流すだけで、ほかのテストは自動では走っていなかった）。
 # データの保存（data/・predictions/ だけの commit）では走らない。秘密情報は使わず、リポジトリには書かない。
+# js：サイトのJS（計算機・レースシミュレーション）、全頭くんの worker、league の node のテスト（監査 H3。
+# それまで worker のテストはどのワークフローでも走らず、league のテストは league.yml の push のときだけだった）。
 on:
   push:
     paths:
@@ -44,3 +46,18 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt pytest pyyaml
       - run: python -m pytest tests -q
+
+  js:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"   # worker と league のテストは node:sqlite を使う
+      - name: サイトのJS
+        run: node --test tests/keisan.test.js tests/racesim.test.js tests/racesim3d-quality.test.mjs
+      - name: 全頭くん（worker）
+        run: cd worker && node --no-warnings --test test/*.test.mjs
+      - name: AI vs あなた（league）
+        run: cd league && node --no-warnings --test test/*.test.mjs
