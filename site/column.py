@@ -1009,6 +1009,11 @@ def build(write, page, jsonld, base_url: str, site_name: str, stats_from: str, t
         if ns_box and sm:
             body_html = body_html[:sm.start()] + ns_box + body_html[sm.start():]
             ns_box = ""
+        # X のフォローの案内も、長い出典の一覧より上に置く（出典の無い記事は本文のすぐあと）
+        follow = _B.x_follow("column")
+        sm = re.search(r"<h2[^>]*>(?:出典|参考|参考にした資料)[^<]*</h2>", body_html)
+        if sm:
+            body_html, follow = body_html[:sm.start()] + follow + body_html[sm.start():], ""
         if c.get("_kekka"):  # レースの前に書いた前文の最後の文（「〜で行われる」）を、終わったあとの言い方に
             lead = lead.replace("で行われる（", "で行われた（", 1)
         lead_html = (f"<p class='answer'>{inline(lead)}</p>" if lead else "") + ns_top
@@ -1026,7 +1031,7 @@ def build(write, page, jsonld, base_url: str, site_name: str, stats_from: str, t
                  + f"<p class='crumb'><a href='/'>トップ</a> › <a href='/column/'>コラム</a></p><article class='col'>"
                  f"<h1>{esc(title)}</h1>{hub_top}<p class='meta'>公開 {esc(c.get('date'))}"
                  + (f"・データは{esc(v['asof'])}までの記録で自動更新" if dyn else (f"・更新 {esc(mod_iso)}" if mod_iso > (_iso(c.get('date')) or mod_iso) else "")) + "</p>"
-                 + main_html + "</article>" + ns_box
+                 + main_html + "</article>" + follow + ns_box
                  + "<section class='card'><h2>このサイトについて</h2>"
                  + ("<div class='zkfoot'><img class='zk' src='/assets/zk-normal.png' alt='全頭くん' width='64' height='64' loading='lazy'><p>" if (ROOT / "site" / "assets" / "zk-normal.png").exists() else "<p>")
                  + "AIが中央・地方の全レースを毎日予想し、外れも含めた全成績を公開している。" + SITE_RECORD + "案内役は公式キャラの全頭くん。"

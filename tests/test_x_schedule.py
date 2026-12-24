@@ -125,6 +125,14 @@ def test_card_falls_back_to_url_in_text():
     assert sent == [XS.full_text(POST)] and "media 500" in st["image_error"]
 
 
+def test_workflow_row_starts_workflow_not_post():
+    row = {"id": "w", "at": "2026-12-27 14:05", "workflow": "social.yml"}
+    assert XS.check([row]) == []
+    ran = []
+    st = _fake({"start_workflow": ran.append, "post_text": lambda *a, **k: 1 / 0}, lambda: XS.send_one(row, {}))
+    assert ran == ["social.yml"] and "started" in st and "x_id" not in st
+
+
 def test_reply_failure_keeps_main_post():
     def post(text, media_id="", reply_to=""):
         if reply_to:

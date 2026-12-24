@@ -48,6 +48,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "_site"
 SITE_NAME = "競馬全頭ログ"
 X_URL = "https://x.com/zentou_log"
+X_FOLLOW_URL = "https://x.com/intent/follow?screen_name=zentou_log"  # 開くとフォローの確認が出る
 IG_URL = "https://www.instagram.com/zentou_log/"
 OFUSE_URL = "https://ofuse.me/zentou_log"
 # にほんブログ村（競馬予想）のランキング。このリンクが押されると順位のポイントになる（2026-12-13 登録。p_cid はこのサイトの番号）
@@ -171,11 +172,16 @@ SUPERSEDED = {
 }
 
 
+def x_follow(where: str) -> str:
+    """X のフォローの案内（1行の帯）。押された場所を next_step で数える（where：race・column・share）。2026-12-24"""
+    return (f"<p class='xfollow'><span><b>G1のAI予想と結果をXで出しています。</b>外れた予想も消しません。</span>"
+            f"<a href='{X_FOLLOW_URL}' target='_blank' rel='noopener' data-ns='xfollow' data-ns-to='{where}'>Xでフォロー</a></p>")
+
+
 def share_links(url: str, text: str, tags: str = "競馬全頭ログ") -> str:
     """X・LINE の共有ボタン（レースページ以外：コラム・重賞ページ用）。"""
     return (f"<div class='share'><a href='https://twitter.com/intent/tweet?text={quote(text[:110])}&url={quote(url)}&hashtags={quote(tags)}' target='_blank' rel='noopener'>Xでシェア</a>"
-            f"<a href='https://social-plugins.line.me/lineit/share?url={quote(url)}' target='_blank' rel='noopener'>LINEで送る</a>"
-            f"<a href='{X_URL}' target='_blank' rel='noopener me'>Xでフォロー（G1の予想と結果を配信）</a></div>")
+            f"<a href='https://social-plugins.line.me/lineit/share?url={quote(url)}' target='_blank' rel='noopener'>LINEで送る</a></div>")
 
 
 def aff_saikyo() -> str:
@@ -614,7 +620,7 @@ def page(title: str, body: str, path: str, desc: str = "", noindex: bool | str =
 <p class="help">馬券を買いすぎてしまう不安があるときは、<a href="https://www.jra.go.jp/news/other/izon.html" target="_blank" rel="noopener">JRAの案内する相談先（公営競技ギャンブル依存症カウンセリングセンター）</a>へ。</p>
 <p>出走表や結果など正式な情報は、各主催者の発表をご確認ください。成績は、すべての買い目を1点100円ずつ買ったとして計算しています。</p>
 <p class="support">このサイトは個人が運営しています。サーバー代やX投稿のAPI代の支援は <a href="{OFUSE_URL}" target="_blank" rel="noopener">OFUSE（投げ銭・ファンレター）</a> から。支援の有無で予想の内容や公開範囲は変わりません。</p>
-<p class="sns">重賞の予想と大きな的中は <a href="{X_URL}" target="_blank" rel="noopener me">X（@zentou_log）</a> でも配信中</p>
+<p class="sns">G1のAI予想と結果は <a href="{X_URL}" target="_blank" rel="noopener me">X（@zentou_log）</a> でも配信中</p>
 <p class="rank">ランキング参加中：<a href="{BLOGMURA_URL}" target="_blank" rel="noopener">にほんブログ村 競馬予想</a>・<a href="{WITH2_URL}" target="_blank" rel="noopener">人気ブログランキング 競馬</a></p>
 {footer_nav()}
 <p class="prefs"><button type="button" class="theme" data-mode="auto">表示：自動</button></p>
@@ -1268,8 +1274,9 @@ def race_page(date: str, p: dict, prev_next: tuple, same: list[dict] | None = No
     tags = "競馬予想,AI予想" + (f",{extra.clean_name(gname0).replace('(', '').replace(')', '')}" if g0 else "")
     url = BASE_URL + race_path(date, p)
     share_html = (f"<div class='share'><a href='https://twitter.com/intent/tweet?text={quote(share_text[:110])}&url={quote(url)}&hashtags={quote(tags)}' target='_blank' rel='noopener'>Xでシェア</a>"
-                  f"<a href='https://social-plugins.line.me/lineit/share?url={quote(url)}' target='_blank' rel='noopener'>LINEで送る</a>"
-                  f"<a href='{X_URL}' target='_blank' rel='noopener me'>Xでフォロー（G1の予想と結果を配信）</a></div>")
+                  f"<a href='https://social-plugins.line.me/lineit/share?url={quote(url)}' target='_blank' rel='noopener'>LINEで送る</a></div>")
+    if not g0:  # 重賞は上（結論のあと）に出すので、ここには出さない
+        share_html = x_follow("share") + share_html
     # AI vs あなた（発走前だけ選べる。結果が出たら勝敗を表示）
     vs_html = ""
     hon = p.get("marks", {}).get("◎")
@@ -1365,7 +1372,7 @@ def race_page(date: str, p: dict, prev_next: tuple, same: list[dict] | None = No
 <h2>AI予想</h2><div class="mtop"><div class="marks">{marks_html}</div>{f"<p class='subs'>{esc(subs)}</p>" if subs else ''}</div>
 {plain_line(p)}<p class="sum">{esc(p.get('summary'))}</p>{ai_top_line(p)}</section>
 <div class="rside"><section class="card"><h2>買い目<small>各100円・計{len(p.get('bets', []))}点</small></h2><ul class="bets">{bets or '<li>買い目なし</li>'}</ul>{bets_note}{aff}</section>
-{res_html}</div>
+{res_html}{x_follow('race') if g0 else ''}</div>
 <div class="rrest">
 <section class="card"><h2>全頭評価<small>{len(rows)}頭</small></h2>
 <ul class="hl"><li class="hr hd"><span class="c-no">馬番</span><span class="c-mk">印</span><span class="c-nm">馬名・騎手</span><span class="c-od">単勝</span><span class="c-sc">評価点</span><span class="c-vl">妙味</span><span class="c-fn">着順</span><span class="c-cm">短評</span></li>{''.join(rows)}</ul>
@@ -3461,6 +3468,7 @@ main{padding-bottom:24px}
 .jump{display:flex;gap:12px;align-items:center;font-size:13px;margin:10px 0 6px}
 .jump button,.filters button,.share a,.share button,.vs .go{border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:6px;padding:3px 12px;font:inherit;font-size:13px;cursor:pointer}
 .filters{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 6px}.ptabs button{font-size:14px;padding:5px 14px}.period .ph{font-size:16px;margin:14px 0 0;color:var(--mut)}.filters button.on{background:var(--acc);color:var(--on-acc);border-color:var(--acc)}
+.xfollow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:16px 0;padding:10px 14px;background:var(--panel);border:1px solid var(--line);border-radius:12px;font-size:14px}.xfollow span{flex:1 1 220px}.xfollow a{background:var(--fg);color:var(--bg);text-decoration:none;font-weight:700;padding:9px 18px;border-radius:6px;white-space:nowrap}
 .share{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.vs select{font:inherit;padding:4px;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--fg)}.vs .r{font-weight:700;margin-top:8px}
 /* 数字の帯 */
 .kpis{display:flex;flex-wrap:wrap;margin:14px 0;background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -3661,7 +3669,7 @@ var post=s.dataset.post,now=new Date(Date.now()+9*3600*1000),k=now.toISOString()
 function ga(n,p){try{if(window.gtag)gtag('event',n,p||{})}catch(e){}}
 document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;var h=a.href||'';
  if(a.closest('.share')){ga('share',{method:/line/.test(h)?'line':'x',page:location.pathname});return;}
- if(/x\\.com\\/zentou_log|instagram\\.com\\/zentou_log/.test(h)){ga('sns_follow',{network:/instagram/.test(h)?'instagram':'x'});return;}
+ if(/x\\.com\\/(zentou_log|intent\\/follow)|instagram\\.com\\/zentou_log/.test(h)){ga('sns_follow',{network:/instagram/.test(h)?'instagram':'x'});return;}
  var af=(a.closest('[data-aff]')||a).dataset.aff;if(af){var pp=location.pathname,pt=/^[/]\\d{4}[/]\\d\\d[/]\\d\\d[/][^/]+[/]/.test(pp)?'race':/^[/]venue[/]/.test(pp)?'venue':/^[/]graded[/]/.test(pp)?'graded':/^[/]glossary[/]/.test(pp)?'glossary':/^[/]column[/].*-guide[/]/.test(pp)?'hub':/^[/]column[/]/.test(pp)?'column':pp==='/'?'top':'other';
   ga('affiliate_click',{program:af,page:pp,placement:pt});ga('aff_click_'+pt,{program:af,page:pp});}});
 (function(){var p=location.pathname,best=null;document.querySelectorAll('header nav a').forEach(function(a){var h=a.getAttribute('href');if(h==='/'?(p==='/'||/^[/]\\d{4}[/]/.test(p)):p.indexOf(h)===0){if(!best||h.length>best.getAttribute('href').length)best=a;}});if(best)best.classList.add('on');})();
