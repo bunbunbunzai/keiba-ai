@@ -136,7 +136,7 @@ def check_rollover(browser, base: str, site: Path) -> list[str]:
     def state(when: datetime) -> dict:
         ctx, pg, errs = open_at(browser, base + "/", when)
         v = pg.evaluate("""(() => { const t = document.querySelectorAll('#today'), h = document.querySelector('#top-h1 small'),
-            y = document.getElementById('past-prev'), z = document.getElementById('past-next'), tl = document.querySelector(".tiles a[data-ns-to='today'] small");
+            y = document.getElementById('past-prev'), z = document.getElementById('past-next'), tl = document.querySelector('.thead .cnt');
             return {n: t.length, date: t[0] ? t[0].dataset.date : '', races: t[0] ? new Set([].map.call(t[0].querySelectorAll('.races li[data-post] > a'), e => e.getAttribute('href'))).size : 0,
                     label: h ? h.textContent : '', tile: tl ? tl.textContent : '', prev: !!y && !y.hidden, next: !!z && !z.hidden,
                     rolled: document.body.dataset.rolled || '', gone: t[0] ? t[0].querySelectorAll('.races li.gone').length : 0,
@@ -153,7 +153,7 @@ def check_rollover(browser, base: str, site: Path) -> list[str]:
         out.append(f"翌日の0:10に、「過去の予想」の先頭が直っていない（前の日を出し、今日になった日を隠す）：{a}")
     if a["gone"]:
         out.append(f"翌日の0:10なのに、発走済みの印が付いたレースがある：{a}")
-    if f"全{a['races']}レース" not in a["tile"]:
+    if a["tile"] != f"{a['races']}R":
         out.append(f"翌日の0:10に、入口のレース数が替わっていない：{a}")
     b = state(day - timedelta(minutes=10))  # 前の日の 23:50
     if not (b["n"] == 1 and b["date"] == cur and b["rolled"] == "" and not b["prev"] and b["visible"]):
