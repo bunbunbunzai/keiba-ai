@@ -8,7 +8,7 @@
  "roi": 115.0,
  "hit_races": 5,
  "honmei_win": 6,
- "honmei_top3": 13,
+ "honmei_top3": 14,
  "races": [
   {
    "race_id": "202612241813090401",
@@ -238,14 +238,31 @@
    "race_id": "202612242015140101",
    "confidence": "C",
    "honmei": 11,
-   "honmei_finish": null,
-   "top3": [],
+   "honmei_finish": "2",
+   "top3": [
+    8,
+    11,
+    3
+   ],
    "stake": 100,
    "return": 160,
    "hit_return": 160,
    "refund": 0,
    "hit_count": 1,
-   "placings": [],
+   "placings": [
+    [
+     1,
+     8
+    ],
+    [
+     2,
+     11
+    ],
+    [
+     3,
+     3
+    ]
+   ],
    "roi": 160.0,
    "hits": [
     "ワイド 3-11 160円"
