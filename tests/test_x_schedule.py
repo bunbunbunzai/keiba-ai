@@ -22,9 +22,10 @@ def test_plans_valid():
     for f in sorted((ROOT / "social" / "schedule").glob("*.json")):
         if f.name.endswith(".status.json"):
             continue
-        posts = json.loads(f.read_text(encoding="utf-8"))["posts"]
+        plan = json.loads(f.read_text(encoding="utf-8"))
+        posts = plan["posts"]
         assert posts, f
-        assert XS.check(posts) == [], (f, XS.check(posts))
+        assert XS.check(posts, plan.get("cards")) == [], (f, XS.check(posts, plan.get("cards")))
 
 
 def test_due_order_and_late():
@@ -87,6 +88,65 @@ def test_next_wait():
         assert XS.next_wait(["t"], XS.parse_at("2026-12-22 08:00")) == -1
     finally:
         XS.DIR = old
+
+
+PLAN = {"art": "g-arima", "cards": {"c": {"title": "題", "sub": "", "cols": ["年", "馬"], "rows": [["2025", "あ"], ["2024", "い"]], "hot": [0]}}}
+POST = {"id": "a", "at": "2026-12-25 07:30", "text": "本文", "url": "/column/a/", "card": "c"}
+
+
+def _fake(monkey: dict, fn):
+    old = {k: getattr(XS, k) for k in monkey}
+    for k, v in monkey.items():
+        setattr(XS, k, v)
+    try:
+        return fn()
+    finally:
+        for k, v in old.items():
+            setattr(XS, k, v)
+
+
+def test_card_post_puts_url_in_reply():
+    sent = []
+
+    def post(text, media_id="", reply_to=""):
+        sent.append((text, media_id, reply_to))
+        return str(len(sent))
+    st = _fake({"upload_image": lambda b: "m1", "post_text": post}, lambda: XS.send_one(POST, PLAN))
+    assert sent[0] == ("本文", "m1", "")                     # 本文にURLを入れない
+    assert sent[1][0].endswith("https://www.ai-keiba-log.com/column/a/") and sent[1][2] == "1"
+    assert st["x_id"] == "1" and st["reply_id"] == "2" and st["image"]
+
+
+def test_card_falls_back_to_url_in_text():
+    def bad(b):
+        raise RuntimeError("media 500")
+    sent = []
+    st = _fake({"upload_image": bad, "post_text": lambda t, m="", reply_to="": sent.append(t) or "1"}, lambda: XS.send_one(POST, PLAN))
+    assert sent == [XS.full_text(POST)] and "media 500" in st["image_error"]
+
+
+def test_reply_failure_keeps_main_post():
+    def post(text, media_id="", reply_to=""):
+        if reply_to:
+            raise RuntimeError("x 403")
+        return "1"
+    st = _fake({"upload_image": lambda b: "m", "post_text": post}, lambda: XS.send_one(POST, PLAN))
+    assert st["x_id"] == "1" and "403" in st["reply_error"]
+
+
+def test_bad_card_is_an_error():
+    assert "cards に無い" in XS.check([POST], {})[0]
+    assert XS.check([], {"c": {"cols": ["a"], "rows": [["1", "2"]]}})
+
+
+def test_card_images_render():
+    import io
+    from PIL import Image
+    for f in sorted((ROOT / "social" / "schedule").glob("*.json")):
+        plan = json.loads(f.read_text(encoding="utf-8"))
+        for c in (plan.get("cards") or {}).values():
+            w, h = Image.open(io.BytesIO(XS.card_jpeg(c, plan["art"]))).size
+            assert w == 1200 and 675 <= h <= 1500, (f, c["title"], h)   # 4:5 より縦長だとタイムラインで切れる
 
 
 if __name__ == "__main__":

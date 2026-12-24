@@ -17,6 +17,7 @@
   x_scope: "g1" と書くと、X に出すのは G1（J・G1 と地方の Jpn1 を含む）の予想と結果だけになる（2026-11-23から。
   投稿388件でフォロワー0人だったため、いちばん見られる G1 だけに絞った）。この1行を消すと x_kinds どおり（重賞すべて＋大きな的中）に戻る
   URLを入れない X の投稿には、締めの1行 X_FOOT（プロフィールのリンクへの案内と20歳の注意）を付ける（2026-12-20）
+  x_reply_url: レース名の一覧。その重賞の投稿には、サイトのURLを付けた返信を最後に足す（link_reply）
   x_url: X の本文にサイトのURLを入れる投稿の範囲。none=入れない、graded=重賞のみ、key=重賞・勝負レース・全成績、all=全部
   （X API の従量課金はURL付き投稿が約0.20ドル、URL無しが約0.015ドルと差が大きいため範囲を選べる）
   threads: Threads に出すか。threads_kinds: 出す投稿の種類（無ければ全部）。
@@ -440,13 +441,13 @@ def texts(date: str, c: dict, cfg: dict) -> dict:
         head = f"{venue(p)}{rno(p)}R {rname(p)}" + (f"（{g}）" if g and g not in rname(p) else "")
         if kind == "grade_pre" and c.get("eve"):
             pt = p["_race"].get("post_time") or ""
-            lines = [f"【明日の重賞AI予想】{head}", f"{fmt_md(date)} {pt}発走（前日版・当日オッズで最終更新）", marks_line(p), f"自信度{p.get('confidence')}"]
+            lines = [f"【明日の重賞AI予想】{head}", marks_line(p).replace("　", "\n"), f"{fmt_md(date)} {pt}発走・自信度{p.get('confidence')}（前日版・当日オッズで最終更新）"]
             summ = nfkc(p.get("summary") or "")
             if summ:
                 lines.append(summ[:60] + ("…" if len(summ) > 60 else ""))
         elif kind == "grade_pre":
             pt = p["_race"].get("post_time") or ""
-            lines = [f"【重賞AI予想】{head}", f"{fmt_md(date)} {pt}発走", marks_line(p), f"自信度{p.get('confidence')}"]
+            lines = [f"【重賞AI予想】{head}", marks_line(p).replace("　", "\n"), f"{fmt_md(date)} {pt}発走・自信度{p.get('confidence')}"]
             summ = nfkc(p.get("summary") or "")
             if summ:
                 lines.append(summ[:60] + ("…" if len(summ) > 60 else ""))
@@ -469,7 +470,8 @@ def texts(date: str, c: dict, cfg: dict) -> dict:
     with_url = (mode == "all" or (mode == "graded" and kind.startswith("grade"))
                 or (mode == "key" and (kind.startswith("grade") or kind in ("picks", "gensen", "summary"))))
     x_url = url if with_url else None
-    x = fit_x(lines, tags, x_url, None if x_url else X_FOOT)
+    # X のタグは2つまで（2026-12-24。5つ付けていた投稿は広がらず、X もタグの付けすぎを勧めていない）。Instagram は今までどおり
+    x = fit_x(lines, tags[:2], x_url, None if x_url else X_FOOT)
     ig_lbl = "この日の全レースの予想と成績" if kind in ("summary", "picks", "gensen") else "このレースの全頭評価と買い目"
     ig = ("\n".join(lines) + f"\n\n{ig_lbl} → {url.replace('https://', '')}\n外れも含めた全レースの予想と成績はプロフィールのリンクから。\n※予想は情報提供です。馬券は20歳から。\n\n"
           + " ".join(tags + ["#競馬", "#競馬全頭ログ"]))
@@ -533,7 +535,10 @@ def card(date: str, c: dict) -> dict:
                                 f"{r.get('surface') or ''}{r.get('distance')}m" if r.get("distance") else "",
                                 f"{r.get('field')}頭" if r.get("field") else "", f"自信度{p.get('confidence')}"] if x)
     if kind == "grade_pre":
-        return {"kind": kind, "label": "明日の重賞AI予想" if c.get("eve") else "重賞AI予想", "date": md, "head": head, "sub": sub, "lines": lines,
+        shown = {m[k] for k in ("◎", "〇", "▲") if m.get(k) is not None}
+        rest = sorted([h for h in p.get("horses", []) if h.get("score") is not None and h.get("number") not in shown], key=lambda h: -h["score"])[:5]
+        lst = ["続く馬（AIの評価点の順）"] + [f"{h['number']} {horse(p, h['number'])}　{h['score']}点" for h in rest] if rest else []
+        return {"list": lst, "kind": kind, "label": "明日の重賞AI予想" if c.get("eve") else "重賞AI予想", "date": md, "head": head, "sub": sub, "lines": lines,
                 "rows": [f"買い目 {len(p.get('bets', []))}点（各100円）"]}
     win = _is_hit(sc)
     top = "-".join(str(x) for x in (sc.get("top3") or []) if x is not None)
@@ -610,6 +615,17 @@ def thread_texts(date: str, c: dict) -> list[str]:
     return [t.replace("（1/N）", f"（{i + 1}/{len(out)}）") if i == 0 else t for i, t in enumerate(out)]
 
 
+def link_reply(c: dict, cfg: dict, url: str) -> list[str]:
+    """URL付きの返信（スレッドの最後に1件）。config の x_reply_url に名前があるレースだけ
+    （URL付きは1件約0.20ドルかかるので、運営者が了承した有馬記念・東京大賞典だけ。2026-12-24）。"""
+    if c["kind"] not in ("grade_pre", "grade_res"):
+        return []
+    if not any(n in rname(c["p"]) for n in cfg.get("x_reply_url") or []):
+        return []
+    lead = "全頭の評価と買い目はこちら" if c["kind"] == "grade_pre" else "予想と結果の全部はこちら"
+    return [f"{lead}\n{url}"]
+
+
 def extra_cards(date: str, c: dict) -> list[dict]:
     """カルーセル用の2枚目以降（全成績の投稿だけ）：的中レース一覧と、明日の重賞。"""
     if c["kind"] != "summary":
@@ -657,7 +673,7 @@ def prepare(date: str, cfg: dict) -> int:
             images.append(f"/social/{date}/{f2.name}")
         t = texts(date, c, cfg)
         grade = (c.get("p") or {}).get("_grade") or ""  # 1レースの投稿だけ（厳選・全成績には無い）
-        st["posts"][c["id"]] = {"kind": c["kind"], "grade": grade, "image": images[0], "images": images, "x_text": t["x"], "x_thread": thread_texts(date, c),
+        st["posts"][c["id"]] = {"kind": c["kind"], "grade": grade, "image": images[0], "images": images, "x_text": t["x"], "x_thread": thread_texts(date, c) + link_reply(c, cfg, t["url"]),
                                 "ig_caption": t["instagram"], "url": t["url"], "created": now().strftime("%Y-%m-%d %H:%M"),
                                 "x": "pending" if x_wanted(cfg, c["kind"], grade) else "off",
                                 "instagram": "pending" if cfg.get("instagram", True) else "off"}

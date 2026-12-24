@@ -3,9 +3,12 @@
 予定表 social/schedule/<名前>.json：
   {"posts": [{"id": "arima-1221-0730", "at": "2026-12-21 07:30", "text": "…", "url": "/column/…/"}, ...]}
   at は日本時間。url は省略できる（付けるとサイトの絶対URLにして本文の最後に足す）。
-  X API の従量課金は URL 付きが約0.20ドル、URL 無しが約0.015ドルなので、URL は1日1件ほどに絞っている。
+  "card": "<名前>" を付けると、予定表の "cards" にある数字の表を画像にして付ける（site/social_img.py の table_jpeg。上の帯の絵は予定表の "art"）。
+  このとき url は本文に入れず、自分への返信に付ける（2026-12-24から。12月の投稿の表示回数は、画像付きの真ん中の値が48回、
+  本文にURLを入れてリンクのカードになったものは9回だった）。画像を作れない・送れないときは、これまでどおり本文に url を足して出す。
 
-出した記録 social/schedule/<名前>.status.json：{"<id>": {"x_id": "...", "x_at": "..."} | {"skipped": "late"}}
+出した記録 social/schedule/<名前>.status.json：
+  {"<id>": {"x_id": "...", "x_at": "...", "image": 付いたか, "reply_id": "..."} | {"skipped": "late"}}
 
 動き（.github/workflows/x_schedule.yml。1回の起動が最長5時間半ほど動き続け、次の投稿の時刻まで待っては出す。終わるときに次の回を自分で起動する）
 - 時刻を過ぎて、まだ出していない投稿を古い順に出す。1回に出すのは MAX_PER_RUN 件まで（まとめて連投しない）
@@ -30,6 +33,7 @@ JST = timezone(timedelta(hours=9))
 BASE_URL = "https://www.ai-keiba-log.com"
 MAX_PER_RUN = 1
 LATE_HOURS = 3
+REPLY_LEAD = "くわしいデータはこちら"
 X_KEYS = ("X_API_KEY", "X_API_SECRET", "X_ACCESS_TOKEN", "X_ACCESS_SECRET")
 
 
@@ -51,8 +55,14 @@ def full_text(p: dict) -> str:
     return t
 
 
-def check(posts: list[dict]) -> list[str]:
-    """予定表の誤りを返す（id の重複、時刻の書式、280字を超える本文）。"""
+def reply_text(p: dict) -> str:
+    """画像付きの投稿の、自分への返信（url が無ければ空）。"""
+    return f"{REPLY_LEAD}\n{BASE_URL}{p['url']}" if p.get("url") else ""
+
+
+def check(posts: list[dict], cards: dict | None = None) -> list[str]:
+    """予定表の誤りを返す（id の重複、時刻の書式、280字を超える本文、無い画像）。
+    画像を作れないときは本文に url を足すので、画像付きの投稿も url 込みで280字に収める。"""
     errs, seen = [], set()
     for p in posts:
         if p["id"] in seen:
@@ -65,6 +75,11 @@ def check(posts: list[dict]) -> list[str]:
         n = x_len(full_text(p))
         if n > 280:
             errs.append(f"{p['id']}: {n}字（280字まで）")
+        if p.get("card") and p["card"] not in (cards or {}):
+            errs.append(f"{p['id']}: 画像 {p['card']} が cards に無い")
+    for k, c in (cards or {}).items():
+        if any(len(r) != len(c["cols"]) for r in c["rows"]) or any(i >= len(c["rows"]) for i in c.get("hot") or []):
+            errs.append(f"cards {k}: 列の数か hot が合わない")
     return errs
 
 
@@ -84,21 +99,64 @@ def due(posts: list[dict], status: dict, now: datetime) -> tuple[list[dict], lis
     return send[:MAX_PER_RUN], late
 
 
-def post_text(text: str) -> str:
-    import requests
+def _auth():
     from requests_oauthlib import OAuth1
+    return OAuth1(*(os.environ[k] for k in X_KEYS))
 
-    auth = OAuth1(*(os.environ[k] for k in X_KEYS))
-    r = requests.post("https://api.x.com/2/tweets", auth=auth, timeout=60, json={"text": text})
+
+def card_jpeg(card: dict, art: str) -> bytes:
+    sys.path.insert(0, str(ROOT / "site"))
+    import social_img
+    return social_img.table_jpeg(card, art)
+
+
+def upload_image(jpeg: bytes) -> str:
+    import requests
+    r = requests.post("https://api.x.com/2/media/upload", auth=_auth(), timeout=60,
+                      files={"media": ("card.jpg", jpeg, "image/jpeg")}, data={"media_category": "tweet_image"})
+    if not r.ok:
+        raise RuntimeError(f"media {r.status_code}: {r.text[:200]}")
+    return (r.json().get("data") or {}).get("id") or r.json()["media_id_string"]
+
+
+def post_text(text: str, media_id: str = "", reply_to: str = "") -> str:
+    import requests
+
+    body: dict = {"text": text}
+    if media_id:
+        body["media"] = {"media_ids": [media_id]}
+    if reply_to:
+        body["reply"] = {"in_reply_to_tweet_id": reply_to}
+    r = requests.post("https://api.x.com/2/tweets", auth=_auth(), timeout=60, json=body)
     if not r.ok:
         raise RuntimeError(f"x {r.status_code}: {r.text[:300]}")
     return r.json()["data"]["id"]
 
 
+def send_one(p: dict, plan: dict) -> dict:
+    """1件出して、記録する中身を返す。本文が出たあとの返信の失敗は記録だけ残す（同じ本文を出し直さない）。"""
+    media, st = "", {}
+    if p.get("card"):
+        try:
+            media = upload_image(card_jpeg(plan["cards"][p["card"]], plan.get("art", "")))
+        except Exception as e:  # noqa: BLE001  画像が無くても投稿は出す
+            st["image_error"] = str(e)[:200]
+    st["x_id"] = post_text(p["text"].strip() if media else full_text(p), media)
+    st["x_at"] = datetime.now(JST).strftime("%Y-%m-%d %H:%M")
+    if media:
+        st["image"] = True
+        if reply_text(p):
+            try:
+                st["reply_id"] = post_text(reply_text(p), reply_to=st["x_id"])
+            except Exception as e:  # noqa: BLE001
+                st["reply_error"] = str(e)[:200]
+    return st
+
+
 def run(name: str, now: datetime, dry: bool) -> dict:
     plan = json.loads((DIR / f"{name}.json").read_text(encoding="utf-8"))
     posts = plan["posts"]
-    errs = check(posts)
+    errs = check(posts, plan.get("cards"))
     if errs:
         raise SystemExit("予定表の誤り:\n" + "\n".join(errs))
     sp = DIR / f"{name}.status.json"
@@ -110,16 +168,15 @@ def run(name: str, now: datetime, dry: bool) -> dict:
         status[p["id"]] = {"skipped": "late"}
         out["late"].append(p["id"])
     for p in send:
-        text = full_text(p)
         if out["dry"]:
-            print(f"[dry] {p['id']}\n{text}\n", file=sys.stderr)
+            print(f"[dry] {p['id']}\n{full_text(p)}\n", file=sys.stderr)
             continue
         try:
-            xid = post_text(text)
+            res = send_one(p, plan)
         except Exception as e:  # noqa: BLE001  失敗は記録せず、次の回にやり直す（遅すぎになったら飛ばす）
             out.setdefault("errors", []).append(f"{p['id']}: {e}")
             continue
-        status[p["id"]] = {"x_id": xid, "x_at": datetime.now(JST).strftime("%Y-%m-%d %H:%M")}
+        status[p["id"]] = res
         out["posted"].append(p["id"])
     if not out["dry"]:
         sp.write_text(json.dumps(status, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
@@ -150,10 +207,11 @@ def next_wait(names: list[str], now: datetime) -> int:
 
 
 def check_print(name: str) -> None:
-    posts = json.loads((DIR / f"{name}.json").read_text(encoding="utf-8"))["posts"]
+    plan = json.loads((DIR / f"{name}.json").read_text(encoding="utf-8"))
+    posts = plan["posts"]
     for p in sorted(posts, key=lambda p: p["at"]):
         print(f"--- {p['at']} {p['id']} ({x_len(full_text(p))}字)\n{full_text(p)}")
-    errs = check(posts)
+    errs = check(posts, plan.get("cards"))
     print("\n".join(errs) or f"OK {name} {len(posts)}件")
     if errs:
         raise SystemExit(1)

@@ -55,7 +55,7 @@ jobs:
         with:
           python-version: "3.12"
       - if: steps.c.outputs.left != '0'
-        run: pip install requests==2.32.3 requests-oauthlib==2.0.0
+        run: pip install requests==2.32.3 requests-oauthlib==2.0.0 pillow   # pillow は数字の表の画像用
       - name: 投稿（次の投稿の時刻まで待っては出す。最長330分。予定が残っていれば次の回を起動して終わる）
         if: steps.c.outputs.left != '0'
         env:
