@@ -1,6 +1,6 @@
 {
  "date": "20261224",
- "updated": "2026-12-24 16:09",
+ "updated": "2026-12-24 16:16",
  "bias": {
   "浦和ダ": {
    "judgement": "先行有利",
@@ -22,10 +22,11 @@
   },
   "大井ダ": {
    "judgement": "先行有利・外",
-   "confidence": "弱",
+   "confidence": "中",
    "races": [
     1,
-    2
+    2,
+    3
    ],
    "front_share": 0.75,
    "inner_share": 0.0,
@@ -38,7 +39,8 @@
    "races": [
     1,
     2,
-    3
+    3,
+    4
    ],
    "front_share": 1.0,
    "inner_share": 0.33,
