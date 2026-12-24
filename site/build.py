@@ -2819,11 +2819,12 @@ def social_page() -> None:
             shutil.copy2(sd, OUT / "social" / sd.name)
     label = {"posted": "投稿済み", "draft": "下書き（鍵が未設定）", "pending": "投稿待ち", "failed": "失敗", "off": "対象外"}
     blocks = []
-    for d in sorted((p.name for p in sdir.iterdir() if p.is_dir()), reverse=True)[:7]:
+    # 日付のフォルダだけを数える（schedule/ などが「直近7日」の1枠を取っていた。監査 M6）
+    for d in sorted((p.name for p in sdir.iterdir() if p.is_dir() and p.name.isdigit()), reverse=True)[:7]:
         st = load_json(sdir / d / "posts.json") or {}
         for pid, e in sorted((st.get("posts") or {}).items(), key=lambda kv: kv[1].get("created", ""), reverse=True):
             blocks.append(
-                f"<section class='card sp'><img src='{esc(e['image'])}' alt='' loading='lazy' width='270' height='338'>"
+                f"<section class='card sp'>" + (f"<img src='{esc(e['image'])}' alt='' loading='lazy' width='270' height='338'>" if e.get("image") else "") +  # 画像の無い投稿で生成全体を止めない
                 f"<div><p class='meta'>{esc(fmt_date(d))}・{esc(e.get('kind'))}・作成 {esc(e.get('created'))}</p>"
                 f"<p>X：{esc(label.get(e.get('x'), e.get('x')))}　Instagram：{esc(label.get(e.get('instagram'), e.get('instagram')))}</p>"
                 f"<h3>Xの文面</h3><pre>{esc(e.get('x_text'))}</pre><h3>Instagramの文面</h3><pre>{esc(e.get('ig_caption'))}</pre>"
