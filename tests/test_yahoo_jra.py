@@ -166,3 +166,31 @@ def test_gives_up_a_meeting_after_three_failures_in_a_row(monkeypatch, tmp_path)
     assert (written, published) == (4, 1)
     assert asked == [1, 2, 3, 4, 5, 6, 7]
     assert y.LAST["failed"] == [f"26090504{r:02d}" for r in range(5, 13)]
+
+
+# --- 発走前のレースの結果ページは取りに行かない（監査 M2） ---
+def _result_pages_asked(monkeypatch, tmp_path, date, post_time):
+    monkeypatch.setattr(y, "DATA_DIR", tmp_path)
+    d = tmp_path / "races" / date
+    d.mkdir(parents=True)
+    for rno in (1, 2):
+        (d / f"jra_{date}_阪神_{rno:02d}.json").write_text(
+            __import__("json").dumps({"yahoo_id": f"26090504{rno:02d}", "post_time": post_time}), encoding="utf-8")
+    asked = []
+    monkeypatch.setattr(y, "session", lambda: None)
+    monkeypatch.setattr(y, "try_get", lambda sess, path: asked.append(path) or page("denma_unpublished_2609050611"))
+    assert y.results(date) == 0
+    return asked
+
+
+def test_result_pages_are_not_fetched_before_the_start(monkeypatch, tmp_path):
+    assert _result_pages_asked(monkeypatch, tmp_path, "20991231", "15:40") == []
+    assert y.LAST["result_failed"] == []
+
+
+def test_result_pages_are_fetched_after_the_start(monkeypatch, tmp_path):
+    assert len(_result_pages_asked(monkeypatch, tmp_path, "20200101", "15:40")) == 2
+
+
+def test_result_pages_are_fetched_when_the_start_time_is_unknown(monkeypatch, tmp_path):
+    assert len(_result_pages_asked(monkeypatch, tmp_path, "20991231", None)) == 2

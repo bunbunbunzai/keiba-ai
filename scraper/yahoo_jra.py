@@ -570,6 +570,21 @@ def lacks_riders(rows: list) -> bool:
     return bool(rows) and not all(r.get("jockey") and r.get("trainer") for r in rows)
 
 
+RESULT_AFTER_MIN = 5  # 結果のページを取りに行くのは、発走からこの分数がたってから（確定はふつう発走の10分ほど後）
+
+
+def before_start(target: str, post_time, minutes: int = RESULT_AFTER_MIN) -> bool:
+    """発走から minutes 分たっていなければ True。発走時刻が読めないときは False（従来どおり取りに行く）。"""
+    from datetime import datetime, timedelta, timezone
+
+    if not re.fullmatch(r"\d{1,2}:\d{2}", str(post_time or "")):
+        return False
+    jst = timezone(timedelta(hours=9))
+    h, m = map(int, post_time.split(":"))
+    post = datetime.strptime(target, "%Y%m%d").replace(hour=h, minute=m, tzinfo=jst)
+    return datetime.now(jst) < post + timedelta(minutes=minutes)
+
+
 def results(target: str) -> int:
     from results import _jra_progress, _jra_rows_full, has_full_jra_result, has_payouts
 
@@ -587,6 +602,8 @@ def results(target: str) -> int:
         out_f = DATA_DIR / "results" / target / f"jra_{vc}_{rno:02d}.json"
         if has_full_jra_result(out_f) and not lacks_riders(json.loads(out_f.read_text(encoding="utf-8")).get("rows") or []):
             continue
+        if before_start(target, files.get(yid, {}).get("post_time")):
+            continue  # 発走前。結果はまだ無い（以前は5分おきの live が全レース分を毎回取りに行っていた。監査 M2）
         html = try_get(sess, f"/race/result/{yid}")
         if not html:
             LAST["result_failed"].append(yid)
