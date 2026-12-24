@@ -55,7 +55,8 @@ def test_failed_refetch_keeps_previous_payouts_and_rows(monkeypatch, tmp_path):
     out = results.fetch_one(Boom(), date, KANAZAWA, prev)
     saved = json.loads((tmp_path / "results" / date / f"{KANAZAWA}.json").read_text(encoding="utf-8"))
     assert saved["payouts"] == PAY and saved["rows"] == ROWS_NO_POS4
-    assert saved["tries"] == 3 and "timeout" in saved["last_error"]
+    assert "timeout" in saved["last_error"]
+    assert saved["tries"] == 2 and saved["net_errors"] == 1   # 通信エラーは取り直しの回数に数えない（監査 H3）
     assert results.has_payouts(tmp_path / "results" / date / f"{KANAZAWA}.json")
     assert out == saved
 

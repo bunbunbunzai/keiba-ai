@@ -44,7 +44,7 @@ import jitsuryoku  # AI予想の実力と限界・重賞の成績の数字（202
 import ippen as IPPEN  # scraper/（strategy が sys.path に入れる）
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "_site"
+OUT = Path(os.environ.get("SITE_OUT") or ROOT / "_site")  # 出力先。SITE_OUT で変えられる（試しのビルドやテストでリポジトリの中に作らないため）
 SITE_NAME = "競馬全頭ログ"
 X_URL = "https://x.com/zentou_log"
 X_FOLLOW_URL = "https://x.com/intent/follow?screen_name=zentou_log"  # 開くとフォローの確認が出る
@@ -395,7 +395,9 @@ def venue_path(v: str) -> str:
 
 
 def jsonld(obj) -> str:
-    return f'<script type="application/ld+json">{json.dumps(obj, ensure_ascii=False)}</script>'
+    # 値（レース名・馬名・要約など）に </script> や <!-- があっても、ここで <script> が閉じないようにする（racesim.py と同じ。監査 M4）
+    body = json.dumps(obj, ensure_ascii=False).replace("</", "<\\/").replace("<!--", "<\\u0021--")
+    return f'<script type="application/ld+json">{body}</script>'
 
 
 OG_DAYS = 30  # レースごとの共有画像を作る期間（古いレースはサイト共通の画像を使う）
@@ -542,6 +544,13 @@ def banner(slug: str, alt: str = "", slim: bool = False) -> str:
            if vs else "")
     return (f"<div class='banner{' slim' if slim else ''}'><picture>{src}<img src='/assets/ban-{slug}.jpg' alt='{esc(alt)}' width='1600' height='580' "
             f"loading='eager' fetchpriority='high' decoding='async'></picture></div>")
+
+
+def with_banner(html: str) -> str:
+    """固定ページの文字列（ABOUT など）に書いた <!--banner:名前--> を、見出しの挿絵に置き換える。
+    モジュールの定数の中で banner() を呼ぶと、import しただけで _site/assets/ と .imgcache/ に画像を書いてしまう
+    （pytest を流すだけでリポジトリに _site/ ができていた。監査 M11）。ページを書き出すときにここを通す。"""
+    return re.sub(r"<!--banner:([a-z0-9_-]+)-->", lambda m: banner(m.group(1)), html)
 
 
 NOINDEX_PAGES: dict[str, str] = {}  # Google にだけ載せないページ → その設定に変わった日（"" は最初から）。/sitemap-noindex.xml を作る
@@ -2810,11 +2819,12 @@ def social_page() -> None:
             shutil.copy2(sd, OUT / "social" / sd.name)
     label = {"posted": "投稿済み", "draft": "下書き（鍵が未設定）", "pending": "投稿待ち", "failed": "失敗", "off": "対象外"}
     blocks = []
-    for d in sorted((p.name for p in sdir.iterdir() if p.is_dir()), reverse=True)[:7]:
+    # 日付のフォルダだけを数える（schedule/ などが「直近7日」の1枠を取っていた。監査 M6）
+    for d in sorted((p.name for p in sdir.iterdir() if p.is_dir() and p.name.isdigit()), reverse=True)[:7]:
         st = load_json(sdir / d / "posts.json") or {}
         for pid, e in sorted((st.get("posts") or {}).items(), key=lambda kv: kv[1].get("created", ""), reverse=True):
             blocks.append(
-                f"<section class='card sp'><img src='{esc(e['image'])}' alt='' loading='lazy' width='270' height='338'>"
+                f"<section class='card sp'>" + (f"<img src='{esc(e['image'])}' alt='' loading='lazy' width='270' height='338'>" if e.get("image") else "") +  # 画像の無い投稿で生成全体を止めない
                 f"<div><p class='meta'>{esc(fmt_date(d))}・{esc(e.get('kind'))}・作成 {esc(e.get('created'))}</p>"
                 f"<p>X：{esc(label.get(e.get('x'), e.get('x')))}　Instagram：{esc(label.get(e.get('instagram'), e.get('instagram')))}</p>"
                 f"<h3>Xの文面</h3><pre>{esc(e.get('x_text'))}</pre><h3>Instagramの文面</h3><pre>{esc(e.get('ig_caption'))}</pre>"
@@ -2824,7 +2834,7 @@ def social_page() -> None:
 
 
 # ---------------- 固定ページ ----------------
-ABOUT = f"""<h1>予想の方法</h1>{banner("about")}
+ABOUT = f"""<h1>予想の方法</h1><!--banner:about-->
 <p class="answer">{SITE_NAME}は、AI（Anthropic社のClaude）が日本の中央競馬（JRA）と地方競馬の全レースを毎日予想し、外れも含めた全予想の回収率を公開するサイトである。</p>
 <section class="card"><h2>更新のタイミング</h2><ul>
 <li>前日夜：翌日の出馬表と各馬の近5走をもとに、午前に発走するレースと、重賞・WIN5の対象レースを予想</li>
@@ -2870,7 +2880,7 @@ FAQ_LD = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
     {"@type": "Question", "name": "「AI vs あなた」とは何ですか",
      "acceptedAnswer": {"@type": "Answer", "text": "レースごとに自分の◎を1頭選んで、AIの◎と勝負する遊びです。月間ランキングに参加すると、単勝の回収率で順位が付きます。"}}]}
 
-CONTACT = f"""<h1>お問い合わせ</h1>{banner("contact")}
+CONTACT = f"""<h1>お問い合わせ</h1><!--banner:contact-->
 <p class="answer">予想の内容についてのご意見、データの誤り、サイトの不具合、広告掲載や取材のご相談などは、このフォームからお送りください。通常2〜3日以内に返信します。</p>
 <form class="contact" action="https://formsubmit.co/{CONTACT_MAIL}" method="POST">
 <input type="hidden" name="_subject" value="【競馬全頭ログ】お問い合わせ">
@@ -3257,7 +3267,7 @@ def changelog_page() -> str:
     return page(f"更新履歴 | {SITE_NAME}", body, "/changelog/", desc="競馬全頭ログの予想ルール（買い目・自信度・見送りの基準）とサイト機能の変更履歴。いつから何を変えたかを日付つきで記録し、成績の数字がどのルールのものかを確かめられる。")
 
 
-OPERATOR = f"""<h1>運営者情報</h1>{banner("operator")}
+OPERATOR = f"""<h1>運営者情報</h1><!--banner:operator-->
 <section class="card"><table>
 <tr><th>サイト名</th><td>{SITE_NAME}（{SITE_SUB}）</td></tr>
 <tr><th>URL</th><td>{BASE_URL}/</td></tr>
@@ -3437,7 +3447,7 @@ h1 small{display:block;font-size:14px;color:var(--mut);font-family:"Hiragino San
 
 .contact{max-width:560px;display:grid;gap:12px}.contact label{display:grid;gap:4px;font-size:14px;font-weight:700}.contact input,.contact select,.contact textarea{font:inherit;font-weight:400;padding:8px 10px;border:1px solid var(--line);border-radius:2px;background:var(--panel);color:var(--fg);width:100%}.contact textarea{resize:vertical}.contact .btn{border:0;font:inherit;font-weight:700;cursor:pointer;justify-self:start}
 
-.notice{background:var(--acc-soft);border-left:4px solid var(--acc);padding:8px 12px;margin:12px 0;font-size:14px}.notice.stale{background:#fff4d6;border-left-color:#c98a00;color:#5a3d00}.odds{display:block;color:var(--mut);font-size:12px;font-weight:400}.rlist .hon{white-space:normal}
+.notice{background:var(--acc-soft);border-left:4px solid var(--acc);padding:8px 12px;margin:12px 0;font-size:14px}.notice.stale{background:#fff4d6;border-left-color:#c98a00;color:#5a3d00}.notice.fresh .btn{border:0;font:inherit;font-weight:700;cursor:pointer;margin-left:10px}.odds{display:block;color:var(--mut);font-size:12px;font-weight:400}.rlist .hon{white-space:normal}
 
 .term{color:inherit;border-bottom:1px dotted var(--acc);text-decoration:none}.term:hover{color:var(--acc);text-decoration:none}.plain{background:var(--panel);border:1px solid var(--line);padding:8px 12px;margin:0 0 10px;font-size:15px}.gloss dt{font-weight:700;margin-top:14px;font-family:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP","Noto Serif CJK JP",serif;font-size:17px}.gloss dd{margin:2px 0 0;padding-left:0}.log{padding-left:1.2em}.log li{margin:6px 0}
 
@@ -3573,9 +3583,11 @@ document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)
 (function(){var p=location.pathname,best=null;document.querySelectorAll('header nav a').forEach(function(a){var h=a.getAttribute('href');if(h==='/'?(p==='/'||/^[/]\\d{4}[/]/.test(p)):p.indexOf(h)===0){if(!best||h.length>best.getAttribute('href').length)best=a;}});if(best)best.classList.add('on');})();
 (function(){var f=document.querySelector('.srch'),inp=f&&f.querySelector('input'),box=f&&f.querySelector('.sres'),idx=null,t;
  function norm(x){return (x||'').normalize('NFKC').replace(/[\\s　]/g,'').toLowerCase();}
+ /* 名前（馬名・レース名）やラベルは外から来る文字列。HTML として解釈させない（監査 M3） */
+ function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
  function load(cb){if(idx)return cb(idx);fetch('/search.json').then(function(r){return r.json()}).then(function(j){idx=j;cb(j)}).catch(function(){cb({})});}
  function render(q,el,limit){var k=norm(q);if(!k){el.innerHTML='';el.hidden=true;return;}load(function(j){var E=j.e||[],R=j.r||[];var hits=E.filter(function(e){return norm(e[0]).indexOf(k)>=0}).slice(0,limit);
-  el.innerHTML=hits.length?hits.map(function(e){var r=R[e[2]]||['#',''];return "<a href='"+r[0]+"'><b>"+e[0]+"</b><small>"+e[1]+(r[1]?'・'+r[1]:'')+"</small></a>"}).join(''):"<p class='meta'>見つかりませんでした。</p>";el.hidden=false;});}
+  el.innerHTML=hits.length?hits.map(function(e){var r=R[e[2]]||['#',''];return "<a href='"+esc(r[0])+"'><b>"+esc(e[0])+"</b><small>"+esc(e[1])+(r[1]?'・'+esc(r[1]):'')+"</small></a>"}).join(''):"<p class='meta'>見つかりませんでした。</p>";el.hidden=false;});}
  if(inp){inp.addEventListener('input',function(){clearTimeout(t);t=setTimeout(function(){render(inp.value,box,8)},120)});
   inp.addEventListener('blur',function(e){if(e.relatedTarget&&box.contains(e.relatedTarget))return;setTimeout(function(){if(!box.contains(document.activeElement))box.hidden=true},200)});box&&box.addEventListener('focusout',function(e){if(!e.relatedTarget||(!box.contains(e.relatedTarget)&&e.relatedTarget!==inp))box.hidden=true;});inp.addEventListener('focus',function(){if(inp.value)render(inp.value,box,8)});
   f.addEventListener('submit',function(e){if(!inp.value.trim())e.preventDefault();});}
@@ -3590,7 +3602,7 @@ function matchText(number,rc) {
  var outcome={win:'あなたの勝ち',lose:'AIの勝ち',draw:'引き分け'}[j.vs];
  return {vs:j.vs,text:'あなたの◎'+number+'番は'+finish(j.finish)+'、AIの◎'+rc.ai+'番は'+finish(j.ai_finish)+' → '+outcome};
 }
-(function(){var el=document.getElementById('me');if(!el)return;var picks=[];try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf('vs:')===0){var m=k.match(/^vs:(\\d{8}):(.+)$/);if(m)picks.push({d:m[1],path:m[2],pick:localStorage.getItem(k)});}}}catch(e){}
+(function(){var el=document.getElementById('me');if(!el)return;var picks=[];/* 端末に保存した鍵とレース名は HTML として解釈させない（監査 M3） */function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf('vs:')===0){var m=k.match(/^vs:(\\d{8}):(.+)$/);if(m)picks.push({d:m[1],path:m[2],pick:localStorage.getItem(k)});}}}catch(e){}
  if(!picks.length){el.innerHTML="<p>まだ選んだレースがありません。<a href='/'>今日の予想</a>のレースページで、発走前に自分の◎を選べます。</p>";return;}
  var dates=picks.map(function(p){return p.d}).filter(function(v,i,a){return a.indexOf(v)===i});var win=0,lose=0,draw=0,pend=0,rows=[];
  Promise.all(dates.map(function(d){return fetch('/vsdata/'+d+'.json').then(function(r){return r.ok?r.json():{}}).catch(function(){return {}}).then(function(j){return [d,j]})})).then(function(all){var data={};all.forEach(function(x){data[x[0]]=x[1]});
@@ -3599,7 +3611,7 @@ function matchText(number,rc) {
    if(out.vs==='win')win++;else if(out.vs==='lose')lose++;else if(out.vs==='draw')draw++;else if(out.pending)pend++;
    rows.push([p,r?r.label:p.path,out.text]);});
   var html="<div class='kpis'><div><b>"+win+"勝"+lose+"敗"+(draw?draw+"分":"")+"</b><span>あなた vs AI</span></div><div><b>"+(win+lose?Math.round(100*win/(win+lose)):0)+"%</b><span>あなたの勝率</span></div><div><b>"+pend+"</b><span>結果待ち</span></div></div>";
-  html+="<ul class='days'>"+rows.map(function(x){var p=x[0],lab=x[1],t=x[2];return "<li><a href='"+p.path+"'><span>"+p.d.slice(4,6).replace(/^0/,'')+"/"+p.d.slice(6).replace(/^0/,'')+" "+lab+"</span><span>"+t+"</span></a></li>"}).join('')+"</ul>";el.innerHTML=html;});})();
+  html+="<ul class='days'>"+rows.map(function(x){var p=x[0],lab=x[1],t=x[2];return "<li><a href='"+esc(p.path)+"'><span>"+p.d.slice(4,6).replace(/^0/,'')+"/"+p.d.slice(6).replace(/^0/,'')+" "+esc(lab)+"</span><span>"+esc(t)+"</span></a></li>"}).join('')+"</ul>";el.innerHTML=html;});})();
 var st={venue:'all',conf:'all'};try{var sv=JSON.parse(localStorage.getItem('filters')||'{}');if(sv.venue&&document.querySelector(".filters button[data-venue='"+sv.venue+"']"))st.venue=sv.venue;if(sv.conf&&document.querySelector(".filters button[data-conf='"+sv.conf+"']"))st.conf=sv.conf;}catch(e){}
 document.querySelectorAll('.filters[data-kind]').forEach(function(f){var k=f.dataset.kind;f.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset[k]===st[k])});});if(st.venue!=='all'||st.conf!=='all')setTimeout(function(){apply()},0);
 (function(){var b=document.querySelector('.totop');if(!b)return;window.addEventListener('scroll',function(){b.hidden=window.scrollY<800},{passive:true});})();
@@ -3617,8 +3629,14 @@ document.querySelectorAll('.filters[data-kind]').forEach(function(f){f.addEventL
  f.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});var k=f.dataset.kind;st[k]=b.dataset[k];try{localStorage.setItem('filters',JSON.stringify(st))}catch(e){}apply();});});
 var now=new Date(Date.now()+9*3600e3),s=now.toISOString().replace(/[-:T]/g,'').slice(0,12),first=null;
 (function(){var b=document.body.dataset.built;if(!b)return;var age=(Date.now()-Date.parse(b))/36e5;var st=document.querySelector('.notice.stale');if(st&&age>6){var nowk=new Date(Date.now()+9*3600e3).toISOString().replace(/[-:T]/g,'').slice(0,12),rows=[].slice.call(document.querySelectorAll('.races li[data-post]')).filter(function(li){return li.dataset.post.length>=12});if(!rows.length||rows.some(function(li){return li.dataset.post<=nowk&&li.dataset.conf!=='見送り'&&!li.querySelector('.res.hit,.res.miss,.res.tg,.res.void')}))st.hidden=false;}
- if(document.querySelector('.today')&&document.querySelector('.races li[data-post]')){var pend=[].some.call(document.querySelectorAll('.races li[data-post]'),function(li){return !li.querySelector('.res.hit,.res.miss,.res.tg,.res.void')&&li.dataset.conf!=='見送り'});
-  if(pend){setInterval(function(){var ae=document.activeElement;if(document.visibilityState!=='visible'||(ae&&/^(INPUT|SELECT|TEXTAREA)$/.test(ae.tagName))||document.querySelector('.zkw-bg,.askpop.open'))return;location.reload();},5*60*1000);}}})();
+ /* 結果待ちのレースがある日のトップ：ページは自分では読み直さない（広告の表示回数と閲覧数が、読者の操作なしに増えるため。監査 H1）。
+    タブが見えている間だけ5分おきに結果の一覧（/vsdata/）を見て、画面にまだ出ていない結果があれば知らせを出す。読み直すのは読者がボタンを押したとき */
+ if(document.querySelector('.today')&&document.querySelector('.races li[data-post]')){var pend=function(){return [].filter.call(document.querySelectorAll('.races li[data-post]'),function(li){return !li.querySelector('.res.hit,.res.miss,.res.tg,.res.void')&&li.dataset.conf!=='見送り'})};
+  if(pend().length){var told=false,iv=setInterval(function(){var td=document.querySelector('.today');if(told||!td||document.visibilityState!=='visible')return;
+   fetch('/vsdata/'+td.dataset.date+'.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():{}}).then(function(j){
+    if(told||!pend().some(function(li){var a=li.querySelector('a');return a&&j[a.getAttribute('href')]}))return;told=true;clearInterval(iv);
+    var p=document.createElement('p'),bt=document.createElement('button');p.className='notice fresh';p.setAttribute('role','status');p.textContent='新しいレース結果が出ています。';
+    bt.type='button';bt.className='btn';bt.textContent='最新の状態に更新';bt.addEventListener('click',function(){location.reload()});p.appendChild(bt);td.insertBefore(p,td.firstChild);}).catch(function(){});},5*60*1000);}}})();
 document.querySelectorAll('.races li[data-post]').forEach(function(li){var p=li.dataset.post;if(p.length<12)return;
  if(p<=s){li.classList.add('gone');if(!li.querySelector('.res')&&li.dataset.conf!=='見送り'){var w=document.createElement('span');w.className='res wait';w.textContent='結果待ち';li.querySelector('a').appendChild(w);}}else if(!first){first=li;}});
 var tn=document.querySelector('.to-next'),tb=document.querySelector('.toggle-gone'),jp=tn&&tn.closest('.jump'),tl=jp&&jp.nextElementSibling&&jp.nextElementSibling.matches('ul.races')?jp.nextElementSibling:null;
@@ -3969,12 +3987,12 @@ def build() -> None:
     _meiba_mod = meiba_pages() if MEIBA.get("items") else {}
     write("/limits/", limits_page(t, (VENUE_NAME.get(_wv[0], _wv[0]), roi_txt(_wv[1][0], _wv[1][1])) if _wv else None, JROWS))
     write("/changelog/", changelog_page())
-    write("/contact/", page(f"お問い合わせ | {SITE_NAME}", f"<p class='crumb'><a href='/'>トップ</a> › お問い合わせ</p>" + CONTACT, "/contact/",
+    write("/contact/", page(f"お問い合わせ | {SITE_NAME}", f"<p class='crumb'><a href='/'>トップ</a> › お問い合わせ</p>" + with_banner(CONTACT), "/contact/",
                             desc="競馬全頭ログへのお問い合わせフォーム。予想やデータについてのご意見、不具合の報告、広告掲載・取材のご相談。"))
     write("/contact/thanks/", page(f"送信しました | {SITE_NAME}", THANKS, "/contact/thanks/", noindex=True))
-    write("/about/", page(f"予想の方法とよくある質問 | {SITE_NAME}", ABOUT, "/about/", head_extra=jsonld(FAQ_LD),
+    write("/about/", page(f"予想の方法とよくある質問 | {SITE_NAME}", with_banner(ABOUT), "/about/", head_extra=jsonld(FAQ_LD),
                           desc="競馬全頭ログの予想の作り方（評価の5軸・印・自信度・買い目）と、回収率の計算方法。"))
-    write("/operator/", page(f"運営者情報 | {SITE_NAME}", OPERATOR, "/operator/", desc=f"{SITE_NAME}の運営者情報。個人で運営しているAI競馬予想サイトで、運営者がサイトを始めた理由、AI（Claude）による予想の作り方、連絡先・SNS・運営の支援をまとめている。"))
+    write("/operator/", page(f"運営者情報 | {SITE_NAME}", with_banner(OPERATOR), "/operator/", desc=f"{SITE_NAME}の運営者情報。個人で運営しているAI競馬予想サイトで、運営者がサイトを始めた理由、AI（Claude）による予想の作り方、連絡先・SNS・運営の支援をまとめている。"))
     write("/privacy/", page(f"プライバシーポリシー | {SITE_NAME}", PRIVACY, "/privacy/", desc=f"{SITE_NAME}のプライバシーポリシー。アクセス解析・広告（Google AdSense）・アフィリエイト・お問い合わせ・全頭くんへの質問で扱う情報と、その使い方。Cookieの使い方と、アクセス解析やパーソナライズ広告を止める方法も載せている。"))
     today_iso = now.strftime("%Y-%m-%d")
     column.HORSE_NAMES = LINK_HORSES

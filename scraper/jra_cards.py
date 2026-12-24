@@ -245,11 +245,14 @@ def verdict(expected: int, pages: int, written: int, empty: int) -> str | None:
     return None
 
 
-def yahoo_check(target: str, scheduled: int, written: int) -> str | None:
+def yahoo_check(target: str, scheduled: int, written: int, failed: list[str] | None = None) -> str | None:
     """スポーツナビから取ったときの追加の点検。今日・明日の分は、土日なのに開催が見つからない、
-    または開催があるのに出馬表を1件も書けなかったら異常とする（先の日付は、出馬表がまだ無いのが普通）。"""
+    または開催があるのに出馬表を1件も書けなかったら異常とする（先の日付は、出馬表がまだ無いのが普通）。
+    failed: 出馬表が出ている開催で、ページを開けなかったレース。日付によらず1件でもあれば異常（監査 H2）。"""
     from datetime import datetime, timedelta, timezone
 
+    if failed:
+        return f"スポーツナビで開けなかったレースが{len(failed)}件（{' '.join(failed[:12])}）"
     now = datetime.now(timezone(timedelta(hours=9)))
     if target not in (now.strftime("%Y%m%d"), (now + timedelta(days=1)).strftime("%Y%m%d")):
         return None
@@ -270,7 +273,7 @@ def run(target: str, past: int = 5, max_horses: int = 10_000) -> int:
         print(f"JRAの出馬表を開けず（{e}）。スポーツナビから取る", flush=True)
         import yahoo_jra
         written, meets, empty = yahoo_jra.cards(target, past)
-        LAST.update(pages=meets, empty=empty, yahoo_why=yahoo_check(target, yahoo_jra.LAST["scheduled"], written))
+        LAST.update(pages=meets, empty=empty, yahoo_why=yahoo_check(target, yahoo_jra.LAST["scheduled"], written, yahoo_jra.LAST["failed"]))
         return written
     LAST.update(pages=len(pages), empty=[])
     n_horse = 0

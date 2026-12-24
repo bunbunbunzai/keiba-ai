@@ -23,7 +23,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 HOST = "www.ai-keiba-log.com"
-STATE = ROOT / "_site" / "indexnow-state.json"   # 今回作ったサイトの状態
+STATE = Path(os.environ.get("SITE_OUT") or ROOT / "_site") / "indexnow-state.json"   # 今回作ったサイトの状態（出力先は build.py と同じ決め方）
 SENT = ROOT / ".indexnow" / "sent.json"            # 前回までに知らせた状態（Actions の cache で引き継ぐ）
 LIST = Path(os.environ.get("RUNNER_TEMP") or "/tmp") / "indexnow_urls.json"
 MAX_PER_POST = 10000  # IndexNow の上限

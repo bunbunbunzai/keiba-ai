@@ -15,6 +15,19 @@ function cors(env, req) {
   return { "access-control-allow-origin": allow, "access-control-allow-methods": "POST, OPTIONS", "access-control-allow-headers": "content-type", "vary": "Origin" };
 }
 
+// 回数制限の鍵にする送信元。IPv6 は1契約に /64（下位64ビットは利用者が自由に変えられる）が配られるので、
+// 先頭64ビットにまとめる。IPv4 と、IPv4 を IPv6 の形で書いたもの（::ffff:a.b.c.d）は IPv4 のアドレスそのまま。
+export function ipKey(ip) {
+  const s = String(ip || "0").trim().toLowerCase().replace(/%.*$/, "");
+  const v4 = s.match(/^(?:::ffff:)?(\d+\.\d+\.\d+\.\d+)$/);
+  if (v4) return v4[1];
+  if (!s.includes(":")) return s;
+  const [head, tail] = s.split("::");
+  const a = head ? head.split(":") : [], b = tail ? tail.split(":") : [];
+  const groups = tail === undefined ? a : [...a, ...Array(Math.max(0, 8 - a.length - b.length)).fill("0"), ...b];
+  return groups.slice(0, 4).map(g => g.replace(/^0+(?=.)/, "")).join(":") + "::/64";
+}
+
 function reply(env, req, status, obj) {
   return new Response(JSON.stringify(obj), { status, headers: { ...JSON_HEADERS, ...cors(env, req) } });
 }
@@ -280,7 +293,9 @@ export default {
   },
 };
 async function handle(req, env) {
-    if (req.headers.has("Origin") && !cors(env, req)["access-control-allow-origin"])
+    // ブラウザは別サイトへの POST に必ず Origin を付ける。Origin の無い要求（スクリプトからの直接の送信）も断る。
+    // 開発用の受付元（DEV_ORIGIN）を設定した環境だけ、手元の curl などのために Origin 無しを通す（本番では設定しない）。
+    if (req.headers.has("Origin") ? !cors(env, req)["access-control-allow-origin"] : !env.DEV_ORIGIN)
       return reply(env, req, 403, { error: "レースのページから質問してください。" });
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors(env, req) });
     const url = new URL(req.url);
@@ -304,7 +319,7 @@ async function handle(req, env) {
     const key = `${m[4]}-${m[5]}`;
     const now = jstNow();
     const nowKey = ymd(now) + now.toISOString().slice(11, 16).replace(":", "");
-    const ip = req.headers.get("CF-Connecting-IP") || "0";
+    const ip = ipKey(req.headers.get("CF-Connecting-IP") || "0");
     const day = ymd(now), minute = nowKey;
     const lim = env.LIMITS.get(env.LIMITS.idFromName("global"));
     // 資料を読む前の軽い受付制限。存在しないページでサイト全体の質問枠まで消費しない。

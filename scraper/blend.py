@@ -150,35 +150,39 @@ def apply(date: str, race_ids: list[str] | None = None, write: bool = False, for
     changed = []
     now = datetime.now(BT.JST)
     for f in sorted((ROOT / "predictions" / date).glob("*.json")):
-        pred = json.loads(f.read_text(encoding="utf-8"))
-        rid = pred.get("race_id")
-        if race_ids and rid not in race_ids:
-            continue
-        rf = DATA_DIR / "races" / date / f"{rid}.json"
-        if not rf.exists():
-            continue
-        race = json.loads(rf.read_text(encoding="utf-8"))
-        locked = BT.frozen(date, rid, race, pred, now, "blend")
-        q = blend(pred, race)
-        if q is None:
-            continue
-        old_hon, new_hon = (pred.get("marks") or {}).get("◎"), q["marks"]["◎"]
-        ai_hon = q["blend"]["ai_marks"].get("◎")
-        diff = q["marks"] != pred.get("marks") or q["confidence"] != pred.get("confidence")
-        print(f"{rid} ◎{new_hon}（補正勝率{q['blend']['honmei_pct']}%・{q['blend']['kind']}）自信度{q['confidence']}"
-              + (f"　AIの◎{ai_hon}から変更" if int(ai_hon) != int(new_hon) else "")
-              + ("　← 変更" if diff else "") + ("（発走20分前を過ぎたので変えない）" if diff and locked and not force else ""))
-        if not write or (locked and not force):
-            continue
-        if pred.get("blend") and old_hon is not None and int(old_hon) != int(new_hon):
-            q.setdefault("updates", []).append({"at": now.strftime("%m/%d %H:%M"),
-                                                "text": f"オッズの変化で補正勝率の1位が変わったため、本命を{old_hon}番から{new_hon}番に替えた"})
-        if q["blend"].get("odds") and not q["blend"].get("odds_at"):
-            q["blend"]["odds_at"] = now.strftime("%m/%d %H:%M")
-        if json.dumps(q, ensure_ascii=False, sort_keys=True) != json.dumps(pred, ensure_ascii=False, sort_keys=True):
-            f.write_text(json.dumps(q, ensure_ascii=False, indent=2), encoding="utf-8")
-            if diff:
-                changed.append(rid)
+        try:
+            pred = json.loads(f.read_text(encoding="utf-8"))
+            rid = pred.get("race_id")
+            if race_ids and rid not in race_ids:
+                continue
+            rf = DATA_DIR / "races" / date / f"{rid}.json"
+            if not rf.exists():
+                continue
+            race = json.loads(rf.read_text(encoding="utf-8"))
+            locked = BT.frozen(date, rid, race, pred, now, "blend")
+            q = blend(pred, race)
+            if q is None:
+                continue
+            old_hon, new_hon = (pred.get("marks") or {}).get("◎"), q["marks"]["◎"]
+            ai_hon = q["blend"]["ai_marks"].get("◎")
+            diff = q["marks"] != pred.get("marks") or q["confidence"] != pred.get("confidence")
+            print(f"{rid} ◎{new_hon}（補正勝率{q['blend']['honmei_pct']}%・{q['blend']['kind']}）自信度{q['confidence']}"
+                  + (f"　AIの◎{ai_hon}から変更" if int(ai_hon) != int(new_hon) else "")
+                  + ("　← 変更" if diff else "") + ("（発走20分前を過ぎたので変えない）" if diff and locked and not force else ""))
+            if not write or (locked and not force):
+                continue
+            if pred.get("blend") and old_hon is not None and int(old_hon) != int(new_hon):
+                q.setdefault("updates", []).append({"at": now.strftime("%m/%d %H:%M"),
+                                                    "text": f"オッズの変化で補正勝率の1位が変わったため、本命を{old_hon}番から{new_hon}番に替えた"})
+            if q["blend"].get("odds") and not q["blend"].get("odds_at"):
+                q["blend"]["odds_at"] = now.strftime("%m/%d %H:%M")
+            if json.dumps(q, ensure_ascii=False, sort_keys=True) != json.dumps(pred, ensure_ascii=False, sort_keys=True):
+                f.write_text(json.dumps(q, ensure_ascii=False, indent=2), encoding="utf-8")
+                if diff:
+                    changed.append(rid)
+        except Exception as e:  # noqa: BLE001
+            # 読めない・形のおかしい予想ファイル1件のために、ほかのレースの補正を止めない（監査 H4。採点の score.py が失敗として知らせる）
+            print(f"::warning::予想ファイルの異常（補正からとばす）: {f.name}: {type(e).__name__}: {e}")
     return changed
 
 
