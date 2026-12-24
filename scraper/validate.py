@@ -75,7 +75,7 @@ def check_blend(pred: dict, race: dict | None, date: str) -> list[str]:
 
 
 def check_bets(pred: dict, race: dict | None, date: str) -> list[str]:
-    """買い目が bets.py の組み方（その日付の決まり：12/12からワイド◎-〇の1点、11/11〜12/11は◎の単複1点）と同じか。
+    """買い目が bets.py の組み方（その日付の決まり：12/26から自信度A・Bは3連複・Cはワイド、12/12〜12/25はワイド◎-〇の1点、11/11〜12/11は◎の単複1点）と同じか。
     発走20分前を過ぎたレースは見ない。"""
     if not race:
         return []

@@ -24,3 +24,9 @@ def test_plain_line_split_says_why():
     s = build.plain_line(_p(bets=[], bet_note=bets.SPLIT_NOTE))
     assert "買い目は出していない（AIと人気の見立てが割れたため）" in s
     assert "買い目なし（各100円）" not in s
+
+
+def test_ref_combos_shown_for_trio_race():
+    """3連複を買うレースでも、参考の組み合わせ（ワイド・馬連）が消えない。"""
+    s = build.ref_combos(_p(bets=[{"type": "3連複", "combo": "3-5-7"}]))
+    assert "ワイド 3-7" in s and "馬連 3-7" in s

@@ -109,11 +109,13 @@ def dir_stats(root: Path) -> dict:
 
 
 def favorite_baseline(rows: Iterable[dict]) -> dict:
-    """「直前の人気どおりに買った場合」と、サイトの買い目を同じレースで比べる（1番人気の複勝・単勝、1・2番人気のワイド）。
+    """「直前の人気どおりに買った場合」と、サイトの買い目を同じレースで比べる（1番人気の複勝・単勝、1・2番人気のワイド、
+    サイトの買い目と同じ形を人気順の印で買った mirror）。
+    mirror：サイトが3連複を買ったレース（trio が真）は 1番人気→2・3番人気→2〜5番人気 の3連複、それ以外は1・2番人気のワイド。購入額あたりの回収率。
     rows の各要素：pop（馬番→人気）、payouts（結果の払戻）、stake・ret（サイトの買い目の購入額と払戻）、honmei（◎の馬番）、jra（中央か）。
     人気が無いレース、複勝の払戻がまだ無いレース、サイトが買わなかった（購入額0円）レースは数えない（12/12から、
     AIと人気の見立てが割れたレースは買わないので、基準も買ったレースだけで比べる）。
-    戻り値：{"all" | "jra" | "nar": {"n", "fuku", "tan", "wide", "site", "same"}}（回収率は%、0件の区分は入れない）。"""
+    戻り値：{"all" | "jra" | "nar": {"n", "fuku", "tan", "wide", "mirror", "site", "same"}}（回収率は%、0件の区分は入れない）。"""
     acc: dict[str, dict] = {}
     for r in rows:
         pop = {str(k): v for k, v in (r.get("pop") or {}).items()}
@@ -126,17 +128,26 @@ def favorite_baseline(rows: Iterable[dict]) -> dict:
         tan = sum(x["yen"] for x in pay.get("単勝", []) if str(x["combo"]) == fav)
         pair = "-".join(sorted((fav, sec), key=int)) if sec is not None else None
         wide = sum(x["yen"] for x in pay.get("ワイド", []) if pair and "-".join(sorted(str(x["combo"]).split("-"), key=int)) == pair)
+        m_st, m_rt = 100, wide
+        if r.get("trio"):
+            by = {v: k for k, v in sorted(pop.items(), key=lambda kv: int(kv[0]), reverse=True)}
+            combos = {tuple(sorted((fav, by[a], by[b]), key=int)) for a in (2, 3) for b in (2, 3, 4, 5) if a != b and a in by and b in by}
+            won = {tuple(sorted(str(x["combo"]).split("-"), key=int)): x["yen"] for x in pay.get("3連複", [])}
+            m_st, m_rt = 100 * len(combos), sum(won.get(c, 0) for c in combos)
         for key in ("all", "jra" if r.get("jra") else "nar"):
-            a = acc.setdefault(key, {"n": 0, "fuku": 0, "tan": 0, "wide": 0, "stake": 0, "ret": 0, "same": 0})
+            a = acc.setdefault(key, {"n": 0, "m_st": 0, "m_rt": 0, "fuku": 0, "tan": 0, "wide": 0, "stake": 0, "ret": 0, "same": 0})
             a["n"] += 1
             a["fuku"] += fuku
             a["tan"] += tan
             a["wide"] += wide
+            a["m_st"] += m_st
+            a["m_rt"] += m_rt
             a["stake"] += int(r.get("stake") or 0)
             a["ret"] += int(r.get("ret") or 0)
             a["same"] += str(r.get("honmei")) == fav
     return {k: {"n": a["n"], "fuku": round(a["fuku"] / a["n"], 1), "tan": round(a["tan"] / a["n"], 1),
                 "wide": round(a["wide"] / a["n"], 1),
+                "mirror": round(a["m_rt"] / a["m_st"] * 100, 1) if a["m_st"] else 0.0,
                 "site": round(a["ret"] / a["stake"] * 100, 1) if a["stake"] else 0.0, "same": a["same"]}
             for k, a in acc.items()}
 

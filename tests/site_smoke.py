@@ -322,7 +322,7 @@ def check_strategy_baseline(site: Path) -> list[str]:
     if not m:
         return ["strategy/：「1番人気を買うだけ」との比較の欄が無い"]
     t = text_of(m.group(1))
-    return [f"strategy/：比較の欄に「{w}」が無い" for w in ("1・2番人気のワイド", "1番人気の複勝", "1番人気の単勝", "このサイトの買い目") if w not in t]
+    return [f"strategy/：比較の欄に「{w}」が無い" for w in ("同じ券種を人気順に", "1・2番人気のワイド", "1番人気の複勝", "1番人気の単勝", "このサイトの買い目") if w not in t]
 
 
 def check_buy_guide_link(site: Path) -> list[str]:
@@ -717,12 +717,13 @@ HISTORY = ("11月11日", "12月11日", "11/11", "12/11")
 
 
 def check_kaime_rule(site: Path) -> list[str]:
-    """12/12から買い目はワイド◎-〇の1点。予想の方法と用語集にその説明があり、今の決まりとして「◎の単勝か複勝」と
+    """12/26から買い目は自信度A・Bが3連複 ◎→〇▲→〇▲△、Cがワイド◎-〇の1点。予想の方法と用語集にその説明があり、今の決まりとして「◎の単勝か複勝」と
     書いた文が主なページに残っていない（11/11〜12/11 の経緯として書いた文は除く）。"""
     out = []
     for rel in ("about/index.html", "glossary/index.html"):
-        if "ワイド◎-〇" not in text_of(read(site, rel)):
-            out.append(f"{rel}：今の買い目（ワイド◎-〇）の説明が無い")
+        for w in ("ワイド◎-〇", "◎→〇▲→〇▲△"):
+            if w not in text_of(read(site, rel)):
+                out.append(f"{rel}：今の買い目（{w}）の説明が無い")
     g = re.search(r'<section class="card gensen-box" id="gensen">(.*?)</section>', read(site, "results/index.html"), re.S)
     if g and "数え直" not in text_of(g.group(1)):
         out.append("results/：厳選の成績を買い目の切り替えで数え直したことが書かれていない（厳選自体は11月11日から）")
