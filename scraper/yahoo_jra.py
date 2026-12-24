@@ -357,23 +357,38 @@ def with_local(h: dict, runs: list[dict], target: str) -> list[dict]:
     return sorted(out, key=lambda r: _ymd(r.get("date")), reverse=True)
 
 
-LAST = {"scheduled": 0}  # 直前の cards で見つけた開催の数（出馬表がまだ出ていない開催も数える）
+# 直前の cards で見つけた開催の数（出馬表がまだ出ていない開催も数える）と、出馬表が出ている開催で開けなかったレース（10桁のID）
+LAST = {"scheduled": 0, "failed": []}
+MISS_RUN = 3  # 同じ開催でこの回数続けて開けなければ、その開催の残りは取りに行かない（取得元が落ちているときに当たり続けない）
 
 
 def cards(target: str, past: int = 5, max_races: int = 99) -> tuple[int, int, list[str]]:
     """出馬表を書く。戻り値：(書いたレース数, 出馬表が出ていた開催の数, 馬が0頭のレース)。
     past=0 なら近走は前回分を引き継ぐ（前回分が無いレースだけ近走のページも取る）。
-    出馬表がまだ出ていない開催（見出しだけで馬が0頭・ページが無い）は数えない（異常ではない）。"""
+    出馬表がまだ出ていない開催（見出しだけで馬が0頭・ページが無い）は数えない（異常ではない）。
+    ページを開けなかったレースは、とばして次のレースへ進む。その開催でほかのレースが取れていれば LAST["failed"] に入れる
+    （以前は1レースの一時的な失敗で開催の残りを全部あきらめ、成功扱いだった。監査 H2）。"""
     sess = session()
     meets = meetings(sess, target)
-    LAST["scheduled"] = len(meets)
+    LAST.update(scheduled=len(meets), failed=[])
     written, empty, published = 0, [], 0
     for mid in meets:
         venue = VENUES.get(mid[2:4], mid[2:4])
-        got, blank = 0, []
-        for rno in range(1, 13)[:max_races]:
+        got, blank, missed, miss_run = 0, [], [], 0
+        rnos = range(1, 13)[:max_races]
+        for rno in rnos:
             yid = f"{mid}{rno:02d}"
             html = try_get(sess, f"/race/denma/{yid}")
+            if html is None:
+                missed.append(yid)
+                miss_run += 1
+                if not got and len(missed) == rno == 2:
+                    break  # 1R・2R とも開けない → 出馬表のページがまだ無い（スポーツナビは無いページに 500 を返す）
+                if miss_run >= MISS_RUN:
+                    missed += [f"{mid}{r:02d}" for r in rnos if r > rno]
+                    break
+                continue
+            miss_run = 0
             race = parse_card(html) if html else None
             if not race:
                 if html and rno == 1:
@@ -415,6 +430,7 @@ def cards(target: str, past: int = 5, max_races: int = 99) -> tuple[int, int, li
             for rid, yid, html in blank:  # ほかのレースは出ているのに馬が0頭 → 異常として数える
                 save_raw("yahoo_denma", target, yid, html)
                 empty.append(rid)
+            LAST["failed"] += missed
         else:
             print(f"{mid}: 出馬表はまだ出ていない")
     return written, published, empty

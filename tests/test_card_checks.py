@@ -101,3 +101,12 @@ def test_rakuten_top_page_error_is_ignored_when_the_dated_index_works(monkeypatc
             return type("R", (), {"text": f'<a href="/race_card/list/RACEID/{rid}">1R</a>'})()
 
     assert rakuten.failed_pages(_discover(monkeypatch, tmp_path, TopDown())) == []
+
+
+# --- 中央（スポーツナビ）：取れなかったレースがあれば異常（監査 H2） ---
+def test_yahoo_check_fails_when_some_races_could_not_be_fetched():
+    assert "2件" in jra_cards.yahoo_check("20261213", scheduled=3, written=34, failed=["2609050405", "2609050406"])
+
+
+def test_yahoo_check_ok_when_nothing_failed():
+    assert jra_cards.yahoo_check("20261213", scheduled=3, written=36, failed=[]) is None
