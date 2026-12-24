@@ -71,7 +71,20 @@ def load_all() -> dict[int, list[dict]]:
         except Exception:  # noqa: BLE001
             continue
         out[int(d["year"])] = d.get("races", [])
+        for r in out[int(d["year"])]:
+            drop_half_corners(r)
     return out
+
+
+def drop_half_corners(r: dict) -> None:
+    """平地の2500m以上で、通過順が2つしか無い成績の通過順を外す（2026-12-24）。
+    この距離は4つのコーナーの順位が残るのがふつうだが、2006〜2017年ごろの成績は前半の2つしか載っていない（有馬記念・日経賞・
+    天皇賞(春)・菊花賞など）。最後の数字を4コーナーの順位として数えると、前半に後ろにいた馬を「4コーナー10番手以下から勝った」と書いてしまう
+    （2013年のオルフェーヴルは「13-13」だが、4コーナーは2番手だった）。"""
+    if (r.get("distance") or 0) >= 2500 and (r.get("surface") or "")[:1] != "障":
+        for x in r.get("rows") or []:
+            if len(re.findall(r"\d+", x.get("corners") or "")) == 2:
+                x["corners"] = ""
 
 
 # 名前が変わっただけで条件が続いているレース（古い名前 → 今の名前）
@@ -486,7 +499,9 @@ def ninki(rc: Race) -> str:
     if len(C) >= 40:
         front_w = kc["先頭"]["w"] + kc["2〜4番手"]["w"]
         tot_w = sum(v["w"] for v in kc.values())
-        kyaku = ("\n\n## 4コーナーの位置別の成績（脚質）\n\n最後のコーナーを何番手で回ったかで分けた。\n\n| 4コーナーの位置 " + THEAD
+        cy = sorted({x["year"] for x in C})
+        cnote = "" if len(cy) == rc.n else f"4コーナーの順位が分かる{cy[0]}〜{cy[-1]}年の{len(cy)}回だけを数えた（ほかの年の成績には、4コーナーの順位が載っていない）。"
+        kyaku = ("\n\n## 4コーナーの位置別の成績（脚質）\n\n最後のコーナーを何番手で回ったかで分けた。" + cnote + "\n\n| 4コーナーの位置 " + THEAD
                  + "\n".join(row(k, kc[k]) for k in KC)
                  + f"\n\n勝ち馬{tot_w}頭のうち{front_w}頭は、4コーナーを4番手以内で回っていた。"
                  + (f"10番手以下から勝ったのは{kc['10番手以下']['w']}頭。" if kc["10番手以下"]["w"] else "10番手以下から勝った馬はいない。")

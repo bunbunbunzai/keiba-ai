@@ -32,6 +32,12 @@ def has_payouts(f) -> bool:
 BANEI = "03"          # 楽天のレースIDの9〜10桁目が 03 なら帯広（ばんえい）。4コーナーがないので4角位置は出ない
 POS4_TRIES = 3        # 平地でも4角位置が出ないレースがあるので、この回数取ったら着順と払戻だけで完了とする
 
+# 取り直しの上限。その日の最初のレースなど、ほかに取るものが無いときは1分おきに取り直すので、LIVE_TRIES 回は発走の
+# 約15分後に使い切る。成績の表が出るのがそれより遅いと「結果待ち」のまま残っていた（2026-12-18 笠松1R・園田1R ほか）
+LIVE_TRIES = 8
+LATE_MIN, LATE_TRIES = 60, 2
+NIGHT_TRIES = LIVE_TRIES + LATE_TRIES + 2
+
 
 def has_full_result(f) -> bool:
     """払戻に加えて着順（と4角位置）まで取れているか。楽天は確定直後だと払戻だけ出て
@@ -222,9 +228,11 @@ def local_race_ids(target: str) -> list[list[str]]:
 
 
 def rakuten(target: str, limit_races: int | None = None, finished_only: bool = False,
-            local: bool = False, after_min: int = 15, max_tries: int = 8) -> int:
+            local: bool = False, after_min: int = 15, max_tries: int | None = None) -> int:
     from rakuten import BASE, PAGES, race_ids, venue_lists
 
+    if max_tries is None:  # 夜の回は、日中に打ち切ったレースも取り直す
+        max_tries = LIVE_TRIES if finished_only else NIGHT_TRIES
     sess = PoliteSession(min_interval=60.0)
     n = 0
     groups = local_race_ids(target) if local else [race_ids(sess, target, v) for v in venue_lists(sess, target)]
@@ -265,14 +273,15 @@ def fetch_one(sess, target: str, rid: str, prev: dict | None = None) -> dict:
     return out
 
 
-def next_unconfirmed(target: str, after_min: int = 8, max_tries: int = 8):
-    """発走から after_min 分たって、まだ払戻が取れていない楽天のレースを1つ返す。"""
+def next_unconfirmed(target: str, after_min: int = 8, max_tries: int = LIVE_TRIES):
+    """発走から after_min 分たって、まだ払戻が取れていない楽天のレースを1つ返す。
+    日中の上限まで取っても出ていなければ、発走から LATE_MIN 分たったあとに LATE_TRIES 回だけ取り直す。"""
     for rid in local_race_ids(target)[0]:
         done = DATA_DIR / "results" / target / f"{rid}.json"
         if has_full_result(done) or not _finished(target, rid, after_min):
             continue
         prev = json.loads(done.read_text(encoding="utf-8")) if done.exists() else {}
-        if prev.get("tries", 0) < max_tries:
+        if prev.get("tries", 0) < max_tries + (LATE_TRIES if _finished(target, rid, LATE_MIN) else 0):
             return rid, prev
     return None
 

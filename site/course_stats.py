@@ -110,19 +110,19 @@ def summary_text(key, a, venue_name: str) -> str:
 def tables_html(a, esc) -> str:
     out = []
     if any(x[0] for x in a["pop"].values()):
-        out.append("<h3>人気別の成績</h3><div class='scroll'><table><thead><tr><th>人気</th><th>頭数</th><th>勝率</th><th>3着内率</th></tr></thead><tbody>"
+        out.append("<h3>人気別の成績</h3><div class='scroll wr'><table><thead><tr><th>人気</th><th>頭数</th><th>勝率</th><th>3着内率</th></tr></thead><tbody>"
                    + "".join(f"<tr><td>{esc(lab)}</td><td>{x[0]:,}</td><td>{pct(x[1], x[0])}</td><td>{pct(x[2], x[0])}</td></tr>" for lab, x in a["pop"].items() if x[0])
                    + "</tbody></table></div>")
-    out.append("<h3>馬番の位置別の成績</h3><div class='scroll'><table><thead><tr><th>位置</th><th>頭数</th><th>勝率</th><th>3着内率</th></tr></thead><tbody>"
+    out.append("<h3>馬番の位置別の成績</h3><div class='scroll wr'><table><thead><tr><th>位置</th><th>頭数</th><th>勝率</th><th>3着内率</th></tr></thead><tbody>"
                + "".join(f"<tr><td>{esc(g)}</td><td>{x[0]:,}</td><td>{pct(x[1], x[0])}</td><td>{pct(x[2], x[0])}</td></tr>" for g, x in a["gate"].items() if x[0])
                + "</tbody></table></div>")
     if a["pos_n"]:
-        out.append("<h3>勝ち馬の位置取り（4コーナー）</h3><div class='scroll'><table><thead><tr><th>位置</th><th>勝ち馬に占める割合</th></tr></thead><tbody>"
+        out.append("<h3>勝ち馬の位置取り（4コーナー）</h3><div class='scroll wr'><table><thead><tr><th>位置</th><th>勝ち馬に占める割合</th></tr></thead><tbody>"
                    + "".join(f"<tr><td>{esc(lab)}</td><td>{pct(c, a['pos_n'])}</td></tr>" for lab, c in a["pos"].items())
                    + "</tbody></table></div>")
     pays = [(t, a["pay"][t]) for t in PAY_TYPES if a["pay"][t]]
     if pays:
-        out.append("<h3>払戻（100円あたり）</h3><div class='scroll'><table><thead><tr><th>券種</th><th>中央値</th><th>平均</th><th>最高</th></tr></thead><tbody>"
+        out.append("<h3>払戻（100円あたり）</h3><div class='scroll wr'><table><thead><tr><th>券種</th><th>中央値</th><th>平均</th><th>最高</th></tr></thead><tbody>"
                    + "".join(f"<tr><td>{t}</td><td>{med(v):,}円</td><td>{sum(v) // len(v):,}円</td><td>{max(v):,}円</td></tr>" for t, v in pays)
                    + "</tbody></table></div>")
     return "".join(out)

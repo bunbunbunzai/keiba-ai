@@ -230,7 +230,7 @@ def check_chatgpt_column(site: Path) -> list[str]:
     m = re.search(r"AIの本命は、1番人気より当たるのか</h2>(.*?)<h2", s, re.S)
     if not m:
         out.append("/column/chatgpt-keiba-yosou/：「AIの本命は、1番人気より当たるのか」の節が無い")
-    elif len(re.findall(r"<td>[0-9.]+%</td>", m.group(1))) < 6:
+    elif len(re.findall(r"<td(?: class='nw')?>[0-9.]+%</td>", m.group(1))) < 6:
         out.append("/column/chatgpt-keiba-yosou/：比べる表に数字が入っていない")
     return out
 

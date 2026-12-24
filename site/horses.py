@@ -70,7 +70,7 @@ def _past_html(past: list, esc) -> str:
         + (f"<td>{esc(r.get('popularity'))}番人気</td>" if has_pop and r.get('popularity') else "<td>-</td>" if has_pop else "")
         + f"<td><b>{esc(r.get('finish') or '-')}{'着' if str(r.get('finish') or '').isdigit() else ''}</b></td><td>{esc(r.get('corners') or '-')}</td><td>{esc(r.get('last3f') or '-')}</td></tr>"
         for r in rs)
-    return ("<section class='card'><h2>近走（直近5走）</h2><div class='scroll'><table><thead><tr><th>日付</th><th>レース</th><th>コース・馬場</th><th>頭数</th>"
+    return ("<section class='card'><h2>近走（直近5走）</h2><div class='scroll wr'><table><thead><tr><th>日付</th><th>レース</th><th>コース・馬場</th><th>頭数</th>"
             + ("<th>人気</th>" if has_pop else "")
             + f"<th>着順</th><th>通過</th><th>上がり</th></tr></thead><tbody>{rows}</tbody></table></div>"
             "<p class='meta'>最後に評価したレースの出馬表に載っていた近走。</p></section>")
@@ -122,7 +122,7 @@ def _info_runs_html(x: dict, esc) -> str:
     other = rec.get("starts", 0) - rec.get("wins", 0) - rec.get("second", 0) - rec.get("third", 0)
     return ("<section class='card'><h2>これまでの成績（JRAの記録）</h2>"
             f"<p>通算{rec.get('starts', 0)}戦{rec.get('wins', 0)}勝（{rec.get('wins', 0)}-{rec.get('second', 0)}-{rec.get('third', 0)}-{max(other, 0)}）。新しい順に{len(rs)}走。</p>"
-            "<div class='scroll'><table><thead><tr><th>日付</th><th>レース</th><th>コース</th><th>頭数</th><th>人気</th><th>着順</th><th>騎手</th></tr></thead>"
+            "<div class='scroll wr'><table><thead><tr><th>日付</th><th>レース</th><th>コース</th><th>頭数</th><th>人気</th><th>着順</th><th>騎手</th></tr></thead>"
             f"<tbody>{rows}</tbody></table></div>"
             f"<p class='meta'>JRAの競走馬情報（{esc((x.get('fetched') or '')[:10])}時点）。地方・海外のレースを含む。レース名は短く省略されていることがある。</p></section>")
 
@@ -309,14 +309,17 @@ def build_pages(B, by_date: dict, today: str) -> dict[str, str]:
             next_html = (f"<p class='notice'>次走：<a href='{B.race_path(x['d'], x['p'])}'>{esc(B.md(x['d']))} {esc(B.race_label(x['p']))}</a>"
                          f"（AIの印：{esc(x['mark'] or '無印')}{'・想定勝率' + str(x['win_pct']) + '%' if x['win_pct'] is not None else ''}）→ 全頭の評価と買い目を見る</p>")
         # 馬名で調べた人の次の1クリック：次走があればそのレースの予想と対戦、G1の出走予定馬ならその一覧、無ければ今週末のまとめ
-        if ent and weekly._has_graded(ent["slug"]):
+        if ent and ent.get("kind") == "run" and weekly._has_graded(ent["slug"]):  # 出走馬が決まった重賞（2026-12-24）
+            next_html = (f"<p class='notice'>次走：<a href='/graded/{ent['slug']}/#entries'>{esc(weekly.day_jp(ent['date']))} {esc(ent['name'])}</a>"
+                         "（出走馬に掲載）→ 出走馬の一覧と、過去の傾向を見る</p>")
+        elif ent and weekly._has_graded(ent["slug"]):
             next_html = (f"<p class='notice'>次走予定：<a href='/graded/{ent['slug']}/#entries'>{esc(weekly.day_jp(ent['date']))} {esc(ent['name'])}</a>"
                          f"{'（JRAの特別登録馬に掲載）' if ent.get('kind') == 'nom' else '（JRA発表の出走予定馬に掲載）'}→ ほかの登録馬と、直近の出走・成績の一覧を見る</p>")
         elif ent:  # その重賞のページが無い（予想もレースガイドもまだ無いG2・G3など）：リンクを付けずに予定だけ書く（2026-12-04。鳴尾記念でリンク切れ）
             next_html = (f"<p class='notice'>次走予定：{esc(weekly.day_jp(ent['date']))} {esc(ent['name'])}"
                          f"{'（JRAの特別登録馬に掲載）' if ent.get('kind') == 'nom' else '（JRA発表の出走予定馬に掲載）'}。AI予想は枠順が出たあとに公開する。</p>")
         if ent:
-            nstep = weekly.next_card("horse", slug=ent["slug"])
+            nstep = weekly.next_card("horse", slug=ent["slug"], hub=weekly.hub_of(ent["slug"]))
         else:
             nstep = weekly.next_card("horse", race=(nxt[0]["d"], nxt[0]["p"]) if nxt else ((items[0]["d"], items[0]["p"]) if items and items[0]["d"] >= B.TODAY else None))
         rows = []
@@ -332,7 +335,7 @@ def build_pages(B, by_date: dict, today: str) -> dict[str, str]:
         if items:
             kpis = (f"<div class='kpis'><div><b>{len(items)}</b><span>評価回数</span></div><div><b>{n_hon}</b><span>◎の回数</span></div>"
                     f"<div><b>{wins}・{top3}</b><span>1着・3着内（{len(runs)}走）</span></div></div>")
-            evals = (f"<section class='card'><h2>出走ごとのAI評価</h2><div class='scroll'><table><thead><tr><th>レース</th><th>印</th><th>評価点</th><th>想定勝率</th><th>単勝</th><th>着順</th><th>騎手</th></tr></thead>"
+            evals = (f"<section class='card'><h2>出走ごとのAI評価</h2><div class='scroll wr'><table><thead><tr><th>レース</th><th>印</th><th>評価点</th><th>想定勝率</th><th>単勝</th><th>着順</th><th>騎手</th></tr></thead>"
                      f"<tbody>{''.join(rows)}</tbody></table></div></section>")
         else:
             kpis = (f"<div class='kpis'><div><b>{rec.get('starts', 0)}</b><span>通算の出走</span></div><div><b>{rec.get('wins', 0)}</b><span>1着</span></div>"

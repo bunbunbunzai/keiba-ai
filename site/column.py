@@ -93,7 +93,7 @@ def stats(stats_from: str) -> tuple[dict, dict]:
         v[f"bet_{key}_roi"] = pct(r, pts * 100)
         if pts:
             rows.append(f"<tr><td>{t}</td><td>{pts:,}点</td><td>{h:,}点</td><td>{pct(h, pts)}</td><td>{pct(r, pts * 100)}</td></tr>")
-    tables["table_bets"] = ("<div class='scroll'><table><thead><tr><th>券種</th><th>買った点数</th><th>的中</th><th>的中率</th><th>回収率</th></tr></thead>"
+    tables["table_bets"] = ("<div class='scroll wr'><table><thead><tr><th>券種</th><th>買った点数</th><th>的中</th><th>的中率</th><th>回収率</th></tr></thead>"
                             f"<tbody>{''.join(rows)}</tbody></table></div>"
                             f"<p class='meta'>このサイトのAI予想の買い目（{v['since']}〜{v['asof']}、各点100円）。点数が少ない券種は偶然の影響が大きい。</p>")
     # 人気別（全レースの確定結果。単勝回収率は「その人気の馬の単勝を毎レース100円」）
@@ -129,7 +129,7 @@ def stats(stats_from: str) -> tuple[dict, dict]:
         v[f"pop{k}_wins"] = f"{w:,}"
         if n:
             rows.append(f"<tr><td>{k}番人気</td><td>{n:,}</td><td>{pct(w, n)}</td><td>{pct(t3, n)}</td><td>{pct(y, n * 100)}</td></tr>")
-    tables["table_popularity"] = ("<div class='scroll'><table><thead><tr><th>人気</th><th>頭数</th><th>勝率</th><th>3着内率</th><th>単勝回収率</th></tr></thead>"
+    tables["table_popularity"] = ("<div class='scroll wr'><table><thead><tr><th>人気</th><th>頭数</th><th>勝率</th><th>3着内率</th><th>単勝回収率</th></tr></thead>"
                                   f"<tbody>{''.join(rows)}</tbody></table></div>"
                                   f"<p class='meta'>{v['since']}〜{v['asof']}の確定結果{v['pop_races']}レース（人気の記録があるレース）。単勝回収率は、その人気の馬の単勝を毎レース100円ずつ買った場合。</p>")
     # バイアス判定
@@ -146,7 +146,7 @@ def stats(stats_from: str) -> tuple[dict, dict]:
     v["bias_front"], v["bias_front_pct"] = f"{front:,}", pct(front, nb, 0)
     v["bias_closer"], v["bias_flat"] = f"{closer:,}", f"{bc.get('フラット', 0):,}"
     rows = "".join(f"<tr><td>{esc(j)}</td><td>{c}</td><td>{pct(c, nb, 0)}</td></tr>" for j, c in bc.most_common())
-    tables["table_bias"] = ("<div class='scroll'><table><thead><tr><th>判定</th><th>件数</th><th>割合</th></tr></thead>"
+    tables["table_bias"] = ("<div class='scroll wr'><table><thead><tr><th>判定</th><th>件数</th><th>割合</th></tr></thead>"
                             f"<tbody>{rows}</tbody></table></div>"
                             f"<p class='meta'>{v['since']}〜{v['asof']}、場×芝ダートごとの当日判定{nb}件（判定の方法は本文）。</p>")
     # 全レースの確定結果から：単勝オッズ帯別・4角位置別・枠別・頭数別（1番人気）・馬体重増減別・間隔別
@@ -225,7 +225,7 @@ def stats(stats_from: str) -> tuple[dict, dict]:
             if not x or not x[0]:
                 continue
             rows.append(f"<tr><td>{k}</td><td>{x[0]:,}</td><td>{pct(x[1], x[0])}</td><td>{pct(x[2], x[0])}</td>" + (f"<td>{pct(x[3], x[0] * 100)}</td>" if roi else "") + "</tr>")
-        return (f"<div class='scroll'><table><thead><tr><th>{label}</th><th>頭数</th><th>勝率</th><th>3着内率</th>{'<th>単勝回収率</th>' if roi else ''}</tr></thead>"
+        return (f"<div class='scroll wr'><table><thead><tr><th>{label}</th><th>頭数</th><th>勝率</th><th>3着内率</th>{'<th>単勝回収率</th>' if roi else ''}</tr></thead>"
                 f"<tbody>{''.join(rows)}</tbody></table></div><p class='meta'>{v['since']}〜{v['asof']}の確定結果{n_all:,}レース。{note}</p>")
     tables["table_odds_band"] = tbl(ob, ["1.9倍以下", "2.0〜3.9倍", "4.0〜9.9倍", "10〜19.9倍", "20〜49.9倍", "50倍以上"], "単勝オッズ（予想時点）", "単勝回収率は、その帯の馬の単勝を毎回100円買った場合。オッズは予想時点のもので最終オッズとは異なる。", roi=True)
     tables["table_pos4"] = tbl(p4, ["先頭（4角1番手）", "2〜3番手", "4〜6番手", "7番手以降"], "4コーナーの位置", "通過順の記録があるレースのみ（ばんえいを除く）。")
@@ -256,7 +256,7 @@ def stats(stats_from: str) -> tuple[dict, dict]:
                 v[f"st:{grp}:{k}:hit"] = pct(b.hit, b.n)
                 v[f"st:{grp}:{k}:diff"] = f"{b.ret - b.stake:+,}円"
                 rows.append(f"<tr><td>{esc(k)}</td><td>{b.n:,}</td><td>{pct(b.hit, b.n)}</td><td>{pct(b.ret, b.stake)}</td><td>{b.ret - b.stake:+,}円</td></tr>")
-            tables[f"table_st_{grp}"] = ("<div class='scroll'><table><thead><tr><th>買い方・区分</th><th>レース</th><th>的中率</th><th>回収率</th><th>収支</th></tr></thead>"
+            tables[f"table_st_{grp}"] = ("<div class='scroll wr'><table><thead><tr><th>買い方・区分</th><th>レース</th><th>的中率</th><th>回収率</th><th>収支</th></tr></thead>"
                                         f"<tbody>{''.join(rows)}</tbody></table></div><p class='meta'>{v['since']}〜{v['asof']}。買い目を1点100円ずつ買った計算で、「見送り」のレースは除く。</p>")
         # 較正：◎の想定勝率の帯ごとに、実際に◎が勝った割合・3着内の割合
         cal = defaultdict(lambda: [0, 0, 0])
@@ -284,7 +284,7 @@ def stats(stats_from: str) -> tuple[dict, dict]:
             v[f"cal_{key}_n"], v[f"cal_{key}_win"], v[f"cal_{key}_top3"] = f"{n:,}", pct(w, n), pct(t, n)
             if n:
                 rows.append(f"<tr><td>{band}</td><td>{n:,}</td><td>{pct(w, n)}</td><td>{pct(t, n)}</td></tr>")
-        tables["table_calibration"] = ("<div class='scroll'><table><thead><tr><th>AIの想定勝率（◎）</th><th>レース</th><th>実際の◎勝率</th><th>◎3着内率</th></tr></thead>"
+        tables["table_calibration"] = ("<div class='scroll wr'><table><thead><tr><th>AIの想定勝率（◎）</th><th>レース</th><th>実際の◎勝率</th><th>◎3着内率</th></tr></thead>"
                                        f"<tbody>{''.join(rows)}</tbody></table></div><p class='meta'>{v['since']}〜{v['asof']}。想定勝率はAIが予想時に付けた数字、実際の勝率は確定結果。</p>")
         rows = []
         for c in ("A", "B", "C"):
@@ -292,7 +292,7 @@ def stats(stats_from: str) -> tuple[dict, dict]:
             v[f"conf_{c}_n"], v[f"conf_{c}_win"], v[f"conf_{c}_top3"] = f"{n:,}", pct(w, n), pct(t, n)
             if n:
                 rows.append(f"<tr><td>自信度{c}</td><td>{n:,}</td><td>{pct(w, n)}</td><td>{pct(t, n)}</td><td>{v.get(f'st:conf:自信度{c}のレースだけ:hit', '―')}</td><td>{v.get(f'st:conf:自信度{c}のレースだけ:roi', '―')}</td></tr>")
-        tables["table_confidence"] = ("<div class='scroll'><table><thead><tr><th>自信度</th><th>レース</th><th>◎勝率</th><th>◎3着内率</th><th>的中率</th><th>回収率</th></tr></thead>"
+        tables["table_confidence"] = ("<div class='scroll wr'><table><thead><tr><th>自信度</th><th>レース</th><th>◎勝率</th><th>◎3着内率</th><th>的中率</th><th>回収率</th></tr></thead>"
                                       f"<tbody>{''.join(rows)}</tbody></table></div><p class='meta'>{v['since']}〜{v['asof']}、見送りは除く。</p>")
     except Exception as e:  # noqa: BLE001
         print("column stats (strategy) error:", e)
@@ -310,13 +310,45 @@ def inline(s: str) -> str:
 PODIUM_HEAD = ["年", "1着", "2着", "3着"]
 
 
+YEAR_LIST_RE = re.compile(r"year(\d{4})-(g1|juusho)-kekka")  # 年の一覧（全レースの結果）
+YEAR_HEAD = ["日付", "レース", "勝ち馬（人気）", "2着", "3着"]
+DATE_FIT_HEADS = (["日付", "レース", "1着", "2着", "3着"], ["日付", "レース", "コース", "前年の勝ち馬"],
+                  ["日付", "レース", "競馬場・コース", "出られる馬", "前年の勝ち馬"])
+WINNERS_HEAD = ["年", "勝ち馬", "人気", "騎手", "調教師", "単勝", "3連単"]  # 特集まとめの「過去10年の勝ち馬」
+SHINDAN_HEAD = ["印", "馬番", "馬名", "枠", "斤量", "騎手", "評価点"]
+
+
 def table_class(head: list[str]) -> str:
     """記事の表に付ける class。yr：最初の列が「年」の表（1列目は4文字なので、幅を詰める。ふつうの表は1列目を広く取っている）。
     fit：「年・1着・2着・3着」の表。スマホでは折り返して横幅に収める（横に流すと 2着・3着 が画面の外になり、
-    いちばん読まれている「過去の結果」の記事の最初の画面で見えなかった。2026-12-07）。"""
+    いちばん読まれている「過去の結果」の記事の最初の画面で見えなかった。2026-12-07）。
+    yk：年の一覧の結果の表（8列。障害は6列）。騎手・単勝を勝ち馬の下、3連単を3着の下に置いて、横に流さず全部見せる。
+    fit dt：日付で始まる前哨戦の結果・重賞の日程の表。スマホでは折り返して横幅に収める（右の列＝勝ち馬・3着が画面の外になっていた。2026-12-24）。
+    fit st：人気別・枠別などの成績の表（6列まで）。スマホで3着内率と頭数が画面の外だったので、文字を少し詰めて全部見せる（2026-12-24）。
+    zs：全頭診断の表（10列）。スマホだけ、1頭を2段にして評価点・判定まで見せる（どちらもHTMLの列はそのままで、並べ方はCSS。2026-12-24）。"""
+    if head[:5] == YEAR_HEAD:
+        return "yk"
+    if [re.sub(r"^20\d\d年の勝ち馬$", "前年の勝ち馬", h) for h in head] in DATE_FIT_HEADS:
+        return "fit dt"
+    if len(head) == 10 and head[:7] == SHINDAN_HEAD and head[9] == "判定":
+        return "zs"
+    if len(head) <= 6 and head[1:2] == ["成績"] and "3着内率" in head:
+        return "fit st"
+    if head == WINNERS_HEAD:
+        return "yr fit"
     if not head or head[0] != "年":
         return ""
     return "yr fit" if head == PODIUM_HEAD else "yr"
+
+
+NW = " class='nw'"
+NUM_CELL = re.compile(r"[\d,.:%％\-−+〜~/万]+[円頭回勝票着位番年倍秒]?")  # 数字だけのマス（途中で折り返さない）
+NAME_HEAD = re.compile(r"馬名|馬|勝ち馬.*|騎手|調教師")
+
+
+def _wrap_td(head: str) -> str:
+    """折り返す表で、縦に細長くならないよう幅を持たせる列（馬名・人の名前）。"""
+    return "" if not NAME_HEAD.fullmatch(head) else " class='hj'" if head in ("騎手", "調教師") else " class='hm'"
 
 
 def render(text: str, tables: dict) -> str:
@@ -333,8 +365,10 @@ def render(text: str, tables: dict) -> str:
             cells = [[c.strip() for c in r.strip().strip("|").split("|")] for r in tbl if not re.fullmatch(r"\|?[\s:\-|]+\|?", r.strip())]
             head, body = cells[0], cells[1:]
             cls = table_class(head)
-            out.append(f"<div class='scroll'><table{f' class={chr(39)}{cls}{chr(39)}' if cls else ''}><thead><tr>" + "".join(f"<th>{inline(c)}</th>" for c in head) + "</tr></thead><tbody>"
-                       + "".join("<tr>" + "".join(f"<td>{inline(c)}</td>" for c in r) + "</tr>" for r in body) + "</tbody></table></div>")
+            wrap = cls in ("", "yr") and len(head) <= 8  # スマホで折り返して横幅に収める（CSSは build.py の .scroll.wr。2026-12-24）
+            td = [_wrap_td(h) for h in head] if wrap else []
+            out.append(f"<div class='scroll{' wr' if wrap else ''}'><table{f' class={chr(39)}{cls}{chr(39)}' if cls else ''}><thead><tr>" + "".join(f"<th>{inline(c)}</th>" for c in head) + "</tr></thead><tbody>"
+                       + "".join("<tr>" + "".join(f"<td{(NUM_CELL.fullmatch(c) and NW) or (td[i] if i < len(td) else '') if wrap else ''}>{inline(c)}</td>" for i, c in enumerate(r)) + "</tr>" for r in body) + "</tbody></table></div>")
         para, lst, ltype, tbl = [], [], None, []
 
     for line in text.splitlines():
@@ -404,6 +438,7 @@ FEATURE_SERIES = [
     ("arima2026", "特集：有馬記念2026", "12月27日（日）中山芝2500m。ファン投票の日程と過去の1位馬の成績、過去の全着順から見た人気・枠・年齢・騎手の傾向をまとめている。"),
     ("tdt2026", "特集：東京大賞典2026", "12月29日（火）大井ダート2000m。地方競馬のGI。過去10年の勝ち馬と人気、前哨戦の結果をまとめている。"),
     ("year2026", "特集：2026年の重賞を振り返る", "2026年のJRAの重賞の結果を、G1の全結果・高配当・騎手・調教師・人気の傾向などに分けてJRA公式の成績から集計している。レースが終わるたびに自動で更新する。"),
+    ("year2027", "特集：2027年の重賞を振り返る", "2027年のJRAの重賞の結果を、G1の全結果・高配当・騎手・調教師・人気の傾向などに分けてJRA公式の成績から集計している。レースが終わるたびに自動で更新する。"),
     ("g1nen", "年ごとのG1 全レース結果", "終わった年のJRAのG1全レースの結果を、1年1本にまとめている。勝ち馬・2着・3着・人気・騎手・配当。"),
     ("g1kiroku", "G1の記録（2006年以降）", "JRAの平地のG1を、2006年以降の全着順（JRA公式の成績）から集計した記録集。荒れるG1・堅いG1、高配当、騎手・調教師のランキング、連覇、年齢、牝馬の記録。"),
     ("umadata", "競走馬のデータ（毛色・名前・セリ）", "JRAで走っている3歳以上の馬の競走馬情報を1頭ずつ調べて、毛色の割合、馬名の付け方と冠名、セリで取引された馬の成績を数えた。"),
@@ -873,11 +908,12 @@ def build(write, page, jsonld, base_url: str, site_name: str, stats_from: str, t
         body_md, faq_ld = _with_faq(c, tables)  # 特集まとめには、レースの前だけ「よくある質問」を差し込む
         # 「過去の結果」の記事は、最初の節（勝ち馬の表）をスマホの最初の画面に出す：目次と見出し画像は、その節のあとに置く
         kekka = is_kekka(c)
+        first = kekka or bool(YEAR_LIST_RE.fullmatch(c["slug"]))  # 結果の表が目当ての記事（年の一覧も。2026-12-24〜）
         if c.get("_kekka"):
             body_md = kekka_after(body_md, str(c["year"]))
-        body_html = add_toc(render(subst(body_md, v), tables), after=1 if kekka else 0)
+        body_html = add_toc(render(subst(body_md, v), tables), after=1 if first else 0)
         body_html = link_horses(body_html, HORSE_NAMES, lambda nm: f"/horse/{_B.extra.short_id(nm)}/")
-        if (ym := re.fullmatch(r"year(\d{4})-(g1|juusho)-kekka", c["slug"])):  # 年の一覧：レースごとに、AI予想の答え合わせ・特集への入口
+        if (ym := YEAR_LIST_RE.fullmatch(c["slug"])):  # 年の一覧：レースごとに、AI予想の答え合わせ・特集への入口
             body_html = weekly.year_ai_links(body_html, ym.group(1), g1_only=ym.group(2) == "g1")
         if c.get("_kekka"):  # レースが終わったら、今年の着順と払戻を冒頭に（検索で探されるのは「結果・配当」）
             body_html = weekly.result_box(c["race"], str(c["year"]), full=True) + body_html
@@ -922,6 +958,8 @@ def build(write, page, jsonld, base_url: str, site_name: str, stats_from: str, t
             hc = next((o for o in pub if o["slug"] == hs), None)
             if hc:
                 hub = f"/column/{hs}/"
+        if not hub and ns_where == "gdata":
+            hub = weekly.hub_of(rslug)
         ns_top = weekly.next_mini(ns_where, rslug, hub=hub) if rslug else ("" if auto_c or c["draft"] else weekly.today_mini(ns_where))
         hub_top = hub_after = ""
         # 「過去の結果」の記事は、レースが遠い時期も同じレース（その年の答え合わせ・特集・重賞ページ）へ。今日のAI予想は勧めない（2026-12-11）
@@ -957,6 +995,9 @@ def build(write, page, jsonld, base_url: str, site_name: str, stats_from: str, t
             elif live:
                 i = [m.start() for m in re.finditer(r"<h2[ >]", body_html)]
                 body_html = (body_html[:i[1]] + live + body_html[i[1]:]) if len(i) >= 2 else body_html + live
+        elif rslug and c["slug"].endswith("-shusso-yotei") and c.get("series") in weekly.FEATURE_RACE:
+            # 出走予定馬の記事（登録の時点の表）は、出走馬が決まったら、騎手つきの確定した表（枠順が出たら枠順）を先に出す（2026-12-24）
+            body_html = weekly.waku_section(rslug) + body_html
         # 導線（2026-11-25）：入口の多いコラムは1ページで帰る人がほとんどだった（特集まとめで1人あたり1.0〜1.25ページ）。
         # 記事の途中に1行、「次に見る」の箱は出典の一覧より上に置く（出典は長く、箱が画面7つ分ほど下になっていた）
         if not auto_c:
@@ -977,7 +1018,9 @@ def build(write, page, jsonld, base_url: str, site_name: str, stats_from: str, t
         elif hub_after:
             lead_html += hub_after
         # 「過去の結果」の記事は、最初の節（今年の結果の箱と、勝ち馬の表）を前文より先に出す。探されているのは表そのものなので
-        cut = next((body_html.find(x) for x in ("<nav class='toc'", "<h2 id='s2'>") if kekka and x in body_html), -1)
+        if auto_c and c.get("race_id"):
+            lead_html += weekly.sim_line(c["race_id"])
+        cut = next((body_html.find(x) for x in ("<nav class='toc'", "<h2 id='s2'>") if first and x in body_html), -1)
         main_html = body_html[:cut] + lead_html + body_html[cut:] if cut > 0 else lead_html + body_html
         html_ = (("<p class='draft'>下書き（検索エンジンには出ず、一覧にも載らない）</p>" if c["draft"] else "")
                  + f"<p class='crumb'><a href='/'>トップ</a> › <a href='/column/'>コラム</a></p><article class='col'>"
@@ -1002,7 +1045,7 @@ def build(write, page, jsonld, base_url: str, site_name: str, stats_from: str, t
             vs = webp_variants(ROOT / "site" / "assets" / f"{hero}.jpg", ROOT / "_site" / "assets", widths=(720, 1200))
             src = (f"<source type='image/webp' srcset='{', '.join(f'/assets/{n} {w}w' for w, n in vs)}' sizes='(max-width: 760px) 100vw, 720px'>"
                    if vs else "")
-            late = next((x for x in ("<nav class='toc'", "<h2 id='s2'>") if kekka and x in html_), "")
+            late = next((x for x in ("<nav class='toc'", "<h2 id='s2'>") if first and x in html_), "")
             if late:  # 「過去の結果」の記事：画像は最初の節（表）のあと。最初の画面には入らないので、急いで読み込まない
                 html_ = html_.replace(late, f"<picture>{src}<img class='hero' src='/assets/{hero}.jpg' alt='' width='1200' height='800' loading='lazy'></picture>{late}", 1)
             elif "<!--hero-->" in html_:  # 特集まとめ：画像は前文のあと
@@ -1124,7 +1167,7 @@ def _aff_for(c: dict, tables: dict) -> str:
     """
     if "{aff_" in c.get("body", "") or c.get("_faq_pr"):  # _faq_pr：「よくある質問」の中に、そのレースを買えるサイトのPRを出した
         return ""
-    if c.get("series") == "gdata":
+    if c.get("series") == "gdata" or YEAR_LIST_RE.fullmatch(c.get("slug", "")):  # 年の一覧は入口で2番目に人が来るのに、PRが1つも無かった（2026-12-24〜）
         return tables.get("aff_saikyo", "")
     if c.get("slug", "").endswith("-guide"):  # 特集まとめ：地方のレース（front matter に race_venue がある）は楽天競馬、中央は競馬最強の法則WEB
         v = c.get("race_venue") or ""

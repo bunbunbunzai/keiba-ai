@@ -564,6 +564,7 @@ def build_index(K: dict, year: int, today: str) -> tuple[str, str, str, str] | N
     wd = [r for r, _ in g1 if dt(r["date"]).weekday() not in (5, 6)]
     body += (f"\n{year}年の最初のG1は{jp(first['date'])}の{guide_of(g1[0][1]).get('name') or ab(first)}、最後は{jp(last_['date'])}の{guide_of(g1[-1][1]).get('name') or ab(last_)}。"
              + ("土曜・日曜以外に行われるG1は" + "、".join(f"{guide_of(s).get('name') or ab(r)}（{jp(r['date'])}）" for r, s in g1 if r in wd) + "。" if wd else "")
+             + (f"G2・G3・障害を含む全部の重賞は[{year}年のJRA重賞の日程と結果](/column/year{year}-juusho-kekka/)に載せている。" if exists(f"year{year}-juusho-kekka") else "")
              + "\n\n")
     made = [(c, (K.get(c["slug"]) or {}).get(year)) for c in NEXT if int(c["series"][-4:]) == year and exists(next_guide_slug(c))]
     if made:

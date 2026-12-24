@@ -538,9 +538,12 @@ def parse_result(html: str) -> dict:
     for r in rows:
         r["corners"] = corners_of(r["finish"], r["number"], corners)
     # 人気は結果ページに出ない（「-」）ので、単勝オッズの低い順で付ける（同じオッズは同じ人気）
-    ods = sorted(r["odds"] for r in rows if r.get("odds"))
+    # 確定の直後は上位5頭だけの速報（通過順なし）のことがある。5頭の中での順番は人気ではないので付けない
+    # （2026-12-13の阪神ジュベナイルFで、6番人気の2着馬が「4番人気」になっていた。2026-12-24）
+    quick = len(rows) <= 5 and not any(r["corners"] for r in rows)
+    ods = [] if quick else sorted(r["odds"] for r in rows if r.get("odds"))
     for r in rows:
-        r["popularity"] = (ods.index(r["odds"]) + 1) if r.get("odds") else None
+        r["popularity"] = (ods.index(r["odds"]) + 1) if ods and r.get("odds") else None
     info = {k: hdr.get(k) for k in ("race_name", "grade", "venue", "surface", "distance", "weather", "track")}
     return {"rows": rows, "payouts": pay, **info}
 

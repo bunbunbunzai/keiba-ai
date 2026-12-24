@@ -19,7 +19,8 @@ def test_tidy_race_name_drops_repeated_word():
 
 
 def test_tidy_race_name_drops_bare_jusho_word():
-    assert sitekit.tidy_race_name("兵庫ジュニアグランプリ（Ｊｐｎ２） 重賞 ２歳登録馬") == "兵庫ジュニアグランプリ(Jpn2) 2歳登録馬"
+    assert sitekit.tidy_race_name("兵庫ジュニアグランプリ（Ｊｐｎ２） 重賞 ２歳登録馬") == "兵庫ジュニアグランプリ(Jpn2)"
+    assert sitekit.tidy_race_name("ローレル賞（Ｓ２）【地方交流】（東京２歳 ２歳 牝馬オープン") == "ローレル賞(S2)"
 
 
 def test_tidy_race_name_keeps_single_word():

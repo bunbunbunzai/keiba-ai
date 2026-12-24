@@ -4,6 +4,7 @@
 """
 from __future__ import annotations
 
+import re
 import unicodedata
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -20,7 +21,8 @@ def tidy_race_name(name) -> str:
             out.append(t)
     if len(out) > 1:
         out = [t for t in out if t != "重賞"] or out
-    return " ".join(out)
+    # 格付けのあとに続く条件（「兵庫ゴールドトロフィー(Jpn3) 3歳以上登録馬」など）は、重賞の名前としては要らないので外す（2026-12-24）
+    return re.sub(r"(\((?:Jpn|SP|S|G)\d\)).*$", r"\1", " ".join(out))
 
 
 # ---- Google にだけ載せない設定（page() の noindex="google"）にしたページの一覧 ----

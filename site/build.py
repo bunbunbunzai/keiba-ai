@@ -290,6 +290,32 @@ def load_json(p: Path):
         return None
 
 
+
+_PLAN_RE = re.compile(r"((?P<y>20\d\d)年[^。\d]{0,10}(?:第\d+回[^。\d]{0,3})?(?P<m>\d{1,2})月(?P<d>\d{1,2})日[^。]{0,60}?)行われる予定(?P<e>だ|である|で、)?")
+
+
+def past_plans(x, today: str):
+    """ガイドの文の「2026年は12月13日（日）に第78回が行われる予定だ」を、その日が過ぎたら「行われた」にする（2026-12-24）。
+    レースガイド・競馬場ガイドは調べた日の文のままなので、終わったレースが「予定」のまま残っていた。"""
+    if isinstance(x, dict):
+        return {k: past_plans(v, today) for k, v in x.items()}
+    if isinstance(x, list):
+        return [past_plans(v, today) for v in x]
+    if not isinstance(x, str) or not today:
+        return x
+
+    def f(m):
+        if f"{m['y']}{int(m['m']):02d}{int(m['d']):02d}" >= today:
+            return m[0]
+        return m[1] + ("行われ、" if m["e"] == "で、" else "行われた")
+    return _PLAN_RE.sub(f, x)
+
+
+def load_guide(path):
+    """レースガイド・競馬場ガイドを読む（終わった予定の言い方を直す）。"""
+    return past_plans(load_json(path), TODAY or "")
+
+
 def fmt_date(d: str) -> str:
     return f"{d[:4]}年{int(d[4:6])}月{int(d[6:8])}日"
 
@@ -1840,7 +1866,7 @@ def scoreboard(date: str, preds: list[dict]) -> str:
             f"<div><b>{rt - st:+,}円</b><span>収支（購入{st:,}円）</span></div>"
             f"<div><b>{win}・{top3}</b><span>◎の1着・3着内</span></div></div>"
             + (f"<p class='meta'>このほかに{len(off)}レースが{VOID_TXT}（馬券は返還）。成績には数えていない。</p>" if off else "")
-            + f"<div class='scroll'><table><thead><tr><th>場</th><th>終了</th><th>的中</th><th>回収率</th><th>収支</th></tr></thead>"
+            + f"<div class='scroll wr'><table><thead><tr><th>場</th><th>終了</th><th>的中</th><th>回収率</th><th>収支</th></tr></thead>"
             f"<tbody>{''.join(rows)}</tbody></table></div>"
             f"<p class='meta'>レースの結果が出るたびに自動で更新（数分おき）。買い目を1点100円ずつ買った計算で、買い目を出さなかった「見送り」のレースは含まない。</p></section>")
 
@@ -1950,7 +1976,7 @@ def _ippen_table(stats: dict) -> str:
             continue
         rows.append(f"<tr><td>{esc(label)}</td><td>{st['n']}</td><td>{st['win']:.1f}%</td><td>{st['top3']:.1f}%</td>"
                     f"<td>{ci(st['tan_roi'], st['tan_ci'])}</td><td>{ci(st['fuku_roi'], st['fuku_ci'])}</td></tr>")
-    return ("<div class='scroll'><table><thead><tr><th>条件</th><th>頭数</th><th>勝率</th><th>3着内率</th><th>単勝回収率（95%区間）</th><th>複勝回収率（95%区間）</th></tr></thead>"
+    return ("<div class='scroll wr'><table><thead><tr><th>条件</th><th>頭数</th><th>勝率</th><th>3着内率</th><th>単勝回収率（95%区間）</th><th>複勝回収率（95%区間）</th></tr></thead>"
             f"<tbody>{''.join(rows)}</tbody></table></div>")
 
 
@@ -2223,7 +2249,7 @@ def gensen_table() -> str:
     since = f"{int(GENSEN_FROM[4:6])}/{int(GENSEN_FROM[6:8])}〜"
     rows = (f"<tr><td>実績（{since}）</td><td>{a['n']}</td><td>{a['roi'] if a['n'] else '―'}</td><td>{a['hit']}</td><td>{a['win']}</td><td>{a['top3']}</td></tr>"
             f"<tr><td>参考（{since[:-1]}より前に当てはめ）</td><td>{r['n']}</td><td>{r['roi']}</td><td>―</td><td>{r['win']}</td><td>{r['top3']}</td></tr>")
-    return ("<div class='scroll'><table><thead><tr><th>期間</th><th>レース</th><th>回収率</th><th>的中率</th><th>◎の勝率</th><th>◎の3着内率</th></tr></thead>"
+    return ("<div class='scroll wr'><table><thead><tr><th>期間</th><th>レース</th><th>回収率</th><th>的中率</th><th>◎の勝率</th><th>◎の3着内率</th></tr></thead>"
             f"<tbody>{rows}</tbody></table></div>")
 
 
@@ -2266,7 +2292,7 @@ def graded_section(rows: list[dict]) -> str:
         return ""
     return ("<section class='card' id='graded'><h2>重賞の成績（全期間）</h2>"
             "<p>重賞だけを取り出した成績。G1にはダートグレードのJpn1と障害のJ・G1も入れている。地方の重賞は各地の格付け（SⅠ〜SⅢなど）を含む。</p>"
-            f"<div class='scroll'>{stats_table(groups, '区分')}</div>"
+            f"<div class='scroll wr'>{stats_table(groups, '区分')}</div>"
             "<p class='meta'>買い目を出したレースだけ（見送りは含まない）。レース数が少ない区分は、高配当が1回出るだけで回収率が大きく動く。"
             "重賞ごとの予想と結果は<a href='/graded/'>重賞一覧</a>へ。</p></section>")
 
@@ -2347,11 +2373,11 @@ def _period_html(rows: list[dict], venue_of_race: dict, full: bool) -> str:
     return (f"<div class='kpis'><div><b>{t['n']}</b><span>予想したレース</span></div><div><b>{t['roi']}</b><span>回収率</span></div>"
             f"<div><b>{t['hit']}</b><span>的中率</span></div><div><b>{t['top3']}</b><span>◎の3着内率</span></div><div><b>{pl:+,}円</b><span>収支（各点100円）</span></div></div>"
             f"<section class='card'><h2>累計回収率の推移</h2>{svg_line(cum, labels=[md(d) for d in days]) or '<p>2日分以上たまると表示します。</p>'}</section>"
-            f"<section class='card'><h2>自信度別</h2><div class='scroll'>{table({k: totals(v) for k, v in sorted(conf.items())}, '自信度')}</div>{conf_note}</section>"
-            f"<section class='card'><h2>場別</h2><div class='scroll'>{table({venue_link(k): totals(v) for k, v in sorted(ven.items(), key=lambda kv: -len(kv[1]))}, '場', raw=True)}</div></section>"
-            + (f"<section class='card'><h2>月別</h2><p>{month_sentence}</p><div class='scroll'>{table(monthly_, '月')}</div></section>" if full else "")
+            f"<section class='card'><h2>自信度別</h2><div class='scroll wr'>{table({k: totals(v) for k, v in sorted(conf.items())}, '自信度')}</div>{conf_note}</section>"
+            f"<section class='card'><h2>場別</h2><div class='scroll wr'>{table({venue_link(k): totals(v) for k, v in sorted(ven.items(), key=lambda kv: -len(kv[1]))}, '場', raw=True)}</div></section>"
+            + (f"<section class='card'><h2>月別</h2><p>{month_sentence}</p><div class='scroll wr'>{table(monthly_, '月')}</div></section>" if full else "")
             + (f"<section class='card'><h2>券種別</h2>{column.stats(STATS_FROM)[1]['table_bets']}</section>" if full else "")
-            + f"<section class='card'><h2>日別</h2><div class='scroll'>{table(daily, '日付', raw=True)}</div><p class='meta'>日付を押すと、その日の全レースの予想と結果を見られる。</p></section>")
+            + f"<section class='card'><h2>日別</h2><div class='scroll wr'>{table(daily, '日付', raw=True)}</div><p class='meta'>日付を押すと、その日の全レースの予想と結果を見られる。</p></section>")
 
 
 def baseline_section(by_date: dict) -> str:
@@ -2400,7 +2426,7 @@ def baseline_section(by_date: dict) -> str:
     return (f"<section class='card' id='baseline'><h2>比べる基準：人気どおりに買うなら</h2>"
             f"<p>{int(since[4:6])}月{int(since[6:8])}日〜{int(last[4:6])}月{int(last[6:8])}日の{a['n']}レースで、人気どおりに100円ずつ買った場合"
             f"（1・2番人気のワイド、1番人気の複勝・単勝）と、このサイトの買い目の回収率を、同じレースで比べた。{esc(prev + verdict)}</p>"
-            "<div class='scroll'><table><thead><tr><th>区分</th><th>このサイトの買い目</th><th>1・2番人気のワイド</th><th>1番人気の複勝</th><th>1番人気の単勝</th><th>レース数</th><th>◎が1番人気</th></tr></thead>"
+            "<div class='scroll wr'><table><thead><tr><th>区分</th><th>このサイトの買い目</th><th>1・2番人気のワイド</th><th>1番人気の複勝</th><th>1番人気の単勝</th><th>レース数</th><th>◎が1番人気</th></tr></thead>"
             f"<tbody>{trs}</tbody></table></div>"
             "<p class='meta'>人気は発走の約8分前に記録した単勝の人気で、最終の人気と少し違うことがある（記録が無いレースは比べていない）。"
             "このサイトが買わなかったレース（AIと人気の見立てが割れたレースなど）は比べていない。"
@@ -2465,7 +2491,7 @@ def results_page(rows: list[dict], venue_of_race: dict) -> str:
 # ---------------- 競馬場ページ ----------------
 def venue_guide_html(slug: str) -> str:
     """競馬場ガイド（data/venue_notes、AIがWeb検索で調べて書いたもの）。"""
-    g = load_json(ROOT / "data" / "venue_notes" / f"{slug}.json")
+    g = load_guide(ROOT / "data" / "venue_notes" / f"{slug}.json")
     if not g:
         return ""
     facts = "".join(f"<tr><th>{esc(x.get('k'))}</th><td>{esc(x.get('v'))}</td></tr>" for x in g.get("facts") or [])
@@ -2544,7 +2570,7 @@ def venue_pages(by_date: dict, led: list[dict], venue_of_race: dict) -> dict[str
                     if key.startswith(v):
                         brows.append(f"<tr><td><a href='{day_path(d)}'>{fmt_date(d)}</a></td><td>{esc(key)}</td><td>{esc(b['judgement'])}</td>"
                                      f"<td>{esc(b['confidence'])}</td><td>{int(b['front_share'] * 100)}%</td><td>{len(b.get('races', []))}</td></tr>")
-        bias_html = ("<section class='card'><h2>当日バイアスの履歴</h2><div class='scroll'><table><thead><tr><th>日付</th><th>コース</th><th>傾向</th><th>強さ</th>"
+        bias_html = ("<section class='card'><h2>当日バイアスの履歴</h2><div class='scroll wr'><table><thead><tr><th>日付</th><th>コース</th><th>傾向</th><th>強さ</th>"
                      "<th>連対馬の先行率</th><th>参照R</th></tr></thead><tbody>" + "".join(brows) + "</tbody></table></div>"
                      "<p class='meta'>その日のレースで1・2着に来た馬の、4コーナーでの位置と馬番から見極めている（その日の最終的な判定）。</p></section>") if brows else ""
         path = f"/venue/{slug}/"
@@ -2683,7 +2709,7 @@ def win5_page(by_date: dict) -> dict[str, str]:
         hist += (f"<tr><td class='nw'><a href='{day_path(d)}'>{esc(sitekit.md_wd(d))}</a></td>{cells}"
                  f"<td class='nw'>{done}レース中{hit}レース</td></tr>")
     hist_html = ("<section class='card' id='record'><h2>これまでの記録（◎が1着だったレース）</h2>"
-                 "<div class='scroll'><table><thead><tr><th>開催日</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>◎が1着</th></tr></thead>"
+                 "<div class='scroll wr'><table><thead><tr><th>開催日</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>◎が1着</th></tr></thead>"
                  f"<tbody>{hist}</tbody></table></div>"
                  "<p class='meta'>○は◎が1着、×はそれ以外、―は予想や結果が無いレース。WIN5は5レースすべての1着を当てたときだけ的中になる。"
                  "この表は◎の記録を並べただけで、このサイトの成績（回収率）には数えていない。</p></section>") if hist else ""
@@ -2733,7 +2759,7 @@ def win5_page(by_date: dict) -> dict[str, str]:
     body = (f"<p class='crumb'><a href='/'>トップ</a> › WIN5予想</p><h1>WIN5予想（{esc(day)}の対象5レース）</h1>"
             f"<p class='answer'>{esc(lead)}</p>"
             f"<section class='card' id='legs'><h2>{esc(day)}のWIN5 対象5レースとAIの◎</h2>"
-            "<div class='scroll'><table><thead><tr><th></th><th>レース</th><th>発走</th><th>AIの◎</th><th>自信度</th><th>相手</th><th>◎の結果</th></tr></thead>"
+            "<div class='scroll wr'><table><thead><tr><th></th><th>レース</th><th>発走</th><th>AIの◎</th><th>自信度</th><th>相手</th><th>◎の結果</th></tr></thead>"
             f"<tbody>{trs}</tbody></table></div>"
             "<p class='meta'>レース名を押すと、全頭の評価と印の理由を見られる。◎と自信度は、単勝オッズとAIの評価点を合わせて決めている"
             "（<a href='/about/'>予想の方法</a>）。発走時刻は変わることがある。</p></section>"
@@ -3096,7 +3122,7 @@ def limits_page(t: dict, worst_venue: tuple[str, str] | None, jrows: list[dict])
             note = ""
         fav_html = (f"<section class='card'><h2>◎と1番人気を比べる</h2><p>{since}から、同じレースの1番人気と◎の着順を比べた（{a['n']:,}レース）。"
                     f"◎が1番人気だったのは{P(a['same'], a['n'])}。{esc(note)}</p>"
-                    "<div class='scroll'><table><thead><tr><th>区分</th><th>レース</th><th>◎の勝率</th><th>◎の3着内率</th><th>1番人気の勝率</th><th>1番人気の3着内率</th><th>◎が1番人気</th></tr></thead>"
+                    "<div class='scroll wr'><table><thead><tr><th>区分</th><th>レース</th><th>◎の勝率</th><th>◎の3着内率</th><th>1番人気の勝率</th><th>1番人気の3着内率</th><th>◎が1番人気</th></tr></thead>"
                     f"<tbody>{trs}</tbody></table></div>"
                     "<p class='meta'>人気は発走の約8分前に記録した単勝の人気で、最終の人気と少し違うことがある（記録が無いレースは比べていない）。"
                     "見送りのレースと、◎が取消・除外になったレースは含まない。馬券の回収率の比べ方は<a href='/strategy/#baseline'>買い方別</a>にある。</p></section>")
@@ -3107,7 +3133,7 @@ def limits_page(t: dict, worst_venue: tuple[str, str] | None, jrows: list[dict])
                    f"<p>{since}から、◎はAIの評価点と単勝オッズ（世の中の見立て）を合わせた{term('adjpct', '補正勝率')}で決めている。"
                    f"{ai['races']:,}レースのうち{ai['n']:,}レースで、AIの評価点が最も高い馬と◎が違った。そのレースの成績は次のとおり。"
                    f"{'AIの評価だけで本命を決めるより、オッズを合わせたほうが当たっている。' if better else 'この期間は、オッズを合わせた◎が、AIの評価だけの1位より当たっていない。'}</p>"
-                   "<div class='scroll'><table><thead><tr><th>本命の決め方</th><th>レース</th><th>勝率</th><th>3着内率</th></tr></thead><tbody>"
+                   "<div class='scroll wr'><table><thead><tr><th>本命の決め方</th><th>レース</th><th>勝率</th><th>3着内率</th></tr></thead><tbody>"
                    f"<tr><td>AIの評価点だけの1位</td><td>{ai['n']:,}</td><td>{P(ai['ai_win'], ai['n'])}</td><td>{P(ai['ai_top3'], ai['n'])}</td></tr>"
                    f"<tr><td>◎（オッズを合わせた1位）</td><td>{ai['n']:,}</td><td>{P(ai['hon_win'], ai['n'])}</td><td><b>{P(ai['hon_top3'], ai['n'])}</b></td></tr>"
                    "</tbody></table></div><p class='meta'>評価点の1位が同点で2頭以上いたレース、見送りのレースは含まない。2頭が同じ馬だったレースは比べていない。</p></section>")
@@ -3124,7 +3150,7 @@ def limits_page(t: dict, worst_venue: tuple[str, str] | None, jrows: list[dict])
         wv = f"場別では{esc(worst_venue[0])}が最も悪い（回収率{esc(worst_venue[1])}）。" if worst_venue else ""
         seg_html = ("<section class='card'><h2>レースの種類ごと</h2>"
                     f"<p>{wv}場ごと・自信度ごとの成績は<a href='/results/'>成績</a>、重賞だけの成績は<a href='/results/#graded'>成績の「重賞の成績」</a>にある。</p>"
-                    "<div class='scroll'><table><thead><tr><th>区分</th><th>レース</th><th>◎の勝率</th><th>◎の3着内率</th><th>回収率</th></tr></thead>"
+                    "<div class='scroll wr'><table><thead><tr><th>区分</th><th>レース</th><th>◎の勝率</th><th>◎の3着内率</th><th>回収率</th></tr></thead>"
                     f"<tbody>{trs}</tbody></table></div><p class='meta'>全期間（10/26〜）。見送りは含まない。回収率は買い目どおりに各点100円で買った場合。重賞と重賞以外は、中央・地方の両方を含む。</p></section>")
     body = (f"<p class='crumb'><a href='/'>トップ</a> › AI予想の実力と限界</p><h1>AI予想の実力と限界</h1>{banner('limits')}"
             + zk_art('study', f"<p class='answer'>{esc(lead)}</p>")
@@ -3450,6 +3476,7 @@ header nav.ovf.end{-webkit-mask-image:linear-gradient(to right,transparent,#000 
 .chart.narrow{display:none}
 @media (max-width:600px){.chart.wide{display:none}.chart.narrow{display:block}}
 .scroll{background:linear-gradient(to right,var(--panel) 30%,transparent) left center/24px 100% no-repeat local,linear-gradient(to left,var(--panel) 30%,transparent) right center/24px 100% no-repeat local,radial-gradient(farthest-side at 0 50%,rgba(127,127,127,.4),transparent) left center/10px 100% no-repeat scroll,radial-gradient(farthest-side at 100% 50%,rgba(127,127,127,.4),transparent) right center/10px 100% no-repeat scroll;background-color:var(--panel)}
+@media (min-width:721px){.scroll table{white-space:normal}.scroll td:first-child{min-width:4.5em}}
 .scroll>table{background:transparent}
 .scroll table.facts{white-space:normal}.facts td{min-width:8em}.scroll td.nw{white-space:nowrap;min-width:0}
 @media (max-width:720px){.scroll th:first-child,.scroll td:first-child{position:sticky;left:0;z-index:1;background:var(--panel);box-shadow:inset -1px 0 0 var(--line)}
@@ -3458,8 +3485,39 @@ header nav.ovf.end{-webkit-mask-image:linear-gradient(to right,transparent,#000 
 .kpis b{font-size:clamp(19px,5.6vw,26px)}}
 .scroll table.yr th:first-child,.scroll table.yr td:first-child{min-width:0;max-width:none;white-space:nowrap}
 @media (max-width:720px){.scroll table.fit{white-space:normal;font-size:13px}.scroll table.fit th,.scroll table.fit td{padding:6px 5px}
-.scroll table.fit th:first-child,.scroll table.fit td:first-child{position:static;box-shadow:none}}
+.scroll table.fit th:first-child,.scroll table.fit td:first-child{position:static;box-shadow:none}
+.scroll table.dt td:first-child{min-width:4.4em}.scroll table.st th,.scroll table.st td{white-space:nowrap}.scroll table.st th:first-child,.scroll table.st td:first-child{min-width:0;max-width:7.5em;white-space:normal}}
+@media (max-width:720px){.scroll.wr table{white-space:normal;font-size:13px}.scroll.wr th,.scroll.wr td{padding:6px 5px}
+.scroll.wr th:first-child,.scroll.wr td:first-child{position:static;box-shadow:none;min-width:0;max-width:none}.scroll.wr td:first-child:not(.nw){min-width:4em}.scroll.wr th{min-width:2.6em}.scroll.wr td.hm{min-width:5.2em}.scroll.wr td.hj{min-width:3.8em}.scroll.wr .ailink{white-space:normal;display:inline}}
+.scroll table.dt{white-space:normal}.scroll table.dt td:first-child{min-width:4.4em;max-width:none}.scroll .dt .ailink{white-space:normal;display:inline}
 .kpis b{overflow-wrap:anywhere}
+/* 年の一覧（yk）：1行を「日付・レース｜勝ち馬・騎手・単勝｜2着｜3着・3連単」の4つに組む */
+.scroll table.yk,.yk thead,.yk tbody{display:block}.scroll table.yk{white-space:normal;font-size:14px}
+.yk tr{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;grid-template-rows:auto auto auto 1fr;column-gap:10px;padding:8px 6px;border-bottom:1px solid var(--line)}
+.scroll .yk th,.scroll .yk td{display:block;position:static;box-shadow:none;background:none;border:0;padding:0;min-width:0;max-width:none;white-space:normal;overflow-wrap:anywhere}
+.yk thead th:nth-child(1),.yk thead th:nth-child(n+6){display:none!important}
+.yk thead th:nth-child(2){grid-column:1}
+.yk td:nth-child(1){grid-area:1/1}.yk td:nth-child(2){grid-area:2/1/5/2}.yk td:nth-child(3){grid-area:1/2/3/3}
+.yk td:nth-child(4){grid-area:1/3/3/4}.yk td:nth-child(5){grid-area:1/4/3/5}.yk td:nth-child(6){grid-area:3/2}
+.yk td:nth-child(7){grid-area:4/2}.yk td:nth-child(8){grid-area:3/4/5/5}
+.yk td:nth-child(1),.yk td:nth-child(n+6){font-size:12px;color:var(--mut)}
+.yk td:nth-child(7)::before{content:"単勝 "}.yk td:nth-child(8)::before{content:"3連単 "}
+.scroll .yk .ailink{display:inline;white-space:normal}
+.scroll .zs td:first-child,.scroll .zs th:first-child{min-width:0}@media (min-width:721px){.scroll .zs th,.scroll .zs td{padding-left:6px;padding-right:6px}}
+.soonp{display:block;color:var(--mut);font-size:12px}
+@media (max-width:720px){.scroll table.yk{font-size:13px}.yk tr{column-gap:8px;padding:8px 2px}.yk td:nth-child(8)::before{display:block}
+/* 全頭診断（zs）：1頭を2段に。上段は印・馬番・馬名・評価点・想定勝率・単勝、下段は枠・騎手・斤量・判定 */
+.scroll table.zs,.zs thead,.zs tbody{display:block}.scroll table.zs{white-space:normal;font-size:14px}
+.zs tr{display:grid;grid-template-columns:20px 24px minmax(0,1fr) auto 44px 44px 44px;column-gap:4px;align-items:baseline;padding:7px 2px;border-bottom:1px solid var(--line)}
+.scroll .zs th,.scroll .zs td{display:block;position:static;box-shadow:none;background:none;border:0;padding:0;min-width:0;max-width:none;width:auto;white-space:normal}
+.zs th:nth-child(1),.zs th:nth-child(4),.zs th:nth-child(5),.zs th:nth-child(6),.zs th:nth-child(10){display:none!important}
+.zs th{font-size:11px;line-height:1.3}.zs th:nth-child(2){grid-area:1/1/2/3}
+.zs td:nth-child(1){grid-area:1/1}.zs td:nth-child(2){grid-area:1/2}.zs :is(th,td):nth-child(3){grid-area:1/3/2/5}
+.zs :is(th,td):nth-child(7){grid-area:1/5;text-align:right}.zs :is(th,td):nth-child(8){grid-area:1/6;text-align:right}.zs :is(th,td):nth-child(9){grid-area:1/7;text-align:right}
+.zs td:nth-child(4){grid-area:2/1/3/3}.zs td:nth-child(6){grid-area:2/3}.zs td:nth-child(5){grid-area:2/4}.zs td:nth-child(10){grid-area:2/5/3/8;text-align:right}
+.zs td:nth-child(4),.zs td:nth-child(5),.zs td:nth-child(6),.zs td:nth-child(10){font-size:12px;color:var(--mut)}
+.zs td:nth-child(4):not(:empty)::after{content:"枠"}.zs td:nth-child(5):not(:empty)::after{content:"kg"}
+.zs td:nth-child(7){font-weight:700}}
 .jumpnav{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px;font-size:13px}
 .jumpnav a{border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:2px;padding:3px 10px}
 .jumpnav a:hover{text-decoration:none;border-color:var(--acc);color:var(--acc)}

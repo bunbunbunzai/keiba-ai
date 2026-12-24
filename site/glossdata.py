@@ -17,6 +17,7 @@ import re
 import unicodedata
 from collections import Counter, defaultdict
 from datetime import datetime
+from pathlib import Path
 from statistics import median
 
 _B = None
@@ -304,8 +305,18 @@ def _wcond(slug: str) -> str:
     return next((k for k in ("ハンデ", "別定", "定量", "馬齢") if k in t), "")
 
 
+def _year_of(today: str, cols: Path | None = None) -> int:
+    """「今年の重賞」として集計する年。年が明けても、その年の記事（columns/year<年>-….md。重賞が30レース終わる3月ごろに
+    scraper/year_cols.py が作る）ができるまでは前の年のまま。1月4日の金杯の結果が入ったとたんに、まだ無い記事へのリンクが付いて
+    公開前の点検で止まり（サイト全体の更新が止まる）、数レースだけの集計が並ぶのを防ぐ（2026-12-24）。"""
+    y = int(today[:4])
+    cols = cols or _B.ROOT / "columns"
+    need = ("g1-kekka", "chokyoshi", "hinba", "waku")  # この部品がリンクする記事
+    return y if all((cols / f"year{y}-{k}.md").exists() for k in need) else y - 1
+
+
 def _load_graded(K: dict, today: str) -> None:
-    year = int(today[:4])
+    year = _year_of(today)
     cur = [(s, ys[year]) for s, ys in K.items() if year in ys and _done(ys[year])]
     past = [(s, r) for s, ys in K.items() for y, r in ys.items() if year - 10 <= y < year and _done(r) and r.get("pay")]
     g = dict(year=year, n=len(cur), asof=max((r["date"] for _, r in cur), default=""), flat=sum(_flat(r) for _, r in cur),

@@ -101,7 +101,7 @@ def _course_inputs(B, by_date: dict):
 def race_guide_html(B, slug: str, show_lead: bool = True) -> str:
     """重賞のレースガイド（data/race_guides、AIがWeb検索で調べて書いたもの）。
     show_lead=False：ページの冒頭ですでにガイドの導入文を出しているとき（同じ文を2回並べない）。"""
-    g = B.load_json(B.ROOT / "data" / "race_guides" / f"{slug}.json")
+    g = B.load_guide(B.ROOT / "data" / "race_guides" / f"{slug}.json")
     if not g:
         return ""
     esc = B.esc
@@ -173,7 +173,7 @@ def gdata_notice(esc, slug: str) -> str:
 def _next(slug: str) -> str:
     """重賞ページの冒頭：今年のこのレースのAI予想と「AI vs あなた」へ（予想がまだなら公開予定と今週末のまとめへ）。"""
     import weekly  # noqa: PLC0415
-    return weekly.next_card("graded", slug=slug, here_graded=True)
+    return weekly.next_card("graded", slug=slug, here_graded=True, hub=weekly.hub_of(slug))
 
 
 def feature_notice(esc, name: str, links: dict) -> str:
@@ -444,7 +444,7 @@ def build_pages(B, by_date: dict, today: str) -> dict[str, str]:
     for slug, name, g, venue, *_ in _RG:
         if slug in graded or not (B.ROOT / "data" / "race_guides" / f"{slug}.json").exists():
             continue
-        gd = B.load_json(B.ROOT / "data" / "race_guides" / f"{slug}.json") or {}
+        gd = B.load_guide(B.ROOT / "data" / "race_guides" / f"{slug}.json") or {}
         path = f"/graded/{slug}/"
         import weekly  # noqa: PLC0415
         et = weekly.entries_title(slug)
@@ -477,10 +477,20 @@ def build_pages(B, by_date: dict, today: str) -> dict[str, str]:
             f"<span class='rno'>{esc(B.venue_of(r[1]))}{B.race_no(r[1])}R</span><span class='hon'>{esc(r[2])}（{esc(r[3])}）"
             f"　◎{esc(r[1].get('marks', {}).get('◎'))} {esc(B.horse_name(r[1], r[1].get('marks', {}).get('◎')))}</span></a></li>"
             for r in rows) + "</ul>"
+
+    def soon(r):  # 予想がまだの重賞：いつ公開するか
+        return (f"<li><a href='{esc(r['href'])}' data-ns='graded-index' data-ns-to='coming'><span class='rt'>{esc(B.md(r['date']))}</span>"
+                f"<span class='rno'>{esc(r['venue'])}</span><span class='hon'>{esc(r['name'])}（{esc(r['grade'])}）"
+                f"<small class='soonp'>AI予想は{esc(r['when'])}</small></span></a></li>")
+
+    import weekly  # noqa: PLC0415
+    # 予想を出したレースと、これから出すレースを日付順に1つの一覧にする
+    ahead = sorted([(r[0], 0, glist([r])[len("<ul class='races'>"):-len("</ul>")]) for r in reversed(upcoming)]
+                   + [(r["date"], 1, soon(r)) for r in weekly.coming()], key=lambda x: x[:2])
     body = ("<p class='crumb'><a href='/'>トップ</a> › 重賞</p><h1>今週の重賞 AI予想一覧</h1>" + B.banner("graded") +
             "<p class='answer'>中央（GⅠ〜GⅢ）と地方（Jpn・S格付け）の重賞のAI予想をまとめている。レース名をクリックすると、そのレースの毎年の予想と結果をまとめたページが開く。</p>"
             "<p class='notice'><a href='/weekend/' data-ns='graded-index' data-ns-to='weekend'><b>今週末の競馬まとめ</b></a>　今週の重賞のAI予想の公開予定・特集・先週の結果を1ページで（毎週更新）。</p>"
-            + (f"<section class='card'><h2>これからの重賞</h2>{glist(upcoming)}</section>" if upcoming else "")
+            + (f"<section class='card'><h2>これからの重賞</h2><ul class='races'>{''.join(x[2] for x in ahead)}</ul></section>" if ahead else "")
             + (f"<section class='card'><h2>最近の重賞</h2>{glist(past)}</section>" if past else "<p>まだありません。</p>")
             + (("<section class='card'><h2>重賞のレースガイド（傾向・前哨戦・予想のポイント）</h2><ul class='days'>"
                 + "".join(f"<li><a href='/graded/{sl}/'><span>{esc(nm)}</span><span>{esc(gr)}・{esc(vn)}</span></a></li>" for sl, nm, gr, vn in guide_only)
@@ -580,7 +590,7 @@ def build_pages(B, by_date: dict, today: str) -> dict[str, str]:
     write("/jockey/", page(f"騎手別 AI予想◎の成績｜{B.SITE_NAME}",
                            "<p class='crumb'><a href='/'>トップ</a> › 騎手別</p><h1>騎手別：AI予想の◎に乗ったときの成績</h1>" + B.banner("jockey") +
                            "<p class='answer'>AIが◎（本命）にした馬の騎手ごとに、勝率・3着内率をまとめている（5回以上の騎手のみ）。</p>"
-                           "<div class='scroll'><table><thead><tr><th>騎手</th><th>主な騎乗場</th><th>◎騎乗</th><th>勝率</th><th>3着内率</th></tr></thead><tbody>"
+                           "<div class='scroll wr'><table><thead><tr><th>騎手</th><th>主な騎乗場</th><th>◎騎乗</th><th>勝率</th><th>3着内率</th></tr></thead><tbody>"
                            + "".join(f"<tr><td>{esc(j[0])}</td><td>{esc(j[1])}</td><td>{j[2]}</td><td>{j[3]}</td><td>{j[4]}</td></tr>" for j in jlist)
                            + "</tbody></table></div>", "/jockey/", desc="騎手別のデータ。AI予想で◎（本命）になった馬に乗った騎手ごとの勝率・3着内率と主な騎乗場を、中央・地方の全レースの予想記録から集計している（5回以上の騎手）。", noindex=not jlist))
     if jlist:

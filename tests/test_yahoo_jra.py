@@ -102,3 +102,18 @@ def test_results_saved_before_the_rider_columns_are_fetched_again():
     assert y.lacks_riders([{"finish": "1", "number": 9}])
     assert not y.lacks_riders([{"finish": "1", "number": 9, "jockey": "T.マーカンド", "trainer": "宮田 敬介"}])
     assert not y.lacks_riders([])
+
+
+def test_quick_result_has_no_popularity():
+    """確定直後の速報（上位5頭だけ・通過順なし）では、5頭の中の順番を人気として付けない（2026-12-24）。"""
+    from bs4 import BeautifulSoup
+    s = BeautifulSoup(page("result_2606050311"), "html.parser")
+    for t in s.find_all("table"):
+        head = t.find("tr").get_text(" ", strip=True)
+        if head.startswith("コーナー"):
+            t.decompose()
+        elif head.startswith("着順") and "馬番" in head:
+            for tr in t.find_all("tr")[6:]:
+                tr.decompose()
+    rows = y.parse_result(str(s))["rows"]
+    assert len(rows) == 5 and all(r["odds"] and r["popularity"] is None for r in rows)

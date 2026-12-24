@@ -95,3 +95,16 @@ def test_year_lists_say_which_results_are_not_from_jra(monkeypatch):
     assert s.startswith("- JRA公式「2026年 重賞競走一覧」") and "中日新聞杯" in s and "スポーツナビ" in s and "有馬記念" not in s
     monkeypatch.setattr(Y, "load", lambda y: [{"abbr": "有馬記念", "rows": [{"fin": 1}]}])
     assert "スポーツナビ" not in Y.SRC.format(y=2026)
+
+
+def test_top5_result_is_replaced_when_the_full_result_arrives(tmp_path):
+    """確定の直後は上位の馬だけの結果で埋まる。全頭の結果がそろったら入れ直し、同じ中身なら何もしない（2026-12-24）。"""
+    full = [row(str(i), i) for i in range(1, 17)]
+    quick = [{**x, "corners": ""} for x in full[:5]]
+    result(tmp_path, rows=quick)
+    rs = [sched()]
+    assert G.fill(rs, PREV, "20261212", tmp_path) == 0 and not rs[0].get("rows")
+    rs = [sched(src="yahoo", rows=[{"fin": i} for i in range(1, 6)], pay={"単勝": []})]  # 直す前に5頭で埋めていた分
+    result(tmp_path, rows=full)
+    assert G.fill(rs, PREV, "20261213", tmp_path) == 1 and len(rs[0]["rows"]) == 16
+    assert G.fill(rs, PREV, "20261214", tmp_path) == 0

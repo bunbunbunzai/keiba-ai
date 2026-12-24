@@ -141,6 +141,11 @@ def front(slug: str, order: int, title: str, desc: str, lead: str, hero: str, ye
     return {"title": title, "description": desc, "lead": lead, "order": order, "series": f"year{year}", "hero": hero}
 
 
+def next_link(year: int) -> str:
+    """次の年の「重賞の日程と結果」へのリンク（記事があるときだけ）。"""
+    return f"- [{year + 1}年の重賞の日程と結果](/column/year{year + 1}-juusho-kekka/)\n" if (COLS / f"year{year + 1}-juusho-kekka.md").exists() else ""
+
+
 # ---------- 1. G1の全結果 ----------
 def g1(year: int, rs: list[dict], sched: list[dict], closed: bool = False, years: tuple[int, ...] = ()) -> tuple:
     """G1の全結果。closed=True は終わった年の一覧（series: g1nen。「◯月◯日時点」も「これから行われるG1」も書かない）。
@@ -201,9 +206,9 @@ def g1(year: int, rs: list[dict], sched: list[dict], closed: bool = False, years
             + (f"- G1をいちばん多く勝った騎手：{jtop[0]}（{jtop[1]}勝）\n" if jtop[1] >= 2 else "")
             + (f"- 3連単の最高配当：{name(top_r)}の{man(top_pay)}\n" if top_r else "")
             + jt + upt + f"\n{CAUTION}\n\n"
-            "## あわせて読みたい\n\n{more}- [重賞の高配当ランキング](/column/year{y}-kouhaitou/)\n- [重賞の騎手ランキング](/column/year{y}-kishu/)\n"
+            "## あわせて読みたい\n\n{more}{nxt}- [重賞の高配当ランキング](/column/year{y}-kouhaitou/)\n- [重賞の騎手ランキング](/column/year{y}-kishu/)\n"
             "- [重賞の1番人気の成績](/column/year{y}-ninki/)\n- [有馬記念2026の特集](/column/arima2026-guide/)\n\n## 出典\n\n{src}\n"
-            ).replace("{y}", str(year)).replace("{src}", SRC.format(y=year)).replace("{more}", see_more)
+            ).replace("{y}", str(year)).replace("{src}", SRC.format(y=year)).replace("{more}", see_more).replace("{nxt}", next_link(year))
     return front("g1-kekka", 1, title, desc, lead, "g-turf-winter", year), body
 
 
@@ -249,6 +254,7 @@ def juusho(year: int, rs: list[dict], sched: list[dict]) -> tuple:
         upt = ("## これから行われる重賞\n\n| 日付 | レース | コース |\n|---|---|---|\n"
                + "".join(f"| {jp(r['date'])} | {gname(r)} | {course_jp(r)} |\n" for r in up)
                + "\nレースが終わると、上の表に結果を足していく。\n\n")
+    nxt = next_link(year)
     when = f"{asof(rs)}までに{len(rs)}レースが終わった" if up else f"全{len(rs)}レース"
     lead = (f"{year}年のJRAの重賞は、{when}（{kinds}）。1番人気が勝ったのは{p1w}レース。"
             + (f"3連単の最高配当は{name(top_r)}の{man(top_pay)}。" if top_r else ""))
@@ -260,12 +266,77 @@ def juusho(year: int, rs: list[dict], sched: list[dict]) -> tuple:
             + (f"- 3連単の最高配当：{name(top_r)}の{man(top_pay)}\n" if top_r else "")
             + f"\n{CAUTION if up else CAUTION_CLOSED}\n\n"
             f"## あわせて読みたい\n\n- [{year}年のG1 全レースの結果](/column/year{year}-g1-kekka/)\n"
-            f"- [重賞の高配当ランキング](/column/year{year}-kouhaitou/)\n- [重賞の騎手ランキング](/column/year{year}-kishu/)\n\n"
+            f"- [重賞の高配当ランキング](/column/year{year}-kouhaitou/)\n- [重賞の騎手ランキング](/column/year{year}-kishu/)\n{nxt}\n"
             f"## 出典\n\n{SRC.format(y=year)}\n")
     fm = front("juusho-kekka", 2, title, desc, lead, "g-turf-winter", year)
     if GOOGLE_OFF:
         fm["google"] = "off"
     return fm, body
+
+
+# ---------- 1c. 新しい年の重賞の日程と結果（年明け〜重賞が FULL レース終わるまで。2026-12-24〜） ----------
+FULL = 30  # 重賞がこの数だけ終わったら、その年の記事（10本）を作る。それまでは下の「日程と結果」の1本だけ
+APPLY_2027 = ("https://www.jra.go.jp/news/202611/111701.html", "根岸ステークス・オーシャンステークス・キーンランドカップ・みやこステークス・武蔵野ステークスはG2へ、"
+              "キャピタルステークスはG3への格付けを申請中で、2027年1月に審査される予定")
+
+
+def nittei(year: int, rs: list[dict], sched: list[dict], prev: list[dict]) -> tuple:
+    """新しい年の重賞の日程（これからのレースは月ごとの表に、前の年の勝ち馬つき）と、終わったレースの結果。
+    記事のURLは「全レース結果一覧」（juusho-kekka）と同じ。FULL レース終わったら juusho() の形に替わる。"""
+    rs = sorted(rs, key=lambda r: r["date"])
+    done_ = {(r["date"], r.get("abbr")) for r in rs}
+    up = sorted((r for r in sched if (r["date"], r.get("abbr")) not in done_), key=lambda r: r["date"])
+    last = {r.get("abbr"): r for r in prev}
+    nm = lambda r: re.sub(r"^L(?=[ァ-ヶ])", "", short(r))  # noqa: E731  JRAの一覧でリステッドの印が名前の頭に付くレース
+    gname = lambda r: f"{nm(r)}（{r.get('grade') or 'L'}）"  # noqa: E731
+    cnt = Counter(r.get("grade") or "L" for r in sched)
+    graded = [r for r in sched if r.get("grade")]
+    jump = sum(1 for r in graded if not flat(r))
+    kinds = "・".join(f"{g} {cnt[g]}" for g in ("G1", "G2", "G3") if cnt[g]) + (f"・障害 {jump}" if jump else "")
+    first, end = min(graded, key=lambda r: r["date"]), max(graded, key=lambda r: r["date"])
+    opening = "と".join(short(r) for r in graded if r["date"] == first["date"])
+    res = ""
+    if rs:
+        res = (f"## 終わった重賞の結果\n\n（　）の数字は人気。\n\n| 日付 | レース | 勝ち馬（人気） | 2着 | 3着 | 勝ち馬の騎手 | 単勝 | 3連単 |\n|---|---|---|---|---|---|---|---|\n"
+               + "".join(f"| {md(r['date'])} | {gname(r)} | {who(at(r, 1))} | {who(at(r, 2))} | {who(at(r, 3))} | "
+                         f"{'・'.join(x['jockey'] for x in at(r, 1))} | {pay_txt(r, '単勝')} | {pay_txt(r, '3連単')} |\n" for r in reversed(rs)) + "\n")
+    by_m = defaultdict(list)
+    for r in up:
+        by_m[int(r["date"][4:6])].append(r)
+
+    def winner(r):
+        x = last.get(r.get("abbr"))
+        return who(at(x, 1)) if x and at(x, 1) else "―"
+    tables = "".join(f"## {m}月の重賞の日程\n\n| 日付 | レース | コース | {year - 1}年の勝ち馬 |\n|---|---|---|---|\n"
+                     + "".join(f"| {jp(r['date'])} | {gname(r)} | {course_jp(r)} | {winner(r)} |\n" for r in v) + "\n"
+                     for m, v in sorted(by_m.items()))
+    apply_ = f"{APPLY_2027[1]}（[JRAの発表]({APPLY_2027[0]})）。格付けは決まりしだい入れ替える。\n\n" if year == 2027 and cnt["L"] else ""
+    lead = (f"{year}年のJRAの重賞は{len(graded)}レース（{kinds}）。{jp(first['date'])}の{opening}に始まり、{jp(end['date'])}の{short(end)}で終わる。"
+            + (f"{asof(rs)}までに{len(rs)}レースが終わった。" if rs else ""))
+    title = f"{year}年のJRA重賞 日程と結果一覧（G1・G2・G3）｜日付・競馬場・コース" + (f"（{asof(rs)}時点）" if rs else "")
+    desc = (f"{year}年のJRAの重賞全{len(graded)}レース（障害を含む）の日付・競馬場・コースを月ごとに一覧にした。{jp(first['date'])}の{opening}から{jp(end['date'])}の{short(end)}まで。"
+            "終わったレースは勝ち馬・人気・配当を足していく。")
+    body = (f"{res}{tables}日程と条件は、JRAが発表した{year}年の重賞の一覧による。（　）の数字は人気。{apply_}"
+            + ("" if apply_ else "\n\n") + "> 日程は変わることがある。馬券は20歳から購入できる。\n\n"
+            f"## あわせて読みたい\n\n- [{year}年のG1日程と特集の一覧](/column/g1-nittei-{year}/)\n- [{year - 1}年の重賞の全結果](/column/year{year - 1}-juusho-kekka/)\n"
+            f"- [{year - 1}年のG1 全レースの結果](/column/year{year - 1}-g1-kekka/)\n\n"
+            f"## 出典\n\n- JRA公式「[{year}年 重賞競走一覧](https://www.jra.go.jp/datafile/seiseki/replay/{year}/jyusyo.html)」\n- 勝ち馬：JRAの重賞の成績（このサイトが集めた全着順）\n")
+    fm = front("juusho-kekka", 2, title, desc, lead, "g-turf-winter", year)
+    fm["series"] = f"g1{year}"  # その年の記事が10本そろうまでは「〇年のG1・重賞」の特集に入れる（入口は g1-nittei-<年>）
+    if GOOGLE_OFF:
+        fm["google"] = "off"
+    return fm, body
+
+
+def finish(fm: dict, body: str) -> tuple[dict, str]:
+    """その年の重賞が全部終わったあとの言い方：題名の「（12月27日時点）」と、「12月27日までに24レースが終わった」を外す。"""
+    fm = dict(fm)
+    fm["title"] = re.sub(r"（\d+月\d+日時点）$", "", fm["title"])
+    for k in ("lead", "description"):
+        fm[k] = re.sub(r"は、\d+月\d+日までに(\d+)レースが終わった", r"は全\1レース", fm[k])
+        fm[k] = re.sub(r"\d+月\d+日までに\d+レースが終わり、", "", fm[k])
+        fm[k] = re.sub(r"\d+月\d+日までの集計。?$", "", fm[k])
+    return fm, body.replace(CAUTION, CAUTION_CLOSED)
 
 
 # ---------- 2. 高配当ランキング ----------
@@ -409,7 +480,7 @@ def sedai(year: int, rs: list[dict], sched: list[dict], age: int) -> tuple:
                 + (f"2歳の重賞を2勝したのは{'、'.join(n for n, _ in multi)}。" if multi else "2歳の重賞を2勝した馬はまだいない。")
                 + (f"このあと、{'、'.join(name(r) for r in up if r.get('grade') == 'G1')}などが行われる。" if up else ""))
         title = f"{year}年の2歳重賞まとめ｜勝ち馬一覧と来年のクラシック候補（{asof(rs)}時点）"
-        desc = f"{year}年の2歳限定のJRA重賞{len(only)}レースの勝ち馬・騎手・調教師を一覧にした。阪神JF・朝日杯FS・ホープフルSなど、これからの2歳G1の日程つき。"
+        desc = f"{year}年の2歳限定のJRA重賞{len(only)}レースの勝ち馬・騎手・調教師を一覧にした。阪神JF・朝日杯FS・ホープフルSなど{'、これからの2歳G1の日程つき' if up else ''}。"
         extra_ = nxt
         hero = "g-turf-autumn"
     mt = ("\n## 重賞を2勝以上した馬\n\n" + "\n".join(f"- {n}：{c}勝（" + "、".join(name(r) for r in only if any(x['name'] == n for x in at(r, 1))) + "）" for n, c in multi) + "\n") if multi else ""
@@ -552,9 +623,16 @@ def main() -> None:
         return
     sched = load(y)
     rs = done(sched)
-    if len(rs) < 30:
-        print("まだレースが少ない", len(rs))
-        return
+    if len(rs) < FULL:
+        # 年明け：新しい年は「日程と結果」の1本だけ。前の年の記事は、最後のレースの結果まで入った形で仕上げる
+        ps = load(y - 1)
+        if sched and done(ps):
+            fm, body = nittei(y, rs, sched, done(ps))
+            if write(y, "juusho-kekka", fm, body, today, first_date=today):
+                print("wrote", f"year{y}-juusho-kekka.md")
+        if len(done(ps)) < FULL:
+            return
+        y, sched, rs = y - 1, ps, done(ps)
     prev = done(load(y - 1))
     past = {k: done(load(k)) for k in range(y - 10, y)}
     past = {k: v for k, v in past.items() if v}
@@ -573,6 +651,8 @@ def main() -> None:
     ]
     n = 0
     for slug, fm, body in arts:
+        if len(rs) == len(sched):
+            fm, body = finish(fm, body)
         if write(y, slug, fm, body, today, first_date=today):
             n += 1
             print("wrote", f"year{y}-{slug}.md")

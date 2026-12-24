@@ -99,7 +99,7 @@ def prepare(B, by_date: dict, today: str) -> None:
     import extra  # noqa: PLC0415
     SCHED = _schedule(B.ROOT, today)
     for r in SCHED:
-        g = B.load_json(B.ROOT / "data" / "race_guides" / f"{r['slug']}.json") or {}
+        g = B.load_guide(B.ROOT / "data" / "race_guides" / f"{r['slug']}.json") or {}
         r["name"] = g.get("name") or _full_name(r["abbr"])
         SCHED_BY_SLUG.setdefault(r["slug"], []).append(r)
     PREDS.clear()
@@ -545,6 +545,22 @@ def _load_waku(B) -> None:
                 continue
             WAKU[slug] = {**x, "date": d, "src": src, "numbered": num,
                           "since": (x.get("fetched") or "")[:10] or _iso(min(TODAY, _waku_day(d)))}
+    _entries_from_waku()
+
+
+def _entries_from_waku() -> None:
+    """出走馬が決まった重賞の馬を「次走予定」に入れる（馬のページの案内と、Googleに見せる馬のページの判定に使う。2026-12-24）。
+    JRAが自動の取得を断るようになり（2026-12-09〜）、出走予定馬・特別登録馬が入らないので、有馬記念の週でも馬のページから有馬記念へ行けなかった。
+    出走馬が決まったら、登録だけして出走しない馬は外す。"""
+    for slug, w in sorted(WAKU.items(), key=lambda kv: kv[1]["date"]):
+        names = {_nf(h["name"]) for h in w["horses"]}
+        for by in (ENTRY_BY_HORSE, NOM_BY_HORSE):
+            for n in [n for n, e in by.items() if e["slug"] == slug and e["date"] == w["date"] and n not in names]:
+                del by[n]
+        name = _sched_of(slug, w["date"]).get("name") or w.get("race_name", "")
+        for n in names:
+            if (ENTRY_BY_HORSE.get(n) or {}).get("date", "9") >= w["date"]:
+                ENTRY_BY_HORSE[n] = {"date": w["date"], "slug": slug, "name": name, "kind": "run"}
 
 
 def waku_section(slug: str) -> str:
@@ -582,7 +598,7 @@ def waku_section(slug: str) -> str:
                  f"このサイトのAI予想は{esc(publish_when(d, slug))}（枠順の確定後）。")
     at = (w.get("fetched") or "")[:16]
     return (f"<section class='card' id='entries'><h2>{esc(head)}</h2><p>{intro}</p>"
-            f"<div class='scroll'><table class='ent nfix'><thead><tr>{th}</tr></thead><tbody>{rows}</tbody></table></div>"
+            f"<div class='scroll wr'><table class='ent nfix wk'><thead><tr>{th}</tr></thead><tbody>{rows}</tbody></table></div>"
             f"<p class='meta'>出典：JRA「出馬表」{f'（{esc(at)}時点）' if at else ''}。出走取消・競走除外などで変わることがある。</p></section>")
 
 
@@ -729,7 +745,9 @@ def year_ai_links(body_html: str, year: str, g1_only: bool = True) -> str:
     out = re.sub(r"(<tr>\s*<td[^>]*>(\d{1,2})月(\d{1,2})日[^<]*</td>\s*)(<td[^>]*>)([^<]+)</td>", coming, out)
     i = out.find("class='ailink'")
     if out != body_html and i >= 0:
-        note = "<p class='meta'>レース名の下のリンクから、このサイトのAIがそのレースをどう予想したか（◎の着順と全頭の評価）を見られる。</p>"
+        txt = ("このサイトのAIがそのレースをどう予想したか（◎の着順と全頭の評価）を見られる" if "｜答え合わせ</a>" in out
+               else "過去の傾向をまとめた特集と、AI予想を見られる")
+        note = f"<p class='meta'>レース名の下のリンクから、{txt}。</p>"
         j = out.rfind("</h2>", 0, i)
         out = out[:j + 5] + note + out[j + 5:] if j >= 0 else note + out
     return out
@@ -1029,6 +1047,7 @@ def hub_top(slug: str, year: str, anchors: dict | None = None, post_hint: str = 
             btns += _a(f"/column/{auto}/", "全頭診断を読む", "1頭ずつの短評・展開の読み・外れる形", W, "shindan")
         if _vs_ok() and open_ and not skip:
             btns += _a(path + "#vs", "このレースでAIと単勝勝負", "あなたの◎を1頭選ぶだけ・無料。月間ランキングに載る", W, "vs")
+        btns += _sim_btn(d, pred, name, W)
         if w:
             btns += _a("#entries", "枠順とAIの印の表", "このページの下にあります", W, "entries")
     else:
@@ -1093,6 +1112,34 @@ def publish_when(d: str, slug: str = "") -> str:
     return f"{day_jp(first.strftime('%Y%m%d'))}の{tm}〜{day_jp(prev.strftime('%Y%m%d'))}の夜に公開予定"
 
 
+def coming(days: int = 14) -> list[dict]:
+    """この先 days 日の重賞のうち、AI予想がまだのもの（日付順）：[{date, name, grade, venue, when, href}]。
+    重賞の一覧（/graded/）の「これからの重賞」に、予想を出したレースと並べる（2026-12-24〜。それまでは予想を出すまで載らず、
+    有馬記念の週でも有馬記念が無かった）。中央はJRAの重賞の日程、地方は特集まとめのあるレース（頭書きの race_date）だけ。"""
+    end = (_dt(TODAY) + timedelta(days=days)).strftime("%Y%m%d")
+    has = {(s, d) for s, v in PREDS.items() for d, *_ in v}
+    rows = [{**r, "jra": True} for r in SCHED]
+    known = {(r["slug"], r["date"]) for r in rows}
+    for slug, cols in FEAT.items():
+        for c in cols:
+            d = str(c.get("race_date") or "")
+            if re.fullmatch(r"\d{8}", d) and (slug, d) not in known and str(c.get("race_venue") or "") not in JRA:
+                known.add((slug, d))
+                rows.append({"date": d, "slug": slug, "name": _guide_name(slug) or c.get("title", ""), "grade": c.get("race_grade") or "",
+                             "venue": c.get("race_venue") or "", "jra": False})
+    out = []
+    for r in sorted(rows, key=lambda r: (r["date"], r["slug"])):
+        d, slug = r["date"], r["slug"]
+        if not TODAY <= d <= end or (slug, d) in has:
+            continue
+        hub = _hub_col(slug, d[:4])
+        when = publish_when(d, slug) if r["jra"] else f"{day_jp((_dt(d) - timedelta(days=1)).strftime('%Y%m%d'))}の夜に公開予定"
+        out.append({"date": d, "name": r["name"], "grade": r["grade"], "venue": r["venue"], "when": when,
+                    "href": f"/graded/{slug}/" if _has_graded(slug) else f"/column/{hub}/" if hub
+                    else f"/column/{GDATA[slug][0]['slug']}/" if GDATA.get(slug) else "/weekend/"})
+    return out
+
+
 # ---------- どのレースへ案内するか ----------
 SCHED_SOON, SCHED_FAR = 14, 120  # 「次のレース」を案内する範囲（日）。日程には来年の分も入るので、遠いレースは案内しない
 
@@ -1139,7 +1186,31 @@ def _race_btns(d: str, p: dict, name: str, where: str) -> str:
     out = _a(path, f"{day_jp(d)} {name}のAI予想", sub, where, "race", main=True)
     if _vs_ok() and p.get("confidence") != "見送り" and (d > TODAY or B.before_post(d, p)):
         out += _a(path + "#vs", "このレースでAIと単勝勝負", "あなたの◎を1頭選ぶだけ・無料。月間ランキングに載る", where, "vs")
-    return out
+    return out + _sim_btn(d, p, name, where)
+
+
+SIM_SUB = "AIの勝率と脚質をもとに全頭が走る演出。走らせるたびに結果が変わる"
+
+
+def _sim_btn(d: str, p: dict, name: str, where: str) -> str:
+    """予想ページの中のレースシミュレーション（演出）への入口。全レースにあるのに、特集・重賞・全頭診断のどこからも案内が無かった（2026-12-24）。"""
+    import racesim  # noqa: PLC0415
+    B = _B
+    if d < TODAY or not racesim.sim_data(p, getattr(B, "frame_of", None)):
+        return ""
+    return _a(B.race_path(d, p) + "#rsim", f"{name}のシミュレーションを見る", SIM_SUB, where, "sim")
+
+
+def sim_line(race_id: str) -> str:
+    """全頭診断（自動の記事）の前文のあとに置く、シミュレーションへの1行。発走前の重賞だけ。"""
+    if _B is None:
+        return ""
+    for rows in PREDS.values():
+        for d, p, name, _g in rows:
+            if p.get("race_id") == race_id and _sim_btn(d, p, name, "shindan"):
+                return (f"<p class='notice nmini'><a href='{_B.race_path(d, p)}#rsim' data-ns='shindan' data-ns-to='sim'>"
+                        f"{_B.esc(name)}のレースシミュレーションを見る</a>　{SIM_SUB}</p>")
+    return ""
 
 
 def _today_btn(where: str, main: bool = False) -> str:
@@ -1203,6 +1274,18 @@ def mid_line(where: str, slug: str | None = None, kekka_year: str = "", kekka_na
     return (f"<p class='notice nmini nmid'><b>このデータをAIはどう使う？</b>　{race}"
             f"<a href='/' data-ns='{w}' data-ns-to='today'>今日のAI予想</a>　"
             f"<a href='/weekend/' data-ns='{w}' data-ns-to='weekend'>今週末の重賞まとめ</a></p>")
+
+
+def hub_of(slug: str | None) -> str | None:
+    """その重賞の、これから行われる年の特集まとめのパス（無ければ None）。過去の結果などのデータ記事・重賞ページ・馬のページから、
+    「今週末の競馬まとめ」より先に、そのレースの特集へつなぐ（2026-12-24）。"""
+    t = target(slug) if slug else None
+    if not t or t[0] != "sched":
+        return None
+    for c in FEAT.get(slug) or []:
+        if c["slug"].endswith(f"{t[1][:4]}-guide") and not c.get("draft"):
+            return f"/column/{c['slug']}/"
+    return None
 
 
 def _weekend_btn(where: str, main: bool = False) -> str:
@@ -1437,7 +1520,7 @@ def build_page(by_date: dict) -> dict[str, str]:
                      f"<td>{'的中' if sc['return'] else '不的中'}</td></tr>")
         hits = sum(1 for x in last if B.scored(x[1])["return"])
         body += (f"<section class='card'><h2>この1週間の重賞の結果（AIの◎）</h2><p>{len(last)}レース中{hits}レースで的中。外れも含めてすべて載せています。</p>"
-                 f"<div class='scroll'><table><thead><tr><th>日付</th><th>レース</th><th>AIの◎</th><th>着順</th><th>買い目</th></tr></thead><tbody>{rows}</tbody></table></div>"
+                 f"<div class='scroll wr'><table><thead><tr><th>日付</th><th>レース</th><th>AIの◎</th><th>着順</th><th>買い目</th></tr></thead><tbody>{rows}</tbody></table></div>"
                  "<p class='meta'><a href='/review/'>重賞回顧の一覧</a>・<a href='/results/'>全レースの成績</a></p></section>")
     body += ("<section class='card'><h2>毎週の流れ</h2><ol>"
              "<li>レースの約2週間前：その重賞の過去20年のデータ記事を公開</li>"
@@ -1490,6 +1573,7 @@ CSS = """
 .ent td,.ent th{vertical-align:top}.ent td.nm{white-space:nowrap}.ent small{color:var(--mut);font-size:12px}.bm details{margin:6px 0}.bm summary{cursor:pointer;color:var(--acc)}
 /* 枠順・結果の表：1列目が枠・着順なので、馬名用の1列目の幅と固定をやめる */
 .scroll table.ent.nfix td:first-child,.scroll table.ent.nfix th:first-child{min-width:0;position:static;box-shadow:none}
+@media (max-width:720px){.scroll.wr table.wk :is(th,td){padding:7px 3px;min-width:0}.scroll.wr table.wk td.nm{white-space:normal;min-width:6em}.scroll.wr table.wk td:nth-last-child(-n+2){min-width:3.2em}}
 """
 
 JS = r"""

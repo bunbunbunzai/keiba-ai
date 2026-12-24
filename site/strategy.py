@@ -300,7 +300,7 @@ def render(g: dict[str, dict[str, Bucket]], esc, roi_txt, since: str, asof: str)
                         f"<td>{b.ret - b.stake:+,}円</td><td>{ex_txt}</td><td>{b.stake:,}円</td><td>{b.ret:,}円</td></tr>")
             if key != "base" and b.n >= 100 and r is not None:  # 冒頭で紹介するのは偶然の影響が小さい100レース以上の買い方だけ
                 ranking.append((k, r, b.n, ex))
-        sections.append(f"<section class='card'><h2>{esc(title)}</h2><p class='meta'>{esc(note)}</p><div class='scroll'><table>"
+        sections.append(f"<section class='card'><h2>{esc(title)}</h2><p class='meta'>{esc(note)}</p><div class='scroll wr'><table>"
                         "<thead><tr><th>買い方</th><th>回収率</th><th>レース</th><th>的中</th><th>収支</th><th>大当たり3回を除く</th><th>購入額</th><th>払戻</th></tr></thead>"
                         f"<tbody>{''.join(rows)}</tbody></table></div></section>")
     ranking.sort(key=lambda x: -x[1])
