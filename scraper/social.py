@@ -447,7 +447,7 @@ def texts(date: str, c: dict, cfg: dict) -> dict:
                 lines.append(summ[:60] + ("…" if len(summ) > 60 else ""))
         elif kind == "grade_pre":
             pt = p["_race"].get("post_time") or ""
-            lines = [f"【重賞AI予想】{head}", marks_line(p).replace("　", "\n"), f"{fmt_md(date)} {pt}発走・自信度{p.get('confidence')}"]
+            lines = [f"【重賞AI予想・当日版】{head}", marks_line(p).replace("　", "\n"), f"{fmt_md(date)} {pt}発走・自信度{p.get('confidence')}"]
             summ = nfkc(p.get("summary") or "")
             if summ:
                 lines.append(summ[:60] + ("…" if len(summ) > 60 else ""))
@@ -572,10 +572,35 @@ def ascii_name(pid: str) -> str:
     return re.sub(r"[^0-9A-Za-z_-]", "_", pid)
 
 
+def review_text(p: dict) -> str:
+    """重賞の結果の振り返り（結果の投稿への返信に1件）：1〜3着の馬をAIが何番手に見ていたかと、◎の着順。外れてもそのまま出す（2026-12-24）。"""
+    hs = sorted([h for h in p.get("horses", []) if h.get("score") is not None], key=lambda h: -h["score"])
+    sc = p.get("_score") or {}
+    top = [n for n in (sc.get("top3") or []) if n is not None]
+    by = {h["number"]: h["score"] for h in hs}
+    if not hs or len(top) < 3:
+        return ""
+    lines = [f"【振り返り】{rname(p)}　AIは上位3頭をどう見ていたか"]
+    for pos, n in enumerate(top[:3], 1):
+        # 同じ点の馬は同じ順位にする
+        seen = f"評価{1 + sum(1 for v in by.values() if v > by[n])}番手（{by[n]}点）" if n in by else "評価なし"
+        lines.append(f"{pos}着 {n} {horse(p, n)}　{seen}")
+    hon, fin = (p.get("marks") or {}).get("◎"), str(sc.get("honmei_finish") or "")
+    if hon is not None and fin:
+        lines.append(f"◎{hon}{horse(p, hon)}は{fin}{'着' if fin.isdigit() else ''}")
+    lines.append(f"{len(hs)}頭の評価は、レースのあとも書き換えずに残しています")
+    while x_len("\n".join(lines)) > 280 and len(lines) > 4:
+        lines.pop()
+    return "\n".join(lines)
+
+
 def thread_texts(date: str, c: dict) -> list[str]:
     """重賞予想のXスレッド（返信）用：評価点上位の要点を2〜3ツイートに。全成績には厳選レースの結果を1ツイート。"""
     if c["kind"] == "summary":
         t = gensen_result_text(date, c["rs"])
+        return [t] if t else []
+    if c["kind"] == "grade_res":
+        t = review_text(c["p"])
         return [t] if t else []
     if c["kind"] != "grade_pre":
         return []
