@@ -395,7 +395,9 @@ def venue_path(v: str) -> str:
 
 
 def jsonld(obj) -> str:
-    return f'<script type="application/ld+json">{json.dumps(obj, ensure_ascii=False)}</script>'
+    # 値（レース名・馬名・要約など）に </script> や <!-- があっても、ここで <script> が閉じないようにする（racesim.py と同じ。監査 M4）
+    body = json.dumps(obj, ensure_ascii=False).replace("</", "<\\/").replace("<!--", "<\\u0021--")
+    return f'<script type="application/ld+json">{body}</script>'
 
 
 OG_DAYS = 30  # レースごとの共有画像を作る期間（古いレースはサイト共通の画像を使う）
