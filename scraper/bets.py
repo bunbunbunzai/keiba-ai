@@ -293,43 +293,47 @@ def apply(date: str, race_ids: list[str] | None = None, write: bool = False, for
     changed = []
     now = datetime.now(JST)
     for f in sorted((ROOT / "predictions" / date).glob("*.json")):
-        pred = json.loads(f.read_text(encoding="utf-8"))
-        rid = pred.get("race_id")
-        if race_ids and rid not in race_ids:
-            continue
-        rf = DATA_DIR / "races" / date / f"{rid}.json"
-        if not rf.exists():
-            continue
-        race = json.loads(rf.read_text(encoding="utf-8"))
-        locked = frozen(date, rid, race, pred, now, "bet_note")
-        rule = rule_for(date)
-        bets, note = build(pred, race, load_trio(date, rid), rule=rule)
-        old = pred.get("bets") or []
-        same = _same(old, bets)
-        line = (f"{rid} 自信度{pred.get('confidence')} "
-                + " / ".join(f"{b['type']}{b['combo']}" + (f"({b['odds']}倍)" if b.get("odds") else "") for b in bets)
-                + (f" ／{note}" if note else "") + ("" if same else "  ← 変更" + ("（発走20分前を過ぎた・結果が出た・発走時刻が読めないので変えない）" if locked and not force else "")))
-        print(line)
-        if not write or (locked and not force):
-            continue
-        if same and pred.get("bet_note", "") == note and all(b.get("odds") == o.get("odds") for b, o in zip(sorted(bets, key=str), sorted(old, key=str))):
-            continue
-        old_note = pred.get("bet_note", "")
-        pred["bets"], pred["bet_note"] = bets, note
-        text = ""
-        if not same and rule == "wide":
-            text = reason or update_text(old, old_note, bets, note)
-        elif not same and old:
-            horses_old = {c for b in old for c in str(b.get("combo")).split("-")}
-            hon_changed = bool(bets) and str(bets[0]["combo"]) not in horses_old
-            text = reason or ("" if hon_changed else  # ◎が替わったときは blend.py が書いた更新履歴で足りる
-                              "オッズの変化で◎の人気が変わったため、単勝と複勝を切り替えた" if bets
-                              else "◎が6番人気以下になったため、買い目を外した")
-        if text:
-            pred.setdefault("updates", []).append({"at": now.strftime("%m/%d %H:%M"), "text": text})
-        f.write_text(json.dumps(pred, ensure_ascii=False, indent=2), encoding="utf-8")
-        if not same:
-            changed.append(rid)
+        try:
+            pred = json.loads(f.read_text(encoding="utf-8"))
+            rid = pred.get("race_id")
+            if race_ids and rid not in race_ids:
+                continue
+            rf = DATA_DIR / "races" / date / f"{rid}.json"
+            if not rf.exists():
+                continue
+            race = json.loads(rf.read_text(encoding="utf-8"))
+            locked = frozen(date, rid, race, pred, now, "bet_note")
+            rule = rule_for(date)
+            bets, note = build(pred, race, load_trio(date, rid), rule=rule)
+            old = pred.get("bets") or []
+            same = _same(old, bets)
+            line = (f"{rid} 自信度{pred.get('confidence')} "
+                    + " / ".join(f"{b['type']}{b['combo']}" + (f"({b['odds']}倍)" if b.get("odds") else "") for b in bets)
+                    + (f" ／{note}" if note else "") + ("" if same else "  ← 変更" + ("（発走20分前を過ぎた・結果が出た・発走時刻が読めないので変えない）" if locked and not force else "")))
+            print(line)
+            if not write or (locked and not force):
+                continue
+            if same and pred.get("bet_note", "") == note and all(b.get("odds") == o.get("odds") for b, o in zip(sorted(bets, key=str), sorted(old, key=str))):
+                continue
+            old_note = pred.get("bet_note", "")
+            pred["bets"], pred["bet_note"] = bets, note
+            text = ""
+            if not same and rule == "wide":
+                text = reason or update_text(old, old_note, bets, note)
+            elif not same and old:
+                horses_old = {c for b in old for c in str(b.get("combo")).split("-")}
+                hon_changed = bool(bets) and str(bets[0]["combo"]) not in horses_old
+                text = reason or ("" if hon_changed else  # ◎が替わったときは blend.py が書いた更新履歴で足りる
+                                  "オッズの変化で◎の人気が変わったため、単勝と複勝を切り替えた" if bets
+                                  else "◎が6番人気以下になったため、買い目を外した")
+            if text:
+                pred.setdefault("updates", []).append({"at": now.strftime("%m/%d %H:%M"), "text": text})
+            f.write_text(json.dumps(pred, ensure_ascii=False, indent=2), encoding="utf-8")
+            if not same:
+                changed.append(rid)
+        except Exception as e:  # noqa: BLE001
+            # 読めない・形のおかしい予想ファイル1件のために、ほかのレースの買い目を止めない（監査 H4。採点の score.py が失敗として知らせる）
+            print(f"::warning::予想ファイルの異常（買い目の組み直しからとばす）: {f.name}: {type(e).__name__}: {e}")
     return changed
 
 

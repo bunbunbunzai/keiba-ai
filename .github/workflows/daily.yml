@@ -145,7 +145,10 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
-      - run: cd scraper && python score.py --date ${{ needs.plan.outputs.date }}
+      - id: sc
+        # 読めない予想ファイルがあると score.py は 2 で終わる（ほかのレースの採点は済んでいる）。保存してから下で失敗にする
+        run: cd scraper && python score.py --date ${{ needs.plan.outputs.date }}
+        continue-on-error: true
       - name: 保存
         run: |
           git config user.name "keiba-ai-bot"
@@ -155,6 +158,11 @@ jobs:
           if git diff --cached --quiet; then echo "変更なし"; exit 0; fi
           git commit -m "score ${{ needs.plan.outputs.date }}"
           bash scripts/push_retry.sh -X theirs
+      - name: 採点の失敗を表示
+        if: steps.sc.outcome == 'failure'
+        run: |
+          echo "::error::採点が失敗した、または採点できない予想ファイルがあった（途中までの結果は保存済み）"
+          exit 1
 
   ai:
     # AIによる自動生成：回顧（確定レース）と重賞の全頭診断記事。鍵が無ければ何もしない
