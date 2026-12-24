@@ -1812,6 +1812,15 @@ def plain_line(p: dict) -> str:
             + f"。{esc(bt)}。自信度{esc(p.get('confidence'))}。</p>")
 
 
+FIN_ATTR = " data-fin='1'"  # 一覧の行：このレースの結果は、このページを作った時点で出ている（買い目が無く、的中・不的中の印が付かないレースも）
+
+
+def result_out(p: dict) -> bool:
+    """単勝の払戻が出た、または取りやめ。トップの「新しいレース結果が出ています」（app.js）が /vsdata/ を見る条件と同じ。"""
+    r = versus.race_result(p.get("_result") or {}, [])
+    return bool(r["win"]) or r["state"] == "void"
+
+
 def race_item(date: str, p: dict) -> str:
     sc = scored(p)
     badge = ""
@@ -1831,7 +1840,7 @@ def race_item(date: str, p: dict) -> str:
     if pre_odds(date, p):
         odds_txt += "<small class='odds pre'>オッズ反映前</small>"
     pt = p["_race"].get("post_time") or ""
-    return (f"<li data-conf='{esc(p.get('confidence'))}' data-venue='{esc(venue_of(p))}' data-post='{date}{pt.replace(':', '')}'>"
+    return (f"<li data-conf='{esc(p.get('confidence'))}' data-venue='{esc(venue_of(p))}' data-post='{date}{pt.replace(':', '')}'{FIN_ATTR if result_out(p) else ''}>"
             f"<a href='{race_path(date, p)}'><span class='rb'>{race_no(p)}R</span>"
             f"<span class='rinfo'><span class='rname'>{esc(VENUE_NAME.get(venue_of(p), venue_of(p)))} {esc(race_short(p))}{grade_badge(p)}{'<span class=\'gensen\'>厳選</span>' if p.get('confidence') == 'A' and date >= GENSEN_FROM else ''}</span>"
             f"<span class='rsub'>{esc(pt)}{'発走' if pt else ''} {esc(race_cond(p))}</span></span>"
@@ -3630,11 +3639,12 @@ document.querySelectorAll('.filters[data-kind]').forEach(function(f){f.addEventL
 var now=new Date(Date.now()+9*3600e3),s=now.toISOString().replace(/[-:T]/g,'').slice(0,12),first=null;
 (function(){var b=document.body.dataset.built;if(!b)return;var age=(Date.now()-Date.parse(b))/36e5;var st=document.querySelector('.notice.stale');if(st&&age>6){var nowk=new Date(Date.now()+9*3600e3).toISOString().replace(/[-:T]/g,'').slice(0,12),rows=[].slice.call(document.querySelectorAll('.races li[data-post]')).filter(function(li){return li.dataset.post.length>=12});if(!rows.length||rows.some(function(li){return li.dataset.post<=nowk&&li.dataset.conf!=='見送り'&&!li.querySelector('.res.hit,.res.miss,.res.tg,.res.void')}))st.hidden=false;}
  /* 結果待ちのレースがある日のトップ：ページは自分では読み直さない（広告の表示回数と閲覧数が、読者の操作なしに増えるため。監査 H1）。
-    タブが見えている間だけ5分おきに結果の一覧（/vsdata/）を見て、画面にまだ出ていない結果があれば知らせを出す。読み直すのは読者がボタンを押したとき */
- if(document.querySelector('.today')&&document.querySelector('.races li[data-post]')){var pend=function(){return [].filter.call(document.querySelectorAll('.races li[data-post]'),function(li){return !li.querySelector('.res.hit,.res.miss,.res.tg,.res.void')&&li.dataset.conf!=='見送り'})};
+    タブが見えている間だけ5分おきに結果の一覧（/vsdata/）を見て、画面にまだ出ていない結果（単勝の払戻か取りやめ）があれば知らせを出す。
+    買い目の無いレースは結果の印が付かないので、行の data-fin で反映済みと見分ける。読み直すのは読者がボタンを押したとき */
+ if(document.querySelector('.today')&&document.querySelector('.races li[data-post]')){var pend=function(){return [].filter.call(document.querySelectorAll('.races li[data-post]'),function(li){return !li.dataset.fin&&!li.querySelector('.res.hit,.res.miss,.res.tg,.res.void')&&li.dataset.conf!=='見送り'})};
   if(pend().length){var told=false,iv=setInterval(function(){var td=document.querySelector('.today');if(told||!td||document.visibilityState!=='visible')return;
    fetch('/vsdata/'+td.dataset.date+'.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():{}}).then(function(j){
-    if(told||!pend().some(function(li){var a=li.querySelector('a');return a&&j[a.getAttribute('href')]}))return;told=true;clearInterval(iv);
+    if(told||!pend().some(function(li){var a=li.querySelector('a'),x=a&&j[a.getAttribute('href')];return x&&((x.win||[]).length||x.state==='void')}))return;told=true;clearInterval(iv);
     var p=document.createElement('p'),bt=document.createElement('button');p.className='notice fresh';p.setAttribute('role','status');p.textContent='新しいレース結果が出ています。';
     bt.type='button';bt.className='btn';bt.textContent='最新の状態に更新';bt.addEventListener('click',function(){location.reload()});p.appendChild(bt);td.insertBefore(p,td.firstChild);}).catch(function(){});},5*60*1000);}}})();
 document.querySelectorAll('.races li[data-post]').forEach(function(li){var p=li.dataset.post;if(p.length<12)return;

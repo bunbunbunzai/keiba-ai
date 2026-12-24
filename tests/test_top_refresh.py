@@ -21,7 +21,7 @@ function page(opt) {
     setAttribute(k, v){this.attrs[k] = v;}, appendChild(c){this.children.push(c); return c;},
     insertBefore(c){this.children.unshift(c); return c;},
     addEventListener(t, f){this.listeners[t] = f;}});
-  const row = (href, done, conf) => ({dataset:{post:'202612241500', conf: conf || 'B'},
+  const row = (href, done, conf, fin) => ({dataset:Object.assign({post:'202612241500', conf: conf || 'B'}, fin ? {fin:'1'} : {}),
     querySelector(s){return s === 'a' ? {getAttribute(){return href;}} : (done ? {} : null);}});
   const rows = opt.rows.map(r => row(...r));
   const today = Object.assign(el(), {dataset:{date:'20261224'}});
@@ -39,16 +39,17 @@ function page(opt) {
     async tick(n){for (let i = 0; i < n; i++){for (const [f] of timers) f(); await new Promise(r => setImmediate(r));}},
     notice(){return today.children.find(c => /fresh/.test(c.className || ''));}};
 }
+const R = {state:'final', win:[[1, 210]]};  // 結果が出たレース
 const P1 = '/2026/12/24/nakayama/01r/', P2 = '/2026/12/24/nakayama/02r/';
 (async () => {
   const want = process.argv[1];
   if (want === 'no_auto_reload') {
     // 結果待ちのレースがあり、新しい結果も出ている。それでも何時間たっても勝手には読み直さない。
-    const p = page({rows:[[P1, true], [P2, false]], data:{[P1]:{}, [P2]:{}}});
+    const p = page({rows:[[P1, true], [P2, false]], data:{[P1]:R, [P2]:R}});
     await p.tick(40);
     assert.equal(p.reloads.length, 0, '読者が何もしていないのに再読み込みした');
   } else if (want === 'notice_and_button') {
-    const p = page({rows:[[P1, true], [P2, false]], data:{[P1]:{}, [P2]:{}}});
+    const p = page({rows:[[P1, true], [P2, false]], data:{[P1]:R, [P2]:R}});
     await p.tick(1);
     assert.equal(p.fetched[0][0], '/vsdata/20261224.json');
     assert.equal(p.fetched[0][1].cache, 'no-store');
@@ -64,22 +65,39 @@ const P1 = '/2026/12/24/nakayama/01r/', P2 = '/2026/12/24/nakayama/02r/';
     assert.equal(p.fetched.length, 1, '知らせを出したあとも取りに行っている');
   } else if (want === 'nothing_new') {
     // 画面に出ている結果と同じ（2Rはまだ）。知らせは出さない。
-    const p = page({rows:[[P1, true], [P2, false]], data:{[P1]:{}}});
+    const p = page({rows:[[P1, true], [P2, false]], data:{[P1]:R}});
     await p.tick(3);
     assert.equal(p.notice(), undefined);
     assert.equal(p.reloads.length, 0);
   } else if (want === 'hidden_tab') {
-    const p = page({rows:[[P2, false]], data:{[P2]:{}}, hidden:true});
+    const p = page({rows:[[P2, false]], data:{[P2]:R}, hidden:true});
     await p.tick(3);
     assert.equal(p.fetched.length, 0, '見えていないタブで通信した');
     assert.equal(p.notice(), undefined);
   } else if (want === 'skipped_race') {
     // 見送りのレースは一覧に結果の印が付かないので、結果が出ていても知らせない（出し続けてしまう）。
-    const p = page({rows:[[P1, false, '見送り'], [P2, false]], data:{[P1]:{}}});
+    const p = page({rows:[[P1, false, '見送り'], [P2, false]], data:{[P1]:R}});
     await p.tick(3);
     assert.equal(p.notice(), undefined);
+  } else if (want === 'no_bet_race') {
+    // 買い目の無いレースは、結果が出ても一覧に的中・不的中の印が付かない（data-fin だけ付く）。更新しても知らせが消えない、を防ぐ。
+    const p = page({rows:[[P1, false, 'B', true], [P2, false]], data:{[P1]:R}});
+    await p.tick(3);
+    assert.equal(p.notice(), undefined, '画面に反映済みの結果で知らせを出した');
+    // 買い目の無いレースでも、画面を作ったあとに結果が出たら知らせる
+    const q = page({rows:[[P1, false, 'B', false]], data:{[P1]:R}});
+    await q.tick(1);
+    assert.ok(q.notice());
+  } else if (want === 'empty_result') {
+    // 結果のページは取れたが、着順も払戻もまだ無い。読み直しても何も変わらないので知らせない。取りやめは知らせる。
+    const p = page({rows:[[P1, false]], data:{[P1]:{state:'pending', fin:{}, win:[]}}});
+    await p.tick(3);
+    assert.equal(p.notice(), undefined);
+    const q = page({rows:[[P1, false]], data:{[P1]:{state:'void', fin:{}, win:[]}}});
+    await q.tick(1);
+    assert.ok(q.notice());
   } else if (want === 'all_done') {
-    const p = page({rows:[[P1, true], [P2, true]], data:{[P1]:{}, [P2]:{}}});
+    const p = page({rows:[[P1, true], [P2, true]], data:{[P1]:R, [P2]:R}});
     await p.tick(3);
     assert.equal(p.fetched.length, 0, '全レース確定後も取りに行っている');
   } else throw new Error('unknown case ' + want);
@@ -110,6 +128,22 @@ def test_hidden_tab_does_not_fetch():
 
 def test_skipped_race_does_not_trigger_the_notice():
     run("skipped_race")
+
+
+def test_race_without_bets_does_not_keep_the_notice():
+    run("no_bet_race")
+
+
+def test_result_page_without_payouts_is_not_new():
+    run("empty_result")
+
+
+def test_row_tells_whether_the_result_is_on_the_page():
+    p = {"race_id": "r", "confidence": "B", "marks": {"◎": 1}, "bets": [], "_race": {"venue": "大井", "race_no": 1, "horses": []}}
+    assert "data-fin" not in build.race_item("20261224", dict(p))
+    assert "data-fin" not in build.race_item("20261224", {**p, "_result": {"rows": [], "payouts": {}}})
+    done = {**p, "_result": {"rows": [{"number": 1, "finish": "1"}], "payouts": {"単勝": [{"combo": "1", "yen": 210}]}}}
+    assert "data-fin='1'" in build.race_item("20261224", done)
 
 
 def test_stops_checking_when_every_race_is_settled():
