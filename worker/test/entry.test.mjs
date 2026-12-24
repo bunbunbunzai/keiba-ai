@@ -31,7 +31,7 @@ test("長さの予告がない分割本文も UTF-8 のバイト数で制限す�
     },
   });
   const req = new Request("https://worker.invalid/ask", {
-    method: "POST", headers: { "content-type": "application/json" }, body: stream, duplex: "half",
+    method: "POST", headers: { "content-type": "application/json", Origin: f.env.SITE_ORIGIN }, body: stream, duplex: "half",
   });
   assert.equal(req.headers.has("content-length"), false);
   assert.equal((await worker.fetch(req, f.env)).status, 413);
