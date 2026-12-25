@@ -1,6 +1,6 @@
 {
  "date": "20261225",
- "updated": "2026-12-25 11:18",
+ "updated": "2026-12-25 11:31",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -26,7 +26,7 @@
     "field": 8,
     "popularity": 2
    },
-   "odds": 12.3,
+   "odds": 13.0,
    "popularity": 5
   },
   {
@@ -47,8 +47,8 @@
     "field": 9,
     "popularity": 9
    },
-   "odds": 98.7,
-   "popularity": 10
+   "odds": 91.6,
+   "popularity": 11
   },
   {
    "race_id": "202612251813090501",
@@ -68,7 +68,7 @@
     "field": 7,
     "popularity": 3
    },
-   "odds": 47.6,
+   "odds": 49.5,
    "popularity": 9
   },
   {
@@ -80,7 +80,8 @@
    "number": 10,
    "name": "ハッピーデイ",
    "types": [
-    "rebound"
+    "rebound",
+    "aitop"
    ],
    "gap_days": 50,
    "last": {
@@ -89,8 +90,8 @@
     "field": 10,
     "popularity": null
    },
-   "odds": 3.4,
-   "popularity": 2
+   "odds": 5.6,
+   "popularity": 3
   },
   {
    "race_id": "202612252433190501",
@@ -110,7 +111,7 @@
     "field": 11,
     "popularity": 4
    },
-   "odds": 16.8,
+   "odds": 20.4,
    "popularity": 8
   },
   {
@@ -131,8 +132,8 @@
     "field": 10,
     "popularity": 1
    },
-   "odds": 4.7,
-   "popularity": 3
+   "odds": 5.3,
+   "popularity": 2
   },
   {
    "race_id": "202612251813090502",
@@ -203,6 +204,20 @@
    "venue": "名古屋",
    "race_no": 2,
    "post_time": "12:55",
+   "number": 7,
+   "name": "プルメリアリング",
+   "types": [
+    "aitop"
+   ],
+   "odds": 26.9,
+   "popularity": 10
+  },
+  {
+   "race_id": "202612252433190502",
+   "results_key": "202612252433190502",
+   "venue": "名古屋",
+   "race_no": 2,
+   "post_time": "12:55",
    "number": 10,
    "name": "ニホンピロケイ",
    "types": [
@@ -215,7 +230,7 @@
     "field": 12,
     "popularity": 6
    },
-   "odds": 1.5,
+   "odds": 3.0,
    "popularity": 1
   },
   {
