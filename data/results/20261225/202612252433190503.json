@@ -2,7 +2,7 @@
  "source": "rakuten",
  "date": "20261225",
  "race_id": "202612252433190503",
- "tries": 1,
+ "tries": 2,
  "payouts": {
   "単勝": [
    {
@@ -63,5 +63,94 @@
    }
   ]
  },
- "rows": []
+ "rows": [
+  {
+   "finish": "1",
+   "frame": 7,
+   "number": 7,
+   "name": "ウインエンブレム",
+   "time": "1:35.9",
+   "margin": "",
+   "pos4": 3,
+   "last3f": 38.2,
+   "popularity": null
+  },
+  {
+   "finish": "2",
+   "frame": 8,
+   "number": 8,
+   "name": "オールトソリス",
+   "time": "1:36.5",
+   "margin": "３",
+   "pos4": 1,
+   "last3f": 39.1,
+   "popularity": null
+  },
+  {
+   "finish": "3",
+   "frame": 6,
+   "number": 6,
+   "name": "サウンドジャッカル",
+   "time": "1:36.8",
+   "margin": "１ １／２",
+   "pos4": 2,
+   "last3f": 39.3,
+   "popularity": null
+  },
+  {
+   "finish": "4",
+   "frame": 5,
+   "number": 5,
+   "name": "ルージュソムニウム",
+   "time": "1:37.2",
+   "margin": "２",
+   "pos4": 4,
+   "last3f": 39.7,
+   "popularity": null
+  },
+  {
+   "finish": "5",
+   "frame": 3,
+   "number": 3,
+   "name": "フルボーグ",
+   "time": "1:37.4",
+   "margin": "１ １／２",
+   "pos4": 5,
+   "last3f": 39.8,
+   "popularity": null
+  },
+  {
+   "finish": "6",
+   "frame": 4,
+   "number": 4,
+   "name": "ヴァリラプトル",
+   "time": "1:37.9",
+   "margin": "２ １／２",
+   "pos4": 7,
+   "last3f": 40.0,
+   "popularity": null
+  },
+  {
+   "finish": "7",
+   "frame": 1,
+   "number": 1,
+   "name": "セラヴィーナス",
+   "time": "1:38.4",
+   "margin": "２ １／２",
+   "pos4": 6,
+   "last3f": 40.7,
+   "popularity": null
+  },
+  {
+   "finish": "8",
+   "frame": 2,
+   "number": 2,
+   "name": "エグザルテーション",
+   "time": "1:38.8",
+   "margin": "２",
+   "pos4": 8,
+   "last3f": 40.5,
+   "popularity": null
+  }
+ ]
 }
