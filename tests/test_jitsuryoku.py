@@ -125,3 +125,12 @@ def test_column_vars_never_leaves_a_key_out_when_there_is_no_data():
               "ai_n", "ai_top3", "ai_hon_top3", "skip_n", "skip_top3", "bought_top3", "since"):
         assert f"jt:{k}" in v
     assert v["jt:fav_n"] == "0" and v["jt:hon_top3"] == "―"
+
+
+# ---- 地方の結果の「-」（着差の欄で見分ける） ----
+def test_finish_of_reads_stopped_horses_from_the_margin_column():
+    """地方の結果は、中止・失格も取消・除外も着順が「-」。中止・失格は走った馬なので外れとして数える（2026-12-25）。"""
+    f = lambda finish, margin="": J.place({3: J.finish_of({"finish": finish, "margin": margin})}, 3)  # noqa: E731
+    assert f("-", "中止") == 99 and f("-", "競走中止") == 99 and f("-", "失格") == 99
+    assert f("-", "取消") is None and f("-", "除外") is None and f("-") is None and f("取消") is None
+    assert f("2", "クビ") == 2 and f("中止") == 99

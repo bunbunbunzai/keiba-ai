@@ -2445,7 +2445,7 @@ def jitsuryoku_rows(by_date: dict) -> list[dict]:
                         "surface": str(r.get("surface") or "")[:1],
                         "grade": extra.grade_of(r, p.get("race_name") or r.get("race_name") or r.get("title_text") or ""),
                         "skip": skip, "honmei": (p.get("marks") or {}).get("◎"),
-                        "fin": {x.get("number"): x.get("finish") for x in res["rows"] if x.get("number") is not None},
+                        "fin": {x.get("number"): jitsuryoku.finish_of(x) for x in res["rows"] if x.get("number") is not None},
                         "pop": fo.get("popularity"), "scores": {e.get("number"): e.get("score") for e in p.get("horses") or []},
                         "stake": 0 if skip else int(sc.get("stake") or 0), "ret": 0 if skip else int(sc.get("return") or 0)})
     return out
