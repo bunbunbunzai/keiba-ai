@@ -4,6 +4,7 @@ from __future__ import annotations
 import html
 import json
 import shutil
+import subprocess
 from pathlib import Path
 
 import core
@@ -16,10 +17,11 @@ CSS = """
 *{box-sizing:border-box}body{margin:0;background:#f6f5ef;font-family:JP,sans-serif;color:var(--fg)}
 #src{width:540px}
 #short{position:fixed;inset:0;width:540px;height:960px;z-index:9;background:#f6f5ef;overflow:hidden;display:flex;flex-direction:column;font-weight:700}
-.hd{padding:30px 24px 16px;background:#11623f;color:#fff}
+.hd{padding:22px 24px 12px;background:#11623f;color:#fff}
 .hd h1{margin:0;font-size:37px;line-height:1.22;letter-spacing:.01em}
 .hd h1.l{font-size:30px}.hd h1.xl{font-size:25px}
 .hd p{margin:7px 0 0;font-size:17px;color:#ffe9a8}
+.hd .rule{margin-top:3px;color:#fff;font-size:17px}
 .hd small{display:block;margin-top:7px;font-size:14px;color:#dcebe2}
 .sh-stage .rsim-3d{transform-origin:50% 62%}.sh-stage .rsim-stage{margin:0;border:0;border-radius:0}
 .cap{padding:16px 24px 0;height:112px;font-size:25px;line-height:1.42}
@@ -60,7 +62,19 @@ function showResult(){const o=finishOrder(),tb=$('#result');tb.textContent='';
 """
 
 
-def build(p: dict, out: Path) -> None:
+def choose(p: dict) -> dict:
+    """どの回を撮るか（choose.mjs）。◎が2着以内に入るまで走らせて、最初に入った回。"""
+    import racesim  # noqa: PLC0415
+    from build import frame_of  # noqa: PLC0415
+    d = racesim.sim_data(p, frame_of)
+    if not d:
+        raise ValueError("レース再現が作れないレース")
+    q = {"hon": core.marks_of(p)["◎"][0], "horses": d["horses"], "seed": core.seed_of(p["race_id"])}
+    r = subprocess.run(["node", str(Path(__file__).with_name("choose.mjs"))], input=json.dumps(q), capture_output=True, text=True, check=True)
+    return json.loads(r.stdout)
+
+
+def build(p: dict, out: Path, chosen: dict) -> None:
     """out/index.html と、読み込む部品を書く。"""
     import racesim  # noqa: PLC0415
     from build import frame_of  # noqa: PLC0415
@@ -79,17 +93,17 @@ def build(p: dict, out: Path) -> None:
     sim = racesim.sim_data(q, frame_of)
     horses = {h["n"]: {"name": h["name"], "m": mark.get(h["n"], ""),
                        "no": f'<td><b class="fr" style="background:{FR[h["f"] - 1][0]};color:{FR[h["f"] - 1][1]}">{h["n"]}</b></td>'} for h in sim["horses"]}
-    data = json.dumps({"seed": core.seed_of(p["race_id"]), "hon": mk["◎"][0], "horses": horses}, ensure_ascii=False).replace("</", "<\\/")
+    data = json.dumps({"seed": chosen["seed"], "hon": mk["◎"][0], "horses": horses}, ensure_ascii=False).replace("</", "<\\/")
     r, d, name = p["_race"], p["_date"], p["_name"]
     cls = "xl" if len(name) > 15 else "l" if len(name) > 9 else ""
     when = f"{int(d[4:6])}月{int(d[6:])}日 {p.get('venue') or r['venue']}{'芝' if r['surface'] == '芝' else 'ダート'}{r['distance']}m・{len(r['horses'])}頭"
     top = "".join(f'<tr><td class="mk">{m}</td>{horses[mk[m][0]]["no"]}<td>{e(horses[mk[m][0]]["name"])}</td></tr>' for m in core.MAIN if m in mk)
     (out / "index.html").write_text(f"""<!doctype html><html lang="ja"><meta charset="utf-8"><title>short</title><style>{racesim.CSS}{CSS}</style>
 <div id="src">{sec}</div>
-<div id="short"><div class="hd"><h1 class="{cls}">{e(name)}を<br>AIに走らせてみた</h1><p>{e(when)}</p><small>AIのシミュレーションです。実際のレース映像ではありません</small></div>
+<div id="short"><div class="hd"><h1 class="{cls}">{e(name)}を<br>AIに走らせてみた</h1><p>{e(when)}</p><p class="rule">{core.how(chosen['tries'])}</p><small>AIのシミュレーションです。実際のレース映像ではありません</small></div>
 <div class="sh-stage"></div><div class="cap"></div>
 <div class="low"><div data-phase="intro"><h2>AIの印</h2><table>{top}</table></div>
 <div data-phase="run" class="hide"><h2>AIの勝率で1,000回走らせると</h2><table><thead><tr><th>馬番</th><th>印</th><th>馬名</th><th class="n">1着</th><th class="n">3着以内</th></tr></thead><tbody id="tally"></tbody></table></div>
-<div data-phase="result" class="hide"><h2>この1回の結果（シミュレーション）</h2><table><tbody id="result"></tbody></table><h2 id="hon" style="margin-top:8px;font-size:20px;color:var(--fg)"></h2></div></div>
+<div data-phase="result" class="hide"><h2>この回の結果（シミュレーション）</h2><table><tbody id="result"></tbody></table><h2 id="hon" style="margin-top:8px;font-size:20px;color:var(--fg)"></h2></div></div>
 <div class="ft">全頭の評価は <b>競馬全頭ログ</b> で検索</div></div>
 <script type="application/json" id="shortdata">{data}</script><script>{JS}</script></html>""", encoding="utf-8")

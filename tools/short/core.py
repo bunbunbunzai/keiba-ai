@@ -1,7 +1,7 @@
 """重賞ショートの中身を決める：対象のレース・台本・投稿文・投稿の前の点検。ネットにはつながない（tests/test_short_core.py）。
 
 - 対象は中央の平地の重賞だけ（障害はレース再現が出ない。地方は本数が増えて似た動画が並ぶので外す）
-- シミュレーションの乱数はレースIDから決まる。引き直しの口は無い（結果を選ばない）
+- 撮るのは、◎が2着以内に入るまで走らせて、最初に入った回（choose.mjs）。画面と説明文にもそう書く。乱数はレースIDから決まり、手で選び直す口は無い
 - 台本は、レースの予想（印・短評・展開）と、シミュレーションで実際に起きたことだけから作る
 """
 from __future__ import annotations
@@ -242,7 +242,7 @@ def pick(line: dict, skip: int = 0) -> int:
     return len(line["text"]) - 1
 
 
-# ---------------- 投稿文（形は 2026-12-25 に了承済み。リンク先だけレースのページにした） ----------------
+# ---------------- 投稿文（形は 2026-12-25 に了承済み。リンク先はレースのページにし、12/25 に走らせ方の説明を変えた） ----------------
 def page_url(p: dict) -> str:
     from build import race_path  # noqa: PLC0415
     return SITE + race_path(p["_date"], p)
@@ -252,7 +252,12 @@ def title(p: dict) -> str:
     return f"{p['_name']}{p['_date'][:4]}をAIに走らせてみた【3Dシミュレーション】"
 
 
-def description(p: dict, note: str = "") -> str:
+def how(tries: int) -> str:
+    """どの回を見せているかの説明（画面の見出しと説明文で同じ言い方をする）。"""
+    return "1回目で◎が2着以内に入ったので、その回を3Dに" if tries == 1 else f"◎が2着以内に入るまで走らせ、最初に入った回（{tries}回目）を3Dに"
+
+
+def description(p: dict, tries: int, note: str = "") -> str:
     r, d, mk = p["_race"], p["_date"], marks_of(p)
     course = f"{p.get('venue') or r['venue']}{'芝' if r['surface'] == '芝' else 'ダート'}{r['distance']}m"
     who = {m: horse(p, mk[m][0]) for m in MAIN if m in mk}
@@ -260,7 +265,7 @@ def description(p: dict, note: str = "") -> str:
     tag = re.sub(r"[^\wー一-龥ぁ-んァ-ヴ]", "", p["_name"])
     return "\n".join([
         *([note, ""] if note else []),
-        f"{p['_name']}{d[:4]}（{int(d[4:6])}月{int(d[6:])}日・{course}）を、競馬全頭ログのAIの勝率をもとに3Dで1回走らせました。",
+        f"{p['_name']}{d[:4]}（{int(d[4:6])}月{int(d[6:])}日・{course}）を、競馬全頭ログのAIの勝率をもとに{how(tries)}しました。",
         f"AIの{'、'.join(parts)}です。", "",
         f"全{len(r['horses'])}頭の評価と、外れも含めた成績は「競馬全頭ログ」で公開しています。", page_url(p), "",
         "・映像はAIのシミュレーションで、実際のレース映像ではありません。", "・的中や利益を保証するものではありません。", "・馬券は20歳になってから。", "",
@@ -312,7 +317,7 @@ def heard_ok(p: dict, lines: list[dict], heard: str) -> list[str]:
 
 
 def check(p: dict, *, used_marks: dict, live: dict | None, lines: list[dict], heard: str | None, video: dict, cfg: dict,
-          state: dict | None, uploaded_titles: list[str]) -> list[str]:
+          state: dict | None, uploaded_titles: list[str], tries: int, top: list[int]) -> list[str]:
     """投稿してよいかの点検。空のリストなら投稿する。1つでもあれば投稿せずに知らせる。"""
     bad = []
     if used_marks != marks_of(p):
@@ -328,6 +333,8 @@ def check(p: dict, *, used_marks: dict, live: dict | None, lines: list[dict], he
                 bad.append(f"{m}{n}番{horse(p, n)}が取消・除外")
     if not used_marks.get("◎"):
         bad.append("◎が無い")
+    elif used_marks["◎"][0] not in top[:2]:
+        bad.append(f"映像の1・2着（{top[:2]}）に◎が入っていない")
     if not video.get("audio") or video.get("audio_mean_db", -99) < -40:
         bad.append("音声が入っていない")
     if not cfg["min_sec"] <= video.get("sec", 0) <= cfg["max_sec"]:
@@ -343,7 +350,7 @@ def check(p: dict, *, used_marks: dict, live: dict | None, lines: list[dict], he
         bad.append("このレースの投稿の記録がすでにある")
     if title(p) in uploaded_titles:
         bad.append("同じ題名の動画がチャンネルにすでにある")
-    for t in [title(p), description(p)] + [x["said"] for x in lines]:
+    for t in [title(p), description(p, tries)] + [x["said"] for x in lines]:
         if NG.search(t.replace("的中や利益を保証するものではありません", "")):
             bad.append(f"出さない言葉が入っている：{t[:40]}")
     return bad

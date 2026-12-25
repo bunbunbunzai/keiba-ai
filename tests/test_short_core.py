@@ -77,12 +77,22 @@ def test_seed_depends_only_on_the_race():
     assert core.seed_of("jra_20270104_中山_11") == core.seed_of("jra_20270104_中山_11") != core.seed_of("jra_20270104_京都_11")
 
 
+def test_choose_takes_the_first_run_with_the_pick_in_the_top_two():
+    import page
+    p = core.load_race("20261220", "jra_20261220_阪神_11")
+    a = page.choose(p)
+    assert a == page.choose(p) and core.marks_of(p)["◎"][0] in a["top"]
+    assert a["seed"] == (core.seed_of(p["race_id"]) + a["tries"] - 1) % 2**32
+    assert "（3回目）" in core.how(3) and "1回目で" in core.how(1)
+
+
 # ---- 投稿文 ----
 def test_post_text():
     p = race()
     assert core.title(p) == "中山金杯2027をAIに走らせてみた【3Dシミュレーション】"
-    d = core.description(p)
+    d = core.description(p, 2)
     assert "中山金杯2027（1月4日・中山芝2000m）を" in d and "AIの本命◎はイナズマボーイ、対抗〇はアカツキ、単穴▲はエトワールです。" in d
+    assert "◎が2着以内に入るまで走らせ、最初に入った回（2回目）を3Dにしました。" in d and "1回走らせ" not in d
     assert "全6頭の評価" in d and "https://www.ai-keiba-log.com/2027/01/04/nakayama/11r/" in d
     assert "馬券は20歳になってから" in d and d.endswith("#中山金杯 #競馬 #競馬予想 #AI予想 #Shorts")
 
@@ -100,7 +110,7 @@ def ok_args(p):
              {"kind": "win", "must": True, "file": "b.wav", "said": "2番イナズマボーイ、1着でゴール！"}]
     m = core.marks_of(p)
     return dict(used_marks=m, live=m, lines=lines, heard="六頭いっせいにスタート、2番イナズマボーイ、一着でゴール", video={"sec": 33.0, "audio": True, "audio_mean_db": -18.0},
-                cfg=CFG, state=None, uploaded_titles=[])
+                cfg=CFG, state=None, uploaded_titles=[], tries=2, top=[2, 1, 3])
 
 
 def test_check_passes_when_all_is_well():
@@ -113,7 +123,7 @@ def test_check_passes_when_all_is_well():
     ({"video": {"sec": 33.0, "audio": False}}, "音声が入っていない"), ({"video": {"sec": 33.0, "audio": True, "audio_mean_db": -60.0}}, "音声が入っていない"),
     ({"video": {"sec": 75.0, "audio": True, "audio_mean_db": -18.0}}, "長さが範囲の外"), ({"heard": None}, "聞き取りの確認"),
     ({"heard": "六頭いっせいにスタート、2番オオゾラ、一着でゴール"}, "イナズマボーイ"), ({"heard": "はい"}, "長さが台本と合わない"),
-    ({"state": {"status": "sending"}}, "記録がすでにある"), ({"uploaded_titles": ["中山金杯2027をAIに走らせてみた【3Dシミュレーション】"]}, "同じ題名"),
+    ({"top": [1, 3, 2]}, "◎が入っていない"), ({"state": {"status": "sending"}}, "記録がすでにある"), ({"uploaded_titles": ["中山金杯2027をAIに走らせてみた【3Dシミュレーション】"]}, "同じ題名"),
 ])
 def test_check_stops(change, word):
     p = race()
@@ -178,7 +188,7 @@ def flow(monkeypatch, tmp_path):
     monkeypatch.setattr(core, "STATE", tmp_path)
     monkeypatch.setattr(core, "targets", lambda now, cfg: [("20270104", p["race_id"])])
     monkeypatch.setattr(core, "load_race", lambda d, r: p)
-    monkeypatch.setattr(run, "make", lambda *x, **k: {"p": p, "marks": a["used_marks"], "lines": a["lines"], "heard": a["heard"], "video": a["video"], "file": tmp_path / "v.mp4"})
+    monkeypatch.setattr(run, "make", lambda *x, **k: {"p": p, "marks": a["used_marks"], "lines": a["lines"], "heard": a["heard"], "video": a["video"], "file": tmp_path / "v.mp4", "tries": 2, "top": [2, 1, 3]})
     monkeypatch.setattr(run, "sync", lambda: None)
     monkeypatch.setattr(run, "live", lambda q, want: a["live"])
 
