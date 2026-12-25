@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-24 17:10",
+ "fetched": "2026-12-25 15:33",
  "date": "20261226",
  "race_no": 10,
  "venue": "中山",
@@ -10,92 +10,12 @@
  "distance": 4100,
  "surface": "障",
  "course_text": "障害・芝 4100m",
- "numbered": false,
+ "numbered": true,
  "field": 10,
  "horses": [
   {
-   "frame": null,
-   "number": null,
-   "name": "エコロデュエル",
-   "horse_url": null,
-   "sex_age": "牡7",
-   "weight": 63.0,
-   "jockey": "草野 太郎",
-   "trainer": "岩戸 孝樹"
-  },
-  {
-   "frame": null,
-   "number": null,
-   "name": "コレクテイニア",
-   "horse_url": null,
-   "sex_age": "牡6",
-   "weight": 63.0,
-   "jockey": "上野 翔",
-   "trainer": "戸田 博文"
-  },
-  {
-   "frame": null,
-   "number": null,
-   "name": "シホノスペランツァ",
-   "horse_url": null,
-   "sex_age": "牡7",
-   "weight": 63.0,
-   "jockey": "森 一馬",
-   "trainer": "寺島 良"
-  },
-  {
-   "frame": null,
-   "number": null,
-   "name": "スマイルスルー",
-   "horse_url": null,
-   "sex_age": "せん6",
-   "weight": 63.0,
-   "jockey": "小牧 加矢太",
-   "trainer": "斉藤 崇史"
-  },
-  {
-   "frame": null,
-   "number": null,
-   "name": "タイキフロリゼル",
-   "horse_url": null,
-   "sex_age": "牡8",
-   "weight": 63.0,
-   "jockey": "坂口 智康",
-   "trainer": "谷 潔"
-  },
-  {
-   "frame": null,
-   "number": null,
-   "name": "ディナースタ",
-   "horse_url": null,
-   "sex_age": "牡7",
-   "weight": 63.0,
-   "jockey": "高田 潤",
-   "trainer": "辻野 泰之"
-  },
-  {
-   "frame": null,
-   "number": null,
-   "name": "パープルアドミラル",
-   "horse_url": null,
-   "sex_age": "牡6",
-   "weight": 63.0,
-   "jockey": "金子 光希",
-   "trainer": "堀内 岳志"
-  },
-  {
-   "frame": null,
-   "number": null,
-   "name": "フォージドブリック",
-   "horse_url": null,
-   "sex_age": "牡5",
-   "weight": 63.0,
-   "jockey": "大江原 圭",
-   "trainer": "西田 雄一郎"
-  },
-  {
-   "frame": null,
-   "number": null,
+   "frame": 1,
+   "number": 1,
    "name": "メイショウアツイタ",
    "horse_url": null,
    "sex_age": "牡8",
@@ -104,14 +24,94 @@
    "trainer": "高橋 義忠"
   },
   {
-   "frame": null,
-   "number": null,
+   "frame": 2,
+   "number": 2,
+   "name": "エコロデュエル",
+   "horse_url": null,
+   "sex_age": "牡7",
+   "weight": 63.0,
+   "jockey": "草野 太郎",
+   "trainer": "岩戸 孝樹"
+  },
+  {
+   "frame": 3,
+   "number": 3,
+   "name": "ディナースタ",
+   "horse_url": null,
+   "sex_age": "牡7",
+   "weight": 63.0,
+   "jockey": "高田 潤",
+   "trainer": "辻野 泰之"
+  },
+  {
+   "frame": 4,
+   "number": 4,
+   "name": "コレクテイニア",
+   "horse_url": null,
+   "sex_age": "牡6",
+   "weight": 63.0,
+   "jockey": "上野 翔",
+   "trainer": "戸田 博文"
+  },
+  {
+   "frame": 5,
+   "number": 5,
+   "name": "フォージドブリック",
+   "horse_url": null,
+   "sex_age": "牡5",
+   "weight": 63.0,
+   "jockey": "大江原 圭",
+   "trainer": "西田 雄一郎"
+  },
+  {
+   "frame": 6,
+   "number": 6,
+   "name": "パープルアドミラル",
+   "horse_url": null,
+   "sex_age": "牡6",
+   "weight": 63.0,
+   "jockey": "金子 光希",
+   "trainer": "堀内 岳志"
+  },
+  {
+   "frame": 7,
+   "number": 7,
    "name": "メイショウソウセキ",
    "horse_url": null,
    "sex_age": "牡4",
    "weight": 63.0,
    "jockey": "小野寺 祐太",
    "trainer": "松永 幹夫"
+  },
+  {
+   "frame": 7,
+   "number": 8,
+   "name": "スマイルスルー",
+   "horse_url": null,
+   "sex_age": "せん6",
+   "weight": 63.0,
+   "jockey": "小牧 加矢太",
+   "trainer": "斉藤 崇史"
+  },
+  {
+   "frame": 8,
+   "number": 9,
+   "name": "タイキフロリゼル",
+   "horse_url": null,
+   "sex_age": "牡8",
+   "weight": 63.0,
+   "jockey": "坂口 智康",
+   "trainer": "谷 潔"
+  },
+  {
+   "frame": 8,
+   "number": 10,
+   "name": "シホノスペランツァ",
+   "horse_url": null,
+   "sex_age": "牡7",
+   "weight": 63.0,
+   "jockey": "森 一馬",
+   "trainer": "寺島 良"
   }
  ],
  "source": "yahoo"

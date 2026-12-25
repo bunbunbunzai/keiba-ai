@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-24 17:10",
+ "fetched": "2026-12-25 15:33",
  "date": "20261226",
  "race_no": 11,
  "venue": "阪神",
@@ -10,52 +10,12 @@
  "distance": 1400,
  "surface": "芝",
  "course_text": "芝・右 1400m",
- "numbered": false,
+ "numbered": true,
  "field": 14,
  "horses": [
   {
-   "frame": null,
-   "number": null,
-   "name": "アルテヴェローチェ",
-   "horse_url": null,
-   "sex_age": "牡4",
-   "weight": 58.0,
-   "jockey": "吉田 隼人",
-   "trainer": "須貝 尚介"
-  },
-  {
-   "frame": null,
-   "number": null,
-   "name": "ウインマーベル",
-   "horse_url": null,
-   "sex_age": "牡7",
-   "weight": 58.0,
-   "jockey": "三浦 皇成",
-   "trainer": "深山 雅史"
-  },
-  {
-   "frame": null,
-   "number": null,
-   "name": "エコロヴァルツ",
-   "horse_url": null,
-   "sex_age": "牡5",
-   "weight": 58.0,
-   "jockey": "田口 貫太",
-   "trainer": "牧浦 充徳"
-  },
-  {
-   "frame": null,
-   "number": null,
-   "name": "エーティーマクフィ",
-   "horse_url": null,
-   "sex_age": "牡7",
-   "weight": 58.0,
-   "jockey": "城戸 義政",
-   "trainer": "武 英智"
-  },
-  {
-   "frame": null,
-   "number": null,
+   "frame": 1,
+   "number": 1,
    "name": "カヴァレリッツォ",
    "horse_url": null,
    "sex_age": "牡3",
@@ -64,68 +24,18 @@
    "trainer": "吉岡 辰弥"
   },
   {
-   "frame": null,
-   "number": null,
-   "name": "シックスペンス",
-   "horse_url": null,
-   "sex_age": "牡5",
-   "weight": 58.0,
-   "jockey": "吉村 誠之助",
-   "trainer": "田中 博康"
-  },
-  {
-   "frame": null,
-   "number": null,
-   "name": "ダイヤモンドノット",
-   "horse_url": null,
-   "sex_age": "牡3",
-   "weight": 57.0,
-   "jockey": "川田 将雅",
-   "trainer": "福永 祐一"
-  },
-  {
-   "frame": null,
-   "number": null,
-   "name": "ダノンマッキンリー",
-   "horse_url": null,
-   "sex_age": "牡5",
-   "weight": 58.0,
-   "jockey": "横山 典弘",
-   "trainer": "藤原 英昭"
-  },
-  {
-   "frame": null,
-   "number": null,
-   "name": "トライアンフパス",
-   "horse_url": null,
-   "sex_age": "牝3",
-   "weight": 55.0,
-   "jockey": "斎藤 新",
-   "trainer": "宮 徹"
-  },
-  {
-   "frame": null,
-   "number": null,
-   "name": "マイネルチケット",
+   "frame": 2,
+   "number": 2,
+   "name": "アルテヴェローチェ",
    "horse_url": null,
    "sex_age": "牡4",
    "weight": 58.0,
-   "jockey": "M.デムーロ",
-   "trainer": "宮 徹"
+   "jockey": "吉田 隼人",
+   "trainer": "須貝 尚介"
   },
   {
-   "frame": null,
-   "number": null,
-   "name": "ヤブサメ",
-   "horse_url": null,
-   "sex_age": "牡5",
-   "weight": 58.0,
-   "jockey": "田山 旺佑",
-   "trainer": "石橋 守"
-  },
-  {
-   "frame": null,
-   "number": null,
+   "frame": 3,
+   "number": 3,
    "name": "ヤマニンアルリフラ",
    "horse_url": null,
    "sex_age": "牡5",
@@ -134,8 +44,68 @@
    "trainer": "斉藤 崇史"
   },
   {
-   "frame": null,
-   "number": null,
+   "frame": 3,
+   "number": 4,
+   "name": "エーティーマクフィ",
+   "horse_url": null,
+   "sex_age": "牡7",
+   "weight": 58.0,
+   "jockey": "城戸 義政",
+   "trainer": "武 英智"
+  },
+  {
+   "frame": 4,
+   "number": 5,
+   "name": "ダイヤモンドノット",
+   "horse_url": null,
+   "sex_age": "牡3",
+   "weight": 57.0,
+   "jockey": "川田 将雅",
+   "trainer": "福永 祐一"
+  },
+  {
+   "frame": 4,
+   "number": 6,
+   "name": "エコロヴァルツ",
+   "horse_url": null,
+   "sex_age": "牡5",
+   "weight": 58.0,
+   "jockey": "田口 貫太",
+   "trainer": "牧浦 充徳"
+  },
+  {
+   "frame": 5,
+   "number": 7,
+   "name": "ルガル",
+   "horse_url": null,
+   "sex_age": "牡6",
+   "weight": 58.0,
+   "jockey": "荻野 極",
+   "trainer": "杉山 晴紀"
+  },
+  {
+   "frame": 5,
+   "number": 8,
+   "name": "シックスペンス",
+   "horse_url": null,
+   "sex_age": "牡5",
+   "weight": 58.0,
+   "jockey": "吉村 誠之助",
+   "trainer": "田中 博康"
+  },
+  {
+   "frame": 6,
+   "number": 9,
+   "name": "マイネルチケット",
+   "horse_url": null,
+   "sex_age": "牡4",
+   "weight": 58.0,
+   "jockey": "M.デムーロ",
+   "trainer": "宮 徹"
+  },
+  {
+   "frame": 6,
+   "number": 10,
    "name": "ヤンキーバローズ",
    "horse_url": null,
    "sex_age": "牡4",
@@ -144,14 +114,44 @@
    "trainer": "上村 洋行"
   },
   {
-   "frame": null,
-   "number": null,
-   "name": "ルガル",
+   "frame": 7,
+   "number": 11,
+   "name": "トライアンフパス",
    "horse_url": null,
-   "sex_age": "牡6",
+   "sex_age": "牝3",
+   "weight": 55.0,
+   "jockey": "斎藤 新",
+   "trainer": "宮 徹"
+  },
+  {
+   "frame": 7,
+   "number": 12,
+   "name": "ダノンマッキンリー",
+   "horse_url": null,
+   "sex_age": "牡5",
    "weight": 58.0,
-   "jockey": "荻野 極",
-   "trainer": "杉山 晴紀"
+   "jockey": "横山 典弘",
+   "trainer": "藤原 英昭"
+  },
+  {
+   "frame": 8,
+   "number": 13,
+   "name": "ウインマーベル",
+   "horse_url": null,
+   "sex_age": "牡7",
+   "weight": 58.0,
+   "jockey": "三浦 皇成",
+   "trainer": "深山 雅史"
+  },
+  {
+   "frame": 8,
+   "number": 14,
+   "name": "ヤブサメ",
+   "horse_url": null,
+   "sex_age": "牡5",
+   "weight": 58.0,
+   "jockey": "田山 旺佑",
+   "trainer": "石橋 守"
   }
  ],
  "source": "yahoo"
