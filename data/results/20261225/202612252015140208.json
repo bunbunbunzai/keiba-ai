@@ -2,7 +2,7 @@
  "source": "rakuten",
  "date": "20261225",
  "race_id": "202612252015140208",
- "tries": 2,
+ "tries": 3,
  "payouts": {
   "単勝": [
    {
@@ -69,5 +69,138 @@
    }
   ]
  },
- "rows": []
+ "rows": [
+  {
+   "finish": "1",
+   "frame": 5,
+   "number": 5,
+   "name": "ムーンシェイド",
+   "time": "1:15.2",
+   "margin": "",
+   "pos4": 1,
+   "last3f": 38.9,
+   "popularity": null
+  },
+  {
+   "finish": "2",
+   "frame": 6,
+   "number": 7,
+   "name": "スチョウプリンセス",
+   "time": "1:15.5",
+   "margin": "１ １／２",
+   "pos4": 4,
+   "last3f": 38.5,
+   "popularity": null
+  },
+  {
+   "finish": "3",
+   "frame": 6,
+   "number": 8,
+   "name": "テンエックス",
+   "time": "1:15.5",
+   "margin": "クビ",
+   "pos4": 3,
+   "last3f": 38.8,
+   "popularity": null
+  },
+  {
+   "finish": "4",
+   "frame": 7,
+   "number": 9,
+   "name": "ベクトルマッハ",
+   "time": "1:16.2",
+   "margin": "３ １／２",
+   "pos4": 8,
+   "last3f": 38.1,
+   "popularity": null
+  },
+  {
+   "finish": "5",
+   "frame": 1,
+   "number": 1,
+   "name": "アメージングヨシノ",
+   "time": "1:16.3",
+   "margin": "１／２",
+   "pos4": 4,
+   "last3f": 39.2,
+   "popularity": null
+  },
+  {
+   "finish": "6",
+   "frame": 8,
+   "number": 11,
+   "name": "ラスカルアポロ",
+   "time": "1:16.3",
+   "margin": "クビ",
+   "pos4": 1,
+   "last3f": 39.8,
+   "popularity": null
+  },
+  {
+   "finish": "7",
+   "frame": 2,
+   "number": 2,
+   "name": "キミオウ",
+   "time": "1:16.3",
+   "margin": "ハナ",
+   "pos4": 8,
+   "last3f": 38.6,
+   "popularity": null
+  },
+  {
+   "finish": "8",
+   "frame": 5,
+   "number": 6,
+   "name": "イオリ",
+   "time": "1:16.7",
+   "margin": "２",
+   "pos4": 7,
+   "last3f": 39.4,
+   "popularity": null
+  },
+  {
+   "finish": "9",
+   "frame": 8,
+   "number": 12,
+   "name": "ポリループ",
+   "time": "1:17.4",
+   "margin": "３ １／２",
+   "pos4": 4,
+   "last3f": 40.4,
+   "popularity": null
+  },
+  {
+   "finish": "10",
+   "frame": 4,
+   "number": 4,
+   "name": "ナックリーガル",
+   "time": "1:17.8",
+   "margin": "２",
+   "pos4": 10,
+   "last3f": 39.8,
+   "popularity": null
+  },
+  {
+   "finish": "11",
+   "frame": 7,
+   "number": 10,
+   "name": "ハッピーメモリー",
+   "time": "1:20.6",
+   "margin": "大差",
+   "pos4": 11,
+   "last3f": 41.7,
+   "popularity": null
+  },
+  {
+   "finish": "-",
+   "frame": 3,
+   "number": 3,
+   "name": "オレンジリバー",
+   "time": "-",
+   "margin": "除外",
+   "pos4": null,
+   "last3f": null,
+   "popularity": null
+  }
+ ]
 }
