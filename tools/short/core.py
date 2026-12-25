@@ -148,7 +148,7 @@ def first_sentence(text: str, limit: int) -> str:
     if not s.endswith("。") or len(s) > limit or NG.search(s):
         return ""
     s = re.sub(r"(?<![\d.])(\d{1,2})(?=[ァ-ヴ])", r"\1番", s)
-    if re.search(r"\d+[・、,]\d+|(?<![\d.])\d{1,2}(?=[もがはと、])", s):
+    if re.search(r"\d+[・、,]\d+|\d-\d|(?<![\d.])\d{1,2}(?=[もがはと、])", s):
         return ""
     return s
 
