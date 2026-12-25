@@ -8,6 +8,8 @@
  "surface": "ダ",
  "distance": 1300,
  "post_time": "12:40",
+ "weather": "雨",
+ "track": "不良",
  "race_name": "ランチタイム ３歳四 選抜馬イ",
  "conditions": "サラブレッド系　３歳",
  "horses": [
@@ -938,8 +940,8 @@
    "sire": "モズアスコット",
    "dam": "エナジーハート",
    "damsire": "サクラバクシンオー",
-   "odds": null,
-   "popularity": null,
+   "odds": 1.0,
+   "popularity": 1,
    "sex_age": "牝3",
    "weight": 54.0,
    "jockey": "佐野遥",
@@ -1196,7 +1198,7 @@
   },
   {
    "frame": 8,
-   "number": 10,
+   "number": null,
    "name": "オーデンシェル",
    "horse_id": "2920250011",
    "sire": "サングレーザー",
