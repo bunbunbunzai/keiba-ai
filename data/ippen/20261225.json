@@ -1,6 +1,6 @@
 {
  "date": "20261225",
- "updated": "2026-12-25 11:05",
+ "updated": "2026-12-25 11:13",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -140,6 +140,27 @@
    "venue": "浦和",
    "race_no": 2,
    "post_time": "12:40",
+   "number": 2,
+   "name": "フクスケ",
+   "types": [
+    "letdown"
+   ],
+   "gap_days": 43,
+   "last": {
+    "date": "2026-11-12",
+    "finish": 7,
+    "field": 11,
+    "popularity": 3
+   },
+   "odds": 33.1,
+   "popularity": 6
+  },
+  {
+   "race_id": "202612251813090502",
+   "results_key": "202612251813090502",
+   "venue": "浦和",
+   "race_no": 2,
+   "post_time": "12:40",
    "number": 7,
    "name": "ウインラブソング",
    "types": [
@@ -152,8 +173,8 @@
     "field": 11,
     "popularity": 5
    },
-   "odds": null,
-   "popularity": null
+   "odds": 19.7,
+   "popularity": 5
   },
   {
    "race_id": "202612252218170302",
