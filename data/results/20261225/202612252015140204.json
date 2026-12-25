@@ -2,7 +2,7 @@
  "source": "rakuten",
  "date": "20261225",
  "race_id": "202612252015140204",
- "tries": 2,
+ "tries": 3,
  "payouts": {
   "単勝": [
    {
@@ -69,5 +69,105 @@
    }
   ]
  },
- "rows": []
+ "rows": [
+  {
+   "finish": "1",
+   "frame": 8,
+   "number": 8,
+   "name": "ベルクヴェルク",
+   "time": "1:30.2",
+   "margin": "",
+   "pos4": 1,
+   "last3f": 40.3,
+   "popularity": null
+  },
+  {
+   "finish": "2",
+   "frame": 5,
+   "number": 5,
+   "name": "ジートップ",
+   "time": "1:31.0",
+   "margin": "４",
+   "pos4": 3,
+   "last3f": 40.6,
+   "popularity": null
+  },
+  {
+   "finish": "3",
+   "frame": 4,
+   "number": 4,
+   "name": "コパノベルド",
+   "time": "1:31.4",
+   "margin": "２",
+   "pos4": 5,
+   "last3f": 41.0,
+   "popularity": null
+  },
+  {
+   "finish": "4",
+   "frame": 8,
+   "number": 9,
+   "name": "ヴィクトリアパス",
+   "time": "1:32.1",
+   "margin": "３ １／２",
+   "pos4": 3,
+   "last3f": 42.0,
+   "popularity": null
+  },
+  {
+   "finish": "5",
+   "frame": 2,
+   "number": 2,
+   "name": "アイラニフラワー",
+   "time": "1:32.5",
+   "margin": "２",
+   "pos4": 7,
+   "last3f": 41.5,
+   "popularity": null
+  },
+  {
+   "finish": "6",
+   "frame": 7,
+   "number": 7,
+   "name": "バージンレインボー",
+   "time": "1:32.8",
+   "margin": "１ ３／４",
+   "pos4": 1,
+   "last3f": 42.9,
+   "popularity": null
+  },
+  {
+   "finish": "7",
+   "frame": 3,
+   "number": 3,
+   "name": "ダンサーズウニ",
+   "time": "1:33.3",
+   "margin": "２ １／２",
+   "pos4": 9,
+   "last3f": 41.7,
+   "popularity": null
+  },
+  {
+   "finish": "8",
+   "frame": 1,
+   "number": 1,
+   "name": "オーギュスタン",
+   "time": "1:33.6",
+   "margin": "１ １／２",
+   "pos4": 6,
+   "last3f": 43.1,
+   "popularity": null
+  },
+  {
+   "finish": "9",
+   "frame": 6,
+   "number": 6,
+   "name": "メガアイマシタネ",
+   "time": "1:34.4",
+   "margin": "４",
+   "pos4": 7,
+   "last3f": 43.5,
+   "popularity": null
+  }
+ ]
 }
