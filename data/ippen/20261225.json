@@ -1,6 +1,6 @@
 {
  "date": "20261225",
- "updated": "2026-12-25 13:10",
+ "updated": "2026-12-25 13:14",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -659,8 +659,8 @@
     "field": 14,
     "popularity": 5
    },
-   "odds": null,
-   "popularity": null
+   "odds": 27.0,
+   "popularity": 7
   },
   {
    "race_id": "202612251813090506",
@@ -680,8 +680,8 @@
     "field": 16,
     "popularity": null
    },
-   "odds": 20.8,
-   "popularity": 6
+   "odds": 11.3,
+   "popularity": 3
   },
   {
    "race_id": "202612251813090506",
@@ -701,8 +701,8 @@
     "field": 14,
     "popularity": 6
    },
-   "odds": null,
-   "popularity": null
+   "odds": 42.5,
+   "popularity": 9
   },
   {
    "race_id": "202612251813090506",
@@ -713,7 +713,8 @@
    "number": 9,
    "name": "タカラバディウス",
    "types": [
-    "rebound"
+    "rebound",
+    "letdown"
    ],
    "gap_days": 7,
    "last": {
@@ -722,8 +723,8 @@
     "field": 11,
     "popularity": 3
    },
-   "odds": 10.4,
-   "popularity": 3
+   "odds": 33.6,
+   "popularity": 8
   },
   {
    "race_id": "202612251813090506",
@@ -743,8 +744,22 @@
     "field": 11,
     "popularity": 8
    },
-   "odds": 20.8,
-   "popularity": 6
+   "odds": 51.0,
+   "popularity": 10
+  },
+  {
+   "race_id": "202612251813090506",
+   "results_key": "202612251813090506",
+   "venue": "浦和",
+   "race_no": 6,
+   "post_time": "14:40",
+   "number": 11,
+   "name": "ステラブローニュ",
+   "types": [
+    "aitop"
+   ],
+   "odds": 5.2,
+   "popularity": 2
   },
   {
    "race_id": "202612252433190505",
