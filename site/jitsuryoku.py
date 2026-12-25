@@ -26,6 +26,14 @@ def roi(stake: int, ret: int) -> str:
     return f"{100 * ret / stake:.1f}%" if stake else "―"
 
 
+def finish_of(row: dict):
+    """結果の1行の着順。地方の結果は中止・失格の馬も着順が「-」なので、着差の欄を見て「中止」と読む（取消・除外は「-」のまま＝走っていない）。"""
+    f = row.get("finish")
+    if not str(f or "").strip().isdigit() and any(w in str(row.get("margin") or "") for w in DNF):
+        return "中止"
+    return f
+
+
 def place(fin: dict, num) -> int | None:
     """その馬の着順。数字ならその数、中止・失格は 99（3着以内ではない）。取消・除外・取りやめなど走っていない・分からないときは None。
     結果の表に載っていない馬は、表に1〜3着があれば 99（JRA の初めのころの取り込みは5着までしか無い。成績の記録と同じく3着以内ではないと数える）。"""
