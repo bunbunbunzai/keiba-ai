@@ -10,6 +10,7 @@ on:
     paths:
       - "scraper/**"
       - "scripts/**"
+      - "tools/**"
       - "site/**"
       - "league/**"
       - "worker/**"
@@ -20,6 +21,7 @@ on:
     paths:
       - "scraper/**"
       - "scripts/**"
+      - "tools/**"
       - "site/**"
       - "league/**"
       - "worker/**"
