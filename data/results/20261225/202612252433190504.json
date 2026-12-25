@@ -2,7 +2,7 @@
  "source": "rakuten",
  "date": "20261225",
  "race_id": "202612252433190504",
- "tries": 1,
+ "tries": 2,
  "payouts": {
   "単勝": [
    {
@@ -63,5 +63,94 @@
    }
   ]
  },
- "rows": []
+ "rows": [
+  {
+   "finish": "1",
+   "frame": 2,
+   "number": 2,
+   "name": "キングオブストーム",
+   "time": "1:35.4",
+   "margin": "",
+   "pos4": 1,
+   "last3f": 38.6,
+   "popularity": null
+  },
+  {
+   "finish": "2",
+   "frame": 1,
+   "number": 1,
+   "name": "グラスアロー",
+   "time": "1:35.7",
+   "margin": "１ １／２",
+   "pos4": 1,
+   "last3f": 38.9,
+   "popularity": null
+  },
+  {
+   "finish": "3",
+   "frame": 7,
+   "number": 7,
+   "name": "ブロークンハート",
+   "time": "1:36.5",
+   "margin": "４",
+   "pos4": 3,
+   "last3f": 38.5,
+   "popularity": null
+  },
+  {
+   "finish": "4",
+   "frame": 4,
+   "number": 4,
+   "name": "アブソリュート",
+   "time": "1:37.2",
+   "margin": "３",
+   "pos4": 4,
+   "last3f": 39.0,
+   "popularity": null
+  },
+  {
+   "finish": "5",
+   "frame": 6,
+   "number": 6,
+   "name": "クールシェリー",
+   "time": "1:37.5",
+   "margin": "１ １／２",
+   "pos4": 5,
+   "last3f": 39.6,
+   "popularity": null
+  },
+  {
+   "finish": "6",
+   "frame": 5,
+   "number": 5,
+   "name": "ミヤビエクセレント",
+   "time": "1:37.6",
+   "margin": "３／４",
+   "pos4": 8,
+   "last3f": 39.2,
+   "popularity": null
+  },
+  {
+   "finish": "7",
+   "frame": 3,
+   "number": 3,
+   "name": "ミッションアイズ",
+   "time": "1:37.8",
+   "margin": "３／４",
+   "pos4": 6,
+   "last3f": 39.5,
+   "popularity": null
+  },
+  {
+   "finish": "8",
+   "frame": 8,
+   "number": 8,
+   "name": "エクメノポリス",
+   "time": "1:38.3",
+   "margin": "２ １／２",
+   "pos4": 7,
+   "last3f": 40.2,
+   "popularity": null
+  }
+ ]
 }
