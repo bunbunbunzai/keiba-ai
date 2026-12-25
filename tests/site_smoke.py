@@ -199,6 +199,11 @@ def check_own_numbers(site: Path) -> list[str]:
         out.append("/limits/：レースの種類ごとの表が無い")
     if "80%前後" in s:
         out.append("/limits/：手で書いた古い数字（80%前後）が残っている")
+    s = read(site, "tokui/index.html")
+    if any(x not in s for x in ("◎がよく走った条件", "◎があまり走らなかった条件", "地方の競馬場ごとの成績", "ダートの馬場状態ごとの成績", "約束するものではありません")):
+        out.append("/tokui/：AIの得意・不得意のまとめか表が無い")
+    if "/tokui/" not in read(site, "sitemap.xml"):
+        out.append("sitemap.xml：/tokui/ が無い")
     if "id='graded'" not in read(site, "results/index.html"):
         out.append("/results/：重賞の成績（id='graded'）が無い")
     cols = sorted(site.glob("column/*-kako-kekka/index.html"))[:3] + sorted(site.glob("column/*20[0-9][0-9]-guide/index.html"))[:3]

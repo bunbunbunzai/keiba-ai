@@ -94,7 +94,7 @@ def test_term_keeps_link_and_tip():
 
 # ---- フッター：4つに分け、リンク先は減らさない ----
 OLD_FOOT = ["/graded/", "/review/", "/monthly/", "/days/", "/furusato/", "/strategy/", "/venue/", "/about/", "/ippen/", "/course/", "/jockey/",
-            "/horse/", "/column/", "/glossary/", "/keisan/", "/limits/", "/changelog/", "/operator/", "/privacy/", "/contact/"]
+            "/horse/", "/column/", "/glossary/", "/keisan/", "/limits/", "/tokui/", "/changelog/", "/operator/", "/privacy/", "/contact/"]
 
 
 def test_footer_has_four_groups_and_all_links():

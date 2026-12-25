@@ -49,8 +49,8 @@ def check(pred: dict, race: dict | None) -> list[str]:
         elif len(set(parts)) != len(parts):
             errs.append(f"{t} {c} に同じ番号が重複")
     types = {b.get("type") for b in bets}
-    if "3連複" in types and pred.get("confidence") != "A":
-        errs.append("3連複は自信度Aのレースだけ")
+    if "3連複" in types and pred.get("confidence") not in ("A", "B"):
+        errs.append("3連複は自信度A・Bのレースだけ")
     if "3連複" in types and "複勝" in types:
         errs.append("3連複を買うときは複勝を買わない")
     return errs

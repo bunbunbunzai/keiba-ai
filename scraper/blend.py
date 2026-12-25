@@ -6,6 +6,7 @@ AIは全頭の評価点・想定勝率・短評・印（AI自身の見立て）�
    係数は1〜3着の順番から推定した（プラケット・ルース型）。最初は過去739レース（10/25〜11/9）で0.555・0.100・0.178、
    2026-12-07に11/10〜12/6の約1,200レースで推定し直して0.58・0.09・0.17にした（PREDICT.md の調整履歴）。
 2. ◎を補正勝率1位の馬にする。AIの◎と違うときは、AIの◎を〇にし、印を順に送る（総数は変えない）。
+   ばんえいだけは、△が2頭になるように補正勝率の高い無印の馬を足す（2026-12-26のレースから。fill_banei）。
 3. 自信度を◎の補正勝率で決める：A 50%以上／B 35〜49%／C 35%未満（見送りはAIの判断のまま）。
 4. 各馬に adj_pct（補正勝率%）を入れ、AIが書いた印・自信度と評価点1位は blend に残す（サイトに「AIの評価点1位」として出す）。
 5. 計算に使った単勝オッズを blend.odds に、その時刻を blend.odds_at に残す（2026-11-11から。確定オッズとの差を odds_drift.py で測る）。
@@ -33,6 +34,8 @@ COEF_SCORE = 0.09       # 評価点1点あたり（オッズ込みのとき）
 COEF_SCORE_ONLY = 0.17   # 評価点1点あたり（オッズが無いとき）
 CONF_A, CONF_B = 0.50, 0.35
 DELTA_MAX = 3            # △の上限
+BANEI2_FROM = "20261226"  # この日のレースから、ばんえい（帯広）は△を2頭にする（AIは1頭だけ選び、足りない分を補正勝率の順に足す）
+BANEI_DELTA = 2
 
 
 def _num(x):
@@ -108,6 +111,18 @@ def rotate(marks: dict, new: int) -> dict:
     return m
 
 
+def fill_banei(marks: dict, pr: dict[int, float], race: dict) -> dict:
+    """ばんえいの△が2頭に足りなければ、印の無い馬のうち補正勝率の高い馬を足す（2026-12-26のレースから）。
+    無印の馬が勝つレースがほかの場より多かったため（11/11〜12/24の212レースに当てはめると、印の馬が勝つ割合は67%→76%。
+    回収率は 84.2→84.3% でほぼ同じ。analysis/soutenken-2026-12、claude/project-thread-ut2ork ブランチ）。"""
+    if not str(race.get("venue") or "").startswith("帯広") or str(race.get("date") or "").replace("-", "") < BANEI2_FROM:
+        return marks
+    used = {n for v in marks.values() for n in _as_list(v)}
+    delta = _as_list(marks.get("△"))
+    add = [n for n in sorted(pr, key=lambda n: -pr[n]) if n not in used][:max(0, BANEI_DELTA - len(delta))]
+    return {**marks, "△": delta + add} if add else marks
+
+
 def conf_of(p: float) -> str:
     return "A" if p >= CONF_A else "B" if p >= CONF_B else "C"
 
@@ -128,7 +143,7 @@ def blend(pred: dict, race: dict) -> dict | None:
     if not pr:
         return None
     new = max(pr, key=lambda n: (pr[n], n == int(ai_marks["◎"])))
-    marks = rotate(ai_marks, new)
+    marks = fill_banei(rotate(ai_marks, new), pr, race)
     scores = {int(h["number"]): _num(h.get("score")) for h in pred.get("horses") or [] if h.get("number") is not None}
     top_score = max((n for n in scores if scores[n] is not None), key=lambda n: (scores[n], n == int(ai_marks["◎"])), default=None)
     q = dict(pred)

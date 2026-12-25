@@ -42,6 +42,7 @@ import keisan
 import design  # 見た目の統一と、トップ・レースページの部品（2026-12-24〜）
 import uiux  # 見やすさ・使いやすさの部品（フッターの分け方・用語の吹き出し。2026-12-13〜）
 import jitsuryoku  # AI予想の実力と限界・重賞の成績の数字（2026-12-11〜）
+import tokui  # AIの得意・不得意（2026-12-25〜）
 import ippen as IPPEN  # scraper/（strategy が sys.path に入れる）
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -665,7 +666,7 @@ def footer_nav() -> str:
     """フッターのリンク（4つのまとまり。2026-12-13〜。それまでは19本が区切りなしで並んでいた）。リンク先は減らしていない。"""
     return uiux.footer_links([
         ("予想", [("/graded/", "重賞"), ("/venue/", "競馬場別"), ("/win5/", "WIN5予想") if WIN5_FOOT else None, ("/days/", "過去の予想"), ("/ippen/", "実験中の狙い馬")]),
-        ("成績", [("/strategy/", "買い方別の回収率"), ("/monthly/", "月次レポート"), ("/review/", "重賞回顧"), ("/limits/", "AI予想の実力と限界"),
+        ("成績", [("/strategy/", "買い方別の回収率"), ("/monthly/", "月次レポート"), ("/review/", "重賞回顧"), ("/tokui/", "AIの得意・不得意"), ("/limits/", "AI予想の実力と限界"),
                   ("/vs/", "AI vs あなた ランキング") if VS_FOOT else None]),
         ("読みもの", [("/column/", "コラム"), ("/glossary/", "用語集"), ("/course/", "コース別"), ("/jockey/", "騎手別"), ("/horse/", "馬別"),
                       ("/keisan/", "馬券の計算ツール"), ("/furusato/", "馬のふるさと納税")]),
@@ -2604,6 +2605,7 @@ def results_page(rows: list[dict], venue_of_race: dict) -> str:
 {graded_section(rows)}
 <section class="card gensen-box" id="gensen"><h2>厳選レース（自信度A）</h2><p>◎の{term('adjpct', '補正勝率')}が50%以上のレースを「厳選」とし、{int(HONMEI_FROM[4:6])}月{int(HONMEI_FROM[6:8])}日から成績を別に出している（買い目を3連複に変えた{int(GENSEN_FROM[4:6])}月{int(GENSEN_FROM[6:8])}日から数え直した）。買い目は3連複フォーメーション ◎→〇▲→〇▲△。全体の1割ほどのレースに絞った場合の成績が分かる。</p>
 {gensen_table()}{gensen_chart()}<p class="meta">{esc(gensen_line())}</p></section>
+<p class="notice"><a href="/tokui/"><b>AIの得意・不得意</b></a>　競馬場・距離・頭数・人気ごとに、◎がよく走る条件と走らない条件を並べたページ。</p>
 <p class="meta">買い方を変えた場合の回収率は<a href="/strategy/">買い方別</a>、成績に数えない実験は<a href="/ippen/">実験中の狙い馬</a>、コースごとの成績と傾向は<a href="/course/">コース別</a>、騎手ごとは<a href="/jockey/">騎手別</a>、重賞は<a href="/graded/">重賞一覧</a>へ。</p>
 <p class="meta">毎日の自動予想を始めた2026年10月26日以降のレースが対象。買い目を出さなかった「見送り」のレースは含まない。{esc(sitekit.no_forecast_note(sitekit.no_forecast_days(ROOT)))}全予想の記録（CSV）は<a href="/data/results_ledger.csv" download>ダウンロード</a>でき、<a href="{REPO}/blob/main/results_ledger.csv">GitHub</a>でも公開している。</p>"""
     ld = {"@context": "https://schema.org", "@type": "Dataset", "name": f"{SITE_NAME} AI競馬予想 全成績",
@@ -3278,7 +3280,7 @@ def limits_page(t: dict, worst_venue: tuple[str, str] | None, jrows: list[dict])
         trs = "".join(f"<tr><td>{esc(lab)}</td><td>{v['n']:,}</td><td>{P(v['win'], v['n'])}</td><td>{P(v['top3'], v['n'])}</td><td>{v['roi']}</td></tr>" for lab, v in segs)
         wv = f"場別では{esc(worst_venue[0])}が最も悪い（回収率{esc(worst_venue[1])}）。" if worst_venue else ""
         seg_html = ("<section class='card'><h2>レースの種類ごと</h2>"
-                    f"<p>{wv}場ごと・自信度ごとの成績は<a href='/results/'>成績</a>、重賞だけの成績は<a href='/results/#graded'>成績の「重賞の成績」</a>にある。</p>"
+                    f"<p>{wv}場ごと・自信度ごとの成績は<a href='/results/'>成績</a>、距離・頭数・人気ごとの◎の成績は<a href='/tokui/'>AIの得意・不得意</a>、重賞だけの成績は<a href='/results/#graded'>成績の「重賞の成績」</a>にある。</p>"
                     "<div class='scroll wr'><table><thead><tr><th>区分</th><th>レース</th><th>◎の勝率</th><th>◎の3着内率</th><th>回収率</th></tr></thead>"
                     f"<tbody>{trs}</tbody></table></div><p class='meta'>全期間（10/26〜）。見送りは含まない。回収率は買い目どおりに各点100円で買った場合。重賞と重賞以外は、中央・地方の両方を含む。</p></section>")
     body = (f"<p class='crumb'><a href='/'>トップ</a> › AI予想の実力と限界</p><h1>AI予想の実力と限界</h1>{banner('limits')}"
@@ -3295,7 +3297,26 @@ def limits_page(t: dict, worst_venue: tuple[str, str] | None, jrows: list[dict])
     return page(f"AI予想の実力と限界｜◎と1番人気の比較・見送り・苦手なレース | {SITE_NAME}", body, "/limits/", desc=desc)
 
 
+def tokui_rows(by_date: dict) -> list[dict]:
+    """「AIの得意・不得意」に使う、レースごとの行（site/tokui.py）。◎の決め方が今と同じ日から、結果が出たレースだけ。"""
+    tracks = tokui.track_index(p for ps in by_date.values() for p in ps)
+    rows = (tokui.make_row(d, p, tracks) for d in sorted(by_date) if d >= HONMEI_FROM for p in by_date[d] if not cancelled(p))
+    return [r for r in rows if r]
+
+
+def tokui_page(rows: list[dict]) -> str:
+    """AIの得意・不得意（/tokui/。2026-12-25〜）。数字は組み立てのたびに全レースの記録から計算する。"""
+    t = tokui.total(rows)
+    body = (f"<p class='crumb'><a href='/'>トップ</a> › AIの得意・不得意</p><h1>AIの得意・不得意</h1>{banner('limits', slim=True)}" + tokui.sections(rows)
+            + "<p class='notice'>買い目どおりに買った成績は<a href='/results/'>成績</a>、1番人気との比較や見送りの成績は<a href='/limits/'>AI予想の実力と限界</a>、予想の決まりを変えた記録は<a href='/changelog/'>更新履歴</a>へ。</p>"
+            "<p class='meta'>予想は情報提供であり、的中や利益を保証しない。馬券はご自身の判断と責任で。20歳未満の方は馬券を購入できない。</p>")
+    desc = (f"AIの競馬予想は、どの競馬場・距離・頭数でよく当たり、どこで外れるか。{t['n']:,}レースの記録から、◎の3着以内の割合（全体{jitsuryoku.pct(t['top3'], t['n'])}）と、"
+            "単勝・複勝を100円ずつ買ったときの戻りを条件ごとに、悪い数字も含めて公開。")
+    return page(f"AIの得意・不得意｜競馬場・距離・頭数ごとの◎の成績 | {SITE_NAME}", body, "/tokui/", desc=desc)
+
+
 SITE_CHANGES = [
+    ("2026-12-25", "「AIの得意・不得意」のページを公開した。AIの◎がどの競馬場・距離・頭数・人気でよく走り、どこで走らないかを、悪い数字も含めて全レースの記録から並べている。数字は結果が入るたびに自動で変わる。"),
     ("2026-12-24", "サイトの見た目を作り直した。トップは注目の重賞の絵と、発走時刻・レース名・AIの◎・自信度・結果を並べた一覧に。レースページは1Rから最終Rまでをその場で切り替えられ、評価点を棒で見比べられる。気になるレースはしおりの印でお気に入りに入れられる（いまお使いのブラウザにだけ保存）。"),
     ("2026-12-21", "ページを半分ほど読んだところで、画面の左下に注目の特集（有馬記念など）への小さな案内を1回だけ出すようにした。有馬記念のページを読んでいる人には、次のホープフルステークス・東京大賞典の特集を案内する。×で閉じると3日間は出ない。"),
     ("2026-12-20", "特集「高知競馬のファイナルレース」を公開した。高知競馬の1日の最終レースを、このサイトが記録した結果から集計し、1番人気の勝率と配当をほかのレースと比べ、全レースの結果とAI予想の成績（外れも含む）を載せた。開催のたびに自動で更新する。高知のファイナルレースのページと、高知の競馬場ページから案内している。"),
@@ -3621,7 +3642,8 @@ header nav.ovf.end{-webkit-mask-image:linear-gradient(to right,transparent,#000 
 .scroll table.fit th:first-child,.scroll table.fit td:first-child{position:static;box-shadow:none}
 .scroll table.dt td:first-child{min-width:4.4em}.scroll table.st th,.scroll table.st td{white-space:nowrap}.scroll table.st th:first-child,.scroll table.st td:first-child{min-width:0;max-width:7.5em;white-space:normal}}
 @media (max-width:720px){.scroll.wr table{white-space:normal;font-size:13px}.scroll.wr th,.scroll.wr td{padding:6px 5px}
-.scroll.wr th:first-child,.scroll.wr td:first-child{position:static;box-shadow:none;min-width:0;max-width:none}.scroll.wr td:first-child:not(.nw){min-width:4em}.scroll.wr th{min-width:2.6em}.scroll.wr td.hm{min-width:5.2em}.scroll.wr td.hj{min-width:3.8em}.scroll.wr .ailink{white-space:normal;display:inline}}
+.scroll.wr th:first-child,.scroll.wr td:first-child{position:static;box-shadow:none;min-width:0;max-width:none}.scroll.wr td:first-child:not(.nw){min-width:4em}.scroll.wr th{min-width:2.6em}.scroll.wr td.hm{min-width:5.2em}.scroll.wr td.hj{min-width:3.8em}.scroll.wr .ailink{white-space:normal;display:inline}
+.scroll.tk table{font-size:12px}.scroll.tk th,.scroll.tk td{padding:6px 3px}.scroll.tk td:not(:first-child){white-space:nowrap}}
 .scroll table.dt{white-space:normal}.scroll table.dt td:first-child{min-width:4.4em;max-width:none}.scroll .dt .ailink{white-space:normal;display:inline}
 .kpis b{overflow-wrap:anywhere}
 /* 年の一覧（yk）：1行を「日付・レース｜勝ち馬・騎手・単勝｜2着｜3着・3連単」の4つに組む */
@@ -4114,6 +4136,9 @@ def build() -> None:
         write("/furusato/", furusato_page())
     _meiba_mod = meiba_pages() if MEIBA.get("items") else {}
     write("/limits/", limits_page(t, (VENUE_NAME.get(_wv[0], _wv[0]), roi_txt(_wv[1][0], _wv[1][1])) if _wv else None, JROWS))
+    TROWS = tokui_rows(by_date)
+    if TROWS:
+        write("/tokui/", tokui_page(TROWS))
     write("/changelog/", changelog_page())
     write("/contact/", page(f"お問い合わせ | {SITE_NAME}", f"<p class='crumb'><a href='/'>トップ</a> › お問い合わせ</p>" + with_banner(CONTACT), "/contact/",
                             desc="競馬全頭ログへのお問い合わせフォーム。予想やデータについてのご意見、不具合の報告、広告掲載・取材のご相談。"))
@@ -4231,6 +4256,7 @@ def build() -> None:
     _data = "".join(f"- [{c['title']}]({BASE_URL}/column/{c['slug']}/)\n" for c in _cols if c.get("series") in ("g1kiroku", "year2026", "g1nen", "umadata"))
     _more = (f"\n## 調べもの\n\n- [競馬用語集]({BASE_URL}/glossary/)：馬券・レース・展開の言葉の意味\n- [競馬場ガイド]({BASE_URL}/venue/)：中央・地方の競馬場ごとのAI予想の成績と当日の傾向\n"
              f"- [コース別のデータ]({BASE_URL}/course/)\n- [騎手別のデータ]({BASE_URL}/jockey/)\n- [AI予想の実力と限界]({BASE_URL}/limits/)：◎と1番人気の比較・見送りにしたレース・苦手なレースの種類\n"
+             + (f"- [AIの得意・不得意]({BASE_URL}/tokui/)：競馬場・芝とダート・距離・頭数・人気・馬場ごとの◎の1着率・3着以内率と、単勝・複勝を100円ずつ買ったときの戻り\n" if TROWS else "") +
              f"- [馬券の計算ツール]({BASE_URL}/keisan/)：点数計算・合成オッズ・期待値・AI予想の回収率シミュレーター・収支ノート・競馬の税金（一時所得）の目安\n"
              + (f"\n## 特集\n\n{_feat}" if _feat else "") + (f"\n## データ記事\n\n{_data}" if _data else ""))
     (OUT / "llms.txt").write_text(
@@ -4240,7 +4266,7 @@ def build() -> None:
         f"- [重賞のAI予想一覧]({BASE_URL}/graded/)\n- [成績・回収率]({BASE_URL}/results/)：{roi_phrase(t, tn_)}（全期間{t['n']}レース）\n"
         f"- [買い方別の回収率]({BASE_URL}/strategy/)\n- [重賞回顧]({BASE_URL}/review/)\n- [馬別のAI評価履歴]({BASE_URL}/horse/)\n- [予想の方法]({BASE_URL}/about/)\n" + (f"- [初心者向けコラム]({BASE_URL}/column/)：馬券の種類・回収率・人気と勝率などを実データで解説\n" if HAS_COLUMN else "") + f"- [全予想の記録CSV]({REPO}/blob/main/results_ledger.csv)\n"
         + _more, encoding="utf-8")
-    fixed = {"/": today_iso, "/results/": today_iso, "/strategy/": today_iso, "/ippen/": today_iso, "/about/": None, "/contact/": None, "/glossary/": None, "/limits/": today_iso, **({"/furusato/": FURUSATO.get("checked")} if FURUSATO.get("items") else {}), "/changelog/": today_iso, "/operator/": None, "/privacy/": None}
+    fixed = {"/": today_iso, "/results/": today_iso, "/strategy/": today_iso, "/ippen/": today_iso, "/about/": None, "/contact/": None, "/glossary/": None, "/limits/": today_iso, **({"/tokui/": today_iso} if TROWS else {}), **({"/furusato/": FURUSATO.get("checked")} if FURUSATO.get("items") else {}), "/changelog/": today_iso, "/operator/": None, "/privacy/": None}
     BING_ONLY.update(_meiba_mod)  # 名馬のページは Google にだけ載せない（2026-12-11〜）。Bing などには今までどおり知らせる
     # 更新日は今日より先にしない（前の日に予想を出すレースや、その馬・コースのページはレースの日付が入り、未来の日付になっていた）
     sm = "".join(f"<url><loc>{BASE_URL}{u}</loc>{f'<lastmod>{min(m, today_iso)}</lastmod>' if m else ''}</url>"
