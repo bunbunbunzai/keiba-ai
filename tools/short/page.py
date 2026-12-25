@@ -24,7 +24,7 @@ CSS = """
 .hd .rule{margin-top:3px;color:#fff;font-size:17px}
 .hd small{display:block;margin-top:7px;font-size:14px;color:#dcebe2}
 .sh-stage .rsim-3d{transform-origin:50% 62%}.sh-stage .rsim-stage{margin:0;border:0;border-radius:0}
-.cap{padding:16px 24px 0;height:112px;font-size:25px;line-height:1.42}
+.cap{padding:12px 24px 0;height:98px;font-size:25px;line-height:1.42}
 .low{flex:1;padding:0 24px;overflow:hidden}
 .low h2{margin:0 0 6px;font-size:18px;color:var(--mut)}
 .low table{width:100%;border-collapse:collapse;background:#fff}
