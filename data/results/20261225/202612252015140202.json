@@ -1,0 +1,141 @@
+{
+ "source": "rakuten",
+ "date": "20261225",
+ "race_id": "202612252015140202",
+ "tries": 3,
+ "payouts": {
+  "単勝": [
+   {
+    "combo": "5",
+    "yen": 3940
+   }
+  ],
+  "馬単": [
+   {
+    "combo": "5-6",
+    "yen": 53590
+   }
+  ],
+  "複勝": [
+   {
+    "combo": "5",
+    "yen": 2420
+   },
+   {
+    "combo": "6",
+    "yen": 270
+   }
+  ],
+  "ワイド": [
+   {
+    "combo": "5-6",
+    "yen": 2590
+   },
+   {
+    "combo": "2-5",
+    "yen": 1670
+   },
+   {
+    "combo": "2-6",
+    "yen": 340
+   }
+  ],
+  "3連複": [
+   {
+    "combo": "2-5-6",
+    "yen": 6360
+   }
+  ],
+  "3連単": [
+   {
+    "combo": "5-6-2",
+    "yen": 216440
+   }
+  ],
+  "馬連": [
+   {
+    "combo": "5-6",
+    "yen": 11050
+   }
+  ]
+ },
+ "rows": [
+  {
+   "finish": "1",
+   "frame": 5,
+   "number": 5,
+   "name": "ダブルコークナイン",
+   "time": "1:59.0",
+   "margin": "",
+   "pos4": 1,
+   "last3f": 38.4,
+   "popularity": null
+  },
+  {
+   "finish": "2",
+   "frame": 6,
+   "number": 6,
+   "name": "カイザーラッシュ",
+   "time": "1:59.6",
+   "margin": "３",
+   "pos4": 1,
+   "last3f": 39.0,
+   "popularity": null
+  },
+  {
+   "finish": "3",
+   "frame": 2,
+   "number": 2,
+   "name": "サクルサハラ",
+   "time": "2:00.6",
+   "margin": "５",
+   "pos4": 1,
+   "last3f": 40.0,
+   "popularity": null
+  },
+  {
+   "finish": "4",
+   "frame": 3,
+   "number": 3,
+   "name": "セルペンテ",
+   "time": "2:00.7",
+   "margin": "３／４",
+   "pos4": 4,
+   "last3f": 39.7,
+   "popularity": null
+  },
+  {
+   "finish": "5",
+   "frame": 7,
+   "number": 7,
+   "name": "タンドルジャン",
+   "time": "2:00.9",
+   "margin": "１ １／４",
+   "pos4": 5,
+   "last3f": 39.7,
+   "popularity": null
+  },
+  {
+   "finish": "6",
+   "frame": 1,
+   "number": 1,
+   "name": "ミリオンロード",
+   "time": "2:01.0",
+   "margin": "クビ",
+   "pos4": 5,
+   "last3f": 39.7,
+   "popularity": null
+  },
+  {
+   "finish": "7",
+   "frame": 4,
+   "number": 4,
+   "name": "シェナパドヴァ",
+   "time": "2:04.6",
+   "margin": "大差",
+   "pos4": 7,
+   "last3f": 42.7,
+   "popularity": null
+  }
+ ]
+}
