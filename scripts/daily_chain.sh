@@ -8,12 +8,13 @@
 #   （JRAの発表は木曜14時すぎ・16時すぎ、金曜9時すぎ・10時すぎ、有馬記念は木曜の夜の公開抽選。祝日や年末年始は日がずれる）
 # - 登録馬・事前評価・WIN5 entries.yml：午後（JRAのプレレーティングは月曜11時ごろ）
 # - 重賞の更新 graded.yml：夜（その日の結果がJRAの重賞一覧に載ったあと）
+# - 重賞ショートの動画 short.yml：夜（枠順と前日夜の予想が出たあと）。tools/short/config.json の enabled が false なら何もせずに終わる
 set -eu
 case "${1:-}" in
   morn)  ;;
   noon)  echo "waku.yml" ;;
   mid)   echo "waku.yml"; echo "entries.yml" ;;
   eve)   echo "waku.yml" ;;
-  night) echo "waku.yml"; echo "graded.yml mode=all" ;;
+  night) echo "waku.yml"; echo "graded.yml mode=all"; echo "short.yml mode=auto" ;;
   *) echo "::error::phase は eve / morn / noon / mid / night のどれか（指定: ${1:-}）" >&2; exit 1 ;;
 esac

@@ -1,0 +1,98 @@
+name: short (重賞ショートのYouTube投稿)
+
+# 中央の平地の重賞を、サイトのレース再現（AIのシミュレーション）で縦長の動画にして、YouTube（@zentou_log）に出す。中身は tools/short/（README.md）。
+# - 本番の起動：毎日の夜のデータ取得（daily.yml の chain。21:33）の後ろ → mode=auto。枠順と予想の印がそろっていて、まだ動画が無い重賞だけを作る
+# - 予想の保存（predictions/ への push）のたびに mode=watch：投稿済みの動画の印が変わっていれば説明文に書き足す。◎が取消なら非公開に戻す
+# - tools/short/config.json の enabled が false のあいだは、auto は何もせずに終わる
+# - 点検に落ちた回は、投稿せずに失敗で終わる（alert.yml が知らせる）。作った動画は成果物（artifact）に14日残る
+# - 手で動かす：mode=sample（作るだけ）、mode=test-upload（必ず「非公開」で上げてみる）
+on:
+  push:
+    branches: [main]
+    paths: ["predictions/**"]
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "auto / watch / sample / test-upload"
+        type: choice
+        options: [auto, watch, sample, test-upload]
+        default: auto
+      date:
+        description: "sample・test-upload の対象日 YYYYMMDD"
+        required: false
+        default: ""
+      race:
+        description: "sample・test-upload のレースID（jra_20270104_中山_11 など）"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+# 同じ種類は1つずつ動かす（auto は1本に10分ほどかかるので、watch を待たせないように分ける。書くファイルはレースごとに別）
+concurrency:
+  group: short-${{ inputs.mode == 'auto' && 'auto' || inputs.mode || 'watch' }}
+  cancel-in-progress: false
+
+env:
+  MODE: ${{ inputs.mode || 'watch' }}
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'push' && 'main' || github.ref }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q -r requirements.txt
+      - name: 動かす必要があるか
+        id: need
+        run: |
+          if [ "$MODE" = watch ]; then
+            ls social/short/jra_*.json >/dev/null 2>&1 && echo "go=1" >> "$GITHUB_OUTPUT" || echo "投稿済みの動画が無い"
+          elif [ "$MODE" = auto ] && ! python -c 'import json,sys;sys.exit(not json.load(open("tools/short/config.json"))["enabled"])'; then
+            echo "投稿はオフ（tools/short/config.json の enabled）"
+          else
+            echo "go=1" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/setup-node@v4
+        if: steps.need.outputs.go == '1' && env.MODE != 'watch'
+        with:
+          node-version: "22"
+      - name: ブラウザと ffmpeg
+        if: steps.need.outputs.go == '1' && env.MODE != 'watch'
+        run: |
+          npm install --prefix tools/short --no-save --no-audit --no-fund playwright@1.63.0
+          npx --prefix tools/short playwright install --with-deps chromium
+          command -v ffmpeg >/dev/null || { sudo apt-get update -q && sudo apt-get install -y -q ffmpeg; }
+      - name: 実行
+        if: steps.need.outputs.go == '1'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          DATE: ${{ inputs.date }}
+          RACE: ${{ inputs.race }}
+        run: |
+          git config user.name "keiba-ai-bot"
+          git config user.email "keiba-ai-bot@users.noreply.github.com"
+          case "$MODE" in
+            auto|watch) python -u tools/short/run.py "$MODE" ;;
+            *)          python -u tools/short/run.py "$MODE" --date "$DATE" --race "$RACE" ;;
+          esac
+      - name: 作った動画と記録を残す
+        if: ${{ always() && steps.need.outputs.go == '1' && env.MODE != 'watch' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: short-${{ github.run_id }}
+          path: |
+            _short/*/jra_*.mp4
+            _short/*/post.txt
+            _short/*/report.json
+          retention-days: 14
+          if-no-files-found: ignore
