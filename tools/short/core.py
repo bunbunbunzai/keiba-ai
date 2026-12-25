@@ -200,9 +200,10 @@ def script(p: dict, trace: dict) -> list[dict]:
             out.append({"kind": "win", "at": t, "must": True, "text": [f"{nm(nums[0])}、1着でゴール！", f"{horse(p, nums[0])}、ゴール！"]})
         elif s.startswith("2着は"):
             o, k = trace["order"]["top"], trace["order"]["honmei"]
+            third = f"、3着は{nm(o[2])}。" if len(o) > 2 else "。"
             tail = "AIの本命が勝ちました。" if k == 1 else f"本命の{hon}番は{k}着でした。"
-            a = f"2着は{nm(o[1])}" + (f"、3着は{nm(o[2])}。" if len(o) > 2 else "。")
-            out.append({"kind": "tail", "at": t, "must": True, "text": [a + tail, tail]})
+            full = f"2着は本命の{nm(hon)}{third}" if k == 2 else f"2着は{nm(o[1])}{third}{tail}"
+            out.append({"kind": "tail", "at": t, "must": True, "text": [full, tail]})
         elif "先頭に立った" in s:
             out.append({"kind": "lead", "at": t, "must": False, "text": [f"{nm(nums[0])}が先頭に立った！", f"{nums[0]}番が先頭！"]})
         elif s.startswith(("最後の直線", "残り400m")):
@@ -253,8 +254,8 @@ def title(p: dict) -> str:
 
 
 def how(tries: int) -> str:
-    """どの回を見せているかの説明（画面の見出しと説明文で同じ言い方をする）。"""
-    return "1回目で◎が2着以内に入ったので、その回を3Dに" if tries == 1 else f"◎が2着以内に入るまで走らせ、最初に入った回（{tries}回目）を3Dに"
+    """どの回を見せているかの、画面の1行（29字まで。それより長いと折り返して表が切れる）。"""
+    return f"◎が2着以内に入るまで走らせた、{tries}回目の映像です"
 
 
 def description(p: dict, tries: int, note: str = "") -> str:
@@ -265,7 +266,7 @@ def description(p: dict, tries: int, note: str = "") -> str:
     tag = re.sub(r"[^\wー一-龥ぁ-んァ-ヴ]", "", p["_name"])
     return "\n".join([
         *([note, ""] if note else []),
-        f"{p['_name']}{d[:4]}（{int(d[4:6])}月{int(d[6:])}日・{course}）を、競馬全頭ログのAIの勝率をもとに{how(tries)}しました。",
+        f"{p['_name']}{d[:4]}（{int(d[4:6])}月{int(d[6:])}日・{course}）を、競馬全頭ログのAIの勝率をもとに、◎が2着以内に入るまで走らせ、最初に入った回（{tries}回目）を3Dにしました。",
         f"AIの{'、'.join(parts)}です。", "",
         f"全{len(r['horses'])}頭の評価と、外れも含めた成績は「競馬全頭ログ」で公開しています。", page_url(p), "",
         "・映像はAIのシミュレーションで、実際のレース映像ではありません。", "・的中や利益を保証するものではありません。", "・馬券は20歳になってから。", "",

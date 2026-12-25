@@ -49,6 +49,8 @@ def test_script_says_only_what_happened():
     lost = copy.deepcopy(TRACE)
     lost["order"] = {"top": [1, 3, 5], "honmei": 6}
     assert by_kind(trace=lost)["tail"]["text"][0].endswith("本命の2番は6着でした。")
+    lost["order"] = {"top": [1, 2, 5], "honmei": 2}
+    assert by_kind(trace=lost)["tail"]["text"][0] == "2着は本命の2番イナズマボーイ、3着は5番オオゾラ。"
 
 
 def test_lines_do_not_overlap_and_pace_fills_the_gap():
@@ -83,7 +85,7 @@ def test_choose_takes_the_first_run_with_the_pick_in_the_top_two():
     a = page.choose(p)
     assert a == page.choose(p) and core.marks_of(p)["◎"][0] in a["top"]
     assert a["seed"] == (core.seed_of(p["race_id"]) + a["tries"] - 1) % 2**32
-    assert "（3回目）" in core.how(3) and "1回目で" in core.how(1)
+    assert "3回目" in core.how(3) and len(core.how(12)) <= 29
 
 
 # ---- 投稿文 ----
