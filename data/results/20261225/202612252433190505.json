@@ -2,7 +2,7 @@
  "source": "rakuten",
  "date": "20261225",
  "race_id": "202612252433190505",
- "tries": 1,
+ "tries": 2,
  "payouts": {
   "単勝": [
    {
@@ -63,5 +63,94 @@
    }
   ]
  },
- "rows": []
+ "rows": [
+  {
+   "finish": "1",
+   "frame": 7,
+   "number": 7,
+   "name": "ロゼットリボン",
+   "time": "1:29.7",
+   "margin": "",
+   "pos4": 3,
+   "last3f": 39.0,
+   "popularity": null
+  },
+  {
+   "finish": "2",
+   "frame": 6,
+   "number": 6,
+   "name": "スタニングアロー",
+   "time": "1:29.9",
+   "margin": "１ １／２",
+   "pos4": 3,
+   "last3f": 39.1,
+   "popularity": null
+  },
+  {
+   "finish": "3",
+   "frame": 3,
+   "number": 3,
+   "name": "エレシュトゥ",
+   "time": "1:30.0",
+   "margin": "クビ",
+   "pos4": 8,
+   "last3f": 37.7,
+   "popularity": null
+  },
+  {
+   "finish": "4",
+   "frame": 5,
+   "number": 5,
+   "name": "サザンフラワー",
+   "time": "1:30.0",
+   "margin": "クビ",
+   "pos4": 6,
+   "last3f": 39.1,
+   "popularity": null
+  },
+  {
+   "finish": "5",
+   "frame": 4,
+   "number": 4,
+   "name": "ブルーオンピンク",
+   "time": "1:30.1",
+   "margin": "クビ",
+   "pos4": 2,
+   "last3f": 39.8,
+   "popularity": null
+  },
+  {
+   "finish": "6",
+   "frame": 2,
+   "number": 2,
+   "name": "エマルタ",
+   "time": "1:30.1",
+   "margin": "クビ",
+   "pos4": 3,
+   "last3f": 39.3,
+   "popularity": null
+  },
+  {
+   "finish": "7",
+   "frame": 1,
+   "number": 1,
+   "name": "ウィルアイガー",
+   "time": "1:30.7",
+   "margin": "３",
+   "pos4": 1,
+   "last3f": 40.5,
+   "popularity": null
+  },
+  {
+   "finish": "8",
+   "frame": 8,
+   "number": 8,
+   "name": "モズレディーラック",
+   "time": "1:31.2",
+   "margin": "２ １／２",
+   "pos4": 7,
+   "last3f": 40.5,
+   "popularity": null
+  }
+ ]
 }
