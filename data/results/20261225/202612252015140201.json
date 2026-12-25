@@ -2,7 +2,183 @@
  "source": "rakuten",
  "date": "20261225",
  "race_id": "202612252015140201",
- "tries": 1,
- "payouts": {},
- "rows": []
+ "tries": 2,
+ "payouts": {
+  "単勝": [
+   {
+    "combo": "2",
+    "yen": 250
+   }
+  ],
+  "馬単": [
+   {
+    "combo": "2-5",
+    "yen": 3190
+   }
+  ],
+  "複勝": [
+   {
+    "combo": "2",
+    "yen": 120
+   },
+   {
+    "combo": "5",
+    "yen": 240
+   },
+   {
+    "combo": "4",
+    "yen": 160
+   }
+  ],
+  "ワイド": [
+   {
+    "combo": "2-5",
+    "yen": 570
+   },
+   {
+    "combo": "2-4",
+    "yen": 280
+   },
+   {
+    "combo": "4-5",
+    "yen": 730
+   }
+  ],
+  "枠連": [
+   {
+    "combo": "2-5",
+    "yen": 2210
+   }
+  ],
+  "3連複": [
+   {
+    "combo": "2-4-5",
+    "yen": 1950
+   }
+  ],
+  "3連単": [
+   {
+    "combo": "2-5-4",
+    "yen": 10900
+   }
+  ],
+  "馬連": [
+   {
+    "combo": "2-5",
+    "yen": 2340
+   }
+  ]
+ },
+ "rows": [
+  {
+   "finish": "1",
+   "frame": 2,
+   "number": 2,
+   "name": "ジプソフィリア",
+   "time": "1:16.7",
+   "margin": "",
+   "pos4": null,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "2",
+   "frame": 5,
+   "number": 5,
+   "name": "ヤマショウレジーナ",
+   "time": "1:16.8",
+   "margin": "クビ",
+   "pos4": null,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "3",
+   "frame": 4,
+   "number": 4,
+   "name": "ウィルオーラ",
+   "time": "1:18.1",
+   "margin": "６",
+   "pos4": null,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "4",
+   "frame": 8,
+   "number": 10,
+   "name": "ラピスラズリ",
+   "time": "1:18.7",
+   "margin": "３",
+   "pos4": null,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "5",
+   "frame": 1,
+   "number": 1,
+   "name": "カガヤキナナ",
+   "time": "1:18.8",
+   "margin": "１／２",
+   "pos4": null,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "6",
+   "frame": 7,
+   "number": 8,
+   "name": "ネダンツキマス",
+   "time": "1:18.9",
+   "margin": "１／２",
+   "pos4": null,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "7",
+   "frame": 8,
+   "number": 9,
+   "name": "ドラゴンタトゥー",
+   "time": "1:19.3",
+   "margin": "２",
+   "pos4": null,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "8",
+   "frame": 3,
+   "number": 3,
+   "name": "ダスマパーティ",
+   "time": "1:19.9",
+   "margin": "３",
+   "pos4": null,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "9",
+   "frame": 7,
+   "number": 7,
+   "name": "ユウユウザローズ",
+   "time": "1:20.0",
+   "margin": "クビ",
+   "pos4": null,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "10",
+   "frame": 6,
+   "number": 6,
+   "name": "ユウユウプロースト",
+   "time": "1:21.3",
+   "margin": "６",
+   "pos4": null,
+   "last3f": null,
+   "popularity": null
+  }
+ ]
 }
