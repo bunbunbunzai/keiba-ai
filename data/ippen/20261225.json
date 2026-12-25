@@ -1,6 +1,6 @@
 {
  "date": "20261225",
- "updated": "2026-12-25 16:44",
+ "updated": "2026-12-25 16:57",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -1495,7 +1495,7 @@
     "field": 14,
     "popularity": 14
    },
-   "odds": 27.5,
+   "odds": 38.8,
    "popularity": 9
   },
   {
@@ -1537,7 +1537,7 @@
     "field": 12,
     "popularity": 7
    },
-   "odds": 20.6,
+   "odds": 22.3,
    "popularity": 8
   },
   {
@@ -1558,7 +1558,7 @@
     "field": 12,
     "popularity": 5
    },
-   "odds": 9.9,
+   "odds": 12.2,
    "popularity": 3
   },
   {
@@ -1579,7 +1579,7 @@
     "field": 14,
     "popularity": 10
    },
-   "odds": 41.5,
+   "odds": 59.2,
    "popularity": 11
   },
   {
@@ -1614,8 +1614,8 @@
     "field": 12,
     "popularity": 11
    },
-   "odds": 61.3,
-   "popularity": 6
+   "odds": 58.8,
+   "popularity": 7
   },
   {
    "race_id": "202612252218170311",
@@ -1719,8 +1719,8 @@
     "field": 12,
     "popularity": 5
    },
-   "odds": 32.9,
-   "popularity": 6
+   "odds": 36.0,
+   "popularity": 7
   },
   {
    "race_id": "202612252433190511",
@@ -1740,8 +1740,8 @@
     "field": 11,
     "popularity": 7
    },
-   "odds": 33.6,
-   "popularity": 7
+   "odds": 36.8,
+   "popularity": 8
   },
   {
    "race_id": "202612252015140207",
@@ -1837,8 +1837,7 @@
    "number": 1,
    "name": "サンマイル",
    "types": [
-    "rebound",
-    "aitop"
+    "rebound"
    ],
    "gap_days": 14,
    "last": {
@@ -1975,6 +1974,20 @@
    },
    "odds": 15.4,
    "popularity": 6
+  },
+  {
+   "race_id": "202612252015140209",
+   "results_key": "202612252015140209",
+   "venue": "大井",
+   "race_no": 9,
+   "post_time": "19:35",
+   "number": 2,
+   "name": "ペコリ",
+   "types": [
+    "aitop"
+   ],
+   "odds": 21.0,
+   "popularity": 9
   },
   {
    "race_id": "202612252015140209",
