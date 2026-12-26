@@ -1,6 +1,6 @@
 {
  "date": "20261226",
- "updated": "2026-12-26 18:00",
+ "updated": "2026-12-26 18:16",
  "bias": {
   "水沢ダ": {
    "judgement": "先行有利",
@@ -19,14 +19,14 @@
     11,
     12
    ],
-   "front_share": 0.85,
-   "inner_share": 0.4,
-   "outer_share": 0.2,
-   "horses": 20
+   "front_share": 0.86,
+   "inner_share": 0.41,
+   "outer_share": 0.18,
+   "horses": 22
   },
   "高知ダ": {
-   "judgement": "先行有利・外",
-   "confidence": "強",
+   "judgement": "フラット",
+   "confidence": "中",
    "races": [
     1,
     2,
@@ -35,10 +35,10 @@
     5,
     6
    ],
-   "front_share": 1.0,
-   "inner_share": 0.0,
+   "front_share": 0.67,
+   "inner_share": 0.33,
    "outer_share": 0.5,
-   "horses": 2
+   "horses": 6
   },
   "佐賀ダ": {
    "judgement": "先行有利",
@@ -52,9 +52,9 @@
     6
    ],
    "front_share": 1.0,
-   "inner_share": 0.38,
-   "outer_share": 0.25,
-   "horses": 8
+   "inner_share": 0.3,
+   "outer_share": 0.3,
+   "horses": 10
   }
  }
 }
