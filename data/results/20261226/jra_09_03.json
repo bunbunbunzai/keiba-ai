@@ -1,0 +1,176 @@
+{
+ "rows": [
+  {
+   "finish": "1",
+   "frame": 8,
+   "number": 14,
+   "name": "アメリカンステラ",
+   "time": "1:53.5",
+   "margin": "",
+   "last3f": null,
+   "odds": 1.1,
+   "sex_age": "牡2",
+   "jockey": "川田 将雅",
+   "weight": 56.0,
+   "trainer": "中内田 充正",
+   "corners": "",
+   "popularity": null
+  },
+  {
+   "finish": "2",
+   "frame": 3,
+   "number": 4,
+   "name": "ファイアエッジ",
+   "time": null,
+   "margin": "1 1/4馬身",
+   "last3f": null,
+   "odds": 9.6,
+   "sex_age": "牡2",
+   "jockey": "T.マーカンド",
+   "weight": 56.0,
+   "trainer": "茶木 太樹",
+   "corners": "",
+   "popularity": null
+  },
+  {
+   "finish": "3",
+   "frame": 5,
+   "number": 8,
+   "name": "サンライズビッグ",
+   "time": null,
+   "margin": "5馬身",
+   "last3f": null,
+   "odds": 7.6,
+   "sex_age": "牡2",
+   "jockey": "M.デムーロ",
+   "weight": 56.0,
+   "trainer": "安田 翔伍",
+   "corners": "",
+   "popularity": null
+  },
+  {
+   "finish": "4",
+   "frame": 7,
+   "number": 11,
+   "name": "エコロラーダ",
+   "time": null,
+   "margin": "クビ",
+   "last3f": null,
+   "odds": 23.2,
+   "sex_age": "牡2",
+   "jockey": "荻野 琢真",
+   "weight": 56.0,
+   "trainer": "大久保 龍志",
+   "corners": "",
+   "popularity": null
+  },
+  {
+   "finish": "5",
+   "frame": 1,
+   "number": 1,
+   "name": "ソウルレガシー",
+   "time": null,
+   "margin": "3/4馬身",
+   "last3f": null,
+   "odds": 26.9,
+   "sex_age": "牡2",
+   "jockey": "酒井 学",
+   "weight": 56.0,
+   "trainer": "橋田 宜長",
+   "corners": "",
+   "popularity": null
+  }
+ ],
+ "payouts": {
+  "単勝": [
+   {
+    "combo": "14",
+    "yen": 110,
+    "pop": null
+   }
+  ],
+  "複勝": [
+   {
+    "combo": "14",
+    "yen": 100,
+    "pop": null
+   },
+   {
+    "combo": "4",
+    "yen": 130,
+    "pop": null
+   },
+   {
+    "combo": "8",
+    "yen": 120,
+    "pop": null
+   }
+  ],
+  "枠連": [
+   {
+    "combo": "3-8",
+    "yen": 440,
+    "pop": null
+   }
+  ],
+  "馬連": [
+   {
+    "combo": "4-14",
+    "yen": 420,
+    "pop": null
+   }
+  ],
+  "ワイド": [
+   {
+    "combo": "4-8",
+    "yen": 410,
+    "pop": null
+   },
+   {
+    "combo": "4-14",
+    "yen": 180,
+    "pop": null
+   },
+   {
+    "combo": "8-14",
+    "yen": 150,
+    "pop": null
+   }
+  ],
+  "馬単": [
+   {
+    "combo": "14-4",
+    "yen": 500,
+    "pop": null
+   }
+  ],
+  "3連複": [
+   {
+    "combo": "4-8-14",
+    "yen": 490,
+    "pop": null
+   }
+  ],
+  "3連単": [
+   {
+    "combo": "14-4-8",
+    "yen": 1230,
+    "pop": null
+   }
+  ]
+ },
+ "race_name": "サラ系2歳未勝利",
+ "grade": null,
+ "venue": "阪神",
+ "surface": "ダ",
+ "distance": 1800,
+ "weather": "曇",
+ "track": "重",
+ "source": "jra",
+ "fetched_from": "yahoo",
+ "date": "20261226",
+ "venue_code": "09",
+ "race_no": 3,
+ "url": "https://sports.yahoo.co.jp/keiba/race/result/2609050703",
+ "title": "阪神3R 結果"
+}
