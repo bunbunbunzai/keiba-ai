@@ -2,7 +2,7 @@
  "source": "rakuten",
  "date": "20261226",
  "race_id": "202612263129120310",
- "tries": 1,
+ "tries": 2,
  "payouts": {
   "単勝": [
    {
@@ -63,5 +63,94 @@
    }
   ]
  },
- "rows": []
+ "rows": [
+  {
+   "finish": "1",
+   "frame": 1,
+   "number": 1,
+   "name": "エコロカディス",
+   "time": "1:23.8",
+   "margin": "",
+   "pos4": 1,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "2",
+   "frame": 3,
+   "number": 3,
+   "name": "ウインアルドーレ",
+   "time": "1:24.0",
+   "margin": "１",
+   "pos4": 2,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "3",
+   "frame": 7,
+   "number": 7,
+   "name": "アッティラ",
+   "time": "1:24.4",
+   "margin": "２",
+   "pos4": 3,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "4",
+   "frame": 2,
+   "number": 2,
+   "name": "ノースザワールド",
+   "time": "1:24.5",
+   "margin": "３／４",
+   "pos4": 5,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "5",
+   "frame": 4,
+   "number": 4,
+   "name": "ロイヤルダンス",
+   "time": "1:24.5",
+   "margin": "ハナ",
+   "pos4": 3,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "6",
+   "frame": 8,
+   "number": 8,
+   "name": "ペタルビジュー",
+   "time": "1:24.6",
+   "margin": "クビ",
+   "pos4": 6,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "7",
+   "frame": 6,
+   "number": 6,
+   "name": "パレスパートナー",
+   "time": "1:25.0",
+   "margin": "２",
+   "pos4": 8,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "8",
+   "frame": 5,
+   "number": 5,
+   "name": "ライーナシェリー",
+   "time": "1:25.0",
+   "margin": "アタマ",
+   "pos4": 6,
+   "last3f": null,
+   "popularity": null
+  }
+ ]
 }
