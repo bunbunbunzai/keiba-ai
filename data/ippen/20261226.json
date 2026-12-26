@@ -1,6 +1,6 @@
 {
  "date": "20261226",
- "updated": "2026-12-26 08:48",
+ "updated": "2026-12-26 09:18",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -199,7 +199,8 @@
    "number": 6,
    "name": "エンルートフライト",
    "types": [
-    "layoff"
+    "layoff",
+    "aitop"
    ],
    "gap_days": 119,
    "last": {
@@ -1148,6 +1149,20 @@
    "venue": "中山",
    "race_no": 9,
    "post_time": "14:20",
+   "number": 12,
+   "name": "アイルドリアン",
+   "types": [
+    "aitop"
+   ],
+   "odds": 8.1,
+   "popularity": 4
+  },
+  {
+   "race_id": "jra_20261226_中山_09",
+   "results_key": "jra_06_09",
+   "venue": "中山",
+   "race_no": 9,
+   "post_time": "14:20",
    "number": 14,
    "name": "ゴールドスター",
    "types": [
@@ -1761,7 +1776,8 @@
    "number": 11,
    "name": "スタースポット",
    "types": [
-    "layoff"
+    "layoff",
+    "aitop"
    ],
    "gap_days": 91,
    "last": {
