@@ -13,8 +13,8 @@
    "jockey": "角田 大和",
    "weight": 56.0,
    "trainer": "松永 幹夫",
-   "corners": "",
-   "popularity": null
+   "corners": "12-13",
+   "popularity": 4
   },
   {
    "finish": "2",
@@ -29,8 +29,8 @@
    "jockey": "幸 英明",
    "weight": 57.0,
    "trainer": "高橋 康之",
-   "corners": "",
-   "popularity": null
+   "corners": "7-8",
+   "popularity": 1
   },
   {
    "finish": "3",
@@ -45,8 +45,8 @@
    "jockey": "荻野 極",
    "weight": 55.0,
    "trainer": "矢作 芳人",
-   "corners": "",
-   "popularity": null
+   "corners": "12-8",
+   "popularity": 2
   },
   {
    "finish": "4",
@@ -61,8 +61,8 @@
    "jockey": "富田 暁",
    "weight": 56.0,
    "trainer": "高柳 大輔",
-   "corners": "",
-   "popularity": null
+   "corners": "5-4",
+   "popularity": 5
   },
   {
    "finish": "5",
@@ -77,8 +77,8 @@
    "jockey": "小沢 大仁",
    "weight": 58.0,
    "trainer": "池江 泰寿",
-   "corners": "",
-   "popularity": null
+   "corners": "4-4",
+   "popularity": 3
   }
  ],
  "payouts": {
@@ -86,76 +86,76 @@
    {
     "combo": "13",
     "yen": 4320,
-    "pop": null
+    "pop": 9
    }
   ],
   "複勝": [
    {
     "combo": "13",
     "yen": 690,
-    "pop": null
+    "pop": 9
    },
    {
     "combo": "11",
     "yen": 210,
-    "pop": null
+    "pop": 2
    },
    {
     "combo": "10",
     "yen": 260,
-    "pop": null
+    "pop": 4
    }
   ],
   "枠連": [
    {
     "combo": "6-7",
     "yen": 570,
-    "pop": null
+    "pop": 1
    }
   ],
   "馬連": [
    {
     "combo": "11-13",
     "yen": 9390,
-    "pop": null
+    "pop": 28
    }
   ],
   "ワイド": [
    {
     "combo": "10-11",
     "yen": 750,
-    "pop": null
-   },
-   {
-    "combo": "10-13",
-    "yen": 4230,
-    "pop": null
+    "pop": 7
    },
    {
     "combo": "11-13",
     "yen": 2690,
-    "pop": null
+    "pop": 26
+   },
+   {
+    "combo": "10-13",
+    "yen": 4230,
+    "pop": 35
    }
   ],
   "馬単": [
    {
     "combo": "13-11",
     "yen": 25570,
-    "pop": null
+    "pop": 68
    }
   ],
   "3連複": [
    {
     "combo": "10-11-13",
     "yen": 18360,
-    "pop": null
+    "pop": 57
    }
   ],
   "3連単": [
    {
     "combo": "13-11-10",
     "yen": 176590,
-    "pop": null
+    "pop": 473
    }
   ]
  },
