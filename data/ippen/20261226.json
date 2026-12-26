@@ -1,6 +1,6 @@
 {
  "date": "20261226",
- "updated": "2026-12-26 14:52",
+ "updated": "2026-12-26 14:58",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -2348,8 +2348,8 @@
     "field": 9,
     "popularity": 7
    },
-   "odds": null,
-   "popularity": null
+   "odds": 4.1,
+   "popularity": 2
   },
   {
    "race_id": "202612263230160404",
@@ -2360,7 +2360,8 @@
    "number": 3,
    "name": "セファイドループ",
    "types": [
-    "rebound"
+    "rebound",
+    "letdown"
    ],
    "gap_days": 67,
    "last": {
@@ -2369,8 +2370,8 @@
     "field": 11,
     "popularity": 2
    },
-   "odds": null,
-   "popularity": null
+   "odds": 7.4,
+   "popularity": 6
   },
   {
    "race_id": "202612263230160405",
