@@ -1,0 +1,176 @@
+{
+ "rows": [
+  {
+   "finish": "1",
+   "frame": 4,
+   "number": 5,
+   "name": "ダイヤモンドノット",
+   "time": "1:21.3",
+   "margin": "",
+   "last3f": null,
+   "odds": 2.2,
+   "sex_age": "牡3",
+   "jockey": "川田 将雅",
+   "weight": 57.0,
+   "trainer": "福永 祐一",
+   "corners": "",
+   "popularity": null
+  },
+  {
+   "finish": "2",
+   "frame": 4,
+   "number": 6,
+   "name": "エコロヴァルツ",
+   "time": null,
+   "margin": "アタマ",
+   "last3f": null,
+   "odds": 17.2,
+   "sex_age": "牡5",
+   "jockey": "田口 貫太",
+   "weight": 58.0,
+   "trainer": "牧浦 充徳",
+   "corners": "",
+   "popularity": null
+  },
+  {
+   "finish": "3",
+   "frame": 1,
+   "number": 1,
+   "name": "カヴァレリッツォ",
+   "time": null,
+   "margin": "1馬身",
+   "last3f": null,
+   "odds": 4.7,
+   "sex_age": "牡3",
+   "jockey": "T.マーカンド",
+   "weight": 57.0,
+   "trainer": "吉岡 辰弥",
+   "corners": "",
+   "popularity": null
+  },
+  {
+   "finish": "4",
+   "frame": 6,
+   "number": 9,
+   "name": "マイネルチケット",
+   "time": null,
+   "margin": "1/2馬身",
+   "last3f": null,
+   "odds": 20.5,
+   "sex_age": "牡4",
+   "jockey": "M.デムーロ",
+   "weight": 58.0,
+   "trainer": "宮 徹",
+   "corners": "",
+   "popularity": null
+  },
+  {
+   "finish": "5",
+   "frame": 7,
+   "number": 11,
+   "name": "トライアンフパス",
+   "time": null,
+   "margin": "3/4馬身",
+   "last3f": null,
+   "odds": 62.3,
+   "sex_age": "牝3",
+   "jockey": "斎藤 新",
+   "weight": 55.0,
+   "trainer": "宮 徹",
+   "corners": "",
+   "popularity": null
+  }
+ ],
+ "payouts": {
+  "単勝": [
+   {
+    "combo": "5",
+    "yen": 220,
+    "pop": 1
+   }
+  ],
+  "複勝": [
+   {
+    "combo": "5",
+    "yen": 110,
+    "pop": 1
+   },
+   {
+    "combo": "6",
+    "yen": 360,
+    "pop": 8
+   },
+   {
+    "combo": "1",
+    "yen": 150,
+    "pop": 2
+   }
+  ],
+  "枠連": [
+   {
+    "combo": "4-4",
+    "yen": 3160,
+    "pop": 13
+   }
+  ],
+  "馬連": [
+   {
+    "combo": "5-6",
+    "yen": 3050,
+    "pop": 10
+   }
+  ],
+  "ワイド": [
+   {
+    "combo": "1-5",
+    "yen": 250,
+    "pop": 1
+   },
+   {
+    "combo": "5-6",
+    "yen": 900,
+    "pop": 8
+   },
+   {
+    "combo": "1-6",
+    "yen": 1230,
+    "pop": 15
+   }
+  ],
+  "馬単": [
+   {
+    "combo": "5-6",
+    "yen": 4150,
+    "pop": 12
+   }
+  ],
+  "3連複": [
+   {
+    "combo": "1-5-6",
+    "yen": 3910,
+    "pop": 10
+   }
+  ],
+  "3連単": [
+   {
+    "combo": "5-6-1",
+    "yen": 19060,
+    "pop": 45
+   }
+  ]
+ },
+ "race_name": "阪神カップ",
+ "grade": "G2",
+ "venue": "阪神",
+ "surface": "芝",
+ "distance": 1400,
+ "weather": "曇",
+ "track": "稍重",
+ "source": "jra",
+ "fetched_from": "yahoo",
+ "date": "20261226",
+ "venue_code": "09",
+ "race_no": 11,
+ "url": "https://sports.yahoo.co.jp/keiba/race/result/2609050711",
+ "title": "阪神11R 結果"
+}

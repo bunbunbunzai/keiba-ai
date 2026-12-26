@@ -1,6 +1,6 @@
 {
  "date": "20261226",
- "updated": "2026-12-26 15:27",
+ "updated": "2026-12-26 15:33",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -2187,7 +2187,7 @@
    "types": [
     "aitop"
    ],
-   "odds": 11.0,
+   "odds": 13.0,
    "popularity": 3
   },
   {
@@ -2208,7 +2208,7 @@
     "field": 13,
     "popularity": 8
    },
-   "odds": 1.2,
+   "odds": 1.1,
    "popularity": 1
   },
   {
@@ -2391,29 +2391,8 @@
     "field": 12,
     "popularity": 1
    },
-   "odds": 13.2,
+   "odds": 16.3,
    "popularity": 8
-  },
-  {
-   "race_id": "202612261106100111",
-   "results_key": "202612261106100111",
-   "venue": "水沢",
-   "race_no": 11,
-   "post_time": "16:35",
-   "number": 11,
-   "name": "ナムラヴンダー",
-   "types": [
-    "letdown"
-   ],
-   "gap_days": 12,
-   "last": {
-    "date": "2026-12-14",
-    "finish": 6,
-    "field": 11,
-    "popularity": 1
-   },
-   "odds": 7.0,
-   "popularity": 4
   },
   {
    "race_id": "202612263230160405",
@@ -2433,8 +2412,8 @@
     "field": 11,
     "popularity": 1
    },
-   "odds": null,
-   "popularity": null
+   "odds": 2.7,
+   "popularity": 1
   },
   {
    "race_id": "202612263230160405",
@@ -2446,7 +2425,8 @@
    "name": "スマートラプター",
    "types": [
     "layoff",
-    "rebound"
+    "rebound",
+    "letdown"
    ],
    "gap_days": 231,
    "last": {
@@ -2455,8 +2435,8 @@
     "field": 7,
     "popularity": 3
    },
-   "odds": null,
-   "popularity": null
+   "odds": 11.2,
+   "popularity": 6
   },
   {
    "race_id": "202612261106100112",
