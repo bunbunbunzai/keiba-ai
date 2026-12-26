@@ -1,6 +1,6 @@
 {
  "date": "20261226",
- "updated": "2026-12-26 12:46",
+ "updated": "2026-12-26 12:52",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -595,8 +595,8 @@
     "field": 10,
     "popularity": 3
    },
-   "odds": 3.2,
-   "popularity": 1
+   "odds": 6.5,
+   "popularity": 3
   },
   {
    "race_id": "202612261106100106",
@@ -616,8 +616,22 @@
     "field": 10,
     "popularity": 6
    },
-   "odds": 16.9,
-   "popularity": 6
+   "odds": 32.1,
+   "popularity": 7
+  },
+  {
+   "race_id": "202612261106100106",
+   "results_key": "202612261106100106",
+   "venue": "水沢",
+   "race_no": 6,
+   "post_time": "13:40",
+   "number": 10,
+   "name": "ピレネー",
+   "types": [
+    "aitop"
+   ],
+   "odds": 7.3,
+   "popularity": 4
   },
   {
    "race_id": "jra_20261226_中山_08",
