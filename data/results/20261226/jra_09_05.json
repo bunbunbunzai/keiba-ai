@@ -14,14 +14,14 @@
    "weight": 56.0,
    "trainer": "友道 康夫",
    "corners": "",
-   "popularity": null
+   "popularity": 1
   },
   {
    "finish": "2",
    "frame": 6,
    "number": 7,
    "name": "イントゥアティジー",
-   "time": null,
+   "time": "2:04.4",
    "margin": "3/4馬身",
    "last3f": null,
    "odds": 6.8,
@@ -30,14 +30,14 @@
    "weight": 56.0,
    "trainer": "高野 友和",
    "corners": "",
-   "popularity": null
+   "popularity": 4
   },
   {
    "finish": "3",
    "frame": 3,
    "number": 3,
    "name": "ジューングッデイ",
-   "time": null,
+   "time": "2:05.1",
    "margin": "4馬身",
    "last3f": null,
    "odds": 4.4,
@@ -46,14 +46,14 @@
    "weight": 56.0,
    "trainer": "武 英智",
    "corners": "",
-   "popularity": null
+   "popularity": 2
   },
   {
    "finish": "4",
    "frame": 6,
    "number": 6,
    "name": "シャムロックテイル",
-   "time": null,
+   "time": "2:05.3",
    "margin": "1 1/2馬身",
    "last3f": null,
    "odds": 6.4,
@@ -62,14 +62,14 @@
    "weight": 56.0,
    "trainer": "佐藤 悠太",
    "corners": "",
-   "popularity": null
+   "popularity": 3
   },
   {
    "finish": "5",
    "frame": 7,
    "number": 8,
    "name": "モエウハネヌイ",
-   "time": null,
+   "time": "2:05.6",
    "margin": "1 3/4馬身",
    "last3f": null,
    "odds": 23.0,
@@ -78,7 +78,103 @@
    "weight": 55.0,
    "trainer": "辻 哲英",
    "corners": "",
-   "popularity": null
+   "popularity": 6
+  },
+  {
+   "finish": "6",
+   "frame": 8,
+   "number": 11,
+   "name": "グランドメゾン",
+   "time": "2:06.0",
+   "margin": "2 1/2馬身",
+   "last3f": null,
+   "odds": 18.2,
+   "sex_age": "牡2",
+   "jockey": "荻野 極",
+   "weight": 56.0,
+   "trainer": "今野 貞一",
+   "corners": "",
+   "popularity": 5
+  },
+  {
+   "finish": "7",
+   "frame": 1,
+   "number": 1,
+   "name": "コスモソネット",
+   "time": "2:06.1",
+   "margin": "3/4馬身",
+   "last3f": null,
+   "odds": 62.8,
+   "sex_age": "牝2",
+   "jockey": "国分 恭介",
+   "weight": 55.0,
+   "trainer": "西園 翔太",
+   "corners": "",
+   "popularity": 8
+  },
+  {
+   "finish": "8",
+   "frame": 4,
+   "number": 4,
+   "name": "マサハヤサブル",
+   "time": "2:06.3",
+   "margin": "1 1/4馬身",
+   "last3f": null,
+   "odds": 92.4,
+   "sex_age": "牝2",
+   "jockey": "吉村 誠之助",
+   "weight": 55.0,
+   "trainer": "千田 輝彦",
+   "corners": "",
+   "popularity": 10
+  },
+  {
+   "finish": "9",
+   "frame": 8,
+   "number": 10,
+   "name": "イーリスアテナ",
+   "time": "2:07.0",
+   "margin": "4馬身",
+   "last3f": null,
+   "odds": 48.2,
+   "sex_age": "牝2",
+   "jockey": "西塚 洸二",
+   "weight": 55.0,
+   "trainer": "西園 翔太",
+   "corners": "",
+   "popularity": 7
+  },
+  {
+   "finish": "10",
+   "frame": 2,
+   "number": 2,
+   "name": "ロールベーアバオム",
+   "time": "2:07.1",
+   "margin": "3/4馬身",
+   "last3f": null,
+   "odds": 86.9,
+   "sex_age": "牝2",
+   "jockey": "幸 英明",
+   "weight": 55.0,
+   "trainer": "森田 直行",
+   "corners": "",
+   "popularity": 9
+  },
+  {
+   "finish": "11",
+   "frame": 5,
+   "number": 5,
+   "name": "ケンブリッジロイ",
+   "time": "2:07.9",
+   "margin": "5馬身",
+   "last3f": null,
+   "odds": 163.2,
+   "sex_age": "牡2",
+   "jockey": "高倉 稜",
+   "weight": 56.0,
+   "trainer": "本田 優",
+   "corners": "",
+   "popularity": 11
   }
  ],
  "payouts": {
@@ -86,76 +182,76 @@
    {
     "combo": "9",
     "yen": 170,
-    "pop": null
+    "pop": 1
    }
   ],
   "複勝": [
    {
     "combo": "9",
     "yen": 110,
-    "pop": null
+    "pop": 1
    },
    {
     "combo": "7",
     "yen": 160,
-    "pop": null
+    "pop": 4
    },
    {
     "combo": "3",
     "yen": 130,
-    "pop": null
+    "pop": 2
    }
   ],
   "枠連": [
    {
     "combo": "6-7",
     "yen": 270,
-    "pop": null
+    "pop": 1
    }
   ],
   "馬連": [
    {
     "combo": "7-9",
     "yen": 500,
-    "pop": null
+    "pop": 2
    }
   ],
   "ワイド": [
    {
-    "combo": "3-7",
-    "yen": 460,
-    "pop": null
-   },
-   {
     "combo": "3-9",
     "yen": 200,
-    "pop": null
+    "pop": 1
    },
    {
     "combo": "7-9",
     "yen": 230,
-    "pop": null
+    "pop": 3
+   },
+   {
+    "combo": "3-7",
+    "yen": 460,
+    "pop": 6
    }
   ],
   "馬単": [
    {
     "combo": "9-7",
     "yen": 630,
-    "pop": null
+    "pop": 1
    }
   ],
   "3連複": [
    {
     "combo": "3-7-9",
     "yen": 760,
-    "pop": null
+    "pop": 2
    }
   ],
   "3連単": [
    {
     "combo": "9-7-3",
     "yen": 2270,
-    "pop": null
+    "pop": 6
    }
   ]
  },
