@@ -2,7 +2,7 @@
  "source": "rakuten",
  "date": "20261226",
  "race_id": "202612261106100105",
- "tries": 1,
+ "tries": 2,
  "payouts": {
   "単勝": [
    {
@@ -69,5 +69,127 @@
    }
   ]
  },
- "rows": []
+ "rows": [
+  {
+   "finish": "1",
+   "frame": 6,
+   "number": 7,
+   "name": "オクシタニア",
+   "time": "1:25.4",
+   "margin": "",
+   "pos4": 2,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "2",
+   "frame": 4,
+   "number": 4,
+   "name": "グラッドキングダム",
+   "time": "1:25.5",
+   "margin": "１／２",
+   "pos4": 5,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "3",
+   "frame": 1,
+   "number": 1,
+   "name": "ケヤキ",
+   "time": "1:25.5",
+   "margin": "クビ",
+   "pos4": 4,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "4",
+   "frame": 3,
+   "number": 3,
+   "name": "キタノモテック",
+   "time": "1:25.5",
+   "margin": "アタマ",
+   "pos4": 7,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "5",
+   "frame": 6,
+   "number": 6,
+   "name": "スターカナザワ",
+   "time": "1:25.7",
+   "margin": "１ １／４",
+   "pos4": 3,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "6",
+   "frame": 2,
+   "number": 2,
+   "name": "ライトブルースカイ",
+   "time": "1:25.9",
+   "margin": "３／４",
+   "pos4": 1,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "7",
+   "frame": 8,
+   "number": 11,
+   "name": "トゥルパーニ",
+   "time": "1:26.2",
+   "margin": "１ ３／４",
+   "pos4": 6,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "8",
+   "frame": 7,
+   "number": 8,
+   "name": "ルレット",
+   "time": "1:26.2",
+   "margin": "アタマ",
+   "pos4": 11,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "9",
+   "frame": 7,
+   "number": 9,
+   "name": "ターコイズテソーロ",
+   "time": "1:26.3",
+   "margin": "１／２",
+   "pos4": 8,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "10",
+   "frame": 8,
+   "number": 10,
+   "name": "サツキクローネ",
+   "time": "1:26.6",
+   "margin": "１ １／２",
+   "pos4": 9,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "11",
+   "frame": 5,
+   "number": 5,
+   "name": "ビリーヴサンライズ",
+   "time": "1:26.9",
+   "margin": "２",
+   "pos4": 10,
+   "last3f": null,
+   "popularity": null
+  }
+ ]
 }
