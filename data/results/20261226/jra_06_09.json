@@ -13,15 +13,15 @@
    "jockey": "丸田 恭介",
    "weight": 58.0,
    "trainer": "奥村 武",
-   "corners": "",
-   "popularity": null
+   "corners": "14-11",
+   "popularity": 8
   },
   {
    "finish": "2",
    "frame": 3,
    "number": 5,
    "name": "スミッコディスコ",
-   "time": null,
+   "time": "1:10.6",
    "margin": "1/2馬身",
    "last3f": null,
    "odds": 12.9,
@@ -29,15 +29,15 @@
    "jockey": "横山 和生",
    "weight": 57.0,
    "trainer": "鈴木 慎太郎",
-   "corners": "",
-   "popularity": null
+   "corners": "4-4",
+   "popularity": 7
   },
   {
    "finish": "3",
    "frame": 4,
    "number": 8,
    "name": "ガラベイヤ",
-   "time": null,
+   "time": "1:10.6",
    "margin": "ハナ",
    "last3f": null,
    "odds": 5.3,
@@ -45,15 +45,15 @@
    "jockey": "武 豊",
    "weight": 55.0,
    "trainer": "加藤 士津八",
-   "corners": "",
-   "popularity": null
+   "corners": "10-10",
+   "popularity": 2
   },
   {
    "finish": "4",
    "frame": 6,
    "number": 11,
    "name": "マサノユニコーン",
-   "time": null,
+   "time": "1:10.8",
    "margin": "1 1/4馬身",
    "last3f": null,
    "odds": 57.9,
@@ -61,15 +61,15 @@
    "jockey": "横山 琉人",
    "weight": 58.0,
    "trainer": "小島 茂之",
-   "corners": "",
-   "popularity": null
+   "corners": "10-11",
+   "popularity": 9
   },
   {
    "finish": "5",
    "frame": 1,
    "number": 1,
    "name": "ララバニュルス",
-   "time": null,
+   "time": "1:10.9",
    "margin": "3/4馬身",
    "last3f": null,
    "odds": 5.9,
@@ -77,8 +77,184 @@
    "jockey": "津村 明秀",
    "weight": 58.0,
    "trainer": "大竹 正博",
-   "corners": "",
-   "popularity": null
+   "corners": "7-7",
+   "popularity": 4
+  },
+  {
+   "finish": "6",
+   "frame": 3,
+   "number": 6,
+   "name": "カラヴァジェスティ",
+   "time": "1:11.0",
+   "margin": "1/2馬身",
+   "last3f": null,
+   "odds": 61.9,
+   "sex_age": "せん4",
+   "jockey": "石川 裕紀人",
+   "weight": 58.0,
+   "trainer": "奥村 武",
+   "corners": "14-14",
+   "popularity": 12
+  },
+  {
+   "finish": "7",
+   "frame": 5,
+   "number": 9,
+   "name": "マキシマムドライブ",
+   "time": "1:11.1",
+   "margin": "1/2馬身",
+   "last3f": null,
+   "odds": 3.6,
+   "sex_age": "せん4",
+   "jockey": "菅原 明良",
+   "weight": 58.0,
+   "trainer": "尾関 知人",
+   "corners": "6-4",
+   "popularity": 1
+  },
+  {
+   "finish": "8",
+   "frame": 6,
+   "number": 12,
+   "name": "アイルドリアン",
+   "time": "1:11.1",
+   "margin": "アタマ",
+   "last3f": null,
+   "odds": 6.4,
+   "sex_age": "牝5",
+   "jockey": "西村 淳也",
+   "weight": 56.0,
+   "trainer": "井上 智史",
+   "corners": "2-1",
+   "popularity": 5
+  },
+  {
+   "finish": "9",
+   "frame": 8,
+   "number": 16,
+   "name": "ルージュブリッツ",
+   "time": "1:11.1",
+   "margin": "ハナ",
+   "last3f": null,
+   "odds": 94.6,
+   "sex_age": "牝3",
+   "jockey": "佐々木 大輔",
+   "weight": 55.0,
+   "trainer": "古賀 慎明",
+   "corners": "12-13",
+   "popularity": 14
+  },
+  {
+   "finish": "10",
+   "frame": 2,
+   "number": 4,
+   "name": "ドリーミングアップ",
+   "time": "1:11.3",
+   "margin": "1馬身",
+   "last3f": null,
+   "odds": 12.3,
+   "sex_age": "牡5",
+   "jockey": "小林 美駒",
+   "weight": 58.0,
+   "trainer": "高橋 文雅",
+   "corners": "13-14",
+   "popularity": 6
+  },
+  {
+   "finish": "11",
+   "frame": 1,
+   "number": 2,
+   "name": "フェルミアーク",
+   "time": "1:11.5",
+   "margin": "1馬身",
+   "last3f": null,
+   "odds": 5.5,
+   "sex_age": "牝3",
+   "jockey": "C.ルメール",
+   "weight": 55.0,
+   "trainer": "森 一誠",
+   "corners": "7-7",
+   "popularity": 3
+  },
+  {
+   "finish": "12",
+   "frame": 2,
+   "number": 3,
+   "name": "ヒラボクカレラ",
+   "time": "1:11.8",
+   "margin": "2馬身",
+   "last3f": null,
+   "odds": 58.1,
+   "sex_age": "牡4",
+   "jockey": "小坂 忠士",
+   "weight": 58.0,
+   "trainer": "奥村 豊",
+   "corners": "7-9",
+   "popularity": 10
+  },
+  {
+   "finish": "13",
+   "frame": 7,
+   "number": 13,
+   "name": "ヴェナートル",
+   "time": "1:12.0",
+   "margin": "1 1/4馬身",
+   "last3f": null,
+   "odds": 70.4,
+   "sex_age": "牡4",
+   "jockey": "武藤 雅",
+   "weight": 58.0,
+   "trainer": "武藤 善則",
+   "corners": "4-1",
+   "popularity": 13
+  },
+  {
+   "finish": "14",
+   "frame": 5,
+   "number": 10,
+   "name": "サクセスカラー",
+   "time": "1:12.1",
+   "margin": "1/2馬身",
+   "last3f": null,
+   "odds": 58.3,
+   "sex_age": "牝5",
+   "jockey": "大野 拓弥",
+   "weight": 56.0,
+   "trainer": "久保田 貴士",
+   "corners": "16-16",
+   "popularity": 11
+  },
+  {
+   "finish": "15",
+   "frame": 4,
+   "number": 7,
+   "name": "バシレウスシチー",
+   "time": "1:12.6",
+   "margin": "3馬身",
+   "last3f": null,
+   "odds": 159.5,
+   "sex_age": "牡7",
+   "jockey": "池添 謙一",
+   "weight": 58.0,
+   "trainer": "岡田 稲男",
+   "corners": "1-1",
+   "popularity": 15
+  },
+  {
+   "finish": "16",
+   "frame": 8,
+   "number": 15,
+   "name": "イスラコラソン",
+   "time": "1:14.0",
+   "margin": "9馬身",
+   "last3f": null,
+   "odds": 250.7,
+   "sex_age": "牝4",
+   "jockey": "杉原 誠人",
+   "weight": 56.0,
+   "trainer": "大和田 成",
+   "corners": "2-4",
+   "popularity": 16
   }
  ],
  "payouts": {
@@ -86,76 +262,76 @@
    {
     "combo": "14",
     "yen": 4010,
-    "pop": null
+    "pop": 8
    }
   ],
   "複勝": [
    {
     "combo": "14",
     "yen": 820,
-    "pop": null
+    "pop": 8
    },
    {
     "combo": "5",
     "yen": 460,
-    "pop": null
+    "pop": 7
    },
    {
     "combo": "8",
     "yen": 230,
-    "pop": null
+    "pop": 3
    }
   ],
   "枠連": [
    {
     "combo": "3-7",
     "yen": 9950,
-    "pop": null
+    "pop": 26
    }
   ],
   "馬連": [
    {
     "combo": "5-14",
     "yen": 17790,
-    "pop": null
+    "pop": 42
    }
   ],
   "ワイド": [
    {
     "combo": "5-8",
     "yen": 1660,
-    "pop": null
-   },
-   {
-    "combo": "5-14",
-    "yen": 5420,
-    "pop": null
+    "pop": 19
    },
    {
     "combo": "8-14",
     "yen": 3100,
-    "pop": null
+    "pop": 26
+   },
+   {
+    "combo": "5-14",
+    "yen": 5420,
+    "pop": 48
    }
   ],
   "馬単": [
    {
     "combo": "14-5",
     "yen": 50870,
-    "pop": null
+    "pop": 104
    }
   ],
   "3連複": [
    {
     "combo": "5-8-14",
     "yen": 31240,
-    "pop": null
+    "pop": 86
    }
   ],
   "3連単": [
    {
     "combo": "14-5-8",
     "yen": 335810,
-    "pop": null
+    "pop": 796
    }
   ]
  },
