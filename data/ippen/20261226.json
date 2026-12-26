@@ -1,6 +1,6 @@
 {
  "date": "20261226",
- "updated": "2026-12-26 10:18",
+ "updated": "2026-12-26 10:48",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -313,8 +313,8 @@
     "field": 9,
     "popularity": 2
    },
-   "odds": null,
-   "popularity": null
+   "odds": 8.0,
+   "popularity": 3
   },
   {
    "race_id": "202612261106100104",
@@ -334,8 +334,29 @@
     "field": 11,
     "popularity": 7
    },
-   "odds": null,
-   "popularity": null
+   "odds": 1.3,
+   "popularity": 1
+  },
+  {
+   "race_id": "202612261106100104",
+   "results_key": "202612261106100104",
+   "venue": "水沢",
+   "race_no": 4,
+   "post_time": "12:25",
+   "number": 9,
+   "name": "ホットジュピター",
+   "types": [
+    "letdown"
+   ],
+   "gap_days": 12,
+   "last": {
+    "date": "2026-12-14",
+    "finish": 7,
+    "field": 11,
+    "popularity": 2
+   },
+   "odds": 16.0,
+   "popularity": 4
   },
   {
    "race_id": "jra_20261226_阪神_07",
@@ -546,8 +567,8 @@
     "field": 10,
     "popularity": 3
    },
-   "odds": null,
-   "popularity": null
+   "odds": 6.6,
+   "popularity": 2
   },
   {
    "race_id": "202612261106100106",
@@ -567,8 +588,8 @@
     "field": 10,
     "popularity": 6
    },
-   "odds": null,
-   "popularity": null
+   "odds": 26.4,
+   "popularity": 6
   },
   {
    "race_id": "jra_20261226_中山_08",
@@ -968,8 +989,8 @@
     "field": 10,
     "popularity": 7
    },
-   "odds": null,
-   "popularity": null
+   "odds": 23.2,
+   "popularity": 9
   },
   {
    "race_id": "202612261106100107",
@@ -989,8 +1010,8 @@
     "field": 12,
     "popularity": 11
    },
-   "odds": null,
-   "popularity": null
+   "odds": 23.2,
+   "popularity": 9
   },
   {
    "race_id": "jra_20261226_中山_09",
@@ -1375,7 +1396,8 @@
    "number": 6,
    "name": "アンジュリオ",
    "types": [
-    "rebound"
+    "rebound",
+    "letdown"
    ],
    "gap_days": 11,
    "last": {
@@ -1384,8 +1406,8 @@
     "field": 10,
     "popularity": 3
    },
-   "odds": null,
-   "popularity": null
+   "odds": 20.8,
+   "popularity": 7
   },
   {
    "race_id": "202612261106100108",
@@ -1405,8 +1427,8 @@
     "field": 9,
     "popularity": 6
    },
-   "odds": null,
-   "popularity": null
+   "odds": 10.4,
+   "popularity": 5
   },
   {
    "race_id": "202612261106100108",
@@ -1426,8 +1448,8 @@
     "field": 12,
     "popularity": 9
    },
-   "odds": null,
-   "popularity": null
+   "odds": 6.9,
+   "popularity": 3
   },
   {
    "race_id": "jra_20261226_中山_10",
@@ -1480,7 +1502,8 @@
    "number": 4,
    "name": "ソルテヴェローチェ",
    "types": [
-    "layoff"
+    "layoff",
+    "letdown"
    ],
    "gap_days": 132,
    "last": {
@@ -1489,8 +1512,8 @@
     "field": 12,
     "popularity": 1
    },
-   "odds": null,
-   "popularity": null
+   "odds": 13.8,
+   "popularity": 4
   },
   {
    "race_id": "202612263230160402",
@@ -1700,8 +1723,8 @@
     "field": 12,
     "popularity": 6
    },
-   "odds": null,
-   "popularity": null
+   "odds": 10.0,
+   "popularity": 4
   },
   {
    "race_id": "202612261106100109",
@@ -1721,8 +1744,8 @@
     "field": 12,
     "popularity": 5
    },
-   "odds": null,
-   "popularity": null
+   "odds": 6.6,
+   "popularity": 2
   },
   {
    "race_id": "202612261106100109",
@@ -1733,7 +1756,8 @@
    "number": 10,
    "name": "クラフトキング",
    "types": [
-    "rebound"
+    "rebound",
+    "letdown"
    ],
    "gap_days": 10,
    "last": {
@@ -1742,8 +1766,8 @@
     "field": 11,
     "popularity": 2
    },
-   "odds": null,
-   "popularity": null
+   "odds": 20.0,
+   "popularity": 10
   },
   {
    "race_id": "jra_20261226_中山_11",
@@ -1827,8 +1851,8 @@
     "field": 12,
     "popularity": 9
    },
-   "odds": null,
-   "popularity": null
+   "odds": 4.8,
+   "popularity": 2
   },
   {
    "race_id": "202612261106100110",
@@ -1848,8 +1872,8 @@
     "field": 12,
     "popularity": 5
    },
-   "odds": null,
-   "popularity": null
+   "odds": 11.2,
+   "popularity": 5
   },
   {
    "race_id": "202612261106100110",
@@ -1869,8 +1893,8 @@
     "field": 12,
     "popularity": 12
    },
-   "odds": null,
-   "popularity": null
+   "odds": 16.8,
+   "popularity": 7
   },
   {
    "race_id": "jra_20261226_阪神_12",
@@ -2038,8 +2062,8 @@
     "field": 13,
     "popularity": 8
    },
-   "odds": null,
-   "popularity": null
+   "odds": 2.3,
+   "popularity": 2
   },
   {
    "race_id": "jra_20261226_中山_12",
@@ -2249,8 +2273,8 @@
     "field": 12,
     "popularity": 10
    },
-   "odds": null,
-   "popularity": null
+   "odds": 4.1,
+   "popularity": 2
   },
   {
    "race_id": "202612261106100112",
@@ -2261,7 +2285,8 @@
    "number": 9,
    "name": "タワーリシチ",
    "types": [
-    "rebound"
+    "rebound",
+    "letdown"
    ],
    "gap_days": 12,
    "last": {
@@ -2270,8 +2295,8 @@
     "field": 12,
     "popularity": 2
    },
-   "odds": null,
-   "popularity": null
+   "odds": 22.1,
+   "popularity": 9
   },
   {
    "race_id": "202612263129120305",
@@ -2291,8 +2316,8 @@
     "field": 12,
     "popularity": 10
    },
-   "odds": null,
-   "popularity": null
+   "odds": 65.6,
+   "popularity": 8
   },
   {
    "race_id": "202612263129120306",
@@ -2438,8 +2463,8 @@
     "field": 11,
     "popularity": 9
    },
-   "odds": null,
-   "popularity": null
+   "odds": 8.0,
+   "popularity": 3
   },
   {
    "race_id": "202612263230160409",
@@ -2522,8 +2547,8 @@
     "field": 11,
     "popularity": 1
    },
-   "odds": null,
-   "popularity": null
+   "odds": 4.0,
+   "popularity": 2
   },
   {
    "race_id": "202612263129120310",
@@ -2543,8 +2568,8 @@
     "field": 11,
     "popularity": 9
    },
-   "odds": null,
-   "popularity": null
+   "odds": 12.0,
+   "popularity": 3
   },
   {
    "race_id": "202612263230160411",
@@ -2585,8 +2610,8 @@
     "field": 11,
     "popularity": 4
    },
-   "odds": null,
-   "popularity": null
+   "odds": 4.4,
+   "popularity": 2
   },
   {
    "race_id": "202612263129120312",
@@ -2606,8 +2631,8 @@
     "field": 11,
     "popularity": 10
    },
-   "odds": null,
-   "popularity": null
+   "odds": 8.5,
+   "popularity": 5
   },
   {
    "race_id": "202612263129120312",
