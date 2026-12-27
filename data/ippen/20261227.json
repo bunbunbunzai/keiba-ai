@@ -1,6 +1,6 @@
 {
  "date": "20261227",
- "updated": "2026-12-27 11:47",
+ "updated": "2026-12-27 12:36",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -821,8 +821,8 @@
     "field": 10,
     "popularity": 4
    },
-   "odds": 8.2,
-   "popularity": 4
+   "odds": 15.1,
+   "popularity": 7
   },
   {
    "race_id": "202612271106100205",
@@ -842,8 +842,8 @@
     "field": 10,
     "popularity": 4
    },
-   "odds": 10.9,
-   "popularity": 7
+   "odds": 15.9,
+   "popularity": 8
   },
   {
    "race_id": "202612271106100205",
@@ -863,8 +863,8 @@
     "field": 10,
     "popularity": 5
    },
-   "odds": 8.2,
-   "popularity": 4
+   "odds": 11.2,
+   "popularity": 6
   },
   {
    "race_id": "jra_20261227_中山_07",
@@ -1032,8 +1032,8 @@
     "field": 9,
     "popularity": 1
    },
-   "odds": 10.4,
-   "popularity": 3
+   "odds": null,
+   "popularity": null
   },
   {
    "race_id": "jra_20261227_阪神_08",
@@ -1182,7 +1182,7 @@
     "field": 10,
     "popularity": 3
    },
-   "odds": 22.4,
+   "odds": 29.4,
    "popularity": 8
   },
   {
@@ -1204,7 +1204,7 @@
     "field": 16,
     "popularity": 6
    },
-   "odds": 11.2,
+   "odds": 8.9,
    "popularity": 4
   },
   {
@@ -1280,8 +1280,7 @@
    "number": 2,
    "name": "リケアサルサ",
    "types": [
-    "rebound",
-    "letdown"
+    "rebound"
    ],
    "gap_days": 14,
    "last": {
@@ -1290,8 +1289,8 @@
     "field": 10,
     "popularity": 2
    },
-   "odds": 18.8,
-   "popularity": 6
+   "odds": null,
+   "popularity": null
   },
   {
    "race_id": "202612272218170403",
@@ -1311,8 +1310,22 @@
     "field": 10,
     "popularity": 4
    },
-   "odds": 18.8,
-   "popularity": 6
+   "odds": null,
+   "popularity": null
+  },
+  {
+   "race_id": "jra_20261227_阪神_09",
+   "results_key": "jra_09_09",
+   "venue": "阪神",
+   "race_no": 9,
+   "post_time": "14:00",
+   "number": 1,
+   "name": "オーシャントライブ",
+   "types": [
+    "aitop"
+   ],
+   "odds": 9.3,
+   "popularity": 5
   },
   {
    "race_id": "jra_20261227_阪神_09",
@@ -1738,6 +1751,20 @@
    "popularity": 3
   },
   {
+   "race_id": "202612271106100208",
+   "results_key": "202612271106100208",
+   "venue": "水沢",
+   "race_no": 8,
+   "post_time": "14:45",
+   "number": 11,
+   "name": "ヤマニンビロー",
+   "types": [
+    "aitop"
+   ],
+   "odds": 8.5,
+   "popularity": 3
+  },
+  {
    "race_id": "jra_20261227_中山_10",
    "results_key": "jra_06_10",
    "venue": "中山",
@@ -2016,6 +2043,20 @@
    "popularity": 6
   },
   {
+   "race_id": "202612271106100209",
+   "results_key": "202612271106100209",
+   "venue": "水沢",
+   "race_no": 9,
+   "post_time": "15:20",
+   "number": 11,
+   "name": "クイーンカード",
+   "types": [
+    "aitop"
+   ],
+   "odds": 8.6,
+   "popularity": 5
+  },
+  {
    "race_id": "202612273230160501",
    "results_key": "202612273230160501",
    "venue": "佐賀",
@@ -2171,6 +2212,20 @@
    "venue": "水沢",
    "race_no": 10,
    "post_time": "15:55",
+   "number": 4,
+   "name": "プリンセスナイト",
+   "types": [
+    "aitop"
+   ],
+   "odds": 8.1,
+   "popularity": 2
+  },
+  {
+   "race_id": "202612271106100210",
+   "results_key": "202612271106100210",
+   "venue": "水沢",
+   "race_no": 10,
+   "post_time": "15:55",
    "number": 9,
    "name": "ナイスカプチーノ",
    "types": [
@@ -2311,6 +2366,20 @@
    },
    "odds": 40.0,
    "popularity": 11
+  },
+  {
+   "race_id": "202612272218170406",
+   "results_key": "202612272218170406",
+   "venue": "金沢",
+   "race_no": 6,
+   "post_time": "16:20",
+   "number": 11,
+   "name": "ベアフォースワン",
+   "types": [
+    "aitop"
+   ],
+   "odds": 8.0,
+   "popularity": 3
   },
   {
    "race_id": "jra_20261227_中山_12",
@@ -2776,6 +2845,20 @@
    },
    "odds": 9.4,
    "popularity": 4
+  },
+  {
+   "race_id": "202612273230160506",
+   "results_key": "202612273230160506",
+   "venue": "佐賀",
+   "race_no": 6,
+   "post_time": "18:15",
+   "number": 3,
+   "name": "フォードテソーロ",
+   "types": [
+    "aitop"
+   ],
+   "odds": 22.8,
+   "popularity": 5
   },
   {
    "race_id": "202612273230160506",
