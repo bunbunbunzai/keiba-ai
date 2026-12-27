@@ -1,0 +1,176 @@
+{
+ "rows": [
+  {
+   "finish": "1",
+   "frame": 6,
+   "number": 10,
+   "name": "サーディンラン",
+   "time": "1:33.1",
+   "margin": "",
+   "last3f": null,
+   "odds": 3.8,
+   "sex_age": "牡3",
+   "jockey": "松若 風馬",
+   "weight": 57.0,
+   "trainer": "武 英智",
+   "corners": "",
+   "popularity": null
+  },
+  {
+   "finish": "2",
+   "frame": 7,
+   "number": 12,
+   "name": "セルズパワー",
+   "time": null,
+   "margin": "3馬身",
+   "last3f": null,
+   "odds": 45.1,
+   "sex_age": "牡4",
+   "jockey": "斎藤 新",
+   "weight": 58.0,
+   "trainer": "牧田 和弥",
+   "corners": "",
+   "popularity": null
+  },
+  {
+   "finish": "3",
+   "frame": 1,
+   "number": 1,
+   "name": "オーシャントライブ",
+   "time": null,
+   "margin": "クビ",
+   "last3f": null,
+   "odds": 8.7,
+   "sex_age": "せん6",
+   "jockey": "北村 友一",
+   "weight": 58.0,
+   "trainer": "高柳 大輔",
+   "corners": "",
+   "popularity": null
+  },
+  {
+   "finish": "4",
+   "frame": 5,
+   "number": 8,
+   "name": "アジュマン",
+   "time": null,
+   "margin": "ハナ",
+   "last3f": null,
+   "odds": 18.7,
+   "sex_age": "牡4",
+   "jockey": "菱田 裕二",
+   "weight": 58.0,
+   "trainer": "石坂 公一",
+   "corners": "",
+   "popularity": null
+  },
+  {
+   "finish": "5",
+   "frame": 4,
+   "number": 6,
+   "name": "ミッキースターダム",
+   "time": null,
+   "margin": "2 1/2馬身",
+   "last3f": null,
+   "odds": 19.4,
+   "sex_age": "せん5",
+   "jockey": "高杉 吏麒",
+   "weight": 58.0,
+   "trainer": "前川 恭子",
+   "corners": "",
+   "popularity": null
+  }
+ ],
+ "payouts": {
+  "単勝": [
+   {
+    "combo": "10",
+    "yen": 380,
+    "pop": null
+   }
+  ],
+  "複勝": [
+   {
+    "combo": "10",
+    "yen": 170,
+    "pop": null
+   },
+   {
+    "combo": "12",
+    "yen": 940,
+    "pop": null
+   },
+   {
+    "combo": "1",
+    "yen": 260,
+    "pop": null
+   }
+  ],
+  "枠連": [
+   {
+    "combo": "6-7",
+    "yen": 1920,
+    "pop": null
+   }
+  ],
+  "馬連": [
+   {
+    "combo": "10-12",
+    "yen": 7810,
+    "pop": null
+   }
+  ],
+  "ワイド": [
+   {
+    "combo": "1-10",
+    "yen": 680,
+    "pop": null
+   },
+   {
+    "combo": "1-12",
+    "yen": 6040,
+    "pop": null
+   },
+   {
+    "combo": "10-12",
+    "yen": 2690,
+    "pop": null
+   }
+  ],
+  "馬単": [
+   {
+    "combo": "10-12",
+    "yen": 9540,
+    "pop": null
+   }
+  ],
+  "3連複": [
+   {
+    "combo": "1-10-12",
+    "yen": 21390,
+    "pop": null
+   }
+  ],
+  "3連単": [
+   {
+    "combo": "10-12-1",
+    "yen": 92400,
+    "pop": null
+   }
+  ]
+ },
+ "race_name": "フォーチュンカップ",
+ "grade": null,
+ "venue": "阪神",
+ "surface": "芝",
+ "distance": 1600,
+ "weather": "晴",
+ "track": "良",
+ "source": "jra",
+ "fetched_from": "yahoo",
+ "date": "20261227",
+ "venue_code": "09",
+ "race_no": 9,
+ "url": "https://sports.yahoo.co.jp/keiba/race/result/2609050809",
+ "title": "阪神9R 結果"
+}
