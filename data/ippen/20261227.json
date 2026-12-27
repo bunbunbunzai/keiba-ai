@@ -1,6 +1,6 @@
 {
  "date": "20261227",
- "updated": "2026-12-27 15:03",
+ "updated": "2026-12-27 15:13",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -2493,6 +2493,48 @@
    },
    "odds": 15.2,
    "popularity": 7
+  },
+  {
+   "race_id": "202612273230160503",
+   "results_key": "202612273230160503",
+   "venue": "佐賀",
+   "race_no": 3,
+   "post_time": "16:40",
+   "number": 5,
+   "name": "ユイダイナソー",
+   "types": [
+    "letdown"
+   ],
+   "gap_days": 20,
+   "last": {
+    "date": "2026-12-07",
+    "finish": 6,
+    "field": 10,
+    "popularity": 3
+   },
+   "odds": 10.4,
+   "popularity": 4
+  },
+  {
+   "race_id": "202612273230160503",
+   "results_key": "202612273230160503",
+   "venue": "佐賀",
+   "race_no": 3,
+   "post_time": "16:40",
+   "number": 8,
+   "name": "スエズマックス",
+   "types": [
+    "letdown"
+   ],
+   "gap_days": 20,
+   "last": {
+    "date": "2026-12-07",
+    "finish": 9,
+    "field": 10,
+    "popularity": 3
+   },
+   "odds": 52.0,
+   "popularity": 10
   },
   {
    "race_id": "202612272218170407",
