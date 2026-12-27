@@ -119,7 +119,25 @@ jobs:
                  -q "[.[] | select(.createdAt >= \"$START\")] | sort_by(.createdAt) | .[0].databaseId // empty")
             [ -n "$ID" ] && break
           done
-          if [ -z "$ID" ] || ! gh run watch "$ID" -R "$R" --exit-status >/dev/null; then
+          # 公開が後から来た公開に押し出されて取り消されたら（cancelled）、その後の公開が同じ画像を出すので、そちらの完了を待つ。
+          # 2026-12-27 の有馬記念で、取り消された所で止まり当日版の予想が出なかった
+          OK=""
+          for i in 1 2 3 4 5 6; do
+            [ -n "$ID" ] || break
+            gh run watch "$ID" -R "$R" >/dev/null || true
+            C=$(gh run view "$ID" -R "$R" --json conclusion -q .conclusion || true)
+            if [ "$C" = "success" ]; then OK=1; break; fi
+            [ "$C" = "cancelled" ] || break
+            NEXT=""
+            for k in 1 2 3; do
+              NEXT=$(gh run list -R "$R" --workflow pages.yml --limit 20 --json databaseId \
+                     -q "[.[].databaseId | select(. > $ID)] | max // empty")
+              [ -n "$NEXT" ] && break
+              sleep 10
+            done
+            ID="$NEXT"
+          done
+          if [ -z "$OK" ]; then
             # 公開できなかったときは次の投稿を起動しない（画像が出ていないまま投稿しないため）。次の定時の回で続きをやる
             echo "::warning::画像の公開（pages）を確認できなかったので、続きの投稿は次の定時の回に回す（run: ${ID:-見つからない}）"
             exit 0
