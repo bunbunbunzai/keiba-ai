@@ -1,6 +1,6 @@
 {
  "date": "20261227",
- "updated": "2026-12-27 16:49",
+ "updated": "2026-12-27 16:52",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -2802,7 +2802,7 @@
     "field": 12,
     "popularity": 3
    },
-   "odds": 55.3,
+   "odds": 43.0,
    "popularity": 11
   },
   {
@@ -2823,7 +2823,7 @@
     "field": 11,
     "popularity": 3
    },
-   "odds": 14.3,
+   "odds": 9.4,
    "popularity": 3
   },
   {
@@ -2844,7 +2844,7 @@
     "field": 12,
     "popularity": 7
    },
-   "odds": 15.3,
+   "odds": 18.4,
    "popularity": 4
   },
   {
@@ -2865,8 +2865,8 @@
     "field": 14,
     "popularity": 1
    },
-   "odds": 64.6,
-   "popularity": 12
+   "odds": 38.1,
+   "popularity": 10
   },
   {
    "race_id": "202612273230160505",
@@ -2886,8 +2886,8 @@
     "field": 14,
     "popularity": 10
    },
-   "odds": 48.4,
-   "popularity": 9
+   "odds": 44.9,
+   "popularity": 12
   },
   {
    "race_id": "202612273230160505",
@@ -2900,7 +2900,7 @@
    "types": [
     "aitop"
    ],
-   "odds": 11.0,
+   "odds": 7.1,
    "popularity": 2
   },
   {
@@ -2921,7 +2921,7 @@
     "field": 12,
     "popularity": 9
    },
-   "odds": 23.7,
+   "odds": 22.0,
    "popularity": 6
   },
   {
@@ -3126,6 +3126,20 @@
    },
    "odds": 35.7,
    "popularity": 12
+  },
+  {
+   "race_id": "202612273230160511",
+   "results_key": "202612273230160511",
+   "venue": "佐賀",
+   "race_no": 11,
+   "post_time": "20:50",
+   "number": 14,
+   "name": "ソルトミラクル",
+   "types": [
+    "aitop"
+   ],
+   "odds": 17.2,
+   "popularity": 7
   }
  ]
 }
