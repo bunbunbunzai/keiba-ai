@@ -1,14 +1,14 @@
 {
  "date": "20261227",
- "updated": "2026-12-27 15:36",
+ "updated": "2026-12-27 15:56",
  "races_total": 57,
- "races_scored": 30,
- "stake": 4700,
- "return": 4210,
- "roi": 89.6,
- "hit_races": 5,
+ "races_scored": 31,
+ "stake": 4800,
+ "return": 4590,
+ "roi": 95.6,
+ "hit_races": 6,
  "honmei_win": 9,
- "honmei_top3": 14,
+ "honmei_top3": 15,
  "bad_predictions": [],
  "races": [
   {
@@ -790,7 +790,38 @@
   },
   {
    "race_id": "jra_20261227_中山_11",
-   "status": "結果未取得"
+   "confidence": "C",
+   "honmei": 2,
+   "honmei_finish": "3",
+   "top3": [
+    1,
+    15,
+    2
+   ],
+   "stake": 100,
+   "return": 380,
+   "hit_return": 380,
+   "refund": 0,
+   "hit_count": 1,
+   "placings": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     15
+    ],
+    [
+     3,
+     2
+    ]
+   ],
+   "roi": 380.0,
+   "hits": [
+    "ワイド 1-2 380円"
+   ],
+   "voided": false
   },
   {
    "race_id": "jra_20261227_中山_12",
