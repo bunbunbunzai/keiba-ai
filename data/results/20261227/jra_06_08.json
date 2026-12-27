@@ -1,0 +1,176 @@
+{
+ "rows": [
+  {
+   "finish": "1",
+   "frame": 8,
+   "number": 15,
+   "name": "バードウォッチャー",
+   "time": "1:51.9",
+   "margin": "",
+   "last3f": null,
+   "odds": 4.9,
+   "sex_age": "牡5",
+   "jockey": "C.スミヨン",
+   "weight": 58.0,
+   "trainer": "中舘 英二",
+   "corners": "",
+   "popularity": null
+  },
+  {
+   "finish": "2",
+   "frame": 4,
+   "number": 8,
+   "name": "アイファーシャドー",
+   "time": null,
+   "margin": "2 1/2馬身",
+   "last3f": null,
+   "odds": 16.0,
+   "sex_age": "牡4",
+   "jockey": "丹内 祐次",
+   "weight": 58.0,
+   "trainer": "蛯名 利弘",
+   "corners": "",
+   "popularity": null
+  },
+  {
+   "finish": "3",
+   "frame": 6,
+   "number": 12,
+   "name": "レッドベルダンス",
+   "time": null,
+   "margin": "1/2馬身",
+   "last3f": null,
+   "odds": 50.1,
+   "sex_age": "牡4",
+   "jockey": "石川 裕紀人",
+   "weight": 58.0,
+   "trainer": "手塚 貴久",
+   "corners": "",
+   "popularity": null
+  },
+  {
+   "finish": "4",
+   "frame": 7,
+   "number": 13,
+   "name": "コンティオ",
+   "time": null,
+   "margin": "クビ",
+   "last3f": null,
+   "odds": 59.6,
+   "sex_age": "牝4",
+   "jockey": "横山 和生",
+   "weight": 56.0,
+   "trainer": "和田 勇介",
+   "corners": "",
+   "popularity": null
+  },
+  {
+   "finish": "5",
+   "frame": 4,
+   "number": 7,
+   "name": "ウリズンベー",
+   "time": null,
+   "margin": "クビ",
+   "last3f": null,
+   "odds": 4.2,
+   "sex_age": "牡3",
+   "jockey": "戸崎 圭太",
+   "weight": 57.0,
+   "trainer": "古賀 大生",
+   "corners": "",
+   "popularity": null
+  }
+ ],
+ "payouts": {
+  "単勝": [
+   {
+    "combo": "15",
+    "yen": 490,
+    "pop": null
+   }
+  ],
+  "複勝": [
+   {
+    "combo": "15",
+    "yen": 210,
+    "pop": null
+   },
+   {
+    "combo": "8",
+    "yen": 370,
+    "pop": null
+   },
+   {
+    "combo": "12",
+    "yen": 990,
+    "pop": null
+   }
+  ],
+  "枠連": [
+   {
+    "combo": "4-8",
+    "yen": 480,
+    "pop": null
+   }
+  ],
+  "馬連": [
+   {
+    "combo": "8-15",
+    "yen": 4300,
+    "pop": null
+   }
+  ],
+  "ワイド": [
+   {
+    "combo": "8-12",
+    "yen": 5340,
+    "pop": null
+   },
+   {
+    "combo": "8-15",
+    "yen": 1290,
+    "pop": null
+   },
+   {
+    "combo": "12-15",
+    "yen": 2560,
+    "pop": null
+   }
+  ],
+  "馬単": [
+   {
+    "combo": "15-8",
+    "yen": 6530,
+    "pop": null
+   }
+  ],
+  "3連複": [
+   {
+    "combo": "8-12-15",
+    "yen": 27250,
+    "pop": null
+   }
+  ],
+  "3連単": [
+   {
+    "combo": "15-8-12",
+    "yen": 107900,
+    "pop": null
+   }
+  ]
+ },
+ "race_name": "ハッピーエンドカップ",
+ "grade": null,
+ "venue": "中山",
+ "surface": "ダ",
+ "distance": 1800,
+ "weather": "晴",
+ "track": "稍重",
+ "source": "jra",
+ "fetched_from": "yahoo",
+ "date": "20261227",
+ "venue_code": "06",
+ "race_no": 8,
+ "url": "https://sports.yahoo.co.jp/keiba/race/result/2606050808",
+ "title": "中山8R 結果"
+}
