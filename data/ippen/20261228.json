@@ -1,6 +1,6 @@
 {
  "date": "20261228",
- "updated": "2026-12-28 14:58",
+ "updated": "2026-12-28 15:03",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -716,8 +716,22 @@
     "field": 10,
     "popularity": 1
    },
-   "odds": 2.7,
+   "odds": 2.1,
    "popularity": 1
+  },
+  {
+   "race_id": "202612282320150111",
+   "results_key": "202612282320150111",
+   "venue": "笠松",
+   "race_no": 11,
+   "post_time": "15:40",
+   "number": 2,
+   "name": "グランシャン",
+   "types": [
+    "aitop"
+   ],
+   "odds": 3.6,
+   "popularity": 2
   },
   {
    "race_id": "202612280304190405",
@@ -870,8 +884,8 @@
     "field": 10,
     "popularity": 7
    },
-   "odds": null,
-   "popularity": null
+   "odds": 28.7,
+   "popularity": 10
   },
   {
    "race_id": "202612280304190406",
@@ -891,8 +905,8 @@
     "field": 10,
     "popularity": 10
    },
-   "odds": null,
-   "popularity": null
+   "odds": 4.4,
+   "popularity": 2
   },
   {
    "race_id": "202612280304190406",
@@ -903,7 +917,8 @@
    "number": 4,
    "name": "クリスタルパール",
    "types": [
-    "rebound"
+    "rebound",
+    "letdown"
    ],
    "gap_days": 22,
    "last": {
@@ -912,8 +927,22 @@
     "field": 10,
     "popularity": 1
    },
-   "odds": null,
-   "popularity": null
+   "odds": 12.0,
+   "popularity": 6
+  },
+  {
+   "race_id": "202612280304190406",
+   "results_key": "202612280304190406",
+   "venue": "帯広ば",
+   "race_no": 6,
+   "post_time": "16:30",
+   "number": 8,
+   "name": "ポプコ",
+   "types": [
+    "aitop"
+   ],
+   "odds": 9.5,
+   "popularity": 5
   },
   {
    "race_id": "202612280304190406",
@@ -924,7 +953,8 @@
    "number": 10,
    "name": "マルホンエルフ",
    "types": [
-    "rebound"
+    "rebound",
+    "letdown"
    ],
    "gap_days": 22,
    "last": {
@@ -933,8 +963,8 @@
     "field": 10,
     "popularity": 2
    },
-   "odds": null,
-   "popularity": null
+   "odds": 24.9,
+   "popularity": 8
   },
   {
    "race_id": "202612282015140303",
