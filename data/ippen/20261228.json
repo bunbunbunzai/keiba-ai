@@ -1,6 +1,6 @@
 {
  "date": "20261228",
- "updated": "2026-12-28 13:46",
+ "updated": "2026-12-28 13:51",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -493,6 +493,27 @@
    "venue": "帯広ば",
    "race_no": 4,
    "post_time": "15:20",
+   "number": 1,
+   "name": "ミスランラン",
+   "types": [
+    "letdown"
+   ],
+   "gap_days": 22,
+   "last": {
+    "date": "2026-12-06",
+    "finish": 6,
+    "field": 10,
+    "popularity": 3
+   },
+   "odds": 7.9,
+   "popularity": 4
+  },
+  {
+   "race_id": "202612280304190404",
+   "results_key": "202612280304190404",
+   "venue": "帯広ば",
+   "race_no": 4,
+   "post_time": "15:20",
    "number": 2,
    "name": "ガオノチカラ",
    "types": [
@@ -505,8 +526,8 @@
     "field": 10,
     "popularity": 6
    },
-   "odds": null,
-   "popularity": null
+   "odds": 31.7,
+   "popularity": 9
   },
   {
    "race_id": "202612280304190404",
@@ -526,8 +547,8 @@
     "field": 10,
     "popularity": 8
    },
-   "odds": null,
-   "popularity": null
+   "odds": 19.0,
+   "popularity": 8
   },
   {
    "race_id": "202612280304190404",
@@ -547,8 +568,8 @@
     "field": 10,
     "popularity": 10
    },
-   "odds": null,
-   "popularity": null
+   "odds": 3.6,
+   "popularity": 2
   },
   {
    "race_id": "202612280304190404",
@@ -568,8 +589,8 @@
     "field": 10,
     "popularity": 9
    },
-   "odds": null,
-   "popularity": null
+   "odds": 9.5,
+   "popularity": 5
   },
   {
    "race_id": "202612282015140301",
