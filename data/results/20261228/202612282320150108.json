@@ -2,7 +2,7 @@
  "source": "rakuten",
  "date": "20261228",
  "race_id": "202612282320150108",
- "tries": 1,
+ "tries": 2,
  "payouts": {
   "単勝": [
    {
@@ -59,5 +59,83 @@
    }
   ]
  },
- "rows": []
+ "rows": [
+  {
+   "finish": "1",
+   "frame": 7,
+   "number": 7,
+   "name": "マルカベント",
+   "time": "1:45.3",
+   "margin": "",
+   "pos4": 2,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "2",
+   "frame": 2,
+   "number": 2,
+   "name": "ジーグフェルド",
+   "time": "1:46.1",
+   "margin": "４",
+   "pos4": 5,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "3",
+   "frame": 6,
+   "number": 6,
+   "name": "バレオリア",
+   "time": "1:46.1",
+   "margin": "ハナ",
+   "pos4": 4,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "4",
+   "frame": 3,
+   "number": 3,
+   "name": "アバンチュリエ",
+   "time": "1:46.4",
+   "margin": "１ １／２",
+   "pos4": 1,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "5",
+   "frame": 4,
+   "number": 4,
+   "name": "シャンドゥルン",
+   "time": "1:47.2",
+   "margin": "４",
+   "pos4": 7,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "6",
+   "frame": 1,
+   "number": 1,
+   "name": "サラニキケン",
+   "time": "1:47.4",
+   "margin": "１ １／２",
+   "pos4": 3,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "7",
+   "frame": 5,
+   "number": 5,
+   "name": "ウィステリアベル",
+   "time": "1:49.3",
+   "margin": "９",
+   "pos4": 6,
+   "last3f": null,
+   "popularity": null
+  }
+ ]
 }
