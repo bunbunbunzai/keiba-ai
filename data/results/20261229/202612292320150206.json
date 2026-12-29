@@ -2,7 +2,7 @@
  "source": "rakuten",
  "date": "20261229",
  "race_id": "202612292320150206",
- "tries": 1,
+ "tries": 2,
  "payouts": {
   "単勝": [
    {
@@ -63,5 +63,94 @@
    }
   ]
  },
- "rows": []
+ "rows": [
+  {
+   "finish": "1",
+   "frame": 5,
+   "number": 5,
+   "name": "アマンヘセル",
+   "time": "1:29.7",
+   "margin": "",
+   "pos4": 1,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "2",
+   "frame": 8,
+   "number": 8,
+   "name": "オラロア",
+   "time": "1:30.6",
+   "margin": "４",
+   "pos4": 3,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "3",
+   "frame": 3,
+   "number": 3,
+   "name": "フォーエバーラブ",
+   "time": "1:31.1",
+   "margin": "２ １／２",
+   "pos4": 2,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "4",
+   "frame": 2,
+   "number": 2,
+   "name": "ヒロノビックバン",
+   "time": "1:31.4",
+   "margin": "１ １／２",
+   "pos4": 4,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "5",
+   "frame": 6,
+   "number": 6,
+   "name": "レッツゴーファイト",
+   "time": "1:31.9",
+   "margin": "２ １／２",
+   "pos4": 5,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "6",
+   "frame": 1,
+   "number": 1,
+   "name": "サツキジュエル",
+   "time": "1:32.7",
+   "margin": "４",
+   "pos4": 6,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "7",
+   "frame": 4,
+   "number": 4,
+   "name": "サンカグヤヒメ",
+   "time": "1:33.6",
+   "margin": "４",
+   "pos4": 8,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "8",
+   "frame": 7,
+   "number": 7,
+   "name": "マジョリー",
+   "time": "1:36.6",
+   "margin": "大差",
+   "pos4": 7,
+   "last3f": null,
+   "popularity": null
+  }
+ ]
 }
