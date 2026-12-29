@@ -1,6 +1,6 @@
 {
  "date": "20261229",
- "updated": "2026-12-29 12:18",
+ "updated": "2026-12-29 12:31",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -646,6 +646,20 @@
    "venue": "水沢",
    "race_no": 5,
    "post_time": "13:05",
+   "number": 2,
+   "name": "ノボキセキ",
+   "types": [
+    "aitop"
+   ],
+   "odds": 9.8,
+   "popularity": 5
+  },
+  {
+   "race_id": "202612291106100305",
+   "results_key": "202612291106100305",
+   "venue": "水沢",
+   "race_no": 5,
+   "post_time": "13:05",
    "number": 3,
    "name": "フォーレ",
    "types": [
@@ -658,8 +672,8 @@
     "field": 12,
     "popularity": 9
    },
-   "odds": 15.7,
-   "popularity": 7
+   "odds": 44.4,
+   "popularity": 11
   },
   {
    "race_id": "202612291106100305",
@@ -679,8 +693,29 @@
     "field": 12,
     "popularity": 10
    },
-   "odds": 15.7,
-   "popularity": 7
+   "odds": 29.6,
+   "popularity": 10
+  },
+  {
+   "race_id": "202612291106100305",
+   "results_key": "202612291106100305",
+   "venue": "水沢",
+   "race_no": 5,
+   "post_time": "13:05",
+   "number": 12,
+   "name": "イケイケルノワール",
+   "types": [
+    "letdown"
+   ],
+   "gap_days": 13,
+   "last": {
+    "date": "2026-12-16",
+    "finish": 6,
+    "field": 12,
+    "popularity": 2
+   },
+   "odds": 23.0,
+   "popularity": 8
   },
   {
    "race_id": "202612292015140405",
@@ -700,8 +735,8 @@
     "field": 9,
     "popularity": null
    },
-   "odds": 5.7,
-   "popularity": 3
+   "odds": 7.2,
+   "popularity": 4
   },
   {
    "race_id": "202612292015140405",
@@ -721,8 +756,8 @@
     "field": 8,
     "popularity": 7
    },
-   "odds": 25.3,
-   "popularity": 10
+   "odds": 60.0,
+   "popularity": 11
   },
   {
    "race_id": "202612292320150206",
@@ -806,7 +841,7 @@
     "field": 11,
     "popularity": null
    },
-   "odds": 33.4,
+   "odds": 43.3,
    "popularity": 10
   },
   {
@@ -828,7 +863,7 @@
     "field": 9,
     "popularity": null
    },
-   "odds": 11.6,
+   "odds": 15.3,
    "popularity": 4
   },
   {
@@ -849,8 +884,8 @@
     "field": 14,
     "popularity": 10
    },
-   "odds": 19.2,
-   "popularity": 7
+   "odds": 17.7,
+   "popularity": 6
   },
   {
    "race_id": "202612290304190501",
@@ -963,6 +998,20 @@
    "venue": "水沢",
    "race_no": 7,
    "post_time": "14:10",
+   "number": 5,
+   "name": "テンビーキャッスル",
+   "types": [
+    "aitop"
+   ],
+   "odds": 39.2,
+   "popularity": 7
+  },
+  {
+   "race_id": "202612291106100307",
+   "results_key": "202612291106100307",
+   "venue": "水沢",
+   "race_no": 7,
+   "post_time": "14:10",
    "number": 10,
    "name": "デイジーサンデー",
    "types": [
@@ -1041,6 +1090,20 @@
    },
    "odds": 44.8,
    "popularity": 7
+  },
+  {
+   "race_id": "202612292320150208",
+   "results_key": "202612292320150208",
+   "venue": "笠松",
+   "race_no": 8,
+   "post_time": "14:30",
+   "number": 4,
+   "name": "グレートジーンズ",
+   "types": [
+    "aitop"
+   ],
+   "odds": 3.8,
+   "popularity": 3
   },
   {
    "race_id": "202612290304190502",
@@ -1126,6 +1189,20 @@
    },
    "odds": 37.6,
    "popularity": 8
+  },
+  {
+   "race_id": "202612291106100308",
+   "results_key": "202612291106100308",
+   "venue": "水沢",
+   "race_no": 8,
+   "post_time": "14:50",
+   "number": 3,
+   "name": "ゴープラチナム",
+   "types": [
+    "aitop"
+   ],
+   "odds": 6.2,
+   "popularity": 4
   },
   {
    "race_id": "202612291106100308",
@@ -1402,6 +1479,20 @@
    },
    "odds": 8.2,
    "popularity": 2
+  },
+  {
+   "race_id": "202612291106100309",
+   "results_key": "202612291106100309",
+   "venue": "水沢",
+   "race_no": 9,
+   "post_time": "15:25",
+   "number": 5,
+   "name": "ブルドッグキング",
+   "types": [
+    "aitop"
+   ],
+   "odds": 16.4,
+   "popularity": 6
   },
   {
    "race_id": "202612293129120402",
@@ -1916,6 +2007,20 @@
    "venue": "大井",
    "race_no": 10,
    "post_time": "16:25",
+   "number": 12,
+   "name": "ライペニング",
+   "types": [
+    "aitop"
+   ],
+   "odds": 7.5,
+   "popularity": 3
+  },
+  {
+   "race_id": "202612292015140410",
+   "results_key": "202612292015140410",
+   "venue": "大井",
+   "race_no": 10,
+   "post_time": "16:25",
    "number": 13,
    "name": "ビッグロイヤル",
    "types": [
@@ -2015,6 +2120,20 @@
    },
    "odds": 4.1,
    "popularity": 1
+  },
+  {
+   "race_id": "202612293129120404",
+   "results_key": "202612293129120404",
+   "venue": "高知",
+   "race_no": 4,
+   "post_time": "16:30",
+   "number": 8,
+   "name": "ジャスタースパーク",
+   "types": [
+    "aitop"
+   ],
+   "odds": 12.5,
+   "popularity": 6
   },
   {
    "race_id": "202612292726220112",
@@ -2416,6 +2535,20 @@
    },
    "odds": 8.5,
    "popularity": 4
+  },
+  {
+   "race_id": "202612292015140412",
+   "results_key": "202612292015140412",
+   "venue": "大井",
+   "race_no": 12,
+   "post_time": "17:45",
+   "number": 9,
+   "name": "ヴュルディヒ",
+   "types": [
+    "aitop"
+   ],
+   "odds": 11.1,
+   "popularity": 6
   },
   {
    "race_id": "202612292015140412",
