@@ -1,6 +1,6 @@
 {
  "date": "20261229",
- "updated": "2026-12-29 12:37",
+ "updated": "2026-12-29 12:38",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -905,8 +905,29 @@
     "field": 10,
     "popularity": 9
    },
-   "odds": null,
-   "popularity": null
+   "odds": 4.5,
+   "popularity": 2
+  },
+  {
+   "race_id": "202612290304190501",
+   "results_key": "202612290304190501",
+   "venue": "帯広ば",
+   "race_no": 1,
+   "post_time": "14:05",
+   "number": 3,
+   "name": "ビックストーン",
+   "types": [
+    "letdown"
+   ],
+   "gap_days": 17,
+   "last": {
+    "date": "2026-12-12",
+    "finish": 6,
+    "field": 10,
+    "popularity": 3
+   },
+   "odds": 5.4,
+   "popularity": 4
   },
   {
    "race_id": "202612290304190501",
@@ -926,8 +947,8 @@
     "field": 10,
     "popularity": 5
    },
-   "odds": null,
-   "popularity": null
+   "odds": 16.2,
+   "popularity": 7
   },
   {
    "race_id": "202612290304190501",
@@ -947,8 +968,8 @@
     "field": 10,
     "popularity": 7
    },
-   "odds": null,
-   "popularity": null
+   "odds": 3.5,
+   "popularity": 1
   },
   {
    "race_id": "202612291106100307",
