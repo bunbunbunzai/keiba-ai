@@ -1,6 +1,6 @@
 {
  "date": "20261229",
- "updated": "2026-12-29 14:25",
+ "updated": "2026-12-29 14:29",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -1534,7 +1534,7 @@
     "field": 7,
     "popularity": null
    },
-   "odds": 3.4,
+   "odds": 2.9,
    "popularity": 1
   },
   {
@@ -1556,7 +1556,7 @@
     "field": 10,
     "popularity": 1
    },
-   "odds": 42.8,
+   "odds": 49.8,
    "popularity": 12
   },
   {
@@ -1682,8 +1682,8 @@
     "field": 11,
     "popularity": 4
    },
-   "odds": 9.6,
-   "popularity": 4
+   "odds": 12.7,
+   "popularity": 5
   },
   {
    "race_id": "202612292726220111",
@@ -1703,8 +1703,29 @@
     "field": 10,
     "popularity": 2
    },
-   "odds": 10.2,
-   "popularity": 5
+   "odds": 12.4,
+   "popularity": 4
+  },
+  {
+   "race_id": "202612292726220111",
+   "results_key": "202612292726220111",
+   "venue": "園田",
+   "race_no": 11,
+   "post_time": "15:55",
+   "number": 7,
+   "name": "ミルトプライム",
+   "types": [
+    "letdown"
+   ],
+   "gap_days": 25,
+   "last": {
+    "date": "2026-12-04",
+    "finish": 6,
+    "field": 12,
+    "popularity": 2
+   },
+   "odds": 13.2,
+   "popularity": 6
   },
   {
    "race_id": "202612292726220111",
@@ -1724,7 +1745,7 @@
     "field": 9,
     "popularity": 7
    },
-   "odds": 65.7,
+   "odds": 65.6,
    "popularity": 9
   },
   {
