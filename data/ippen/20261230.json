@@ -1,6 +1,6 @@
 {
  "date": "20261230",
- "updated": "2026-12-30 14:08",
+ "updated": "2026-12-30 14:15",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -1917,7 +1917,7 @@
     "field": 11,
     "popularity": 2
    },
-   "odds": 9.8,
+   "odds": 8.7,
    "popularity": 5
   },
   {
@@ -2023,8 +2023,43 @@
     "field": 10,
     "popularity": 6
    },
-   "odds": null,
-   "popularity": null
+   "odds": 4.7,
+   "popularity": 2
+  },
+  {
+   "race_id": "202612300304190604",
+   "results_key": "202612300304190604",
+   "venue": "帯広ば",
+   "race_no": 4,
+   "post_time": "15:40",
+   "number": 3,
+   "name": "ホープノチカラ",
+   "types": [
+    "aitop"
+   ],
+   "odds": 26.4,
+   "popularity": 10
+  },
+  {
+   "race_id": "202612300304190604",
+   "results_key": "202612300304190604",
+   "venue": "帯広ば",
+   "race_no": 4,
+   "post_time": "15:40",
+   "number": 5,
+   "name": "ジェイインター",
+   "types": [
+    "letdown"
+   ],
+   "gap_days": 18,
+   "last": {
+    "date": "2026-12-12",
+    "finish": 6,
+    "field": 10,
+    "popularity": 1
+   },
+   "odds": 21.8,
+   "popularity": 9
   },
   {
    "race_id": "202612300304190604",
@@ -2044,8 +2079,8 @@
     "field": 10,
     "popularity": 9
    },
-   "odds": null,
-   "popularity": null
+   "odds": 6.8,
+   "popularity": 4
   },
   {
    "race_id": "202612300304190604",
@@ -2065,8 +2100,8 @@
     "field": 10,
     "popularity": 7
    },
-   "odds": null,
-   "popularity": null
+   "odds": 6.8,
+   "popularity": 4
   },
   {
    "race_id": "202612302015140509",
