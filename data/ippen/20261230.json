@@ -1,6 +1,6 @@
 {
  "date": "20261230",
- "updated": "2026-12-30 14:43",
+ "updated": "2026-12-30 14:50",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -2162,7 +2162,7 @@
     "field": 12,
     "popularity": 11
    },
-   "odds": 17.0,
+   "odds": 21.5,
    "popularity": 6
   },
   {
@@ -2184,7 +2184,7 @@
     "field": 10,
     "popularity": 3
    },
-   "odds": 24.0,
+   "odds": 30.8,
    "popularity": 10
   },
   {
@@ -2205,8 +2205,8 @@
     "field": 11,
     "popularity": 6
    },
-   "odds": 4.0,
-   "popularity": 2
+   "odds": 5.4,
+   "popularity": 3
   },
   {
    "race_id": "202612302320150311",
@@ -2313,6 +2313,20 @@
    "venue": "帯広ば",
    "race_no": 5,
    "post_time": "16:15",
+   "number": 1,
+   "name": "レガシーブラック",
+   "types": [
+    "aitop"
+   ],
+   "odds": 17.3,
+   "popularity": 8
+  },
+  {
+   "race_id": "202612300304190605",
+   "results_key": "202612300304190605",
+   "venue": "帯広ば",
+   "race_no": 5,
+   "post_time": "16:15",
    "number": 2,
    "name": "キョウエイムサシ",
    "types": [
@@ -2325,8 +2339,8 @@
     "field": 9,
     "popularity": 9
    },
-   "odds": null,
-   "popularity": null
+   "odds": 5.7,
+   "popularity": 5
   },
   {
    "race_id": "202612300304190605",
@@ -2346,8 +2360,8 @@
     "field": 9,
     "popularity": 6
    },
-   "odds": null,
-   "popularity": null
+   "odds": 10.7,
+   "popularity": 6
   },
   {
    "race_id": "202612301106100411",
