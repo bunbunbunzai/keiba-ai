@@ -2,7 +2,172 @@
  "source": "rakuten",
  "date": "20261230",
  "race_id": "202612300304190607",
- "tries": 1,
- "payouts": {},
- "rows": []
+ "tries": 4,
+ "payouts": {
+  "単勝": [
+   {
+    "combo": "7",
+    "yen": 330
+   }
+  ],
+  "馬単": [
+   {
+    "combo": "7-9",
+    "yen": 8530
+   }
+  ],
+  "複勝": [
+   {
+    "combo": "7",
+    "yen": 150
+   },
+   {
+    "combo": "9",
+    "yen": 460
+   },
+   {
+    "combo": "6",
+    "yen": 200
+   }
+  ],
+  "ワイド": [
+   {
+    "combo": "7-9",
+    "yen": 1220
+   },
+   {
+    "combo": "6-7",
+    "yen": 370
+   },
+   {
+    "combo": "6-9",
+    "yen": 1470
+   }
+  ],
+  "枠連": [
+   {
+    "combo": "7-8",
+    "yen": 2950
+   }
+  ],
+  "3連複": [
+   {
+    "combo": "6-7-9",
+    "yen": 6830
+   }
+  ],
+  "3連単": [
+   {
+    "combo": "7-9-6",
+    "yen": 39410
+   }
+  ],
+  "馬連": [
+   {
+    "combo": "7-9",
+    "yen": 4980
+   }
+  ]
+ },
+ "rows": [
+  {
+   "finish": "1",
+   "frame": 7,
+   "number": 7,
+   "name": "クリスタルプライド",
+   "time": "1:51.1",
+   "margin": "",
+   "pos4": null,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "2",
+   "frame": 8,
+   "number": 9,
+   "name": "パワーシンデレラ",
+   "time": "1:52.3",
+   "margin": "",
+   "pos4": null,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "3",
+   "frame": 6,
+   "number": 6,
+   "name": "マリンガール",
+   "time": "1:59.4",
+   "margin": "",
+   "pos4": null,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "4",
+   "frame": 2,
+   "number": 2,
+   "name": "ジェイノヒメ",
+   "time": "1:59.4",
+   "margin": "",
+   "pos4": null,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "5",
+   "frame": 1,
+   "number": 1,
+   "name": "アアモンドハスキー",
+   "time": "2:00.5",
+   "margin": "",
+   "pos4": null,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "6",
+   "frame": 4,
+   "number": 4,
+   "name": "キタサカエヒメコ",
+   "time": "2:04.2",
+   "margin": "",
+   "pos4": null,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "7",
+   "frame": 8,
+   "number": 8,
+   "name": "ホクセイミハル",
+   "time": "2:05.2",
+   "margin": "",
+   "pos4": null,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "8",
+   "frame": 3,
+   "number": 3,
+   "name": "ビクトリーイサム",
+   "time": "2:06.9",
+   "margin": "",
+   "pos4": null,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "9",
+   "frame": 5,
+   "number": 5,
+   "name": "ホクセイゴールド",
+   "time": "2:12.1",
+   "margin": "",
+   "pos4": null,
+   "last3f": null,
+   "popularity": null
+  }
+ ]
 }
