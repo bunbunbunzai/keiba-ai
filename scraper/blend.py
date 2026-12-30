@@ -145,7 +145,7 @@ def blend(pred: dict, race: dict) -> dict | None:
     new = max(pr, key=lambda n: (pr[n], n == int(ai_marks["◎"])))
     marks = fill_banei(rotate(ai_marks, new), pr, race)
     scores = {int(h["number"]): _num(h.get("score")) for h in pred.get("horses") or [] if h.get("number") is not None}
-    top_score = max((n for n in scores if scores[n] is not None), key=lambda n: (scores[n], n == int(ai_marks["◎"])), default=None)
+    top_score = max((n for n in scores if scores[n] is not None and n in pr), key=lambda n: (scores[n], n == int(ai_marks["◎"])), default=None)
     q = dict(pred)
     q["marks"] = marks
     q["confidence"] = conf_of(pr[new])
@@ -187,8 +187,15 @@ def apply(date: str, race_ids: list[str] | None = None, write: bool = False, for
             if not write or (locked and not force):
                 continue
             if pred.get("blend") and old_hon is not None and int(old_hon) != int(new_hon):
+                live_nums = {int(h["number"]) for h in race.get("horses") or [] if h.get("number") is not None}
+                if live_nums and int(old_hon) not in live_nums:  # 前の◎が取消・除外（オッズは関係ない）
+                    why = f"{old_hon}番が出走取消となったため"
+                elif q["blend"]["kind"] == "オッズ込み":
+                    why = "オッズの変化で補正勝率の1位が変わったため"
+                else:
+                    why = "補正勝率の1位が変わったため"
                 q.setdefault("updates", []).append({"at": now.strftime("%m/%d %H:%M"),
-                                                    "text": f"オッズの変化で補正勝率の1位が変わったため、本命を{old_hon}番から{new_hon}番に替えた"})
+                                                    "text": f"{why}、本命を{old_hon}番から{new_hon}番に替えた"})
             if q["blend"].get("odds") and not q["blend"].get("odds_at"):
                 q["blend"]["odds_at"] = now.strftime("%m/%d %H:%M")
             if json.dumps(q, ensure_ascii=False, sort_keys=True) != json.dumps(pred, ensure_ascii=False, sort_keys=True):

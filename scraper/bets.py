@@ -176,6 +176,11 @@ def is_split(pred: dict, race: dict) -> bool:
     return bool(ai and hon) and ai[0] != hon[0] and ai[0] in od
 
 
+def _live_nums(race: dict) -> set[int]:
+    """出馬表で馬番のある馬（取消・除外で馬番が消えた馬は入らない）。"""
+    return {int(h["number"]) for h in race.get("horses") or [] if h.get("number") is not None}
+
+
 def wide_partner(pred: dict, race: dict) -> int | None:
     """ワイドの相手：〇。〇が無い・取消（オッズがそろっているのにオッズが無い）なら▲。どちらも無ければ None。"""
     m = pred.get("marks") or {}
@@ -184,9 +189,10 @@ def wide_partner(pred: dict, race: dict) -> int | None:
         return None
     od = win_odds(race)
     ready = odds_ready(race, od)
+    live = _live_nums(race)
     for k in ("〇", "▲"):
         for x in _int_list(m.get(k)):
-            if x != hon[0] and (not ready or x in od):
+            if x != hon[0] and (not ready or x in od) and (not live or x in live):
                 return x
     return None
 
@@ -207,6 +213,9 @@ def build(pred: dict, race: dict, trio: dict | None = None, with_trio: bool = Fa
         if rule == "mix" and pred.get("confidence") in ("A", "B"):
             od = win_odds(race)
             gone = ({int(h["number"]) for h in race.get("horses") or [] if h.get("number") is not None} - set(od)) if odds_ready(race, od) else set()
+            live = _live_nums(race)
+            if live:  # 出馬表で馬番が消えた馬（取消・除外）は、オッズが出る前でも外す
+                gone |= {int(h["number"]) for h in pred.get("horses") or [] if h.get("number") is not None} - live
             combos = formation(pred, gone, hoshi=False)
             if combos:
                 return [{"type": "3連複", "combo": "-".join(map(str, c))} for c in combos], ""
