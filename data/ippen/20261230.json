@@ -1,6 +1,6 @@
 {
  "date": "20261230",
- "updated": "2026-12-30 16:49",
+ "updated": "2026-12-30 16:52",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -2803,8 +2803,8 @@
     "field": 10,
     "popularity": null
    },
-   "odds": 35.2,
-   "popularity": 10
+   "odds": 37.4,
+   "popularity": 11
   },
   {
    "race_id": "202612302015140512",
@@ -2824,7 +2824,7 @@
     "field": 14,
     "popularity": null
    },
-   "odds": 6.5,
+   "odds": 5.9,
    "popularity": 2
   },
   {
@@ -2845,8 +2845,8 @@
     "field": 14,
     "popularity": 1
    },
-   "odds": 45.3,
-   "popularity": 15
+   "odds": 53.8,
+   "popularity": 13
   },
   {
    "race_id": "202612300304190608",
@@ -3031,6 +3031,20 @@
    "popularity": 10
   },
   {
+   "race_id": "202612300304190611",
+   "results_key": "202612300304190611",
+   "venue": "帯広ば",
+   "race_no": 11,
+   "post_time": "19:30",
+   "number": 5,
+   "name": "ホクセイイワキヤマ",
+   "types": [
+    "aitop"
+   ],
+   "odds": 4.1,
+   "popularity": 2
+  },
+  {
    "race_id": "202612300304190612",
    "results_key": "202612300304190612",
    "venue": "帯広ば",
@@ -3050,6 +3064,20 @@
    },
    "odds": 23.2,
    "popularity": 10
+  },
+  {
+   "race_id": "202612300304190612",
+   "results_key": "202612300304190612",
+   "venue": "帯広ば",
+   "race_no": 12,
+   "post_time": "20:15",
+   "number": 10,
+   "name": "コウイッテン",
+   "types": [
+    "aitop"
+   ],
+   "odds": 13.5,
+   "popularity": 6
   }
  ]
 }
