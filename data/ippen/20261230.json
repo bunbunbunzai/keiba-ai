@@ -1,6 +1,6 @@
 {
  "date": "20261230",
- "updated": "2026-12-30 15:24",
+ "updated": "2026-12-30 15:29",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -2247,8 +2247,8 @@
     "field": 12,
     "popularity": 7
    },
-   "odds": 38.4,
-   "popularity": 9
+   "odds": 24.6,
+   "popularity": 7
   },
   {
    "race_id": "202612302726220211",
@@ -2268,8 +2268,8 @@
     "field": 11,
     "popularity": 6
    },
-   "odds": 8.2,
-   "popularity": 5
+   "odds": 7.7,
+   "popularity": 2
   },
   {
    "race_id": "202612302726220211",
@@ -2290,8 +2290,8 @@
     "field": 10,
     "popularity": 3
    },
-   "odds": 49.2,
-   "popularity": 11
+   "odds": 38.8,
+   "popularity": 9
   },
   {
    "race_id": "202612302726220211",
@@ -2304,7 +2304,7 @@
    "types": [
     "aitop"
    ],
-   "odds": 7.5,
+   "odds": 7.9,
    "popularity": 3
   },
   {
@@ -2487,7 +2487,7 @@
     "field": 14,
     "popularity": 13
    },
-   "odds": 13.3,
+   "odds": 13.4,
    "popularity": 6
   },
   {
@@ -2508,7 +2508,7 @@
     "field": 14,
     "popularity": 9
    },
-   "odds": 69.7,
+   "odds": 73.2,
    "popularity": 10
   },
   {
@@ -2601,6 +2601,27 @@
    "venue": "帯広ば",
    "race_no": 6,
    "post_time": "16:55",
+   "number": 2,
+   "name": "サカノイジゲン",
+   "types": [
+    "letdown"
+   ],
+   "gap_days": 17,
+   "last": {
+    "date": "2026-12-13",
+    "finish": 8,
+    "field": 10,
+    "popularity": 2
+   },
+   "odds": 29.0,
+   "popularity": 9
+  },
+  {
+   "race_id": "202612300304190606",
+   "results_key": "202612300304190606",
+   "venue": "帯広ば",
+   "race_no": 6,
+   "post_time": "16:55",
    "number": 7,
    "name": "アンペラール",
    "types": [
@@ -2613,8 +2634,8 @@
     "field": 10,
     "popularity": 7
    },
-   "odds": null,
-   "popularity": null
+   "odds": 5.4,
+   "popularity": 2
   },
   {
    "race_id": "202612301106100412",
