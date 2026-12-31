@@ -5,7 +5,7 @@ name: long-voice (長尺動画の読み上げ)
 on:
   push:
     branches: ["claude/project-thread-rlg1ds"]
-    paths: ["tools/long/run.txt"]
+    paths: ["tools/long/run.txt", "tools/long/check.txt"]
 
 permissions:
   contents: write
@@ -19,6 +19,8 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -27,7 +29,10 @@ jobs:
       - name: 読み上げ
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python -u tools/long/voice.py $(cat tools/long/run.txt)
+        run: |
+          # run.txt が変わったときは作り直し、check.txt だけのときは聞き直し
+          if git diff --name-only HEAD~1 | grep -q tools/long/run.txt; then python -u tools/long/voice.py $(cat tools/long/run.txt); fi
+          if git diff --name-only HEAD~1 | grep -q tools/long/check.txt; then python -u tools/long/check.py; fi
       - name: 同じ枝に戻す
         if: always()
         run: |
