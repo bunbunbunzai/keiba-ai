@@ -2,7 +2,7 @@
  "source": "rakuten",
  "date": "20261231",
  "race_id": "202612313129120507",
- "tries": 1,
+ "tries": 2,
  "payouts": {
   "単勝": [
    {
@@ -69,5 +69,105 @@
    }
   ]
  },
- "rows": []
+ "rows": [
+  {
+   "finish": "1",
+   "frame": 8,
+   "number": 8,
+   "name": "ショウサンキズナ",
+   "time": "1:45.1",
+   "margin": "",
+   "pos4": 2,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "2",
+   "frame": 4,
+   "number": 4,
+   "name": "マイネルフォーコン",
+   "time": "1:45.1",
+   "margin": "アタマ",
+   "pos4": 1,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "3",
+   "frame": 5,
+   "number": 5,
+   "name": "ミラクルドリーム",
+   "time": "1:45.4",
+   "margin": "１ １／２",
+   "pos4": 5,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "4",
+   "frame": 7,
+   "number": 7,
+   "name": "ガラパゴス",
+   "time": "1:45.5",
+   "margin": "３／４",
+   "pos4": 2,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "5",
+   "frame": 3,
+   "number": 3,
+   "name": "ウィズユアドリーム",
+   "time": "1:45.6",
+   "margin": "クビ",
+   "pos4": 4,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "6",
+   "frame": 8,
+   "number": 9,
+   "name": "ブルグミューラー",
+   "time": "1:46.3",
+   "margin": "３",
+   "pos4": 8,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "7",
+   "frame": 1,
+   "number": 1,
+   "name": "サーブルミラージュ",
+   "time": "1:46.5",
+   "margin": "１",
+   "pos4": 6,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "8",
+   "frame": 6,
+   "number": 6,
+   "name": "ストーミーデイ",
+   "time": "1:46.8",
+   "margin": "１ １／２",
+   "pos4": 7,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "9",
+   "frame": 2,
+   "number": 2,
+   "name": "モルフェウス",
+   "time": "1:50.3",
+   "margin": "大差",
+   "pos4": 9,
+   "last3f": null,
+   "popularity": null
+  }
+ ]
 }
