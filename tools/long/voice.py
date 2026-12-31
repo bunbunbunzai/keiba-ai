@@ -45,6 +45,13 @@ def speak(vid: str, say: list[str], dst: Path) -> None:
             w.setnchannels(1), w.setsampwidth(2), w.setframerate(rate), w.writeframes(raw)
 
 
+def pcm(wav: Path):
+    """Whisper に渡す形（16kHz・モノラル）。読み込みは ffmpeg に任せる。"""
+    import numpy as np
+    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(wav), "-f", "s16le", "-ac", "1", "-ar", "16000", "-"], capture_output=True, check=True).stdout
+    return np.frombuffer(raw, np.int16).astype(np.float32) / 32768
+
+
 def main() -> None:
     from faster_whisper import WhisperModel
     script = json.loads((HERE / "script.json").read_text("utf-8"))
@@ -55,7 +62,7 @@ def main() -> None:
         for k in range(2):
             wav = Path(f"/tmp/{i}_{k}.wav")
             speak(vid, ch["say"], wav)
-            seg, _ = ear.transcribe(str(wav), language="ja", word_timestamps=True, beam_size=5, condition_on_previous_text=False)
+            seg, _ = ear.transcribe(pcm(wav), language="ja", word_timestamps=True, beam_size=5, condition_on_previous_text=False)
             words = [[round(w.start, 2), round(w.end, 2), w.word] for s in seg for w in s.words]
             near = difflib.SequenceMatcher(None, norm("".join(ch["show"])), norm("".join(w[2] for w in words)), autojunk=False).ratio()
             print(i, k, ch["title"], round(near, 3), "".join(w[2] for w in words), flush=True)
