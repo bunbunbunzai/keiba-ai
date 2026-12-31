@@ -1,6 +1,6 @@
 {
  "date": "20261231",
- "updated": "2026-12-31 13:53",
+ "updated": "2026-12-31 13:59",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -1424,8 +1424,8 @@
     "field": 11,
     "popularity": 5
    },
-   "odds": 6.8,
-   "popularity": 4
+   "odds": 9.4,
+   "popularity": 6
   },
   {
    "race_id": "202612311106100508",
@@ -1445,8 +1445,29 @@
     "field": 12,
     "popularity": 5
    },
-   "odds": 8.4,
-   "popularity": 5
+   "odds": 13.3,
+   "popularity": 7
+  },
+  {
+   "race_id": "202612311106100508",
+   "results_key": "202612311106100508",
+   "venue": "水沢",
+   "race_no": 8,
+   "post_time": "14:35",
+   "number": 12,
+   "name": "ユウユウコラソン",
+   "types": [
+    "letdown"
+   ],
+   "gap_days": 10,
+   "last": {
+    "date": "2026-12-21",
+    "finish": 6,
+    "field": 11,
+    "popularity": 2
+   },
+   "odds": 5.7,
+   "popularity": 4
   },
   {
    "race_id": "202612312320150409",
