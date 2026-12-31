@@ -1,0 +1,156 @@
+{
+ "source": "rakuten",
+ "date": "20261231",
+ "race_id": "202612312320150404",
+ "tries": 1,
+ "payouts": {
+  "単勝": [
+   {
+    "combo": "5",
+    "yen": 210
+   }
+  ],
+  "馬単": [
+   {
+    "combo": "5-6",
+    "yen": 740
+   }
+  ],
+  "複勝": [
+   {
+    "combo": "5",
+    "yen": 110
+   },
+   {
+    "combo": "6",
+    "yen": 190
+   },
+   {
+    "combo": "8",
+    "yen": 120
+   }
+  ],
+  "ワイド": [
+   {
+    "combo": "5-6",
+    "yen": 250
+   },
+   {
+    "combo": "5-8",
+    "yen": 150
+   },
+   {
+    "combo": "6-8",
+    "yen": 310
+   }
+  ],
+  "3連複": [
+   {
+    "combo": "5-6-8",
+    "yen": 450
+   }
+  ],
+  "3連単": [
+   {
+    "combo": "5-6-8",
+    "yen": 1650
+   }
+  ],
+  "馬連": [
+   {
+    "combo": "5-6",
+    "yen": 530
+   }
+  ]
+ },
+ "rows": [
+  {
+   "finish": "1",
+   "frame": 5,
+   "number": 5,
+   "name": "オガル",
+   "time": "1:30.3",
+   "margin": "",
+   "pos4": null,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "2",
+   "frame": 6,
+   "number": 6,
+   "name": "カサナルキセキ",
+   "time": "1:30.4",
+   "margin": "クビ",
+   "pos4": null,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "3",
+   "frame": 8,
+   "number": 8,
+   "name": "トーセンシーギリヤ",
+   "time": "1:31.5",
+   "margin": "５",
+   "pos4": null,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "4",
+   "frame": 3,
+   "number": 3,
+   "name": "ヤスケ",
+   "time": "1:31.9",
+   "margin": "２",
+   "pos4": null,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "5",
+   "frame": 1,
+   "number": 1,
+   "name": "ウインフランシーズ",
+   "time": "1:32.9",
+   "margin": "５",
+   "pos4": null,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "6",
+   "frame": 7,
+   "number": 7,
+   "name": "トーケンマティーニ",
+   "time": "1:33.4",
+   "margin": "２ １／２",
+   "pos4": null,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "7",
+   "frame": 2,
+   "number": 2,
+   "name": "アークプルミエ",
+   "time": "1:33.7",
+   "margin": "１ １／２",
+   "pos4": null,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "8",
+   "frame": 4,
+   "number": 4,
+   "name": "オータムメモリー",
+   "time": "1:34.2",
+   "margin": "２ １／２",
+   "pos4": null,
+   "last3f": null,
+   "popularity": null
+  }
+ ]
+}
