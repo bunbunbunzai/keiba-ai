@@ -2,7 +2,7 @@
  "source": "rakuten",
  "date": "20261231",
  "race_id": "202612313129120504",
- "tries": 1,
+ "tries": 2,
  "payouts": {
   "単勝": [
    {
@@ -63,5 +63,94 @@
    }
   ]
  },
- "rows": []
+ "rows": [
+  {
+   "finish": "1",
+   "frame": 5,
+   "number": 5,
+   "name": "スクーバー",
+   "time": "1:24.6",
+   "margin": "",
+   "pos4": 1,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "2",
+   "frame": 7,
+   "number": 7,
+   "name": "レヴロード",
+   "time": "1:24.7",
+   "margin": "１／２",
+   "pos4": 1,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "3",
+   "frame": 2,
+   "number": 2,
+   "name": "パルメリータ",
+   "time": "1:25.8",
+   "margin": "５",
+   "pos4": 5,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "4",
+   "frame": 4,
+   "number": 4,
+   "name": "オテモヤン",
+   "time": "1:25.9",
+   "margin": "１／２",
+   "pos4": 3,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "5",
+   "frame": 6,
+   "number": 6,
+   "name": "カクヒメ",
+   "time": "1:26.0",
+   "margin": "３／４",
+   "pos4": 3,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "6",
+   "frame": 3,
+   "number": 3,
+   "name": "フィールハピネス",
+   "time": "1:26.4",
+   "margin": "２",
+   "pos4": 5,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "7",
+   "frame": 8,
+   "number": 8,
+   "name": "フランフィズ",
+   "time": "1:26.8",
+   "margin": "２",
+   "pos4": 7,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "8",
+   "frame": 1,
+   "number": 1,
+   "name": "オブリマイラブ",
+   "time": "1:29.3",
+   "margin": "大差",
+   "pos4": 8,
+   "last3f": null,
+   "popularity": null
+  }
+ ]
 }
