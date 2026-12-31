@@ -1,6 +1,6 @@
 {
  "date": "20261231",
- "updated": "2026-12-31 08:42",
+ "updated": "2026-12-31 10:05",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -38,7 +38,8 @@
    "number": 5,
    "name": "エンドレステイル",
    "types": [
-    "rebound"
+    "rebound",
+    "letdown"
    ],
    "gap_days": 22,
    "last": {
@@ -47,8 +48,8 @@
     "field": 10,
     "popularity": 1
    },
-   "odds": null,
-   "popularity": null
+   "odds": 12.2,
+   "popularity": 5
   },
   {
    "race_id": "202612312320150402",
