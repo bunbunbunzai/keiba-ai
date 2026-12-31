@@ -1,0 +1,30 @@
+name: long-post (長尺動画を非公開で上げる)
+
+# tools/long/post.json を作業の枝に push したときだけ動く。必ず「非公開」で上げる（tools/long/post.py）。
+on:
+  push:
+    branches: ["claude/project-thread-rlg1ds"]
+    paths: ["tools/long/post.json"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: long-post
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q -r requirements.txt
+      - name: 非公開で上げる
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: python -u tools/long/post.py tools/long/long1.mp4
