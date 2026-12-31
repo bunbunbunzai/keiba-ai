@@ -1,6 +1,6 @@
 name: long-voice (長尺動画の読み上げ)
 
-# 長尺動画の声を作る（tools/long/voice.py）。鍵がActionsの中でしか使えないため、ここで作って同じ枝に戻す。
+# 長尺動画の声を作る（tools/long/speak.py）。鍵がActionsの中でしか使えないため、ここで作って同じ枝に戻す。
 # tools/long/run.txt（作る章の番号を空白で区切る）を作業の枝に push したときだけ動く。YouTube には触らない。
 on:
   push:
@@ -31,7 +31,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           # run.txt が変わったときは作り直し、check.txt だけのときは聞き直し
-          if git diff --name-only HEAD~1 | grep -q tools/long/run.txt; then python -u tools/long/voice.py $(cat tools/long/run.txt); fi
+          if git diff --name-only HEAD~1 | grep -q tools/long/run.txt; then python -u tools/long/speak.py $(cat tools/long/run.txt); fi
           if git diff --name-only HEAD~1 | grep -q tools/long/check.txt; then python -u tools/long/check.py; fi
       - name: 同じ枝に戻す
         if: always()

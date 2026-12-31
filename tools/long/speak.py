@@ -3,7 +3,7 @@
 script.json の章ごとに1回で読ませ（APIの1日の回数を使いすぎないため）、Whisper で文字と時刻に戻す。
 聞こえた文が台本と離れていたら、もう一度だけ作り直して、近いほうを残す。
 出力（OUT/）：<章>.mp3、<章>.json（単語ごとの時刻と、台本との近さ）
-使い方：python tools/long/voice.py 0 1 2 …（章の番号。無ければ全部）
+使い方：python tools/long/speak.py 0 1 2 …（章の番号。無ければ全部）
 """
 import base64
 import difflib

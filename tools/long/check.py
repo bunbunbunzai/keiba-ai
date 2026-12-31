@@ -1,20 +1,20 @@
 """読み上げの聞き直し：数字の入った文を Whisper large-v3 で、章の全体を Gemini で、台本を見せずに書き起こす。
 
-check.txt の1行＝「章 始まりの秒 終わりの秒」。結果は out/check.json。
+check.txt の1行＝「章 始まりの秒 終わりの秒」（章だけの行は、章の全体の書き起こしだけ）。結果は out/check.json。
 """
 import base64
 import json
 import subprocess
 from pathlib import Path
 
-from voice import CFG, HERE, OUT, pcm, voice
+from speak import CFG, HERE, OUT, pcm, voice
 
 
 def main() -> None:
     from faster_whisper import WhisperModel
     ear, res = WhisperModel("large-v3", device="cpu", compute_type="int8"), []
     for ln in (HERE / "check.txt").read_text().splitlines():
-        if not ln.strip():
+        if len(ln.split()) < 3:
             continue
         i, a, b = ln.split()
         clip = Path(f"/tmp/c_{i}_{a}.mp3")
