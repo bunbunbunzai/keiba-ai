@@ -2,7 +2,7 @@
  "source": "rakuten",
  "date": "20261231",
  "race_id": "202612312015140609",
- "tries": 1,
+ "tries": 2,
  "payouts": {
   "単勝": [
    {
@@ -69,5 +69,105 @@
    }
   ]
  },
- "rows": []
+ "rows": [
+  {
+   "finish": "1",
+   "frame": 4,
+   "number": 4,
+   "name": "アイビーブリザード",
+   "time": "1:14.0",
+   "margin": "",
+   "pos4": 1,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "2",
+   "frame": 7,
+   "number": 7,
+   "name": "シュルーズベリー",
+   "time": "1:14.9",
+   "margin": "４",
+   "pos4": 3,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "3",
+   "frame": 8,
+   "number": 9,
+   "name": "ピエールオレゴン",
+   "time": "1:15.1",
+   "margin": "１ １／４",
+   "pos4": 2,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "4",
+   "frame": 6,
+   "number": 6,
+   "name": "ボナーテソーロ",
+   "time": "1:15.3",
+   "margin": "３／４",
+   "pos4": 6,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "5",
+   "frame": 5,
+   "number": 5,
+   "name": "ジャストリアン",
+   "time": "1:15.6",
+   "margin": "１ ３／４",
+   "pos4": 3,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "6",
+   "frame": 1,
+   "number": 1,
+   "name": "スマイルシエラ",
+   "time": "1:15.7",
+   "margin": "１／２",
+   "pos4": 6,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "7",
+   "frame": 8,
+   "number": 8,
+   "name": "インペリオ",
+   "time": "1:15.8",
+   "margin": "クビ",
+   "pos4": 6,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "8",
+   "frame": 3,
+   "number": 3,
+   "name": "アートフォーム",
+   "time": "1:17.1",
+   "margin": "６",
+   "pos4": 9,
+   "last3f": null,
+   "popularity": null
+  },
+  {
+   "finish": "9",
+   "frame": 2,
+   "number": 2,
+   "name": "アフロライデル",
+   "time": "1:18.2",
+   "margin": "５",
+   "pos4": 3,
+   "last3f": null,
+   "popularity": null
+  }
+ ]
 }
