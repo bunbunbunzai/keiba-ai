@@ -2,7 +2,7 @@
 
 中央の平地の重賞を、サイトのレース再現（AIのシミュレーション）で縦長 1080x1920 の動画にして、YouTube（@zentou_log）に出す。
 
-**いまは投稿オフ**（`config.json` の `enabled: false`）。動かし始めるのは、TOYAさんが見本と設定を見て了承したあと。
+**投稿はオン**（`config.json` の `enabled: true`、`privacy: public`）。止めるときは `enabled` を false にする。
 
 ## 流れ（`run.py auto`。毎晩 21:33 のデータ取得の後ろ）
 

@@ -195,13 +195,14 @@ def main() -> int:
         return watch(cfg)
     if not o.date or not o.race:
         a.error("--date と --race が要る")
+    yt = youtube.session() if o.mode == "test-upload" else None      # 鍵の間違いは、作る前（約10分前）に分かるようにする
     m = make(o.date, o.race, work / o.race, cfg, "dummy" if o.dummy_voice else "gemini")
     print(json.dumps(m["video"], ensure_ascii=False), m["file"])
     bad = core.check(m["p"], used_marks=m["marks"], live=live(m["p"], m["marks"], tries=1), lines=m["lines"], heard=m["heard"], video=m["video"], cfg=cfg,
                      state=None, uploaded_titles=[], tries=m["tries"], top=m["top"])
     print("点検:", " / ".join(bad) or "問題なし")
     if o.mode == "test-upload":
-        vid = youtube.upload(youtube.session(), m["file"], "【テスト】" + core.title(m["p"]), core.description(m["p"], m["tries"]), cfg | {"privacy": "private"})
+        vid = youtube.upload(yt, m["file"], "【テスト】" + core.title(m["p"]), core.description(m["p"], m["tries"]), cfg | {"privacy": "private"})
         print(f"非公開で上げた: https://studio.youtube.com/video/{vid}/edit")
     return 0
 
