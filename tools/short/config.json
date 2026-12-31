@@ -1,0 +1,13 @@
+{
+  "enabled": false,
+  "privacy": "private",
+  "days_ahead": 3,
+  "from_date": "20270104",
+  "max_per_run": 4,
+  "voice": "Fola",
+  "tts_model": "gemini-3.8-flash-tts",
+  "stt_model": "gemini-3.8-flash",
+  "min_sec": 20,
+  "max_sec": 58,
+  "category_id": "17"
+}

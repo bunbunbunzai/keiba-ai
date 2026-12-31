@@ -8,7 +8,7 @@ on:
     workflows: ["daily (毎日の自動取得)", "live (レースごとの結果・回収率の即時集計)", "pages (サイトの生成と公開)", "social (X・Instagramへの自動投稿)", "graded (重賞の過去成績を集めてデータ記事を作る)", "size (サイトの大きさの見張り)",
                 "entries (G1の出走予定馬)", "waku (重賞の出走馬・枠順)", "history (過去のレース結果をさかのぼって集める)", "ai_gen (コース解説・馬の寸評をAIで作る)",
                 "horse_info (JRAの馬ページの詳しい情報)", "worker (「AIに質問」のCloudflare Workersを配備)", "league (AI vs あなた 月間ランキング・オーナーズリーグ：テストと Workers への配備)",
-                "access (アクセス週報：GA4・サーチコンソール・Bing)"]
+                "access (アクセス週報：GA4・サーチコンソール・Bing)", "short (重賞ショートのYouTube投稿)"]
     types: [completed]
   # 実行そのものが始まらなかった日（終了の知らせが来ない）を見張る：毎日 1:23 JST に前日の完了印と、最後の公開の時刻を調べる
   schedule:

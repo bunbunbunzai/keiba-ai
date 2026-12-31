@@ -40,7 +40,7 @@ def test_afternoon_also_fetches_entries():
 
 
 def test_night_also_updates_graded():
-    assert chain("night") == (0, ["waku.yml", "graded.yml mode=all"])
+    assert chain("night") == (0, ["waku.yml", "graded.yml mode=all", "short.yml mode=auto"])
 
 
 def test_unknown_phase_fails():
