@@ -1,0 +1,30 @@
+name: long-after (長尺動画の公開の予約とコメント)
+
+# tools/long/after.json を作業の枝に push したときだけ動く（tools/long/after.py）。
+on:
+  push:
+    branches: ["claude/project-thread-rlg1ds"]
+    paths: ["tools/long/after.json"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: long-after
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q -r requirements.txt
+      - name: 公開の予約・コメント
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: python -u tools/long/after.py

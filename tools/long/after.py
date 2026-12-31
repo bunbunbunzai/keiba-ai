@@ -1,0 +1,46 @@
+"""上げた長尺動画の公開の予約と、公開後の案内コメント。GitHub Actions（long-after.yml）の中で動かす。
+
+after.json の do が "schedule" なら publish_at（UTC）に公開を予約、"comment" なら公開済みを確かめてコメントを1つ書く、"check" なら今の状態を見るだけ。
+"""
+import json
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).parent
+sys.path.insert(0, str(HERE.parent / "short"))
+import youtube  # noqa: E402
+
+A = json.loads((HERE / "after.json").read_text("utf-8"))
+
+
+def look(s) -> dict:
+    v = youtube._ok(s.get(f"{youtube.API}/videos", params={"part": "status,processingDetails,contentDetails", "id": A["id"]}, timeout=60), "動画を読めない").json()["items"][0]
+    print("状態:", v["status"], v.get("processingDetails", {}).get("processingStatus"), v["contentDetails"].get("duration"), v["contentDetails"].get("contentRating"))
+    return v["status"]
+
+
+def main() -> None:
+    s = youtube.session()
+    st = look(s)
+    if A["do"] == "schedule":
+        if st["privacyStatus"] != "private":
+            raise SystemExit("もう非公開ではないので、予約しない")
+        # 送らない項目は初期値に戻るので、今の値も送り返す
+        keep = {k: st[k] for k in ("embeddable", "license", "publicStatsViewable") if k in st}
+        youtube._ok(s.put(f"{youtube.API}/videos", params={"part": "status"}, timeout=60, json={"id": A["id"], "status": {
+            **keep, "privacyStatus": "private", "publishAt": A["publish_at"], "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True}}), "予約できない")
+        look(s)
+    elif A["do"] == "comment":
+        if st["privacyStatus"] != "public":
+            raise SystemExit("まだ公開されていない")
+        q = {"part": "snippet", "videoId": A["id"], "maxResults": 100}
+        old = youtube._ok(s.get(f"{youtube.API}/commentThreads", params=q, timeout=60), "コメントを読めない").json().get("items") or []
+        if any(x["snippet"]["topLevelComment"]["snippet"].get("authorChannelId", {}).get("value") == youtube.CHANNEL for x in old):
+            raise SystemExit("チャンネルのコメントがもうある")
+        r = youtube._ok(s.post(f"{youtube.API}/commentThreads", params={"part": "snippet"}, timeout=60, json={"snippet": {
+            "videoId": A["id"], "topLevelComment": {"snippet": {"textOriginal": "\n".join(A["comment"])}}}}), "コメントを書けない")
+        print("コメント:", r.json()["id"])
+
+
+if __name__ == "__main__":
+    main()
