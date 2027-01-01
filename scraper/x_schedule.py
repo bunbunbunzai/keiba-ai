@@ -8,6 +8,10 @@
   このとき url は本文に入れず、自分への返信に付ける（2026-12-24から。12月の投稿の表示回数は、画像付きの真ん中の値が48回、
   本文にURLを入れてリンクのカードになったものは9回だった）。画像を作れない・送れないときは、これまでどおり本文に url を足して出す。
 
+  "regist": {"race": "日経新春杯", "age": [7, 99], "text": "…{n}頭…{names}…"} を付けると、そのレースの特別登録馬
+  （data/nominations/regist_<日付>_*.json。レースの7日前から毎日入る）のうち年齢が合う馬を入れた text を本文にする。
+  登録がまだ無い・合う馬がいない・長すぎるときは、ふつうの text を出す（2027-01-01、反応の多い投稿は今年の馬の名前を出していたため）。
+
   "workflow": "social.yml" と書いた行は、投稿ではなく、その時刻に GitHub の workflow を起動する（G1当日の発走前の予想を、
   遅れがちな定時起動に頼らずに出すため。2026-12-24）。
 
@@ -27,12 +31,14 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DIR = ROOT / "social" / "schedule"
+NOMI = ROOT / "data" / "nominations"
 JST = timezone(timedelta(hours=9))
 BASE_URL = "https://www.ai-keiba-log.com"
 MAX_PER_RUN = 1
@@ -43,7 +49,6 @@ X_KEYS = ("X_API_KEY", "X_API_SECRET", "X_ACCESS_TOKEN", "X_ACCESS_SECRET")
 
 def x_len(s: str) -> int:
     """X の文字数（全角は2、URLは23）。scraper/social.py と同じ数え方。"""
-    import re
     s2 = re.sub(r"https?://\S+", "x" * 23, s)
     return sum(1 if (ord(c) <= 0x10FF or 0x2000 <= ord(c) <= 0x200D or 0x2010 <= ord(c) <= 0x201F or 0x2032 <= ord(c) <= 0x2037) else 2 for c in s2)
 
@@ -59,6 +64,28 @@ def full_text(p: dict) -> str:
     if p.get("url"):
         t += "\n" + BASE_URL + p["url"]
     return t
+
+
+def with_names(p: dict, today: str) -> dict:
+    """regist の条件に合う今年の登録馬の名前を入れた投稿を返す。入れられなければ p のまま。"""
+    g = p.get("regist")
+    if not g:
+        return p
+    for f in sorted(NOMI.glob("regist_*.json")):
+        if f.stem.split("_")[1] < today:
+            continue
+        d = json.loads(f.read_text(encoding="utf-8"))
+        if d.get("race") != g["race"]:
+            continue
+        lo, hi = g["age"]
+        names = [h["name"] for h in d["horses"] if (m := re.search(r"\d+", h.get("sex_age") or "")) and lo <= int(m.group()) <= hi]
+        if not names:
+            return p
+        for k in range(len(names), 0, -1):  # 長いときは名前を減らして「など」を付ける
+            q = {**p, "text": g["text"].format(n=len(names), names="、".join(names[:k]) + ("など" if k < len(names) else ""))}
+            if x_len(full_text(q)) <= 280:
+                return q
+    return p
 
 
 def reply_text(p: dict) -> str:
@@ -83,6 +110,8 @@ def check(posts: list[dict], cards: dict | None = None) -> list[str]:
         n = x_len(full_text(p))
         if n > 280:
             errs.append(f"{p['id']}: {n}字（280字まで）")
+        if (g := p.get("regist")) and not (g.get("race") and len(g.get("age") or []) == 2 and "{names}" in g.get("text", "")):
+            errs.append(f"{p['id']}: regist の書き方が違う")
         if p.get("card") and p["card"] not in (cards or {}):
             errs.append(f"{p['id']}: 画像 {p['card']} が cards に無い")
     for k, c in (cards or {}).items():
@@ -189,6 +218,10 @@ def run(name: str, now: datetime, dry: bool) -> dict:
         status[p["id"]] = {"skipped": "late"}
         out["late"].append(p["id"])
     for p in send:
+        try:
+            p = with_names(p, now.strftime("%Y%m%d"))
+        except Exception as e:  # noqa: BLE001  名前が入らなくても、ふつうの text で出す
+            out["regist_error"] = f"{p['id']}: {e}"
         if out["dry"]:
             print(f"[dry] {p['id']}\n{full_text(p)}\n", file=sys.stderr)
             continue
