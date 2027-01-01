@@ -14,5 +14,7 @@ window.boot=async dir=>{const J=u=>fetch(u).then(r=>r.ok?r.json():null),[SC,V]=a
   tx(h.note||'',1885,1068,24,G,'right');bar(0,846,1920*T/DUR,4,Y)};
  window.INFO={DUR,ch:CH.map(h=>[h.title,+h.a.toFixed(1)]),at:CH.map(h=>+h.a.toFixed(3)),
   // クイズの章（quiz:true、tail:4.5）：声のあとに考える時間のチクタク、次の章の頭にピンポン
-  se:CH.flatMap(h=>h.quiz?[0,1,2,3].map(j=>[h.a+h.D-h.tail-GAP+.4+j,j%2?'tock':'tick']).concat([[h.a+h.D+.02,'pin']]):[]),marks:CH.flatMap(h=>h.S.map(s=>h.a+s.b-.12)).concat(DUR-1)};await document.fonts.load('40px N')}
+  se:CH.flatMap(h=>h.quiz?[0,1,2,3].map(j=>[h.a+h.D-h.tail-GAP+.4+j,j%2?'tock':'tick']).concat([[h.a+h.D+.02,'pin']]):[])
+  // 章の se:[["gong",行の番号]]：その行の声の少し前に鳴らす
+   .concat(CH.flatMap(h=>(h.se||[]).map(([k,n])=>[Math.max(h.a,h.a+h.S[n].a-.4),k]))),marks:CH.flatMap(h=>h.S.map(s=>h.a+s.b-.12)).concat(DUR-1)};await document.fonts.load('40px N')}
 </script>
