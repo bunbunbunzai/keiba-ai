@@ -4,6 +4,8 @@ G1の出走予定馬（data/entries。JRAのプレレーティングで、馬ペ
 JRAの馬ページ（horse_info.py）を取るために使う。入口はJRAのメニューの「特別レース登録馬」。JRAのサイトは1ページごとに5秒あける。
 保存：data/nominations/<登録馬の一覧ページのID>.json
   {fetched, cname, race, title, grade, date, horses: [{name, url, sex_age}]}（1ページ1レース）
+JRAから1件も取れないときは、7日先までの重賞だけを yahoo_jra.graded_regist で取り、regist_<日付>_<場コード>.json に
+  {…, venue, fetched_from, horses: [{name, sex_age, weight, trainer, base, sire}]} の形で保存する（2027-01-01〜）。
 
   python jra_nominations.py            # 取って保存
   python jra_nominations.py --probe    # 生のHTMLも data/raw/<今日>/jra_nominations に残す（形の確認用）
@@ -98,6 +100,20 @@ def run(probe: bool) -> int:
         for p, c, label in actions(html):
             if c.startswith("pw03") and c not in seen:  # 特別レース登録馬の中だけをたどる
                 queue.append((p, c, depth + 1))
+    if not saved:  # JRAが自動の取得を断る間（2026-12-09〜）は、重賞の分だけ別の取得元から（馬ページのリンクは無い）
+        import yahoo_jra  # noqa: PLC0415
+        try:
+            races = yahoo_jra.graded_regist(today)
+        except Exception as e:  # noqa: BLE001
+            print(f"代わりの取得も失敗（{e}）")
+            races = []
+        for r in races:
+            code = r.pop("venue_code")
+            # 出馬表が出たあとに登録のページが空になっても、前に保存した一覧は消さない（表は枠順のほうが優先して出る）
+            save_json(f"nominations/regist_{r['date']}_{code}.json",
+                      {"fetched": datetime.now(JST).strftime("%Y-%m-%d %H:%M"), "cname": "", "fetched_from": "yahoo", **r})
+            saved += 1
+            print(f"{r['date']} {r['race']}（{r['grade']}） {len(r['horses'])}頭")
     # 終わったレースの登録馬は1週間で消す（馬ページのリンクは horse_info に残る）
     old = (datetime.now(JST) - timedelta(days=7)).strftime("%Y%m%d")
     for f in (DATA_DIR / "nominations").glob("*.json"):

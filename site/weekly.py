@@ -143,7 +143,7 @@ def _load_nominations(B) -> None:
         d = B.load_json(f) or {}
         if not d.get("grade") or d.get("date", "") < TODAY or not d.get("horses"):
             continue
-        venue = JRA_VENUE_CODE.get((d.get("cname") or "")[9:11], "")
+        venue = d.get("venue") or JRA_VENUE_CODE.get((d.get("cname") or "")[9:11], "")
         slug = extra.graded_slug(d.get("race") or "", B.VENUE_SLUG.get(venue, "venue"))
         if slug not in SCHED_BY_SLUG:
             continue
@@ -163,6 +163,16 @@ def nominations_section(slug: str) -> str:
     import horses  # noqa: PLC0415
     import unicodedata  # noqa: PLC0415
     nf = lambda x: unicodedata.normalize("NFKC", str(x or "")).replace(" ", "").replace("\u3000", "")
+    when = f"このサイトのAI予想は{esc(publish_when(d['date'], slug))}（枠順の確定後）。"
+    head = (f"<section class='card' id='entries'><h2>{esc(d['name'])}{d['date'][:4]}の特別登録馬（{len(d['horses'])}頭）</h2>"
+            f"<p>{esc(day_jp(d['date']))}の{esc(d['name'])}に特別登録した馬の一覧（JRA発表）。実際に出走する馬は、出馬投票と枠順の確定で決まる。{when}</p>")
+    if d.get("fetched_from"):  # JRAの馬ページが読めない間の一覧：手元の近走・通算は古いことがあるので出さず、登録の発表にある項目だけを並べる
+        rows = "".join(f"<tr><td class='nm'>{B.link_horse(h['name'])}</td><td class='nw'>{esc(h.get('sex_age', ''))}</td>"
+                       f"<td class='nw'>{h['weight'] if h.get('weight') else '-'}</td><td>{esc(h.get('trainer', ''))}"
+                       f"{'（' + esc(h['base']) + '）' if h.get('base') else ''}</td><td>{esc(h.get('sire', ''))}</td></tr>" for h in d["horses"])
+        return (head + "<div class='scroll'><table class='ent'><thead><tr><th>馬名</th><th>性齢</th><th>斤量</th><th>調教師</th><th>父</th></tr></thead>"
+                f"<tbody>{rows}</tbody></table></div><p class='meta'>JRAが発表した特別登録による（{esc((d.get('fetched') or '')[:10])}時点）。"
+                "並びは五十音順で、枠順ではない。枠順が発表されると、この表は出走馬・枠順の表に替わる。</p></section>")
     rows = ""
     for h in d["horses"]:
         nm = nf(h["name"])
@@ -177,9 +187,7 @@ def nominations_section(slug: str) -> str:
         rows += (f"<tr><td class='nm'>{B.link_horse(h['name'])}</td><td class='nw'>{esc(sa)}</td>"
                  f"<td>{esc(re.sub(r'（.*?）', '', ip.get('調教師名', '')).strip())}</td><td>{last}</td>"
                  f"<td class='nw'>{esc(str(rec.get('starts', '')) + '戦' + str(rec.get('wins', '')) + '勝') if rec else '-'}</td></tr>")
-    when = f"このサイトのAI予想は{esc(publish_when(d['date'], slug))}（枠順の確定後）。"
-    return (f"<section class='card' id='entries'><h2>{esc(d['name'])}{d['date'][:4]}の特別登録馬（{len(d['horses'])}頭）</h2>"
-            f"<p>{esc(day_jp(d['date']))}の{esc(d['name'])}に特別登録した馬の一覧（JRA発表）。実際に出走する馬は、出馬投票と枠順の確定で決まる。{when}</p>"
+    return (head +
             "<div class='scroll'><table class='ent'><thead><tr><th>馬名</th><th>性齢</th><th>調教師</th><th>直近の出走</th><th>通算</th></tr></thead>"
             f"<tbody>{rows}</tbody></table></div>"
             f"<p class='meta'>出典：JRA「特別レース登録馬」（{esc((d.get('fetched') or '')[:10])}時点）。直近の出走と通算の成績はJRAの競走馬情報による（地方・海外のレースを含む）。"
@@ -1039,7 +1047,7 @@ def hub_top(slug: str, year: str, anchors: dict | None = None, post_hint: str = 
     elif e:
         now = (f"JRAが出走予定馬{len(e['horses'])}頭を発表しました。" + (f"出走馬は{run_when}に確定します。" if run_when else "出走馬の確定はこれからです。"))
     elif nom:
-        now = (f"JRAが特別登録馬{len(nom['horses'])}頭を発表しました（外国馬は入っていません）。"
+        now = (f"JRAが特別登録馬{len(nom['horses'])}頭を発表しました{'' if nom.get('fetched_from') else '（外国馬は入っていません）'}。"
                + (f"出走馬は{run_when}に確定します。" if run_when else "出走馬の確定はこれからです。"))
     elif jra:
         now = ("出走馬の発表はこれからです。" + (f"{run_when}に確定し、" if run_when else "JRAが発表すると、") + "このページに一覧が載ります。")

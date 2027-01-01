@@ -314,7 +314,7 @@ def build_pages(B, by_date: dict, today: str) -> dict[str, str]:
                          "（出走馬に掲載）→ 出走馬の一覧と、過去の傾向を見る</p>")
         elif ent and weekly._has_graded(ent["slug"]):
             next_html = (f"<p class='notice'>次走予定：<a href='/graded/{ent['slug']}/#entries'>{esc(weekly.day_jp(ent['date']))} {esc(ent['name'])}</a>"
-                         f"{'（JRAの特別登録馬に掲載）' if ent.get('kind') == 'nom' else '（JRA発表の出走予定馬に掲載）'}→ ほかの登録馬と、直近の出走・成績の一覧を見る</p>")
+                         f"{'（JRAの特別登録馬に掲載）' if ent.get('kind') == 'nom' else '（JRA発表の出走予定馬に掲載）'}→ ほかの登録馬の一覧を見る</p>")
         elif ent:  # その重賞のページが無い（予想もレースガイドもまだ無いG2・G3など）：リンクを付けずに予定だけ書く（2026-12-04。鳴尾記念でリンク切れ）
             next_html = (f"<p class='notice'>次走予定：{esc(weekly.day_jp(ent['date']))} {esc(ent['name'])}"
                          f"{'（JRAの特別登録馬に掲載）' if ent.get('kind') == 'nom' else '（JRA発表の出走予定馬に掲載）'}。AI予想は枠順が出たあとに公開する。</p>")

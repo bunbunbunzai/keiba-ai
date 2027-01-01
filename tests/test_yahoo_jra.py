@@ -194,3 +194,20 @@ def test_result_pages_are_fetched_after_the_start(monkeypatch, tmp_path):
 
 def test_result_pages_are_fetched_when_the_start_time_is_unknown(monkeypatch, tmp_path):
     assert len(_result_pages_asked(monkeypatch, tmp_path, "20991231", None)) == 2
+
+
+def test_regist_page():
+    """特別登録のページ（2027-01-01 に取った中山金杯の実物）。"""
+    r = y.parse_regist(page("regist_2706010111"))
+    assert (r["date"], r["venue"], r["race_no"], r["grade"]) == ("2027-01-04", "中山", 11, "G3")
+    assert "中山金杯" in r["race_name"]
+    assert r["horses"][0] == {"name": "アマイ", "sex_age": "牝7", "weight": 53.0, "trainer": "伊藤 大士", "base": "美浦", "sire": "ダノンバラード"}
+    assert all(h["name"] and h["sex_age"] and h["weight"] and h["trainer"] and h["sire"] for h in r["horses"])
+
+
+def test_graded_regist_uses_schedule_name(monkeypatch):
+    monkeypatch.setattr(y, "session", lambda: None)
+    monkeypatch.setattr(y, "meetings", lambda sess, d: ["27060101"] if d == "20270104" else [])
+    monkeypatch.setattr(y, "try_get", lambda sess, p: page("regist_2706010111") if p == "/race/regist/2706010111" else None)
+    out = y.graded_regist("20270101", 3)
+    assert [(r["race"], r["date"], r["venue"], r["venue_code"]) for r in out] == [("中山金杯", "20270104", "中山", "06")]
