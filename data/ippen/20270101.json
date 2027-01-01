@@ -1,6 +1,6 @@
 {
  "date": "20270101",
- "updated": "2027-01-01 16:21",
+ "updated": "2027-01-01 16:31",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -1283,8 +1283,8 @@
     "field": 9,
     "popularity": 5
    },
-   "odds": 27.8,
-   "popularity": 9
+   "odds": 23.1,
+   "popularity": 8
   },
   {
    "race_id": "202701012433200109",
@@ -1304,8 +1304,29 @@
     "field": 12,
     "popularity": 6
    },
-   "odds": 4.4,
+   "odds": 4.8,
    "popularity": 2
+  },
+  {
+   "race_id": "202701012433200109",
+   "results_key": "202701012433200109",
+   "venue": "名古屋",
+   "race_no": 9,
+   "post_time": "17:00",
+   "number": 8,
+   "name": "パー",
+   "types": [
+    "letdown"
+   ],
+   "gap_days": 25,
+   "last": {
+    "date": "2026-12-07",
+    "finish": 9,
+    "field": 12,
+    "popularity": 2
+   },
+   "odds": 8.8,
+   "popularity": 4
   },
   {
    "race_id": "202701012433200109",
@@ -1318,8 +1339,8 @@
    "types": [
     "aitop"
    ],
-   "odds": 8.7,
-   "popularity": 5
+   "odds": 6.6,
+   "popularity": 3
   },
   {
    "race_id": "202701012135110112",
@@ -1339,7 +1360,7 @@
     "field": 14,
     "popularity": 13
    },
-   "odds": 6.9,
+   "odds": 4.6,
    "popularity": 3
   },
   {
@@ -1360,7 +1381,7 @@
     "field": 11,
     "popularity": 7
    },
-   "odds": 9.1,
+   "odds": 10.1,
    "popularity": 6
   },
   {
