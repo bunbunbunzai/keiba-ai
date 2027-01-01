@@ -2587,6 +2587,19 @@ def results_desc(t: dict, tn: dict, asof: str) -> str:
     return f"AI競馬予想の全成績。{asof}時点で{t['n']}レース、累計回収率{t['roi']}、◎勝率{t['win']}。自信度別・場別・日別の回収率。"
 
 
+# 長尺動画（2027-01-01 18:00公開。https://youtu.be/5ZUE7x_jrhM）の説明文は /results/ につながっている。動画の数字と、このページの数字の関係を先に伝える
+VIDEO_BRIDGE = {"name": "AIに全国の競馬を2か月任せたら、64万円はいくら残る？", "span": "10月26日〜12月25日", "races": 2769}
+
+
+def video_bridge(t: dict) -> str:
+    """動画から来た人への案内（成績ページの先頭）。「全期間の成績を見る」は、下のタブを全期間に切り替えてから動く（JS の a[data-ptab]）。"""
+    v = VIDEO_BRIDGE
+    return (f"<section class='card vbridge' id='from-video'><p><b>動画「{esc(v['name'])}」から来た方へ</b><br>"
+            f"動画の数字は、{v['span']}の{v['races']:,}レース分です。その後のレースも足した最新の数字（{t['n']:,}レース）は「全期間」で見られます。</p>"
+            "<p><a href='#period' data-ptab='all' data-ns='video' data-ns-to='results-all'>全期間の成績を見る</a>"
+            "<a href='/' data-ns='video' data-ns-to='top'>今日のAI予想を見る（無料）</a></p></section>")
+
+
 def results_page(rows: list[dict], venue_of_race: dict) -> str:
     days = sorted({r["date"] for r in rows})
     t = totals(rows)
@@ -2597,8 +2610,9 @@ def results_page(rows: list[dict], venue_of_race: dict) -> str:
     now_txt = (f"今のルール（{rule_label()}）では{tn['n']}レース・回収率{tn['roi']}・◎の3着内率{tn['top3']}。" if tn["n"]
                else f"今のルール（{rule_label()}）の成績は、結果が出しだい集計する。")
     body = f"""<h1>成績</h1>{banner("results", slim=True)}
+{video_bridge(t)}
 <p class="answer">{SITE_NAME}のAI予想の成績は、{asof}時点で{t['n']}レース・累計回収率{t['roi']}（◎が1着になった割合{t['win']}、3着以内に入った割合{t['top3']}）。{esc(now_txt)}外れも含めたすべての予想を、買い目を1点100円ずつ買ったとして計算している。</p>
-<div class="filters ptabs" role="tablist" data-def="{default}"><button type="button" data-p="now" role="tab">今のルール（{int(RULE_FROM[4:6])}/{int(RULE_FROM[6:8])}〜）</button><button type="button" data-p="all" role="tab">全期間（10/26〜）</button></div>
+<div class="filters ptabs" id="period" role="tablist" data-def="{default}"><button type="button" data-p="now" role="tab">今のルール（{int(RULE_FROM[4:6])}/{int(RULE_FROM[6:8])}〜）</button><button type="button" data-p="all" role="tab">全期間（10/26〜）</button></div>
 <p class="meta">今のルール：◎と自信度は補正勝率（単勝オッズとAIの評価を合わせた勝つ確率）で決め、買い目は自信度A・Bは3連複フォーメーション（◎→〇▲→〇▲△）、Cはワイド◎-〇の1点（{term('wareta', 'AIと人気の見立てが割れたレース')}は買わない）。12月12日〜25日はワイド◎-〇の1点、12月11日までの買い目は◎の単勝か複勝の1点だった。ルールを変えた経緯は<a href="/changelog/">更新履歴</a>へ。</p>
 <div class="period" data-p="now"><h2 class="ph">今のルール（{rule_label()}）</h2>{_period_html(now_rows, venue_of_race, False)}</div>
 <div class="period" data-p="all"><h2 class="ph">全期間</h2>{_period_html(rows, venue_of_race, True)}</div>
@@ -3511,7 +3525,7 @@ main{padding-bottom:24px}
 .picks .races a{flex-wrap:wrap;row-gap:2px;padding:10px}.picks .rno{flex-basis:100%;font-size:16px;min-width:0}.picks .meta{margin:0;flex-basis:100%}.picks .res{margin-left:auto}
 .jump{display:flex;gap:12px;align-items:center;font-size:13px;margin:10px 0 6px}
 .jump button,.filters button,.share a,.share button,.vs .go{border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:6px;padding:3px 12px;font:inherit;font-size:13px;cursor:pointer}
-.filters{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 6px}.ptabs button{font-size:14px;padding:5px 14px}.period .ph{font-size:16px;margin:14px 0 0;color:var(--mut)}.filters button.on{background:var(--acc);color:var(--on-acc);border-color:var(--acc)}
+.card.vbridge,.card.donebox{border-left:5px solid var(--acc)}.vbridge p,.donebox p{margin:.3em 0}.vbridge p a,.donebox p.go a{display:inline-block;margin-right:1.2em;padding:4px 0}.filters{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 6px}.ptabs button{font-size:14px;padding:5px 14px}.period .ph{font-size:16px;margin:14px 0 0;color:var(--mut)}.filters button.on{background:var(--acc);color:var(--on-acc);border-color:var(--acc)}
 .xfollow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:16px 0;padding:10px 14px;background:var(--panel);border:1px solid var(--line);border-radius:12px;font-size:14px}.xfollow span{flex:1 1 220px}.xfollow a{background:var(--fg);color:var(--bg);text-decoration:none;font-weight:700;padding:9px 18px;border-radius:6px;white-space:nowrap}
 .share{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.vs select{font:inherit;padding:4px;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--fg)}.vs .r{font-weight:700;margin-top:8px}
 /* 数字の帯 */
@@ -3695,7 +3709,7 @@ var s=document.querySelector('.thead .cnt');if(s)s.textContent=tp.dataset.n+'R';
 var y=document.getElementById('past-prev');if(y)y.hidden=false;var z=document.getElementById('past-next');if(z)z.hidden=true;
 document.body.dataset.rolled='1';try{if(window.gtag)gtag('event','top_rollover',{date:tp.dataset.date})}catch(e){}})();
 """
-JS = ROLL_JS + """(function(){document.querySelectorAll('.ptabs').forEach(function(t){var bs=t.querySelectorAll('button');function show(k){bs.forEach(function(b){var on=b.dataset.p===k;b.classList.toggle('on',on);b.setAttribute('aria-selected',on?'true':'false')});document.querySelectorAll('.period').forEach(function(d){d.hidden=d.dataset.p!==k});}bs.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.p);try{localStorage.setItem('period',b.dataset.p)}catch(e){}})});var k=t.dataset.def;try{var v=localStorage.getItem('period');if(v)k=v}catch(e){}if(!t.querySelector("[data-p='"+k+"']"))k=t.dataset.def;show(k);});})();
+JS = ROLL_JS + """(function(){document.querySelectorAll('.ptabs').forEach(function(t){var bs=t.querySelectorAll('button');function show(k){bs.forEach(function(b){var on=b.dataset.p===k;b.classList.toggle('on',on);b.setAttribute('aria-selected',on?'true':'false')});document.querySelectorAll('.period').forEach(function(d){d.hidden=d.dataset.p!==k});}bs.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.p);try{localStorage.setItem('period',b.dataset.p)}catch(e){}})});var k=t.dataset.def;try{var v=localStorage.getItem('period');if(v)k=v}catch(e){}if(!t.querySelector("[data-p='"+k+"']"))k=t.dataset.def;show(k);document.querySelectorAll('a[data-ptab]').forEach(function(a){a.addEventListener('click',function(){show(a.dataset.ptab)})});});})();
 (function(){var s=document.querySelector('.ask');if(!s)return;var inp=s.querySelector('input'),btn=s.querySelector('.go'),log=s.querySelector('.alog'),busy=false,conversation=null,turn=0,chips=s.querySelectorAll('.zkchip');
 function key(day){return 'askn:'+day;}
 function add(cls,t){var d=document.createElement('div');d.className='qa';var q=document.createElement('p');q.className=cls;q.textContent=t;d.appendChild(q);log.appendChild(d);return d;}
