@@ -154,7 +154,7 @@ def test_card_images_render():
         plan = json.loads(f.read_text(encoding="utf-8"))
         for c in (plan.get("cards") or {}).values():
             w, h = Image.open(io.BytesIO(XS.card_jpeg(c, plan["art"]))).size
-            assert w == 1200 and 675 <= h <= 1500, (f, c["title"], h)   # 4:5 より縦長だとタイムラインで切れる
+            assert ((w, h) == (1080, 1350) if c.get("hook") else w == 1200 and 675 <= h <= 1500), (f, c["title"], h)   # 4:5 より縦長だとタイムラインで切れる
 
 
 if __name__ == "__main__":

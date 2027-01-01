@@ -357,6 +357,7 @@ def x_len(s: str) -> int:
 
 
 # X の投稿の締めの1行（URLを入れない投稿に付ける。2026-12-20 運営者の判断「URLなしで1行足す」）
+X_ASK = "みなさんの本命はどの馬ですか？"  # 発走前の重賞の予想だけ（返信は、Xがおすすめに出すかを決めるときに、いいねより重く見る。2027-01-01）
 X_FOOT = "外れも含む全成績はプロフィールのリンクから。馬券は20歳から。"
 
 
@@ -471,7 +472,10 @@ def texts(date: str, c: dict, cfg: dict) -> dict:
                 or (mode == "key" and (kind.startswith("grade") or kind in ("picks", "gensen", "summary"))))
     x_url = url if with_url else None
     # X のタグは2つまで（2026-12-24。5つ付けていた投稿は広がらず、X もタグの付けすぎを勧めていない）。Instagram は今までどおり
-    x = fit_x(lines, tags[:2], x_url, None if x_url else X_FOOT)
+    foot = (X_ASK + "\n" if kind == "grade_pre" else "") + X_FOOT
+    x = fit_x(lines, tags[:2], x_url, None if x_url else foot)
+    if not x_url and foot != X_FOOT and "#" not in x:  # 長いレース名で問いかけがタグを押し出すときは、問いかけをやめる
+        x = fit_x(lines, tags[:2], x_url, X_FOOT)
     ig_lbl = "この日の全レースの予想と成績" if kind in ("summary", "picks", "gensen") else "このレースの全頭評価と買い目"
     ig = ("\n".join(lines) + f"\n\n{ig_lbl} → {url.replace('https://', '')}\n外れも含めた全レースの予想と成績はプロフィールのリンクから。\n※予想は情報提供です。馬券は20歳から。\n\n"
           + " ".join(tags + ["#競馬", "#競馬全頭ログ"]))
