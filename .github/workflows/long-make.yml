@@ -1,0 +1,64 @@
+name: long-make (長尺動画を作る)
+
+# tools/long/v/<番号>/go.txt を作業の枝に push したときだけ動く。中身は1行：
+#   voice [章…] … 声を作って同じ枝に戻す ／ film … 映像にして YouTube に必ず「非公開」で上げる（post.json に publish_at があれば公開を予約）
+on:
+  push:
+    branches: ["claude/project-thread-rlg1ds"]
+    paths: ["tools/long/v/*/go.txt"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: long-make
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: command -v ffmpeg >/dev/null || { sudo apt-get update -q && sudo apt-get install -y -q ffmpeg; }
+      - run: pip install -q -r requirements.txt faster-whisper
+      - name: 声
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          for g in $(git diff --name-only HEAD~1 -- 'tools/long/v/*/go.txt'); do
+            d=$(dirname "$g"); read -r what rest < "$g" || true
+            if [ "$what" = voice ]; then python -u tools/long/kit/speak.py "$d" $rest; python tools/long/kit/align.py "$d" > "$d/out/voice.json"; fi
+          done
+      - name: 映像と投稿（非公開）
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          for g in $(git diff --name-only HEAD~1 -- 'tools/long/v/*/go.txt'); do
+            d=$(dirname "$g"); read -r what rest < "$g" || true
+            [ "$what" = film ] || continue
+            if [ ! -d /tmp/run ]; then
+              mkdir -p /tmp/run /tmp/pw && ffmpeg -v error -i tools/long/kit/run3d.mp4 -q:v 3 /tmp/run/p%05d.jpg
+              (cd /tmp/pw && npm init -y >/dev/null && npm i --silent playwright && npx playwright install --with-deps chromium >/dev/null)
+            fi
+            export NODE_PATH=/tmp/pw/node_modules
+            rm -rf /tmp/fr && mkdir /tmp/fr && p=()
+            for i in 0 1 2 3; do node tools/long/kit/shoot.js part "$d" /tmp/fr $i 4 & p+=($!); done
+            for x in "${p[@]}"; do wait "$x"; done
+            cp /tmp/fr/info.json "$d/out/info.json"
+            python tools/long/kit/mix.py /tmp/fr "$d/out" "$d/out/info.json" /tmp/out.mp4
+            ls -la /tmp/out.mp4
+            python -u tools/long/kit/post.py "$d" /tmp/out.mp4
+          done
+      - name: 同じ枝に戻す
+        if: always()
+        run: |
+          git config user.name "keiba-ai-bot"
+          git config user.email "keiba-ai-bot@users.noreply.github.com"
+          git add tools/long/v && git commit -qm "長尺の声・投稿の結果を保存" && git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME"

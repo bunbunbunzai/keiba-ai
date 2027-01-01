@@ -1,0 +1,16 @@
+<!doctype html><meta charset=utf8><style>@font-face{font-family:N;src:url(/site/fonts/NotoSansJP-Bold.otf)}body{margin:0;background:#000}</style><canvas id=c width=1920 height=1080></canvas>
+<script src=/tools/long/kit/lib.js></script><script>
+// 動画ごとの script.json（章・字幕・読み）と draw.js（D=[章ごとに描く関数]）と out/voice.json から1本にする
+window.boot=async dir=>{const J=u=>fetch(u).then(r=>r.ok?r.json():null),[SC,V]=await Promise.all([J(dir+'/script.json'),J(dir+'/out/voice.json')]);
+ window.DATA=await J(dir+'/data.json');await new Promise((ok,ng)=>{const s=document.createElement('script');s.src=dir+'/draw.js';s.onload=ok;s.onerror=ng;document.head.append(s)});
+ // 字幕の改行：30字をこえたら、真ん中に近い「、」か「。」のあとで分ける
+ const wrap=s=>{if(s.length<=31||s.includes('\n'))return s;let b=0;for(let i=6;i<s.length-4;i++)if('、。'.includes(s[i])&&Math.abs(i+1-s.length/2)<Math.abs(b-s.length/2))b=i+1;if(!b)b=Math.ceil(s.length/2);return s.slice(0,b)+'\n'+s.slice(b)};
+ const LEAD=.5,GAP=.7,est=s=>s.length*.145+.45;let T=0;
+ const CH=SC.map((h,j)=>{const L=h.lines.map(x=>x.split('|')[0]);let v=V&&V[j];if(!v){let q=0;const at=L.map(s=>{const z=q;q+=est(s);return z});v={at,end:at.map((z,n)=>z+est(L[n])-.2),sec:q}}
+  const S=L.map((x,n)=>({x:wrap(x),a:n?LEAD+v.at[n]-.08:LEAD+v.at[0]-.1,b:n<L.length-1?LEAD+v.at[n+1]-.08:LEAD+v.end[n]+.4})),D0=LEAD+v.sec+GAP+(h.tail||0),o={...h,S,a:T,D:D0};T+=D0;return o});
+ const DUR=T;window.draw=async T=>{T=Math.min(T,DUR-.01);const h=CH.filter(h=>T>=h.a).at(-1),t=T-h.a,A=n=>h.S[n].a;c.globalAlpha=1;c.fillStyle=BG;c.fillRect(0,0,1920,1080);
+  await D[CH.indexOf(h)](t,A,n=>ez((t-A(n))/.5),h.D);c.globalAlpha=1;c.setLineDash([]);
+  c.fillStyle='#070c16';c.fillRect(0,850,1920,230);const s=h.S.find(s=>t>=s.a&&t<s.b)||(t<A(0)?h.S[0]:null);if(s){const l=s.x.split('\n');l.forEach((x,k)=>tx(x,960,(l.length>1?935:968)+k*72,56,W,'center',1,1840))}
+  tx(h.note||'',1885,1068,24,G,'right');bar(0,846,1920*T/DUR,4,Y)};
+ window.INFO={DUR,ch:CH.map(h=>[h.title,+h.a.toFixed(1)]),marks:CH.flatMap(h=>h.S.map(s=>h.a+s.b-.12)).concat(DUR-1)};await document.fonts.load('40px N')}
+</script>
