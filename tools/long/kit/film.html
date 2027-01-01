@@ -1,5 +1,5 @@
 <!doctype html><meta charset=utf8><style>@font-face{font-family:N;src:url(/site/fonts/NotoSansJP-Bold.otf)}body{margin:0;background:#000}</style><canvas id=c width=1920 height=1080></canvas>
-<script src=/tools/long/kit/lib.js></script><script>
+<script src=/tools/long/kit/lib.js></script><script src=/tools/long/kit/japan.js></script><script>
 // 動画ごとの script.json（章・字幕・読み）と draw.js（D=[章ごとに描く関数]）と out/voice.json から1本にする
 window.boot=async dir=>{const J=u=>fetch(u).then(r=>r.ok?r.json():null),[SC,V]=await Promise.all([J(dir+'/script.json'),J(dir+'/out/voice.json')]);
  window.DATA=await J(dir+'/data.json');await new Promise((ok,ng)=>{const s=document.createElement('script');s.src=dir+'/draw.js';s.onload=ok;s.onerror=ng;document.head.append(s)});
