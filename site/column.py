@@ -785,6 +785,29 @@ def is_kekka(c: dict) -> bool:
     return weekly.FEATURE_RACE.get(c.get("series") or "") == c["race"]
 
 
+def done_race(c: dict) -> dict | None:
+    """この記事のレースが終わっていれば、その年の結果（weekly._result_of の形）。特集まとめと「過去の結果」の記事は、自分の結果の箱があるので除く。
+    データ記事（gdata）は、記事に書いたレースの日（race_date）の結果だけを使う（前の年・次の年の記事に別の年の結果を出さない）。"""
+    import weekly  # noqa: PLC0415
+    if c["slug"].endswith("-guide") or c.get("auto") == "true" or is_kekka(c):
+        return None
+    s = str(c.get("series") or "")
+    if s == "gdata":
+        res = weekly._result_of(c["race"], str(c["year"])) if c.get("race") and str(c.get("year") or "").isdigit() else None
+        return res if res and res["date"] == str(c.get("race_date") or "") else None
+    return weekly._result_of(weekly.FEATURE_RACE[s], s[-4:]) if s in weekly.FEATURE_RACE else None
+
+
+DONE_HEAD = "年の答え合わせ"  # ジンクスの記事に、レースのあとで書き足す見出し（## 2026年の答え合わせ）
+
+
+def done_title(c: dict) -> str:
+    """ジンクスの記事の題名の「…今年も続くか」を、レースのあとの言い方に直す。答え合わせの見出しがある記事は、それを題名にも書く。"""
+    t = c.get("title", "")
+    head = f"{c.get('year')}{DONE_HEAD}"
+    return t.replace("…今年も続くか", f"｜{head}" if f"## {head}" in c.get("body", "") else "")
+
+
 def kekka_after(body_md: str, year: str) -> str:
     """レースの前に書いた「〇年に向けて」の節（「〜で行われる」）を、レースのあとの言い方に直す。節が無い・形が違えば元のまま。
     記事は scraper/graded_cols.py がレースの前にだけ作るので、終わったあとは組み立てのときに読み替える。"""
@@ -858,6 +881,11 @@ def build(write, page, jsonld, base_url: str, site_name: str, stats_from: str, t
             if res and res["date"] == str(c.get("race_date") or ""):
                 t, d = kekka_head(c.get("title", ""), c.get("description", ""), res, str(c["year"]))
                 c.update(title=t, description=d, _since=weekly._iso(res["date"]), _kekka=True)
+    # 特集の中の記事と、重賞のデータ記事（ジンクス・人気と枠など）：レースが終わったら、題名の下に短い結果を出す（2027-01-01〜）。
+    # レース前の文のまま残り、検索で来た人に結果も次の行き先も出ていなかった（有馬記念は22本のうち21本）
+    for c in cols:
+        if (dn := done_race(c)):
+            c.update(_done=dn, title=done_title(c), _since=weekly._iso(dn["date"]))
     pub = [c for c in cols if not c["draft"]]
     lastmod = {}
     autos_new =sorted((o for o in pub if o.get("auto") == "true"), key=lambda o: o.get("date", ""), reverse=True)
@@ -909,7 +937,7 @@ def build(write, page, jsonld, base_url: str, site_name: str, stats_from: str, t
         # 「過去の結果」の記事は、最初の節（勝ち馬の表）をスマホの最初の画面に出す：目次と見出し画像は、その節のあとに置く
         kekka = is_kekka(c)
         first = kekka or bool(YEAR_LIST_RE.fullmatch(c["slug"]))  # 結果の表が目当ての記事（年の一覧も。2026-12-24〜）
-        if c.get("_kekka"):
+        if c.get("_kekka") or (c.get("_done") and c.get("year")):
             body_md = kekka_after(body_md, str(c["year"]))
         body_html = add_toc(render(subst(body_md, v), tables), after=1 if first else 0)
         body_html = link_horses(body_html, HORSE_NAMES, lambda nm: f"/horse/{_B.extra.short_id(nm)}/")
@@ -998,6 +1026,12 @@ def build(write, page, jsonld, base_url: str, site_name: str, stats_from: str, t
         elif rslug and c["slug"].endswith("-shusso-yotei") and c.get("series") in weekly.FEATURE_RACE:
             # 出走予定馬の記事（登録の時点の表）は、出走馬が決まったら、騎手つきの確定した表（枠順が出たら枠順）を先に出す（2026-12-24）
             body_html = weekly.waku_section(rslug) + body_html
+        if c.get("_done"):
+            before = str(c.get("date", "")).replace("-", "")[:8] < c["_done"]["date"]
+            hub_top = weekly.done_box(rslug, c["_done"], ns_where, "" if not before else
+                                      f"下の記事は、レースの前に書いたものに「{c['year']}{DONE_HEAD}」を足しました。" if f"## {c.get('year')}{DONE_HEAD}" in c["body"] else
+                                      "下の記事は、レースの前に書いたものです。")
+            ns_top = ""  # 箱に同じ案内が入るので、1行の案内は出さない
         # 導線（2026-11-25）：入口の多いコラムは1ページで帰る人がほとんどだった（特集まとめで1人あたり1.0〜1.25ページ）。
         # 記事の途中に1行、「次に見る」の箱は出典の一覧より上に置く（出典は長く、箱が画面7つ分ほど下になっていた）
         if not auto_c:
@@ -1017,7 +1051,7 @@ def build(write, page, jsonld, base_url: str, site_name: str, stats_from: str, t
         if c.get("_kekka"):  # レースの前に書いた前文の最後の文（「〜で行われる」）を、終わったあとの言い方に
             lead = lead.replace("で行われる（", "で行われた（", 1)
         lead_html = (f"<p class='answer'>{inline(lead)}</p>" if lead else "") + ns_top
-        if hub_top and lead:
+        if hub_top and lead and not c.get("_done"):
             # 特集まとめ：冒頭の箱のすぐ下に前文を出し、見出し画像と、公開を待つ人への案内（カレンダー登録など）はそのあとに置く
             lead_html += "<!--hero-->" + hub_after
         elif hub_after:

@@ -695,6 +695,27 @@ def result_box(slug: str, year: str, full: bool = False) -> str:
             + "<p class='meta'>出典：JRAのレース結果。</p></section>")
 
 
+def done_box(slug: str, res: dict, where: str, written: str = "") -> str:
+    """終わったレースの特集・データ記事（レース前の文のまま残っている記事）の題名のすぐ下に出す、短い結果：上位3頭・3連単と、
+    AI予想の答え合わせ・次の重賞の特集への入口（2027-01-01〜）。res は _result_of の形。くわしい結果の箱（result_box）は特集まとめと「過去の結果」の記事に出す。"""
+    if not res or _B is None:
+        return ""
+    B, esc = _B, _B.esc
+    d, rows, p = res["date"], res["rows"], res.get("p")
+    top = "／".join(f"{x['fin']}着 {x['name']}" + (f"（{x['pop']}番人気）" if x.get("pop") else "") for x in rows[:3])
+    pay = _yen(res.get("pay") or {}, "3連単")
+    hl = _hon_line(res)
+    links = (f"<a href='{B.race_path(d, p)}' data-ns='{esc(where)}-done' data-ns-to='race'>全着順・払戻とAI予想の答え合わせ</a>" if p else
+             f"<a href='/graded/{esc(slug)}/' data-ns='{esc(where)}-done' data-ns-to='graded'>{esc(res['name'])}の結果と傾向</a>" if _has_graded(slug) else "")
+    nx = _next_hub(d, auto=True)
+    if nx:
+        links += f"<a href='/column/{esc(nx[0])}/' data-ns='{esc(where)}-done' data-ns-to='hub'>次の重賞：{esc(day_jp(nx[2]))}の{esc(nx[1])}</a>"
+    return (f"<section class='card donebox'><p><b>{esc(res['name'])}{esc(d[:4])}は{esc(day_jp(d))}に終わりました</b><br>{esc(top)}。"
+            + (f"3連単{esc(pay)}。" if pay else "") + (f"{esc(hl)}。" if hl else "") + "</p>"
+            + (f"<p class='meta'>{esc(written)}</p>" if written else "")
+            + (f"<p class='go'>{links}</p>" if links else "") + "</section>")
+
+
 def _graded_slug(d: str, cell: str, g1_only: bool = True) -> str:
     """その日のJRAの重賞のレースの記号。g1_only なら G1（障害の J・G1 を含む）だけ。同じ日に2つ以上あるときは、表のレース名で選ぶ。
     名前のあとの格付けのかっこ（「京阪杯（G3）」）は外して比べる。「天皇賞(秋)」のかっこは名前の一部なので外さない。決められなければ空。"""
