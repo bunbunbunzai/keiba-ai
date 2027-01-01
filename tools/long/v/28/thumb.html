@@ -1,0 +1,14 @@
+<canvas id=c width=1920 height=1080 style="width:1280px;height:720px;display:block"></canvas>
+<script src="ART/../../tools/long/kit/lib.js"></script><script src="ART/../../tools/long/v/28/draw.js"></script>
+<script>window.OK=document.fonts.load('40px N').then(async()=>{
+const t=1.1,hy=690;
+c.save();c.scale(1,1080/850);sora('hiru',t,hy/1.27);c.restore();
+const sea=al=>{c.save();mizu('hiru',t,hy,al);c.restore();const g=c.createLinearGradient(0,840,0,1080);g.addColorStop(0,'#093a60');g.addColorStop(1,'#06263f');if(al==1){c.fillStyle=g;c.fillRect(0,848,1920,232)}};
+sea(1);
+fune('t',400,hy,1.16,t,{len:0,m:'h'});fune('s',1520,hy,1.16,t,{len:0,flip:-1});
+c.save();c.beginPath();c.rect(0,0,1920,850);c.clip();mizu('hiru',t,hy,.35);c.restore();
+const P=[];for(let x=0;x<=1944;x+=24)P.push([x,hy+nami(x,t)]);line(P,'#fff',8);
+ot('3年後、残るのは どっち？',960,196,158,KI,1,IK,'center',1840);ot('1点ずつ',960,390,110,'#fff',1,IK);ot('10,334レース',960,512,84,'#fff',1,IK,'center',540);
+c.save();c.translate(960,930);c.rotate(-.012);c.fillStyle='rgba(0,0,0,.45)';c.fillRect(-900+12,-120+14,1800,220);c.fillStyle=AK;c.fillRect(-900,-120,1800,220);c.restore();
+tx('1万人ずつで 試したら、大差がついた',960,970,104,'#fff','center',1,1720);
+})</script>
