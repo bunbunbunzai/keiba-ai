@@ -1,12 +1,16 @@
 """声を作る共通の部品（1本目の speak.py と同じ話し方）。"""
 import base64
 import json
+import os
 import re
 import subprocess
 import sys
+import time
 import unicodedata
 import wave
 from pathlib import Path
+
+import requests
 
 HERE = Path(__file__).parent.parent
 sys.path.insert(0, str(HERE.parent / "short"))
@@ -20,9 +24,23 @@ def norm(s: str) -> str:
     return re.sub(r"[^\w%]", "", unicodedata.normalize("NFKC", s))
 
 
+def post(path: str, body: dict) -> dict:
+    """1分ごとの上限なら待ってやり直す。1日の上限（日本時間17時に戻る）なら、すぐ止めて上限の名前を出す。"""
+    for i in range(6):
+        r = requests.post(f"{voice.API}/{path}", json=body, headers={"x-goog-api-key": os.environ["GEMINI_API_KEY"]}, timeout=180)
+        if r.ok:
+            return r.json()
+        q = re.findall(r'"quota(?:Id|Value)":\s*"([^"]+)"', r.text)
+        print("Gemini API", r.status_code, q, flush=True)
+        if r.status_code not in (429, 500, 502, 503, 504) or any("PerDay" in x for x in q) or i == 5:
+            raise voice.VoiceError(f"Gemini API {r.status_code} {q}: {r.text[:300]}")
+        time.sleep(20 * (i + 1))
+    raise voice.VoiceError("Gemini API")
+
+
 def speak(vid: str, say: list[str], dst: Path) -> None:
     text = "".join(x if x.endswith("、") else x + "\n" for x in say)
-    j = voice._post(f"models/{CFG['tts_model']}:generateContent", {
+    j = post(f"models/{CFG['tts_model']}:generateContent", {
         "contents": [{"role": "user", "parts": [{"text": text, "speech_metadata": {"style": STYLE}}]}],
         "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {"voiceConfig": {"voice": vid}}}})
     c = j["candidates"][0]
