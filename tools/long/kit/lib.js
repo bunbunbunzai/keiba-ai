@@ -15,7 +15,9 @@ function head(s,sub){tx(s,100,120,58,W,'left',1,1720);if(sub)tx(sub,1820,118,36,
 function ticket(x,y,w,h,label,hot,a,sub='100円'){if(a<=0)return;box(x,y,w,h,hot?Y:'#dfe5ee',a,12);tx(label,x+w/2,y+h*.47,Math.round(h*.27),BG,'center',a,w*.92);tx(sub,x+w/2,y+h*.78,Math.round(h*.2),BG,'center',a)}
 function coin(x,y,r,label,col,a=1,tc=BG){if(a<=0)return;c.globalAlpha=a;c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,7);c.fill();c.lineWidth=r*.07;c.strokeStyle='rgba(13,22,38,.35)';c.beginPath();c.arc(x,y,r*.84,0,7);c.stroke();c.globalAlpha=1;tx(label,x,y+r*.17,Math.round(r*.5),tc,'center',a,r*1.55)}
 function dark(a=.6,h=850){c.fillStyle=`rgba(13,22,38,${a})`;c.fillRect(0,0,1920,h)}
-const IM={};async function img(u){if(!IM[u]){const m=new Image();m.src=u;await m.decode();IM[u]=m;const k=Object.keys(IM).filter(z=>z.includes('/run/'));if(k.length>4)delete IM[k[0]]}return IM[u]}
+// サムネイル（file://）でも同じ絵が使えるように、/ から始まる置き場を読みかえる
+const RT=location.protocol=='file:'?document.currentScript.src.replace(/tools\/long\/kit\/lib\.js.*$/,''):'/';
+const IM={};async function img(u){if(!IM[u]){const m=new Image();m.src=u[0]=='/'?RT+u.slice(1):u;await m.decode();IM[u]=m;const k=Object.keys(IM).filter(z=>z.includes('/run/'));if(k.length>4)delete IM[k[0]]}return IM[u]}
 const ART='/site/assets/';
 // 水彩の絵を画面いっぱいに。k=0〜1でゆっくり寄る（s=寄りの大きさ、fx=見せる横の位置0〜1）
 async function art(name,k=0,fx=.5,a=1,s=.1){if(a<=0)return;const m=await img(ART+name),z=Math.max(1920/m.width,850/m.height)*(1+s*cl(k)),w=m.width*z,h=m.height*z;c.save();c.beginPath();c.rect(0,0,1920,850);c.clip();c.globalAlpha=a;c.drawImage(m,(1920-w)*fx,(850-h)/2,w,h);c.restore();c.globalAlpha=1}
