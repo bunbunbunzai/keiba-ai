@@ -1,6 +1,6 @@
 {
  "date": "20270101",
- "updated": "2027-01-01 16:45",
+ "updated": "2027-01-01 16:50",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -1449,6 +1449,20 @@
    "popularity": 2
   },
   {
+   "race_id": "202701012433200111",
+   "results_key": "202701012433200111",
+   "venue": "名古屋",
+   "race_no": 11,
+   "post_time": "18:05",
+   "number": 2,
+   "name": "モズシューター",
+   "types": [
+    "aitop"
+   ],
+   "odds": 4.2,
+   "popularity": 2
+  },
+  {
    "race_id": "202701013129130111",
    "results_key": "202701013129130111",
    "venue": "高知",
@@ -1468,20 +1482,6 @@
    },
    "odds": 3.6,
    "popularity": 2
-  },
-  {
-   "race_id": "202701012433200112",
-   "results_key": "202701012433200112",
-   "venue": "名古屋",
-   "race_no": 12,
-   "post_time": "18:40",
-   "number": 1,
-   "name": "ファリナータ",
-   "types": [
-    "aitop"
-   ],
-   "odds": 27.3,
-   "popularity": 7
   },
   {
    "race_id": "202701013129130112",
