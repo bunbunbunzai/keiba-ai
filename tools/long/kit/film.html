@@ -4,7 +4,7 @@
 window.boot=async dir=>{const J=u=>fetch(u).then(r=>r.ok?r.json():null),[SC,V]=await Promise.all([J(dir+'/script.json'),J(dir+'/out/voice.json')]);
  window.DATA=await J(dir+'/data.json');await new Promise((ok,ng)=>{const s=document.createElement('script');s.src=dir+'/draw.js';s.onload=ok;s.onerror=ng;document.head.append(s)});
  // 字幕の改行：30字をこえたら、真ん中に近い「。」（遠ければ「、」）のあとで分ける
- const wrap=s=>{if(s.length<=31||s.includes('\n'))return s;let b=0;let m=1e9;for(let i=6;i<s.length-4;i++)if('、。'.includes(s[i])){const q=Math.abs(i+1-s.length/2)+(s[i]=='、'?7:0);if(q<m){m=q;b=i+1}}if(!b)b=Math.ceil(s.length/2);return s.slice(0,b)+'\n'+s.slice(b)};
+ const wrap=s=>{if(s.length<=31||s.includes('\n'))return s;let b=0;let m=1e9;for(let i=6;i<s.length-4;i++)if('、。'.includes(s[i])&&!'」』）'.includes(s[i+1])){const q=Math.abs(i+1-s.length/2)+(s[i]=='、'?7:0);if(q<m){m=q;b=i+1}}if(!b)b=Math.ceil(s.length/2);return s.slice(0,b)+'\n'+s.slice(b)};
  const LEAD=.5,GAP=.7,est=s=>s.length*.145+.45;let T=0;
  const CH=SC.map((h,j)=>{const L=h.lines.map(x=>x.split('|')[0]);let v=V&&V[j];if(!v){let q=0;const at=L.map(s=>{const z=q;q+=est(s);return z});v={at,end:at.map((z,n)=>z+est(L[n])-.2),sec:q}}
   const S=L.map((x,n)=>({x:wrap(x),a:n?LEAD+v.at[n]-.08:LEAD+v.at[0]-.1,b:n<L.length-1?LEAD+v.at[n+1]-.08:LEAD+v.end[n]+.4})),D0=LEAD+v.sec+GAP+(h.tail||0),o={...h,S,a:T,D:D0};T+=D0;return o});
