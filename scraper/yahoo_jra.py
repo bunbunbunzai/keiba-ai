@@ -18,6 +18,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+from datetime import datetime, timedelta
 
 from bs4 import BeautifulSoup
 
@@ -476,6 +477,58 @@ def graded_cards(target: str) -> list[dict]:
                 print(f"{venue}{rno}R {race.get('race_name')}: 出馬表はまだ出ていない")
             if found >= need[venue]:
                 break
+    return out
+
+
+def parse_regist(html: str) -> dict | None:
+    """特別登録のページ（/race/regist/<レースID>）→ 見出し（parse_header）と、馬名・性齢・斤量・調教師・所属・父。
+    表が無い（登録の発表前）ときは horses が空。JRAの馬ページのリンクは無いので url は付けない。"""
+    s = _soup(html)
+    r = parse_header(s)
+    if not r:
+        return None
+    r["horses"] = []
+    for tr in s.select("table.hr-table tr.hr-table__row"):
+        a = tr.select_one(".hr-table__data--horse a[href*='/directory/horse/']")
+        if not a:
+            continue
+        m = re.search(r"(牡|牝|せん|セン|セ)\s*(\d+)", _t(tr.select_one(".hr-table__data--horse")).replace(_t(a), "", 1))
+        td = tr.select_one(".hr-table__data--jockey")
+        tra = td.select_one("a") if td else None
+        par = tr.select_one(".hr-table__data--parent")  # 海外の種牡馬はリンクが無い
+        r["horses"].append({"name": _t(a), "sex_age": f"{m.group(1)}{m.group(2)}" if m else "", "weight": _num(_t(tr.select_one(".hr-table__data--weight"))),
+                            "trainer": _t(tra), "base": _t(td).replace(_t(tra), "", 1).strip() if tra else "", "sire": _t(par)})
+    return r
+
+
+def graded_regist(today: str, days: int = 7) -> list[dict]:
+    """今日から days 日先までの中央の重賞の特別登録馬（jra_nominations の代わり）。日程は data/graded_hist から。
+    レース名は、サイトの日程と合うように日程のほうの名前を使う（「日刊スポーツ賞中山金杯」→「中山金杯」）。"""
+    hi = (datetime.strptime(today, "%Y%m%d") + timedelta(days=days)).strftime("%Y%m%d")
+    need: dict[str, dict[str, list[dict]]] = {}
+    for y in sorted({today[:4], hi[:4]}):
+        f = DATA_DIR / "graded_hist" / f"{y}.json"
+        for r in (json.loads(f.read_text(encoding="utf-8")).get("races") or []) if f.exists() else []:
+            if today <= (r.get("date") or "") <= hi and r.get("venue"):
+                need.setdefault(r["date"], {}).setdefault(r["venue"], []).append(r)
+    out: list[dict] = []
+    sess = session() if need else None
+    for d in sorted(need):
+        for mid in meetings(sess, d):
+            sch = need[d].get(VENUES.get(mid[2:4]) or "") or []
+            found = 0
+            for rno in (11, 10, 12, 9, 8) if sch else ():
+                html = try_get(sess, f"/race/regist/{mid}{rno:02d}")
+                r = parse_regist(html) if html else None
+                if not r or r.get("grade") not in GRADED or (r.get("date") or "").replace("-", "") != d:
+                    continue
+                found += 1
+                hit = sch if len(sch) == 1 else [x for x in sch if x["name"] in (r.get("race_name") or "")]
+                if r["horses"] and len(hit) == 1:
+                    out.append({"race": hit[0]["name"], "title": r.get("race_name") or "", "grade": r["grade"], "date": d,
+                                "venue": hit[0]["venue"], "venue_code": mid[2:4], "horses": r["horses"]})
+                if found >= len(sch):
+                    break
     return out
 
 

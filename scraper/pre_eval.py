@@ -160,6 +160,8 @@ def horse_list(slug: str, date: str) -> dict | None:
         d = _load(f) or {}
         if d.get("date") != date or not d.get("grade") or not d.get("horses"):
             continue
+        if d.get("fetched_from"):  # JRAの馬ページ（近走）が読めない間の一覧。近走の材料が古いままなので、評価には使わない
+            continue
         venue = JRA_VENUE_CODE.get((d.get("cname") or "")[9:11], "")
         if extra.graded_slug(d.get("race") or "", VENUE_SLUG.get(venue, "venue")) == slug:
             return {"kind": "nominations", "horses": [{"name": h.get("name", ""), "sex_age": h.get("sex_age", "")} for h in d["horses"] if h.get("name")]}
