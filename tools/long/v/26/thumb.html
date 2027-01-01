@@ -1,0 +1,13 @@
+<canvas id=c width=1920 height=1080 style="width:1280px;height:720px;display:block"></canvas>
+<script src="ART/../../tools/long/kit/lib.js"></script><script src="ART/../../tools/long/v/26/draw.js"></script>
+<script>window.OK=document.fonts.load('40px N').then(async()=>{
+c.save();c.scale(1,1080/850);tatami();c.restore();
+c.fillStyle='rgba(30,20,8,.3)';c.beginPath();c.roundRect(62,74,1824,962,30);c.fill();c.fillStyle='#8f2429';c.beginPath();c.roundRect(44,54,1824,962,30);c.fill();
+c.save();c.beginPath();c.roundRect(44,54,1824,962,30);c.clip();c.strokeStyle='rgba(255,240,210,.09)';c.lineWidth=5;for(let y=0;y<16;y++)for(let x=0;x<16;x++)for(const r of[70,48,26]){c.beginPath();c.arc(x*140+(y%2)*70,y*70+60,r,Math.PI,0);c.stroke()}c.restore();
+c.strokeStyle='#e3ad2f';c.lineWidth=8;c.setLineDash([30,16]);c.beginPath();c.roundRect(68,78,1776,914,20);c.stroke();c.setLineDash([]);
+fd(5,300,620,560,{rot:-.16});fd(7,1620,620,560,{rot:.16});fd(12,1290,630,560,{rot:.05});fd(1,630,630,560,{f:0,rot:-.05});fd(8,960,600,590,{hi:1});
+ot('？',632,740,330,'#ffe08a',1,IK);
+ot('「夏は荒れる」は 本当？',960,235,158,'#fff',1,IK,'center',1740);
+c.save();c.translate(960,905);c.fillStyle='rgba(20,8,5,.4)';c.fillRect(-790+12,-112+14,1580,206);c.fillStyle='#fff8e0';c.fillRect(-790,-112,1580,206);c.strokeStyle='#c9302c';c.lineWidth=8;c.strokeRect(-774,-96,1548,174);c.restore();
+tx('いちばん 荒れる月は？',960,962,142,AK,'center',1,1500);
+})</script>
