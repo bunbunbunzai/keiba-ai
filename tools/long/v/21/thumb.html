@@ -1,0 +1,9 @@
+<canvas id=c width=1920 height=1080 style="width:1280px;height:720px;display:block"></canvas>
+<script src="ART/../../tools/long/kit/lib.js"></script><script src="ART/../../tools/long/v/21/draw.js"></script>
+<script>window.OK=document.fonts.load('40px N').then(async()=>{
+c.save();c.scale(1,1.06);keshiki(3.2,.4,0);c.restore();
+c.save();c.translate(0,20);rail(0,.4,0,0);densha(1760,812,2.05,1,2,0);c.restore();
+for(const[x,l,s,q]of[[40,'短距離','1,000m',RD],[1000,'長距離','3,600m',BL]]){box(x+10,42,880,330,'rgba(28,43,74,.35)',1,34);box(x,30,880,330,'#fff',1,34);box(x,30,880,330,q,1,34);fr(x+14,44,852,302,'#fff',8,26);ot(l,x+440,262,230,'#fff',1,IK,'center',820)}
+ot('vs',960,250,150,'#ffe14a',1,IK);
+c.fillStyle=IK;c.fillRect(0,836,1920,244);ot('荒れるのは、どっち？',960,1022,196,'#ffe14a',1,'#0d1626','center',1860);
+})</script>
