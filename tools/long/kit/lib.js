@@ -31,3 +31,5 @@ function plot({S,p,lo,hi,step,f,X=[],n,x0=270,x1=1800,y0=190,y1=750,zero}){n=n||
  const tip=S.map(s=>{const q=Math.min(p,s.v.length-1),k=Math.floor(q),P=s.v.slice(0,k+1).map((v,i)=>[px(i),py(v)]);let val=s.v[k];if(q>k){val+=(s.v[k+1]-val)*(q-k);P.push([px(q),py(val)])}line(P,s.col,s.w||8);const e=P.at(-1);c.fillStyle=s.col;c.beginPath();c.arc(...e,13,0,7);c.fill();return{val,x:e[0],y:e[1]}});return{px,py,tip}}
 /* 横棒の一覧。L=[[名前,値,色?]]、a(i)=i番目の出方0〜1 */
 function hbars({L,max,f,a=()=>1,x=100,lw=260,y=180,h=620,w=1160,z=48,base=0}){const s=h/L.length;L.forEach(([n,v,col],i)=>{const k=a(i),yy=y+s*i;tx(n,x,yy+s*.62,z,W,'left',k>0?1:.18,lw-20);bar(x+lw,yy+s*.14,(w)*(v-base)/(max-base)*ez(k),s*.66,col||Y);tx(f(v),x+lw+w*(v-base)/(max-base)*ez(k)+20,yy+s*.62,z,col||Y,'left',cl(k*3-1.6))})}
+// 最後の9秒（終了画面の置き場所）
+function endcard(t,E){const a=ez((t-E+9)/.5);tx('ほかの検証も見る',960,160,80,W,'center',a);box(150,270,860,484,CARD,a,20);tx('次の動画',580,540,64,G,'center',a);coin(1470,470,160,'登録',Y,a);tx('続きも公開中',1470,735,60,W,'center',a)}
