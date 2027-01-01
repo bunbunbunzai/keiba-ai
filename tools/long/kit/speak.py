@@ -37,6 +37,8 @@ def main() -> None:
             seg, _ = ear.transcribe(pcm(wav), language="ja", word_timestamps=True, beam_size=5, condition_on_previous_text=False)
             words = [[round(w.start, 2), round(w.end, 2), w.word] for s in seg for w in s.words]
             near = difflib.SequenceMatcher(None, norm("".join(show)), norm("".join(w[2] for w in words)), autojunk=False).ratio()
+            if len(norm("".join(w[2] for w in words))) > 1.2 * len(norm("".join(show))):  # 同じ所を2回読んだ
+                near -= 0.3
             print(i, k, script[i]["title"], round(near, 3), "".join(w[2] for w in words), flush=True)
             if best is None or near > best[0]:
                 best = (near, wav, words)
