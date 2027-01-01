@@ -1,0 +1,9 @@
+<canvas id=c width=1920 height=1080 style="width:1280px;height:720px;display:block"></canvas>
+<script src="ART/../../tools/long/kit/lib.js"></script><script src="ART/../../tools/long/v/20/draw.js"></script>
+<script>window.OK=document.fonts.load('40px N').then(async()=>{
+c.save();c.scale(1,1.271);shop(.5,{desk:0,s:''});c.restore();
+for(const[i,x]of[[1,110],[8,1390]]){door(i,x,120,420,680,0);c.font='300px N';tx(i+'枠',x+210,640,170,WT[i-1],'center',1,380)}
+ot('得なのは',960,250,170,'#fff',1,TD,'center',780);ot('どっち？',960,460,210,'#ffe14d',1,RD,'center',800);
+uma(960,640,210,{t:.4,m:'o',arm:'up'});
+c.fillStyle=RD;c.fillRect(0,830,1920,250);ot('同じ競馬場で 正反対！',960,1014,180,'#ffe14d',1,'#7d120e','center',1840);
+})</script>
