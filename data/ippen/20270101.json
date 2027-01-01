@@ -1,6 +1,6 @@
 {
  "date": "20270101",
- "updated": "2027-01-01 12:27",
+ "updated": "2027-01-01 12:33",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -272,8 +272,8 @@
     "field": 10,
     "popularity": 8
    },
-   "odds": 12.1,
-   "popularity": 5
+   "odds": 37.2,
+   "popularity": 6
   },
   {
    "race_id": "202701013129130102",
@@ -293,8 +293,8 @@
     "field": 12,
     "popularity": 3
    },
-   "odds": 6.9,
-   "popularity": 4
+   "odds": 13.6,
+   "popularity": 5
   },
   {
    "race_id": "202701013129130102",
@@ -314,8 +314,22 @@
     "field": 16,
     "popularity": 16
    },
-   "odds": 2.8,
+   "odds": 2.2,
    "popularity": 1
+  },
+  {
+   "race_id": "202701013129130102",
+   "results_key": "202701013129130102",
+   "venue": "高知",
+   "race_no": 2,
+   "post_time": "13:20",
+   "number": 4,
+   "name": "トーアシチフクジン",
+   "types": [
+    "aitop"
+   ],
+   "odds": 6.9,
+   "popularity": 4
   },
   {
    "race_id": "202701012433200103",
@@ -335,8 +349,29 @@
     "field": 10,
     "popularity": 7
    },
-   "odds": 17.6,
-   "popularity": 4
+   "odds": 23.0,
+   "popularity": 9
+  },
+  {
+   "race_id": "202701012433200103",
+   "results_key": "202701012433200103",
+   "venue": "名古屋",
+   "race_no": 3,
+   "post_time": "13:30",
+   "number": 8,
+   "name": "ジーティーバレンチ",
+   "types": [
+    "letdown"
+   ],
+   "gap_days": 11,
+   "last": {
+    "date": "2026-12-21",
+    "finish": 6,
+    "field": 11,
+    "popularity": 3
+   },
+   "odds": 16.5,
+   "popularity": 8
   },
   {
    "race_id": "202701012433200103",
@@ -356,8 +391,8 @@
     "field": 12,
     "popularity": 11
    },
-   "odds": 1.7,
-   "popularity": 1
+   "odds": 6.2,
+   "popularity": 4
   },
   {
    "race_id": "202701012135110106",
@@ -377,8 +412,8 @@
     "field": 11,
     "popularity": 5
    },
-   "odds": 24.0,
-   "popularity": 10
+   "odds": 18.4,
+   "popularity": 8
   },
   {
    "race_id": "202701012135110106",
@@ -399,8 +434,8 @@
     "field": 13,
     "popularity": 7
    },
-   "odds": 13.3,
-   "popularity": 5
+   "odds": 12.0,
+   "popularity": 6
   },
   {
    "race_id": "202701012135110106",
@@ -420,8 +455,22 @@
     "field": 9,
     "popularity": 9
    },
-   "odds": 13.3,
-   "popularity": 5
+   "odds": 22.7,
+   "popularity": 9
+  },
+  {
+   "race_id": "202701012135110106",
+   "results_key": "202701012135110106",
+   "venue": "川崎",
+   "race_no": 6,
+   "post_time": "13:40",
+   "number": 11,
+   "name": "ビップジェシー",
+   "types": [
+    "aitop"
+   ],
+   "odds": 5.9,
+   "popularity": 3
   },
   {
    "race_id": "202701012135110107",
@@ -485,6 +534,20 @@
    },
    "odds": 30.8,
    "popularity": 11
+  },
+  {
+   "race_id": "202701012135110107",
+   "results_key": "202701012135110107",
+   "venue": "川崎",
+   "race_no": 7,
+   "post_time": "14:15",
+   "number": 10,
+   "name": "タントレーベル",
+   "types": [
+    "aitop"
+   ],
+   "odds": 8.8,
+   "popularity": 5
   },
   {
    "race_id": "202701012135110107",
@@ -702,6 +765,20 @@
    "venue": "川崎",
    "race_no": 9,
    "post_time": "15:25",
+   "number": 7,
+   "name": "モンゲースパイ",
+   "types": [
+    "aitop"
+   ],
+   "odds": 8.8,
+   "popularity": 3
+  },
+  {
+   "race_id": "202701012135110109",
+   "results_key": "202701012135110109",
+   "venue": "川崎",
+   "race_no": 9,
+   "post_time": "15:25",
    "number": 8,
    "name": "グランドフロイデ",
    "types": [
@@ -842,6 +919,20 @@
    },
    "odds": null,
    "popularity": null
+  },
+  {
+   "race_id": "202701012135110110",
+   "results_key": "202701012135110110",
+   "venue": "川崎",
+   "race_no": 10,
+   "post_time": "16:00",
+   "number": 2,
+   "name": "リコータイフォン",
+   "types": [
+    "aitop"
+   ],
+   "odds": 27.1,
+   "popularity": 7
   },
   {
    "race_id": "202701012135110110",
@@ -1222,6 +1313,20 @@
    "popularity": 10
   },
   {
+   "race_id": "202701012433200111",
+   "results_key": "202701012433200111",
+   "venue": "名古屋",
+   "race_no": 11,
+   "post_time": "18:05",
+   "number": 2,
+   "name": "モズシューター",
+   "types": [
+    "aitop"
+   ],
+   "odds": 16.0,
+   "popularity": 6
+  },
+  {
    "race_id": "202701013129130111",
    "results_key": "202701013129130111",
    "venue": "高知",
@@ -1240,6 +1345,20 @@
     "popularity": 4
    },
    "odds": 35.8,
+   "popularity": 6
+  },
+  {
+   "race_id": "202701012433200112",
+   "results_key": "202701012433200112",
+   "venue": "名古屋",
+   "race_no": 12,
+   "post_time": "18:40",
+   "number": 1,
+   "name": "ファリナータ",
+   "types": [
+    "aitop"
+   ],
+   "odds": 20.8,
    "popularity": 6
   },
   {
