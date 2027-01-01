@@ -23,7 +23,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: command -v ffmpeg >/dev/null || { sudo apt-get update -q && sudo apt-get install -y -q ffmpeg; }
+      - run: |  # apt が止まることがあるので、時間を切ってやり直す
+          for i in 1 2 3; do command -v ffmpeg >/dev/null && break; sudo timeout -k 5 90 apt-get update -q && sudo timeout -k 5 150 apt-get install -y -q ffmpeg || sleep 5; done
+          ffmpeg -version | head -1
       - run: pip install -q -r requirements.txt faster-whisper
       - name: 声
         env:
@@ -44,7 +46,7 @@ jobs:
             [ "$what" = film ] || continue
             if [ ! -d /tmp/run ]; then
               mkdir -p /tmp/run /tmp/pw && ffmpeg -v error -i tools/long/kit/run3d.mp4 -q:v 3 /tmp/run/p%05d.jpg
-              (cd /tmp/pw && npm init -y >/dev/null && npm i --silent playwright && npx playwright install --with-deps chromium >/dev/null)
+              (cd /tmp/pw && npm init -y >/dev/null && npm i --silent playwright && for i in 1 2 3; do timeout -k 5 240 npx playwright install --with-deps chromium >/dev/null && break; sleep 5; done)
             fi
             export NODE_PATH=/tmp/pw/node_modules
             rm -rf /tmp/fr && mkdir /tmp/fr && p=()
