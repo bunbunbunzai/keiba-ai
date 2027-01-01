@@ -577,9 +577,26 @@ def og_size(og_image: str) -> tuple[int, int]:
     return _OG_SIZE[og_image]
 
 
+# AdSense のコードを入れないページ（一覧・案内・決まりごと。2027-01-01〜）。Google のポリシーは、移動のための画面や中身の少ない画面に広告を置くことを認めていない
+ADSENSE_OFF = {"/contact/", "/privacy/", "/operator/", "/changelog/", "/venue/", "/horse/", "/days/", "/monthly/", "/review/", "/keisan/"}
+ADSENSE_MIN_CHARS = 1000  # 本文の文字（タグ・スクリプト・空白を除く）がこれより少ないページにも入れない
+
+
+def adsense_ok(path: str, body: str, noindex: bool | str) -> bool:
+    """AdSense のコードを入れるページか（2027-01-01〜。「有用性の低いコンテンツ」の判定への対応）。
+    Google の検索に載せない設定のページ（一般戦・馬・用語など約4,900）にも入っていたのを、Google に見せていて読む中身のあるページだけにする。
+    トップは AdSense のサイトの確認に使われるので、いつも入れる。"""
+    if path == "/":
+        return True
+    if noindex or path in ADSENSE_OFF:
+        return False
+    text = re.sub(r"<(script|style|svg)\b.*?</\1>|<[^>]+>|\s+", "", body, flags=re.S)
+    return len(text) >= ADSENSE_MIN_CHARS
+
+
 def page(title: str, body: str, path: str, desc: str = "", noindex: bool | str = False, head_extra: str = "",
          og_image: str = "/og/default.jpg", hidden: str | None = None, ads: bool | None = None) -> str:
-    """ads は AdSense のコードを入れるか。省くと、どの検索にも載せないページ（noindex=True：404・検索・送信完了・見送りなど）には入れない
+    """ads は広告（i-mobile・案内の小窓）を置くか。AdSense のコードは、さらに adsense_ok のページにだけ入れる。省くと、どの検索にも載せないページ（noindex=True：404・検索・送信完了・見送りなど）には入れない
     （中身の無い画面に広告コードを置かない。AdSense の再審査対策、2026-12-18〜）。
     noindex=True はどの検索にも載せない（下書き・見送りなど）。noindex="google" は Google の検索にだけ載せない
     （2026-11-23〜。Googleの評価のために数を絞るページ用。BingやChatGPTなどの検索からは今までどおり見える）。
@@ -599,7 +616,7 @@ def page(title: str, body: str, path: str, desc: str = "", noindex: bool | str =
     return f"""<!doctype html>
 <html lang="ja"><head><meta charset="utf-8">
 {GA_TAG}
-{ADSENSE_TAG if ads else ""}
+{ADSENSE_TAG if ads and adsense_ok(path, body, noindex) else ""}
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(d)}">
@@ -2464,6 +2481,24 @@ def site_record_html(t: dict, rows: list[dict], asof: str) -> str:
     return esc(s)
 
 
+# トップから案内する、このサイトの記録を集計した記事（2027-01-01〜）
+TOP_DATA_COLUMNS = [("/column/ninki-shoritsu/", "人気別の勝率・3着内率"), ("/column/wakujun-yuri/", "枠順別の勝率"),
+                    ("/column/kyakushitsu-shoritsu/", "4コーナーの位置別の勝率"), ("/column/yasumiake/", "前走からの間隔別の勝率")]
+
+
+def top_about(record: str) -> str:
+    """トップの下の「このサイトについて」（2027-01-01〜）。初めて来た人に、何を記録しているサイトかと、独自の集計の入口を示す。"""
+    data = "・".join(f"<a href='{u}'>{esc(t)}</a>" for u, t in TOP_DATA_COLUMNS if _col_ok(u))
+    return ("<section class='card' id='about-site'><h2>このサイトについて</h2>"
+            f"<p>競馬全頭ログは、AIに中央・地方の全レースを予想させ、外れも含めて結果を残している個人の記録サイト。{record}</p>"
+            "<p>記録は、次のページで自分の目で確かめられる。結果が入るたびに数字が変わる。</p>"
+            "<ul><li><a href='/limits/'>AI予想の実力と限界</a>：◎と1番人気の着順を、同じレースで比べた記録</li>"
+            "<li><a href='/tokui/'>AIの得意・不得意</a>：競馬場・距離・頭数・人気ごとの、◎の走り方</li>"
+            "<li><a href='/strategy/'>買い方別の回収率</a>：同じ予想を、違う券種や条件で買った場合の比較</li></ul>"
+            + (f"<p>レースの結果を集計した記事：{data}</p>" if data else "")
+            + "<p>予想の作り方は<a href='/about/'>予想の方法</a>に、作っている人と、AIとの分担は<a href='/operator/'>運営者情報</a>に書いている。</p></section>")
+
+
 def _period_html(rows: list[dict], venue_of_race: dict, full: bool) -> str:
     """成績ページの1期間ぶん（KPI・推移・自信度別・場別・月別・券種別・日別）。"""
     by_day = defaultdict(list)
@@ -3330,6 +3365,7 @@ def tokui_page(rows: list[dict]) -> str:
 
 
 SITE_CHANGES = [
+    ("2027-01-01", "コラムに、作っている人と運営者情報への案内を載せた。運営者情報に、AIと運営者の分担、数字の出し方、誤りを見つけたときの直し方、広告と予想の関係を書き足した。トップの下に、このサイトの記録を確かめられるページへの案内を置いた。"),
     ("2026-12-25", "「AIの得意・不得意」のページを公開した。AIの◎がどの競馬場・距離・頭数・人気でよく走り、どこで走らないかを、悪い数字も含めて全レースの記録から並べている。数字は結果が入るたびに自動で変わる。"),
     ("2026-12-24", "サイトの見た目を作り直した。トップは注目の重賞の絵と、発走時刻・レース名・AIの◎・自信度・結果を並べた一覧に。レースページは1Rから最終Rまでをその場で切り替えられ、評価点を棒で見比べられる。気になるレースはしおりの印でお気に入りに入れられる（いまお使いのブラウザにだけ保存）。"),
     ("2026-12-21", "ページを半分ほど読んだところで、画面の左下に注目の特集（有馬記念など）への小さな案内を1回だけ出すようにした。有馬記念のページを読んでいる人には、次のホープフルステークス・東京大賞典の特集を案内する。×で閉じると3日間は出ない。"),
@@ -3428,7 +3464,14 @@ OPERATOR = f"""<h1>運営者情報</h1><!--banner:operator-->
 <tr><th>運営の支援</th><td><a href="{OFUSE_URL}">OFUSE（ofuse.me/zentou_log）</a></td></tr>
 <tr><th>お問い合わせ</th><td><a href="/contact/">お問い合わせフォーム</a>、またはメール {CONTACT_MAIL}</td></tr>
 </table></section>
-<section class="card"><h2>運営者について</h2><p>中央競馬の予想に、以前からAIを使ってきました。全頭に印を付けてもらううちに、AIの予想を全レース絞らずに出して、当たりも外れも回収率まで記録したらどこまで通用するのかを確かめたくなり、このサイトを始めました。</p><p>予想はAI（Claude）が作り、私は作り方の見直しと成績の記録を担当しています。良い日も悪い日も、数字はそのまま載せます。</p></section>
+<section class="card"><h2>運営者について</h2><p>中央競馬の予想に、以前からAIを使ってきました。全頭に印を付けてもらううちに、AIの予想を全レース絞らずに出して、当たりも外れも回収率まで記録したらどこまで通用するのかを確かめたくなり、このサイトを始めました。</p><p>予想はAI（Claude）が作り、私は作り方の見直しと成績の記録を担当しています。良い日も悪い日も、数字はそのまま載せます。</p><p>JRAや地方競馬の主催者とは関係のない、個人のサイトです。</p></section>
+<section class="card"><h2>AIと運営者の分担</h2><ul>
+<li><b>AI（Claude）</b>：全レースの予想（印・評価点・自信度・見解）、結果の振り返り。コース・重賞のガイドやコラムの文章も、AIを使って作っています。</li>
+<li><b>プログラム</b>：結果の取り込み、的中と回収率の計算、ページの更新。</li>
+<li><b>運営者</b>：何を記録して公開するかの判断、予想のルールと作り方の見直し、お問い合わせへの返信。</li></ul></section>
+<section class="card"><h2>数字の出し方</h2><p>的中率や回収率は、発走前に公開した予想と、確定した結果・払戻から計算しています。すべての買い目を1点100円ずつ買ったものとして、外れたレースも入れています。発走したあとに予想を変えることはありません。数え方は<a href="/about/">予想の方法</a>、うまくいっていない点は<a href="/limits/">AI予想の実力と限界</a>にまとめています。</p></section>
+<section class="card"><h2>誤りを見つけたとき</h2><p>データや文章の誤りは、<a href="/contact/">お問い合わせフォーム</a>から知らせてください。サイトの仕組みや数え方を直したときは、<a href="/changelog/">更新履歴</a>に日付と内容を残しています。</p></section>
+<section class="card"><h2>広告と予想の関係</h2><p>このサイトは広告とアフィリエイト、支援で運営費をまかなっています。広告のリンクには「PR」と書き、広告の有無で予想の印や買い目を変えることはありません。くわしくは<a href="/privacy/">プライバシーポリシー</a>へ。</p></section>
 <section class="card"><h2>免責事項</h2><p>本サイトの予想・情報は正確性や完全性を保証するものではありません。本サイトの情報を利用して生じた損害について、運営者は責任を負いません。馬券の購入はご自身の判断と責任で行ってください。</p></section>"""
 
 PRIVACY = f"""<h1>プライバシーポリシー</h1>
@@ -3442,7 +3485,7 @@ PRIVACY = f"""<h1>プライバシーポリシー</h1>
 <li>ユーザーは、Googleの<a href="https://adssettings.google.com/" target="_blank" rel="noopener">広告設定</a>でパーソナライズ広告を無効にできます。また、<a href="https://www.aboutads.info/" target="_blank" rel="noopener">www.aboutads.info</a>にアクセスすれば、第三者配信事業者のCookieによるパーソナライズ広告を無効にできます。</li></ul>
 <p>Googleによる広告でのCookieの使い方は、<a href="https://policies.google.com/technologies/ads?hl=ja" target="_blank" rel="noopener">広告（Googleのポリシーと規約）</a>をご覧ください。</p></section>
 <section class="card"><h2>広告について（i-mobile）</h2><p>本サイトは、株式会社アイモバイルの広告配信サービス「i-mobile」を利用しています（パソコンで見たときだけ、本文の下に表示）。i-mobile は、広告の配信と効果の測定のためにCookieなどを使用することがあります。取り扱いは<a href="https://www.i-mobile.co.jp/privacy.html" target="_blank" rel="noopener">株式会社アイモバイルのプライバシーポリシー</a>をご覧ください。</p></section>
-<section class="card"><h2>アフィリエイトについて</h2><p>本サイトは、A8.net・TGアフィリエイト（楽天競馬など）のアフィリエイトプログラムに参加しています。紹介したサービスへの登録や申し込みがあった場合、運営者が報酬を受け取ることがあります。各サービスは成果を確認するためにCookieなどを使用することがあります。</p></section>
+<section class="card"><h2>アフィリエイトについて</h2><p>本サイトは、A8.net・TGアフィリエイト（楽天競馬など）・アクセストレード（日本旅行）のアフィリエイトプログラムに参加しています。紹介したサービスへの登録や申し込みがあった場合、運営者が報酬を受け取ることがあります。各サービスは成果を確認するためにCookieなどを使用することがあります。</p></section>
 <section class="card"><h2>広告の表記</h2><p>本サイトに掲載する広告・アフィリエイトリンクには「PR」と明記します。予想の印・買い目・成績は、広告の有無や報酬によって変えていません。</p></section>
 <section class="card"><h2>全頭くんへの質問（AIの回答）について</h2><p>レースページの「全頭くんに質問」に入力した質問は、回答を作るために、Cloudflare社のサーバーを通じてAnthropic社のAI（Claude）に送られます。続きの質問に答えるため、レースと会話IDに結び付けて直近3往復の質問・回答をCloudflare社のサーバーに一時保存します。会話開始から30分で利用期限が切れ、期限を迎えた履歴は自動削除します。送られた質問のAnthropic社での取り扱いは、<a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener">同社のプライバシーポリシー</a>に従います。使いすぎを防ぐため、IPアドレスごとの質問回数を1日単位で記録し、期限が過ぎた記録は自動で消します。質問欄には、氏名・連絡先などの個人情報を入力しないでください。</p></section>
 <section class="card"><h2>「AI vs あなた」月間ランキングについて</h2><p>月間ランキングに参加すると、決めた名前と、各レースで選んだ◎の記録を、ランキングの集計と表示のためにCloudflare社のサーバーに保存します。登録の集中を防ぐため、接続元のIPアドレスから日替わりの鍵で作った識別子と登録回数を記録します。元のIPアドレスは登録制限の記録に保存しません。識別子・鍵・回数は日本時間の翌0時に期限を迎え、定期処理で削除します。名前・回収率・的中数・AIとの対戦成績はランキングのページで誰でも見られます。メールアドレスなどは集めません。参加する前にこのブラウザで選んでいた◎のうち、発走前のレースのものは、参加後にそのレースのページを開いたときにランキングに記録します。参加しない場合、選んだ◎はお使いのブラウザにだけ保存されます。</p></section>
@@ -4048,6 +4091,7 @@ def build() -> None:
             + (f"今のルール（{rule_label()}）の回収率は{tn_['roi']}（{tn_['n']}レース）。" if tn_["n"] >= RULE_MIN else f"累計回収率は{t['roi']}（{t['n']}レース）。")
             + "</p>" + top_list + f"</div><aside class='tside'>{side}</aside></div>"
             + design.column_cards(top_columns())
+            + top_about(site_record_html(t, led, fmt_date(max(r["date"] for r in led))) if led else "")
             + (f"<section id='past'><h2>過去の予想</h2><ul class='days'>{past}</ul></section>" if past else ""))
     site_ld = [{"@context": "https://schema.org", "@type": "Organization", "name": SITE_NAME, "url": BASE_URL + "/", "logo": BASE_URL + "/assets/logo-mark.png",
                 "sameAs": [X_URL, IG_URL], "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "url": BASE_URL + "/contact/"}},

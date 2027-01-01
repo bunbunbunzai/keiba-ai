@@ -666,6 +666,17 @@ EXTRA_VARS: dict[str, str] = {}
 BING_EXTRA: dict[str, str] = {}  # Googleにだけ載せない記事（G2・G3の重賞データ記事）のパス → 更新日。build.py が IndexNow 用の一覧に足す
 
 
+def byline() -> str:
+    """記事の日付の横に出す作り手（2027-01-01〜。構造化データの author と同じ）。"""
+    return "・作成 <a href='/operator/'>競馬全頭ログ</a>"
+
+
+def about_maker() -> str:
+    """記事の下の「このサイトについて」に足す、作っている人とAIの使い方（2027-01-01〜）。"""
+    return ("<p>運営は、個人の「全頭ログの中の人」。記事の文章はAIを使って作っている。AIとの分担と、誤りを見つけたときの連絡先は"
+            "<a href='/operator/'>運営者情報</a>へ。</p>")
+
+
 def _hidden_gdata(c: dict) -> bool:
     """Googleに載せない重賞データ記事（2026-11-20〜）：自動で作った重賞のデータ記事（series: gdata）のうち、G1（J・G1を含む）以外のレースの分。
     G2・G3まで1レース4〜5本ずつ自動で書いた記事が5日で86本に増え、Googleにサイト全体を量産と見られやすいため。
@@ -1064,13 +1075,14 @@ def build(write, page, jsonld, base_url: str, site_name: str, stats_from: str, t
         html_ = (("<p class='draft'>下書き（検索エンジンには出ず、一覧にも載らない）</p>" if c["draft"] else "")
                  + f"<p class='crumb'><a href='/'>トップ</a> › <a href='/column/'>コラム</a></p><article class='col'>"
                  f"<h1>{esc(title)}</h1>{hub_top}<p class='meta'>公開 {esc(c.get('date'))}"
-                 + (f"・データは{esc(v['asof'])}までの記録で自動更新" if dyn else (f"・更新 {esc(mod_iso)}" if mod_iso > (_iso(c.get('date')) or mod_iso) else "")) + "</p>"
+                 + (f"・データは{esc(v['asof'])}までの記録で自動更新" if dyn else (f"・更新 {esc(mod_iso)}" if mod_iso > (_iso(c.get('date')) or mod_iso) else "")) + byline() + "</p>"
                  + main_html + "</article>" + follow + ns_box
                  + "<section class='card'><h2>このサイトについて</h2>"
                  + ("<div class='zkfoot'><img class='zk' src='/assets/zk-normal.png' alt='全頭くん' width='64' height='64' loading='lazy'><p>" if (ROOT / "site" / "assets" / "zk-normal.png").exists() else "<p>")
                  + "AIが中央・地方の全レースを毎日予想し、外れも含めた全成績を公開している。" + SITE_RECORD + "案内役は公式キャラの全頭くん。"
                  "<a href='/'>今日の予想</a>・<a href='/results/'>成績</a>・<a href='/limits/'>AI予想の実力と限界</a>・<a href='/about/'>予想の方法</a></p>"
                  + ("</div>" if (ROOT / "site" / "assets" / "zk-normal.png").exists() else "")
+                 + about_maker()
                  + "<p class='meta'>馬券の購入は20歳から。予想は的中や利益を保証するものではない。</p></section>"
                  + (_league_link(c) if auto_c else "")
                  + _aff_for(c, tables)

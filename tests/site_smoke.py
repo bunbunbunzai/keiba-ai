@@ -789,7 +789,18 @@ def check_uiux_1218(site: Path) -> list[str]:
     return out
 
 
-CHECKS = [check_uiux_1213, check_kaime_rule, check_footer_helpline, check_no_webfont, check_race_names, check_gensen_zero_day, check_noindex_sitemap,
+def check_adsense_scope(site: Path) -> list[str]:
+    """AdSense のコードは、トップにあり、Google の検索に載せないページには無い（2027-01-01。「有用性の低いコンテンツ」への対応）。"""
+    code = "adsbygoogle.js"
+    out = [] if code in read(site, "index.html") else ["index.html：AdSense のコードが無い（サイトの確認ができなくなる）"]
+    for f in site.rglob("*.html"):
+        s = f.read_text(encoding="utf-8")[:6000]
+        if code in s and (GOOGLE_NOINDEX in s or '<meta name="robots" content="noindex">' in s):
+            out.append(f"{f.relative_to(site)}：Google に載せないページに AdSense のコードがある")
+    return out[:10]
+
+
+CHECKS = [check_adsense_scope, check_uiux_1213, check_kaime_rule, check_footer_helpline, check_no_webfont, check_race_names, check_gensen_zero_day, check_noindex_sitemap,
           check_google_scope, check_removed_sitemap, check_own_numbers, check_chatgpt_column, check_rank_link, check_sitemap_pages_are_indexable, check_feed, check_build_stats, check_even_badge, check_strategy_baseline,
           check_buy_guide_link, check_win5, check_kekka_pages, check_hub_order, check_top_rollover, check_no_bars,
           check_internal_links, check_keisan_tools, check_payout_table, check_cancelled_races, check_legacy_html,
