@@ -183,3 +183,98 @@ def table_jpeg(card: dict, art: str = "") -> bytes:
     b = io.BytesIO()
     im.save(b, "JPEG", quality=90)
     return b.getvalue()
+
+
+# ---------------- 発見を1つだけ大きく見せる画像（2027-01-01。表だけの画像は、一覧で流し見すると何の話か伝わらなかった） ----------------
+PW, PH, P_TOP = 1080, 1350, 640
+DEEP, PGOLD = (14, 61, 42), (244, 200, 92)
+# 枠の色は競馬の帽子の色（1白 2黒 3赤 4青 5黄 6緑 7橙 8桃）
+WAKU = [(255, 255, 255), (34, 34, 34), (214, 48, 49), (38, 98, 190), (246, 208, 50), (36, 142, 78), (238, 130, 40), (240, 150, 178)]
+
+
+def poster_jpeg(card: dict, art: str = "") -> bytes:
+    """上に発見（race・hook・big・cap）、下に根拠の図（kind: waku＝枠の棒、bars＝横棒、無ければ表）。幅1080・高さ1350（4:5）。"""
+    im = Image.new("RGB", (PW, PH), DEEP)
+    src = HERE / "assets" / f"{art}.jpg"
+    if art and src.exists():  # 絵は上に薄く敷き、下へ向かって緑に溶かす
+        a = Image.open(src).convert("RGB")
+        a = a.resize((PW, round(a.height * PW / a.width)), Image.LANCZOS)
+        ah = min(a.height, 460)
+        y0 = round((a.height - ah) * 0.55)
+        mask = Image.linear_gradient("L").resize((PW, ah)).point(lambda v: round((255 - v) * 0.42))
+        im.paste(a.crop((0, y0, PW, y0 + ah)), (0, 0), mask)
+    d = ImageDraw.Draw(im)
+    f = og.font(40)
+    tw = d.textlength(card["race"], font=f)
+    d.rounded_rectangle((56, 48, 56 + tw + 48, 116), radius=34, fill=PGOLD)
+    d.text((80, 82), card["race"], font=f, fill=DEEP, anchor="lm")
+    d.text((PW - 56, 82), card.get("sub", ""), font=og.font(32, False), fill=(255, 255, 255), anchor="rm")
+    lines = card["hook"].split("\n")
+    size = min(og.fit(d, t, 88, PW - 112).size for t in lines)
+    y = 146
+    for t in lines:
+        d.text((56, y), t, font=og.font(size), fill=(255, 255, 255))
+        y += round(size * 1.28)
+    bf = og.fit(d, card["big"], 196, 700)
+    d.text((52, P_TOP - 52), card["big"], font=bf, fill=PGOLD, anchor="ls")
+    x = 52 + d.textlength(card["big"], font=bf) + 32
+    cap = card.get("cap", "").split("\n")
+    cs = min(og.fit(d, t, 40, max(120, PW - 56 - x)).size for t in cap)
+    for k, t in enumerate(reversed(cap)):
+        d.text((x, P_TOP - 62 - k * round(cs * 1.35)), t, font=og.font(cs), fill=(255, 255, 255), anchor="ls")
+
+    bottom = PH - T_FOOT
+    d.rectangle((0, P_TOP, PW, bottom), fill=og.CREAM)
+    rows, hot = card["rows"], set(card.get("hot") or [])
+    if card.get("kind") == "waku":
+        vals = [int("".join(c for c in r[1] if c.isdigit())) for r in rows]
+        base, top, bw = bottom - 96, P_TOP + 100, 92
+        step = (PW - 112) / len(rows)
+        for k, v in enumerate(vals):
+            cx = 56 + step * (k + 0.5)
+            bh = max(6, round((base - top) * v / max(vals)))
+            d.rectangle((cx - bw / 2, base - bh, cx + bw / 2, base), fill=WAKU[k], outline=(120, 120, 110), width=2)
+            d.text((cx, base - bh - 14), f"{v}勝", font=og.font(40), fill=og.INK if v else (190, 40, 40), anchor="ms")
+            d.text((cx, base + 48), rows[k][0], font=og.font(38), fill=og.INK, anchor="mm")
+    elif card.get("kind") == "bars":
+        vals = [int("".join(c for c in r[1] if c.isdigit())) for r in rows]
+        rh = (bottom - P_TOP - 48) / len(rows)
+        lw = max(d.textlength(r[0], font=og.font(40)) for r in rows)
+        x0, full = 56 + lw + 28, PW - 56 - 130
+        for k, v in enumerate(vals):
+            cy = P_TOP + 24 + rh * (k + 0.5)
+            d.text((56, cy), rows[k][0], font=og.font(40), fill=og.INK, anchor="lm")
+            w = max(6, (full - x0) * v / max(vals))
+            d.rectangle((x0, cy - rh * 0.3, x0 + w, cy + rh * 0.3), fill=og.GREEN if k in hot else (176, 200, 184))
+            d.text((x0 + w + 18, cy), rows[k][1], font=og.font(46), fill=og.GREEN if k in hot else og.INK, anchor="lm")
+    else:
+        cols = card["cols"]
+        head = 62 if any(cols) else 12
+        rh = min(104, (bottom - P_TOP - head - 16) / len(rows))
+        y = P_TOP + head + max(0, (bottom - P_TOP - head - 16 - rh * len(rows)) / 2)
+        size, gap = min(46, round(rh * 0.66)), 28
+        while True:
+            fb = og.font(size)
+            w = [max(d.textlength(str(r[i]), font=fb) for r in rows) for i in range(len(cols))]
+            if sum(w) + gap * (len(cols) - 1) <= PW - 128 or size <= 24:
+                break
+            size -= 2
+        extra = max(0, PW - 128 - sum(w)) / max(1, len(cols) - 1)
+        xs = [64 + sum(w[:i]) + extra * i for i in range(len(cols))]
+        for k, r in enumerate([cols] + rows):
+            h = k - 1
+            cy = y - 26 if k == 0 else y + rh * (h + 0.5)
+            if h in hot and k:
+                d.rounded_rectangle((36, cy - rh / 2 + 3, PW - 36, cy + rh / 2 - 3), radius=12, fill=(206, 228, 213))
+            elif k > 1:
+                d.line((56, cy - rh / 2, PW - 56, cy - rh / 2), fill=(226, 222, 210), width=2)
+            for i, v in enumerate(r):
+                last = i == len(cols) - 1
+                d.text((PW - 64 if last else xs[i], cy), str(v), font=fb if k else og.font(26, False),
+                       fill=og.MUT if not k else og.GREEN if h in hot else og.INK, anchor="rm" if last else "lm")
+    d.rectangle((0, bottom, PW, PH), fill=og.GREEN)
+    d.text((56, bottom + T_FOOT / 2), "競馬全頭ログ", font=og.font(38), fill=(255, 255, 255), anchor="lm")
+    d.text((PW - 56, bottom + T_FOOT / 2), "数字はJRAの成績から集計", font=og.font(30, False), fill=(255, 255, 255), anchor="rm")
+    b = io.BytesIO()
+    im.save(b, "JPEG", quality=92)
+    return b.getvalue()

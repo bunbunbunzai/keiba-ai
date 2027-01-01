@@ -4,6 +4,7 @@
   {"posts": [{"id": "arima-1221-0730", "at": "2026-12-21 07:30", "text": "…", "url": "/column/…/"}, ...]}
   at は日本時間。url は省略できる（付けるとサイトの絶対URLにして本文の最後に足す）。
   "card": "<名前>" を付けると、予定表の "cards" にある数字の表を画像にして付ける（site/social_img.py の table_jpeg。上の帯の絵は表の "art"、無ければ予定表の "art"）。
+  表に "hook"（見出し）・"big"（大きな数字）があれば、発見を1つ大きく見せる形（poster_jpeg）で描く。
   このとき url は本文に入れず、自分への返信に付ける（2026-12-24から。12月の投稿の表示回数は、画像付きの真ん中の値が48回、
   本文にURLを入れてリンクのカードになったものは9回だった）。画像を作れない・送れないときは、これまでどおり本文に url を足して出す。
 
@@ -114,7 +115,8 @@ def _auth():
 def card_jpeg(card: dict, art: str) -> bytes:
     sys.path.insert(0, str(ROOT / "site"))
     import social_img
-    return social_img.table_jpeg(card, card.get("art") or art)
+    draw = social_img.poster_jpeg if card.get("hook") else social_img.table_jpeg
+    return draw(card, card.get("art") or art)
 
 
 def upload_image(jpeg: bytes) -> str:
