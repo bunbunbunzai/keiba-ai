@@ -1,6 +1,6 @@
 {
  "date": "20270101",
- "updated": "2027-01-01 13:17",
+ "updated": "2027-01-01 13:27",
  "types": {
   "layoff": "休み明け（90日超）",
   "rebound": "前走大敗からの巻き返し",
@@ -668,6 +668,20 @@
    "venue": "川崎",
    "race_no": 8,
    "post_time": "14:50",
+   "number": 2,
+   "name": "サウンドロックス",
+   "types": [
+    "aitop"
+   ],
+   "odds": 7.9,
+   "popularity": 3
+  },
+  {
+   "race_id": "202701012135110108",
+   "results_key": "202701012135110108",
+   "venue": "川崎",
+   "race_no": 8,
+   "post_time": "14:50",
    "number": 6,
    "name": "ヒマワリシャワー",
    "types": [
@@ -680,7 +694,7 @@
     "field": 12,
     "popularity": 10
    },
-   "odds": 36.8,
+   "odds": 45.1,
    "popularity": 11
   },
   {
@@ -701,8 +715,29 @@
     "field": 14,
     "popularity": 11
    },
-   "odds": 26.2,
-   "popularity": 9
+   "odds": 39.1,
+   "popularity": 10
+  },
+  {
+   "race_id": "202701012135110108",
+   "results_key": "202701012135110108",
+   "venue": "川崎",
+   "race_no": 8,
+   "post_time": "14:50",
+   "number": 9,
+   "name": "ジーカンピオーネ",
+   "types": [
+    "letdown"
+   ],
+   "gap_days": 16,
+   "last": {
+    "date": "2026-12-16",
+    "finish": 7,
+    "field": 14,
+    "popularity": 2
+   },
+   "odds": 15.4,
+   "popularity": 7
   },
   {
    "race_id": "202701013129130105",
