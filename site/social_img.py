@@ -192,6 +192,11 @@ DEEP, PGOLD = (14, 61, 42), (244, 200, 92)
 WAKU = [(255, 255, 255), (34, 34, 34), (214, 48, 49), (38, 98, 190), (246, 208, 50), (36, 142, 78), (238, 130, 40), (240, 150, 178)]
 
 
+def _num(s: str) -> float:
+    """「5勝」「33.3%」の数字。"""
+    return float("".join(c for c in s if c.isdigit() or c == ".") or 0)
+
+
 def poster_jpeg(card: dict, art: str = "") -> bytes:
     """上に発見（race・hook・big・cap）、下に根拠の図（kind: waku＝枠の棒、bars＝横棒、無ければ表）。幅1080・高さ1350（4:5）。"""
     im = Image.new("RGB", (PW, PH), DEEP)
@@ -227,24 +232,24 @@ def poster_jpeg(card: dict, art: str = "") -> bytes:
     d.rectangle((0, P_TOP, PW, bottom), fill=og.CREAM)
     rows, hot = card["rows"], set(card.get("hot") or [])
     if card.get("kind") == "waku":
-        vals = [int("".join(c for c in r[1] if c.isdigit())) for r in rows]
+        vals = [_num(r[1]) for r in rows]
         base, top, bw = bottom - 96, P_TOP + 100, 92
         step = (PW - 112) / len(rows)
         for k, v in enumerate(vals):
             cx = 56 + step * (k + 0.5)
-            bh = max(6, round((base - top) * v / max(vals)))
+            bh = max(6, round((base - top) * v / (max(vals) or 1)))
             d.rectangle((cx - bw / 2, base - bh, cx + bw / 2, base), fill=WAKU[k], outline=(120, 120, 110), width=2)
-            d.text((cx, base - bh - 14), f"{v}勝", font=og.font(40), fill=og.INK if v else (190, 40, 40), anchor="ms")
+            d.text((cx, base - bh - 14), rows[k][1], font=og.font(40 if len(rows[k][1]) < 5 else 34), fill=og.INK if v else (190, 40, 40), anchor="ms")
             d.text((cx, base + 48), rows[k][0], font=og.font(38), fill=og.INK, anchor="mm")
     elif card.get("kind") == "bars":
-        vals = [int("".join(c for c in r[1] if c.isdigit())) for r in rows]
+        vals = [_num(r[1]) for r in rows]
         rh = (bottom - P_TOP - 48) / len(rows)
         lw = max(d.textlength(r[0], font=og.font(40)) for r in rows)
-        x0, full = 56 + lw + 28, PW - 56 - 130
+        x0, full = 56 + lw + 28, PW - 56 - 18 - max(112, max(d.textlength(r[1], font=og.font(46)) for r in rows))
         for k, v in enumerate(vals):
             cy = P_TOP + 24 + rh * (k + 0.5)
             d.text((56, cy), rows[k][0], font=og.font(40), fill=og.INK, anchor="lm")
-            w = max(6, (full - x0) * v / max(vals))
+            w = max(6, (full - x0) * v / (max(vals) or 1))
             d.rectangle((x0, cy - rh * 0.3, x0 + w, cy + rh * 0.3), fill=og.GREEN if k in hot else (176, 200, 184))
             d.text((x0 + w + 18, cy), rows[k][1], font=og.font(46), fill=og.GREEN if k in hot else og.INK, anchor="lm")
     else:

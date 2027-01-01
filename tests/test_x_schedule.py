@@ -142,6 +142,25 @@ def test_reply_failure_keeps_main_post():
     assert st["x_id"] == "1" and "403" in st["reply_error"]
 
 
+def test_regist_names():
+    import tempfile
+    d = Path(tempfile.mkdtemp())
+    p = {"id": "r", "at": "2027-01-14 20:30", "text": "ふつう", "regist": {"race": "日経新春杯", "age": [7, 99], "text": "{n}頭：{names}"}}
+    assert XS.check([p]) == []
+
+    def go(horses, race="日経新春杯", day="20270117"):
+        (d / f"regist_{day}_08.json").write_text(json.dumps({"race": race, "horses": [{"name": n, "sex_age": a} for n, a in horses]}), encoding="utf-8")
+        out = _fake({"NOMI": d}, lambda: XS.with_names(p, "20270114")["text"])
+        (d / f"regist_{day}_08.json").unlink()
+        return out
+    assert _fake({"NOMI": d}, lambda: XS.with_names(p, "20270114")) is p                       # 登録がまだ無い
+    assert go([("ア", "牡4"), ("イ", "せん8"), ("ウ", "牝7")]) == "2頭：イ、ウ"
+    assert go([("ア", "牡4")]) == "ふつう" and go([("イ", "牡8")], race="京成杯") == "ふつう"
+    assert go([("イ", "牡8")], day="20270110") == "ふつう"                                      # 終わったレース
+    long = go([("ア" * 9, "牡8")] * 18)
+    assert long.startswith("18頭：") and long.endswith("など") and XS.x_len(long) <= 280
+
+
 def test_bad_card_is_an_error():
     assert "cards に無い" in XS.check([POST], {})[0]
     assert XS.check([], {"c": {"cols": ["a"], "rows": [["1", "2"]]}})
