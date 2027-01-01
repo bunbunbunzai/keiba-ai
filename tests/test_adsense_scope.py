@@ -64,3 +64,18 @@ def test_top_about_links_to_original_records():
     assert "<h2>このサイトについて</h2>" in h and "<p>記録</p>" in h
     for u in ("/limits/", "/tokui/", "/strategy/", "/operator/", "/about/"):
         assert f"href='{u}'" in h
+
+
+def test_operator_says_it_is_independent_of_the_organizers():
+    assert "主催者とは関係" in build.OPERATOR
+
+
+def test_top_about_lists_only_data_columns_that_exist(monkeypatch):
+    monkeypatch.setattr(build, "_col_ok", lambda u: u == "/column/wakujun-yuri/")
+    h = build.top_about("")
+    assert "href='/column/wakujun-yuri/'" in h and "/column/kyakushitsu-shoritsu/" not in h
+
+
+def test_column_shows_who_made_it():
+    import column
+    assert "href='/operator/'" in column.byline() and "全頭ログの中の人" in column.about_maker()
