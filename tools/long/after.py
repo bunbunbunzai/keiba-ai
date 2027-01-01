@@ -1,6 +1,6 @@
 """上げた長尺動画の公開の予約と、公開後の案内コメント。GitHub Actions（long-after.yml）の中で動かす。
 
-after.json は1件の {…} か、何件かの [{…},…]。do が "schedule" なら publish_at（UTC）に公開を予約、"comment" なら公開済みを確かめてコメントを1つ書く、"check" なら今の状態を見るだけ。
+after.json は1件の {…} か、何件かの [{…},…]。do が "schedule" なら publish_at（UTC）に公開を予約、"unschedule" なら予約をやめて非公開に戻す（消さない）、"comment" なら公開済みを確かめてコメントを1つ書く、"check" なら今の状態を見るだけ。
 """
 import json
 import sys
@@ -21,13 +21,14 @@ def look(s, A) -> dict:
 
 def run(s, A) -> None:
     st = look(s, A)
-    if A["do"] == "schedule":
+    if A["do"] in ("schedule", "unschedule"):
         if st["privacyStatus"] != "private":
-            raise SystemExit("もう非公開ではないので、予約しない")
-        # 送らない項目は初期値に戻るので、今の値も送り返す
+            raise SystemExit("もう非公開ではないので、さわらない")
+        # 送らない項目は初期値に戻るので、今の値も送り返す。publishAt を送らなければ予約が消えて非公開のまま
         keep = {k: st[k] for k in ("embeddable", "license", "publicStatsViewable") if k in st}
+        when = {"publishAt": A["publish_at"]} if A["do"] == "schedule" else {}
         youtube._ok(s.put(f"{youtube.API}/videos", params={"part": "status"}, timeout=60, json={"id": A["id"], "status": {
-            **keep, "privacyStatus": "private", "publishAt": A["publish_at"], "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True}}), "予約できない")
+            **keep, **when, "privacyStatus": "private", "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True}}), "予約を変えられない")
         look(s, A)
     elif A["do"] == "comment":
         if st["privacyStatus"] != "public":
