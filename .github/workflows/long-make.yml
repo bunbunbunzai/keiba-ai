@@ -14,10 +14,12 @@ jobs:
   run:
     runs-on: ubuntu-latest
     timeout-minutes: 120
+    env:
+      BEFORE: ${{ github.event.before }}  # この push で変わった go.txt だけを見る
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 2
+          fetch-depth: 40
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -27,7 +29,7 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
-          for g in $(git diff --name-only HEAD~1 -- 'tools/long/v/*/go.txt'); do
+          for g in $(git diff --name-only "$BEFORE" HEAD -- 'tools/long/v/*/go.txt'); do
             d=$(dirname "$g"); read -r what rest < "$g" || true
             if [ "$what" = voice ]; then python -u tools/long/kit/speak.py "$d" $rest; python tools/long/kit/align.py "$d" > "$d/out/voice.json"; fi
           done
@@ -37,7 +39,7 @@ jobs:
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
         run: |
-          for g in $(git diff --name-only HEAD~1 -- 'tools/long/v/*/go.txt'); do
+          for g in $(git diff --name-only "$BEFORE" HEAD -- 'tools/long/v/*/go.txt'); do
             d=$(dirname "$g"); read -r what rest < "$g" || true
             [ "$what" = film ] || continue
             if [ ! -d /tmp/run ]; then
