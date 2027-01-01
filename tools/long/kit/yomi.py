@@ -39,6 +39,7 @@ def yomi(s: str) -> str:
     s = re.sub(r"([\d,]+)億([\d,]+)万", lambda m: kana(int(m[1].replace(",", "")) * 10**8 + int(m[2].replace(",", "")) * 10**4), s)
     for a, b in FIX:
         s = s.replace(a, b)
+    s = re.sub(r"\d{2,3},\d{3}(?![\d,])", lambda m: kana(int(m[0].replace(",", ""))).replace("、", ""), s)  # 1万をこえる数は読み違えやすい
     s = re.sub(r"(\d+)番人気", lambda m: kana(int(m[1])) + "ばん人気", s)
     s = re.sub(r"(?<![\d,.])(\d+)(着|点|票|頭)", lambda m: CNT[m[2]].get(int(m[1]), (kana(int(m[1]) // 10 * 10) + CNT["頭"][int(m[1]) % 10]) if m[2] == "頭" and int(m[1]) % 10 in CNT["頭"] else m[0]), s)
     return s.replace(",", "")
