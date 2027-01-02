@@ -1,14 +1,14 @@
 {
  "date": "20270102",
- "updated": "2027-01-02 16:25",
+ "updated": "2027-01-02 16:29",
  "races_total": 48,
- "races_scored": 34,
- "stake": 7600,
+ "races_scored": 35,
+ "stake": 7700,
  "return": 1880,
- "roi": 24.7,
+ "roi": 24.4,
  "hit_races": 6,
  "honmei_win": 7,
- "honmei_top3": 18,
+ "honmei_top3": 19,
  "bad_predictions": [],
  "races": [
   {
@@ -213,7 +213,19 @@
   },
   {
    "race_id": "202701020304200107",
-   "status": "結果未取得"
+   "confidence": "C",
+   "honmei": 1,
+   "honmei_finish": null,
+   "top3": [],
+   "stake": 100,
+   "return": 0,
+   "hit_return": 0,
+   "refund": 0,
+   "hit_count": 0,
+   "placings": [],
+   "roi": 0.0,
+   "hits": [],
+   "voided": false
   },
   {
    "race_id": "202701020304200108",
@@ -1168,14 +1180,31 @@
    "race_id": "202701022726230111",
    "confidence": "C",
    "honmei": 2,
-   "honmei_finish": null,
-   "top3": [],
+   "honmei_finish": "3",
+   "top3": [
+    6,
+    3,
+    2
+   ],
    "stake": 100,
    "return": 0,
    "hit_return": 0,
    "refund": 0,
    "hit_count": 0,
-   "placings": [],
+   "placings": [
+    [
+     1,
+     6
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     2
+    ]
+   ],
    "roi": 0.0,
    "hits": [],
    "voided": false

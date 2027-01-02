@@ -2,7 +2,7 @@
  "source": "rakuten",
  "date": "20270102",
  "race_id": "202701022726230111",
- "tries": 1,
+ "tries": 2,
  "payouts": {
   "単勝": [
    {
@@ -63,5 +63,94 @@
    }
   ]
  },
- "rows": []
+ "rows": [
+  {
+   "finish": "1",
+   "frame": 6,
+   "number": 6,
+   "name": "マルカイグアス",
+   "time": "2:03.2",
+   "margin": "",
+   "pos4": 1,
+   "last3f": 39.5,
+   "popularity": null
+  },
+  {
+   "finish": "2",
+   "frame": 3,
+   "number": 3,
+   "name": "タガノエスコート",
+   "time": "2:03.5",
+   "margin": "２",
+   "pos4": 2,
+   "last3f": 39.5,
+   "popularity": null
+  },
+  {
+   "finish": "3",
+   "frame": 2,
+   "number": 2,
+   "name": "ゴッドフェンサー",
+   "time": "2:03.8",
+   "margin": "１ ３／４",
+   "pos4": 3,
+   "last3f": 39.7,
+   "popularity": null
+  },
+  {
+   "finish": "4",
+   "frame": 4,
+   "number": 4,
+   "name": "ミルトイブニング",
+   "time": "2:04.0",
+   "margin": "３／４",
+   "pos4": 7,
+   "last3f": 39.5,
+   "popularity": null
+  },
+  {
+   "finish": "5",
+   "frame": 1,
+   "number": 1,
+   "name": "オマツリオトコ",
+   "time": "2:04.1",
+   "margin": "３／４",
+   "pos4": 6,
+   "last3f": 39.6,
+   "popularity": null
+  },
+  {
+   "finish": "6",
+   "frame": 8,
+   "number": 8,
+   "name": "アラジンバローズ",
+   "time": "2:04.6",
+   "margin": "３",
+   "pos4": 3,
+   "last3f": 40.7,
+   "popularity": null
+  },
+  {
+   "finish": "7",
+   "frame": 5,
+   "number": 5,
+   "name": "カンピオーネ",
+   "time": "2:04.7",
+   "margin": "クビ",
+   "pos4": 3,
+   "last3f": 41.0,
+   "popularity": null
+  },
+  {
+   "finish": "8",
+   "frame": 7,
+   "number": 7,
+   "name": "ドラゴンゴクウ",
+   "time": "2:05.5",
+   "margin": "５",
+   "pos4": 8,
+   "last3f": 40.7,
+   "popularity": null
+  }
+ ]
 }
