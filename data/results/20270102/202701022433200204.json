@@ -2,7 +2,7 @@
  "source": "rakuten",
  "date": "20270102",
  "race_id": "202701022433200204",
- "tries": 1,
+ "tries": 2,
  "payouts": {
   "単勝": [
    {
@@ -69,5 +69,127 @@
    }
   ]
  },
- "rows": []
+ "rows": [
+  {
+   "finish": "1",
+   "frame": 6,
+   "number": 7,
+   "name": "アイムマウイ",
+   "time": "1:40.5",
+   "margin": "",
+   "pos4": 1,
+   "last3f": 42.0,
+   "popularity": null
+  },
+  {
+   "finish": "2",
+   "frame": 1,
+   "number": 1,
+   "name": "オーバーチュア",
+   "time": "1:40.5",
+   "margin": "アタマ",
+   "pos4": 4,
+   "last3f": 41.7,
+   "popularity": null
+  },
+  {
+   "finish": "3",
+   "frame": 8,
+   "number": 10,
+   "name": "ニシキマカヒキ",
+   "time": "1:40.5",
+   "margin": "アタマ",
+   "pos4": 3,
+   "last3f": 41.8,
+   "popularity": null
+  },
+  {
+   "finish": "4",
+   "frame": 7,
+   "number": 8,
+   "name": "イグレックリヤン",
+   "time": "1:40.8",
+   "margin": "１ １／２",
+   "pos4": 2,
+   "last3f": 42.2,
+   "popularity": null
+  },
+  {
+   "finish": "5",
+   "frame": 2,
+   "number": 2,
+   "name": "モッツァレラ",
+   "time": "1:41.0",
+   "margin": "１ １／２",
+   "pos4": 4,
+   "last3f": 42.2,
+   "popularity": null
+  },
+  {
+   "finish": "6",
+   "frame": 8,
+   "number": 11,
+   "name": "ヘルツクライス",
+   "time": "1:42.2",
+   "margin": "６",
+   "pos4": 6,
+   "last3f": 43.2,
+   "popularity": null
+  },
+  {
+   "finish": "7",
+   "frame": 4,
+   "number": 4,
+   "name": "ルミナスパス",
+   "time": "1:42.4",
+   "margin": "１",
+   "pos4": 8,
+   "last3f": 42.7,
+   "popularity": null
+  },
+  {
+   "finish": "8",
+   "frame": 5,
+   "number": 5,
+   "name": "デルファイア",
+   "time": "1:42.5",
+   "margin": "１／２",
+   "pos4": 9,
+   "last3f": 43.1,
+   "popularity": null
+  },
+  {
+   "finish": "9",
+   "frame": 3,
+   "number": 3,
+   "name": "マーレオ",
+   "time": "1:43.6",
+   "margin": "５",
+   "pos4": 7,
+   "last3f": 45.1,
+   "popularity": null
+  },
+  {
+   "finish": "10",
+   "frame": 7,
+   "number": 9,
+   "name": "ポルタデリオーキ",
+   "time": "1:43.6",
+   "margin": "アタマ",
+   "pos4": 9,
+   "last3f": 44.0,
+   "popularity": null
+  },
+  {
+   "finish": "11",
+   "frame": 6,
+   "number": 6,
+   "name": "ヤマビッグ",
+   "time": "1:48.4",
+   "margin": "大差",
+   "pos4": 11,
+   "last3f": 49.8,
+   "popularity": null
+  }
+ ]
 }
