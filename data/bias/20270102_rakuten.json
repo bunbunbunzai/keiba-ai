@@ -1,6 +1,6 @@
 {
  "date": "20270102",
- "updated": "2027-01-02 12:31",
+ "updated": "2027-01-02 12:35",
  "bias": {
   "川崎ダ": {
    "judgement": "先行有利・外",
@@ -16,17 +16,18 @@
    "horses": 2
   },
   "園田ダ": {
-   "judgement": "先行有利",
+   "judgement": "先行有利・外",
    "confidence": "中",
    "races": [
     1,
     2,
-    3
+    3,
+    4
    ],
    "front_share": 1.0,
-   "inner_share": 0.25,
-   "outer_share": 0.25,
-   "horses": 4
+   "inner_share": 0.17,
+   "outer_share": 0.5,
+   "horses": 6
   }
  }
 }
